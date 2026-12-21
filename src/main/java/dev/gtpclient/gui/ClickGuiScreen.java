@@ -49,6 +49,7 @@ public final class ClickGuiScreen extends Screen {
     c.drawTextWithShadow(textRenderer,Text.literal("Range: "+SimpleFeatures.auraRange+" blocks"),sx+10,yy,0xFFFFFFFF);
     c.drawTextWithShadow(textRenderer,Text.literal("Attack delay: "+SimpleFeatures.auraDelay+" ticks"),sx+10,yy+20,0xFFFFFFFF);
     c.drawTextWithShadow(textRenderer,Text.literal("Click a line: + / Right: -"),sx+10,yy+45,0xFFCDD5E4);
+   }else if(selected.equals("AutoClicker")){c.drawTextWithShadow(textRenderer,Text.literal("Attack delay: "+SimpleFeatures.clickDelayTicks+" ticks"),sx+10,yy,0xFFFFFFFF);c.drawTextWithShadow(textRenderer,Text.literal("Left +1 / Right -1"),sx+10,yy+22,0xFFCDD5E4);
    }else if(selected.equals("AutoEat")){
     c.drawTextWithShadow(textRenderer,Text.literal("Eat at hunger: "+PlayerFeatures.hungerThreshold),sx+10,yy,0xFFFFFFFF);
     c.drawTextWithShadow(textRenderer,Text.literal("Left +1 / Right -1"),sx+10,yy+22,0xFFCDD5E4);
@@ -83,7 +84,7 @@ public final class ClickGuiScreen extends Screen {
    }else if(selected.equals("KillAura")){
     if(line<=0)SimpleFeatures.auraRange=clamp(SimpleFeatures.auraRange+direction,2,6);
     else SimpleFeatures.auraDelay=clamp(SimpleFeatures.auraDelay+direction,1,30);
-   }else if(selected.equals("AutoEat"))PlayerFeatures.hungerThreshold=clamp(PlayerFeatures.hungerThreshold+direction,1,20);
+   }else if(selected.equals("AutoEat"))PlayerFeatures.hungerThreshold=clamp(PlayerFeatures.hungerThreshold+direction,1,20);else if(selected.equals("AutoClicker"))SimpleFeatures.clickDelayTicks=clamp(SimpleFeatures.clickDelayTicks+direction,1,20);
    ConfigManager.save();return true;
   }
   return super.mouseClicked(x,y,button);

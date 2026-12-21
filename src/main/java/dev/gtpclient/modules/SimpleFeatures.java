@@ -9,6 +9,7 @@ import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.math.Box;
 
 public final class SimpleFeatures {
+ public static int clickDelayTicks=2;
  public static int auraRange=4;
  public static int auraDelay=10;
  private static int auraWait=0,clickWait=0,afkWait=0; private static boolean autoWalkWasOn=false;
@@ -27,7 +28,7 @@ public final class SimpleFeatures {
    if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);}
   }
   if(ModuleManager.on("AutoClicker")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,4.2)){
-   if(clickWait>0)clickWait--;else if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);clickWait=2;}
+   if(clickWait>0)clickWait--;else if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);clickWait=Math.max(1,clickDelayTicks);}
   }else clickWait=0;
   if(ModuleManager.on("AimAssist")){
    LivingEntity aim=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(5.0),e->valid(p,e,5.0)).stream().min((a,b)->Double.compare(p.squaredDistanceTo(a),p.squaredDistanceTo(b))).orElse(null);
