@@ -6,11 +6,11 @@ import java.util.List;
 public final class ModuleManager {
  public enum Category { COMBAT, PLAYER, MOVEMENT, RENDER, WORLD, MISC, HUD }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
- private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0;
+ private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0;
  static {
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,true);
   add("KillAura","Attack nearby living entities in range",Category.COMBAT,false); add("TriggerBot","Attack the entity under the crosshair",Category.COMBAT,false); add("AutoClicker","Repeat attacks while targeting an entity",Category.COMBAT,false);
-  add("AimAssist","Smoothly aim toward the nearest living target",Category.COMBAT,false); add("Criticals","Only attack while naturally falling for critical hits",Category.COMBAT,false); add("Velocity","Client-side horizontal knockback damping (server may correct)",Category.COMBAT,false); add("Reach","Extended reach (server-limited)",Category.COMBAT,false);
+  add("AimAssist","Smoothly aim toward the nearest living target",Category.COMBAT,false); add("Criticals","Only attack while naturally falling for critical hits",Category.COMBAT,false); add("Velocity","Client-side horizontal knockback damping (server may correct)",Category.COMBAT,false); add("Reach","Increase local interaction reach; server may reject extra distance",Category.COMBAT,false);
   add("AutoArmor","Automatic armor equip",Category.PLAYER,false); add("AutoEat","Eat food automatically below configurable hunger",Category.PLAYER,false); add("AutoMend","Use XP bottles to repair damaged Mending armor",Category.PLAYER,false); add("ChestStealer","Quick-move items from chest barrel and shulker screens",Category.MISC,false); add("AutoRespawn","Respawn automatically after death",Category.PLAYER,false);
   add("AutoReplenish","Refill depleted hotbar stacks",Category.PLAYER,false); add("AntiHunger","Stop sprinting at critical hunger to conserve food",Category.PLAYER,false); add("InventoryMove","Forward movement key states while screens are open",Category.PLAYER,false); add("AntiBlindness","Remove blindness and darkness effects locally",Category.PLAYER,false);
   add("AutoSprint","Sprint while moving forward",Category.MOVEMENT,false); add("AutoJump","Jump while moving on ground",Category.MOVEMENT,false); add("AutoWalk","Hold forward while enabled",Category.MOVEMENT,false); add("AutoSwim","Jump periodically while swimming",Category.MOVEMENT,false); add("AntiAFK","Small periodic yaw movement",Category.MOVEMENT,false); add("AutoSneak","Hold sneak while enabled",Category.MOVEMENT,false); add("Speed","Small client-side movement boost (server may correct)",Category.MOVEMENT,false);
@@ -33,6 +33,10 @@ public final class ModuleManager {
  public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;ConfigManager.save();}}
  public static void tick(MinecraftClient client){
   if(client.player==null||client.world==null)return;
+  var entityReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
+  var blockReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE);
+  if(on("Reach")){if(entityReach!=null){if(oldEntityReach<0)oldEntityReach=entityReach.getBaseValue();entityReach.setBaseValue(6.0);}if(blockReach!=null){if(oldBlockReach<0)oldBlockReach=blockReach.getBaseValue();blockReach.setBaseValue(6.0);}}
+  else{if(entityReach!=null&&oldEntityReach>=0){entityReach.setBaseValue(oldEntityReach);oldEntityReach=-1.0;}if(blockReach!=null&&oldBlockReach>=0){blockReach.setBaseValue(oldBlockReach);oldBlockReach=-1.0;}}
   var stepAttribute=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT);
   if(stepAttribute!=null&&on("Step")){if(oldStepHeight<0)oldStepHeight=stepAttribute.getBaseValue();stepAttribute.setBaseValue(1.0);}
   else if(stepAttribute!=null&&oldStepHeight>=0){stepAttribute.setBaseValue(oldStepHeight);oldStepHeight=-1.0;}
