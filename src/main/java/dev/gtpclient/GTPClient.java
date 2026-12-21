@@ -6,6 +6,8 @@ import dev.gtpclient.modules.ConfigManager;
 import dev.gtpclient.render.BaseFinderRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.minecraft.client.MinecraftClient;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
@@ -14,6 +16,14 @@ public final class GTPClient implements ClientModInitializer {
  private KeyBinding openGui;
  @Override public void onInitializeClient(){
   ConfigManager.load();
+  ClientReceiveMessageEvents.GAME.register((message,overlay)->{
+   if(ModuleManager.on("AutoGG")){
+    String line=message.getString().toLowerCase(java.util.Locale.ROOT);
+    if(line.contains("won the game")||line.contains("victory")||line.contains("you win")||line.contains("game over")){
+     MinecraftClient mc=MinecraftClient.getInstance();if(mc.player!=null)mc.player.networkHandler.sendChatMessage("gg");
+    }
+   }
+  });
   HudFeatures.register();
   BaseFinderRenderer.register();
   openGui=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.clickgui",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,"category.gtpclient"));
