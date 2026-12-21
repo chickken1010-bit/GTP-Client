@@ -34,6 +34,5 @@ public final class BaseFinder {
   while(!remaining.isEmpty()){BlockPos p=remaining.iterator().next();remaining.remove(p);q.add(p);int size=0;while(!q.isEmpty()){BlockPos a=q.removeFirst();size++;for(int[] d:ds){BlockPos b=a.add(d[0],d[1],d[2]);if(remaining.remove(b))q.addLast(b);}}largest=Math.max(largest,size);}return largest;
  }
  private static boolean has(Block b,Block[] list){for(Block x:list)if(x==b)return true;return false;}
- public static int chunkX(long key){return ChunkPos.getX(key);}public static int chunkZ(long key){return ChunkPos.getZ(key);}
  public static void clear(){scanned.clear();findings.clear();centerX=Integer.MIN_VALUE;centerZ=Integer.MIN_VALUE;}
 }
