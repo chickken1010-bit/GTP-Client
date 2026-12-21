@@ -6,7 +6,7 @@ import java.util.List;
 public final class ModuleManager {
  public enum Category { COMBAT, PLAYER, MOVEMENT, RENDER, WORLD, MISC, HUD }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
- private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0;
+ private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,true);
   add("KillAura","Attack nearby living entities in range",Category.COMBAT,false); add("TriggerBot","Attack the entity under the crosshair",Category.COMBAT,false); add("AutoClicker","Repeat attacks while targeting an entity",Category.COMBAT,false);
@@ -14,7 +14,7 @@ public final class ModuleManager {
   add("AutoArmor","Automatic armor equip",Category.PLAYER,false); add("AutoEat","Eat food automatically below configurable hunger",Category.PLAYER,false); add("AutoMend","Use XP bottles to repair damaged Mending armor",Category.PLAYER,false); add("ChestStealer","Quick-move items from chest barrel and shulker screens",Category.MISC,false); add("AutoRespawn","Respawn automatically after death",Category.PLAYER,false);
   add("AutoReplenish","Refill depleted hotbar stacks",Category.PLAYER,false); add("AntiHunger","Stop sprinting at critical hunger to conserve food",Category.PLAYER,false); add("InventoryMove","Forward movement key states while screens are open",Category.PLAYER,false); add("AntiBlindness","Remove blindness and darkness effects locally",Category.PLAYER,false);
   add("AutoSprint","Sprint while moving forward",Category.MOVEMENT,false); add("AutoJump","Jump while moving on ground",Category.MOVEMENT,false); add("AutoWalk","Hold forward while enabled",Category.MOVEMENT,false); add("AutoSwim","Jump periodically while swimming",Category.MOVEMENT,false); add("AntiAFK","Small periodic yaw movement",Category.MOVEMENT,false); add("AutoSneak","Hold sneak while enabled",Category.MOVEMENT,false); add("Speed","Small client-side movement boost (server may correct)",Category.MOVEMENT,false);
-  add("Flight","Enable flight only when the server/game mode grants permission",Category.MOVEMENT,false); add("NoFall","Fall damage prevention (not yet implemented)",Category.MOVEMENT,false); add("Step","Increase local step-height attribute (server may correct)",Category.MOVEMENT,false); add("Jesus","Client-side surface buoyancy assist (server may correct)",Category.MOVEMENT,false);
+  add("Flight","Enable flight only when the server/game mode grants permission",Category.MOVEMENT,false); add("NoFall","Raise local safe-fall attribute; multiplayer server may ignore it",Category.MOVEMENT,false); add("Step","Increase local step-height attribute (server may correct)",Category.MOVEMENT,false); add("Jesus","Client-side surface buoyancy assist (server may correct)",Category.MOVEMENT,false);
   add("ElytraFly","Small client-side gliding steering boost (server may correct)",Category.MOVEMENT,false); 
   add("Fullbright","Raise gamma while enabled",Category.RENDER,false); add("NoWeather","Hide rain and thunder on the local client",Category.RENDER,false); add("StorageESP","Outline storage blocks found in loaded chunks",Category.RENDER,false); add("EntityESP","Outline loaded entities within 64 blocks",Category.RENDER,false);
   add("Tracers","Draw lines from camera to loaded entities",Category.RENDER,false); add("ItemESP","Outline dropped item entities",Category.RENDER,false); add("XRay","Local block visibility (not implemented; no anti-xray bypass)",Category.RENDER,false);
@@ -33,6 +33,9 @@ public final class ModuleManager {
  public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;ConfigManager.save();}}
  public static void tick(MinecraftClient client){
   if(client.player==null||client.world==null)return;
+  var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
+  if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(100.0);}
+  else if(safeFall!=null&&oldSafeFall>=0){safeFall.setBaseValue(oldSafeFall);oldSafeFall=-1.0;}
   var entityReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
   var blockReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE);
   if(on("Reach")){if(entityReach!=null){if(oldEntityReach<0)oldEntityReach=entityReach.getBaseValue();entityReach.setBaseValue(6.0);}if(blockReach!=null){if(oldBlockReach<0)oldBlockReach=blockReach.getBaseValue();blockReach.setBaseValue(6.0);}}
