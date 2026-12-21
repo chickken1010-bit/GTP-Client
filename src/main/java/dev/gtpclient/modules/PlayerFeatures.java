@@ -9,12 +9,17 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.BlockHitResult;
 public final class PlayerFeatures {
  private static int originalSlot=-1;
- private static int foodWait=0,armorWait=0;
+ private static int foodWait=0,armorWait=0,fishWait=0;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.interactionManager==null||mc.currentScreen!=null)return;
   var p=mc.player;
   if(foodWait>0)foodWait--;
+  if(fishWait>0)fishWait--;
+  if(ModuleManager.on("AutoFish")&&p.getMainHandStack().isOf(net.minecraft.item.Items.FISHING_ROD)&&fishWait==0){
+   if(p.fishHook==null){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=40;}
+   else if(p.fishHook.isTouchingWater()&&p.fishHook.getVelocity().y < -0.08){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=30;}
+  }
   if(ModuleManager.on("AutoTool")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof BlockHitResult hit){
    var state=mc.world.getBlockState(hit.getBlockPos());int bestSlot=p.getInventory().selectedSlot;float best=p.getMainHandStack().getMiningSpeedMultiplier(state);
    for(int i=0;i<9;i++){float speed=p.getInventory().getStack(i).getMiningSpeedMultiplier(state);if(speed>best){best=speed;bestSlot=i;}}
