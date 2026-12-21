@@ -5,6 +5,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Hand;
+import net.minecraft.item.BlockItem;
 import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.util.math.Box;
 
@@ -17,6 +18,8 @@ public final class SimpleFeatures {
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.world==null)return;
   var p=mc.player;
+  if(mc.currentScreen==null&&ModuleManager.on("FastPlace")&&mc.options.useKey.isPressed()&&mc.crosshairTarget instanceof net.minecraft.util.hit.BlockHitResult placeHit&&p.getMainHandStack().getItem() instanceof BlockItem&&p.age%2==0){mc.interactionManager.interactBlock(p,Hand.MAIN_HAND,placeHit);p.swingHand(Hand.MAIN_HAND);}
+  if(mc.currentScreen==null&&ModuleManager.on("FastBreak")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof net.minecraft.util.hit.BlockHitResult breakHit){mc.interactionManager.updateBlockBreakingProgress(breakHit.getBlockPos(),breakHit.getSide());}
   if(ModuleManager.on("AutoWalk")){mc.options.forwardKey.setPressed(true);autoWalkWasOn=true;}else if(autoWalkWasOn){mc.options.forwardKey.setPressed(false);autoWalkWasOn=false;}
   if(ModuleManager.on("AutoSwim")&&p.isTouchingWater()&&p.forwardSpeed!=0&&p.age%8==0)p.jump();
   if(ModuleManager.on("AntiAFK")){if(afkWait>0)afkWait--;else{p.setYaw(p.getYaw()+2.0f);afkWait=80;}}
