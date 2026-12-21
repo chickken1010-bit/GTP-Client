@@ -16,7 +16,7 @@ public final class ModuleManager {
   add("AutoSprint","Sprint while moving forward",Category.MOVEMENT,false); add("AutoJump","Jump while moving on ground",Category.MOVEMENT,false); add("AutoWalk","Hold forward while enabled",Category.MOVEMENT,false); add("AutoSwim","Jump periodically while swimming",Category.MOVEMENT,false); add("AntiAFK","Small periodic yaw movement",Category.MOVEMENT,false); add("AutoSneak","Hold sneak while enabled",Category.MOVEMENT,false); add("Speed","Movement speed assistance (not yet implemented)",Category.MOVEMENT,false);
   add("Flight","Enable flight only when the server/game mode grants permission",Category.MOVEMENT,false); add("NoFall","Fall damage prevention (not yet implemented)",Category.MOVEMENT,false); add("Step","Step height assistance (not yet implemented)",Category.MOVEMENT,false); add("Jesus","Water walking (not yet implemented)",Category.MOVEMENT,false);
   add("ElytraFly","Elytra flight controls (not yet implemented)",Category.MOVEMENT,false); 
-  add("Fullbright","Raise gamma while enabled",Category.RENDER,false); add("StorageESP","Outline storage blocks found in loaded chunks",Category.RENDER,false); add("EntityESP","Outline loaded entities within 64 blocks",Category.RENDER,false);
+  add("Fullbright","Raise gamma while enabled",Category.RENDER,false); add("NoWeather","Hide rain and thunder on the local client",Category.RENDER,false); add("StorageESP","Outline storage blocks found in loaded chunks",Category.RENDER,false); add("EntityESP","Outline loaded entities within 64 blocks",Category.RENDER,false);
   add("Tracers","Draw lines from camera to loaded entities",Category.RENDER,false); add("ItemESP","Outline dropped item entities",Category.RENDER,false); add("XRay","Local block visibility (not implemented; no anti-xray bypass)",Category.RENDER,false);
   add("NameTags","Enhanced name tags (not yet implemented)",Category.RENDER,false); add("FullbrightGamma","Alias reserved for gamma control",Category.RENDER,false); add("AntiBlindnessRender","Local darkness removal",Category.RENDER,false);
   add("BaseFinder","Scan loaded chunks for suspicious quartz builds and storage",Category.WORLD,false); add("StashFinder","Find chunks with clusters of storage blocks",Category.WORLD,false); add("QuartzDetector","Quartz structure scan is part of BaseFinder",Category.WORLD,false);
@@ -36,8 +36,10 @@ public final class ModuleManager {
   if(on("Flight")&&client.player.getAbilities().allowFlying){client.player.getAbilities().flying=true;flightWasEnabled=true;}else if(flightWasEnabled){client.player.getAbilities().flying=false;flightWasEnabled=false;}
   if(on("AutoSprint")&&client.player.forwardSpeed>0&&!client.player.isSneaking()&&!client.player.isTouchingWater())client.player.setSprinting(true);
   if(on("AutoRespawn")&&client.player.isDead())client.player.requestRespawn();
-  if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();if(o.getValue()<15.0)o.setValue(15.0);}
+  if(on("Fullbright")||on("FullbrightGamma")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();if(o.getValue()<15.0)o.setValue(15.0);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
+  if(on("AntiBlindnessRender")){client.player.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);client.player.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}
+  if(on("NoWeather")){client.world.setRainGradient(0.0f);client.world.setThunderGradient(0.0f);}
   AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
   AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);PlayerFeatures.tick(client);
  }
