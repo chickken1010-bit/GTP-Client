@@ -3,27 +3,35 @@ import dev.gtpclient.modules.BaseFinder;
 import dev.gtpclient.modules.ModuleManager;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.WorldRenderer;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.ItemEntity;
 import net.minecraft.util.math.Vec3d;
 public final class BaseFinderRenderer {
  private BaseFinderRenderer(){}
  public static void register(){WorldRenderEvents.AFTER_ENTITIES.register(BaseFinderRenderer::render);}
  private static void render(WorldRenderContext context){
   if(context.matrixStack()==null||context.consumers()==null||context.world()==null)return;
-  boolean chunks=BaseFinder.enabled||ModuleManager.on("StashFinder"),storage=ModuleManager.on("StorageESP"),portals=ModuleManager.on("PortalFinder");
-  if(!chunks&&!storage&&!portals)return;
+  boolean chunks=BaseFinder.enabled||ModuleManager.on("StashFinder");
+  boolean storage=ModuleManager.on("StorageESP"),portals=ModuleManager.on("PortalFinder");
+  boolean entities=ModuleManager.on("EntityESP"),items=ModuleManager.on("ItemESP");
+  if(!chunks&&!storage&&!portals&&!entities&&!items)return;
   Vec3d camera=context.camera().getPos();VertexConsumer lines=context.consumers().getBuffer(RenderLayer.getLines());
   var matrices=context.matrixStack();matrices.push();matrices.translate(-camera.x,-camera.y,-camera.z);
   if(chunks)for(long key:BaseFinder.findings()){
    int cx=(int)key,cz=(int)(key>>32);double x=cx*16.0,z=cz*16.0;
    WorldRenderer.drawBox(matrices,lines,x,context.world().getBottomY(),z,x+16.0,context.world().getTopY(),z+16.0,1.0f,0.35f,0.08f,0.95f);
   }
-  if(storage)for(var pos:BaseFinder.storagePositions()){
-   WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.15f,0.9f,1.0f,1.0f);
-  }
+  if(storage)for(var pos:BaseFinder.storagePositions())WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.15f,0.9f,1.0f,1.0f);
   if(portals)for(var pos:BaseFinder.portalPositions())WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.7f,0.15f,1.0f,1.0f);
+  if(entities||items)for(Entity entity:context.world().getEntities()){
+   if(entity.squaredDistanceTo(camera)>64.0*64.0||entity==MinecraftClient.getInstance().player)continue;
+   if(entity instanceof ItemEntity){if(items)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox().offset(-camera.x,-camera.y,-camera.z),0.15f,0.95f,0.8f,1.0f);}
+   else if(entities)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox().offset(-camera.x,-camera.y,-camera.z),1.0f,0.3f,0.25f,1.0f);
+  }
   matrices.pop();
  }
 }
