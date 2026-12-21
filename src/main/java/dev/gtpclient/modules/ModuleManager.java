@@ -30,7 +30,7 @@ public final class ModuleManager {
  private static void add(String n,String d,Category c,boolean e){MODULES.add(new Module(n,d,c,e));}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
  public static boolean on(String n){Module m=find(n);return m!=null&&m.enabled;}
- public static void toggle(String n){Module m=find(n);if(m!=null)m.enabled=!m.enabled;}
+ public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;ConfigManager.save();}}
  public static void tick(MinecraftClient client){
   if(client.player==null||client.world==null)return;
   if(on("Flight")&&client.player.getAbilities().allowFlying){client.player.getAbilities().flying=true;flightWasEnabled=true;}else if(flightWasEnabled){client.player.getAbilities().flying=false;flightWasEnabled=false;}
