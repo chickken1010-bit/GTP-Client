@@ -29,8 +29,8 @@ public final class BaseFinderRenderer {
   if(portals)for(var pos:BaseFinder.portalPositions())WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.7f,0.15f,1.0f,1.0f);
   if(entities||items||tracers)for(Entity entity:context.world().getEntities()){
    if(entity.squaredDistanceTo(camera)>64.0*64.0||entity==MinecraftClient.getInstance().player)continue;
-   if(tracers){var entry=matrices.peek();lines.vertex(entry,0.0f,0.0f,0.0f).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);lines.vertex(entry,(float)(entity.getX()-camera.x),(float)(entity.getY()+entity.getHeight()*0.5-camera.y),(float)(entity.getZ()-camera.z)).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);}
-   if(entity instanceof ItemEntity){if(items)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox().offset(-camera.x,-camera.y,-camera.z),0.15f,0.95f,0.8f,1.0f);}
+   if(tracers){var entry=matrices.peek();lines.vertex(entry,(float)camera.x,(float)camera.y,(float)camera.z).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);lines.vertex(entry,(float)entity.getX(),(float)(entity.getY()+entity.getHeight()*0.5),(float)entity.getZ()).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);}
+   if(entity instanceof ItemEntity){if(items)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox(),0.15f,0.95f,0.8f,1.0f);}
    else if(entities)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox().offset(-camera.x,-camera.y,-camera.z),1.0f,0.3f,0.25f,1.0f);
   }
   matrices.pop();
