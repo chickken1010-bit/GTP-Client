@@ -20,7 +20,7 @@ public final class GTPClient implements ClientModInitializer {
    if(ModuleManager.on("AutoGG")){
     String line=message.getString().toLowerCase(java.util.Locale.ROOT);
     if(line.contains("won the game")||line.contains("victory")||line.contains("you win")||line.contains("game over")){
-     MinecraftClient mc=MinecraftClient.getInstance();if(mc.player!=null)mc.player.networkHandler.sendChatMessage("gg");
+     MinecraftClient mc=MinecraftClient.getInstance();if(mc.player!=null&&mc.getNetworkHandler()!=null)mc.getNetworkHandler().sendChatMessage("gg");
     }
    }
   });
