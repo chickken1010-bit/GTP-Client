@@ -7,22 +7,22 @@ Minecraft Java 1.21.1 client-side Fabric mod. Requires Java 21, Fabric Loader an
 - Search by module name/category; mouse wheel scrolls.
 - Module toggles and supported settings persist in `config/gtpclient.properties`.
 
-## Implemented modules (43)
+## Implemented modules (48)
 - **Combat:** AutoTotem (20-tick default refill delay), KillAura, TriggerBot, AutoClicker, AimAssist, Criticals.
-- **Player:** AutoArmor, AutoEat, AutoMend, AutoRespawn, AutoReplenish, AntiHunger, AntiBlindness.
+- **Player:** AutoArmor, AutoEat, AutoMend, AutoRespawn, AutoReplenish, AntiHunger, AntiBlindness, InventoryMove.
 - **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, AutoSneak, Flight (only where server/game mode permits).
 - **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, ItemESP, FullbrightGamma, AntiBlindnessRender.
 - **World:** BaseFinder, StashFinder, QuartzDetector, PortalFinder, BurrowFinder.
-- **Misc:** AutoFish, AutoTool, ChestStealer, AutoGG.
+- **Misc:** AutoFish, AutoTool, ChestStealer, AutoGG, FastPlace, FastBreak.
 - **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
 
 ## BaseFinder
 Scans only chunks loaded by the client for player-placed quartz building blocks and storage blocks. Natural Nether Quartz Ore is ignored. Adjacent quartz blocks are grouped; minimum cluster and storage thresholds filter tiny finds. Candidate chunks get large orange outlines and trace lines; StorageESP outlines discovered containers. PortalFinder outlines visible portal blocks. Scanning is incremental.
 
 ## Settings
-Right-click AutoTotem to change refill delay, BaseFinder to change scan radius and thresholds, KillAura to change range/delay, and AutoEat to change its hunger threshold. Changes are saved automatically.
+Right-click AutoTotem to change refill delay, BaseFinder to change scan radius and thresholds, KillAura to change range/delay, AutoClicker to change attack delay, and AutoEat to change its hunger threshold. Changes are saved automatically.
 
 ## Planned / unavailable modules
-The remaining entries in the 59-module catalogue are visible as roadmap items but are not functional yet (for example Velocity, Reach, NoFall, Step, Jesus, ElytraFly, XRay, NameTags, NewChunks, FastPlace, FastBreak, InventoryMove, Timer and AutoReconnect).
+The remaining entries in the 59-module catalogue are visible as WIP in ClickGUI (for example Velocity, Reach, NoFall, Step, Jesus, ElytraFly, XRay, NameTags, NewChunks, Timer and AutoReconnect).
 
 Server-authoritative features cannot be forced by a client mod on every server. BaseFinder cannot inspect unloaded chunks or blocks hidden by server-side anti-xray; there is no anti-cheat or anti-xray bypass.
