@@ -20,6 +20,8 @@ public final class SimpleFeatures {
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.world==null)return;
   var p=mc.player;
+  if(ModuleManager.on("Speed")&&p.forwardSpeed!=0&&p.isOnGround()){var look=p.getRotationVector();p.addVelocity(look.x*0.025,0.0,look.z*0.025);}
+  if(ModuleManager.on("Velocity")&&p.hurtTime>0){var v=p.getVelocity();p.setVelocity(v.x*0.45,v.y,v.z*0.45);}
   if(mc.currentScreen!=null&&ModuleManager.on("InventoryMove")){
    long window=mc.getWindow().getHandle();
    mc.options.forwardKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_W));
