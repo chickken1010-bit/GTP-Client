@@ -13,7 +13,7 @@ public final class PlayerFeatures {
  public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
-  if(mc.player==null||mc.interactionManager==null||mc.currentScreen!=null)return;
+  if(mc.player==null||mc.interactionManager==null)return;
   var p=mc.player;
   if(foodWait>0)foodWait--;
   if(chestWait>0)chestWait--;
@@ -24,6 +24,7 @@ public final class PlayerFeatures {
     for(int i=0;i<containerSlots;i++)if(!handler.getSlot(i).getStack().isEmpty()){mc.interactionManager.clickSlot(handler.syncId,i,0,SlotActionType.QUICK_MOVE,p);chestWait=3;break;}
    }
   }
+  if(mc.currentScreen!=null)return;
   if(fishWait>0)fishWait--;
   if(ModuleManager.on("AutoFish")&&p.getMainHandStack().isOf(net.minecraft.item.Items.FISHING_ROD)&&fishWait==0){
    if(p.fishHook==null){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=40;}

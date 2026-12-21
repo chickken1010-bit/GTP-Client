@@ -31,7 +31,7 @@ public final class BaseFinderRenderer {
    if(entity.squaredDistanceTo(camera)>64.0*64.0||entity==MinecraftClient.getInstance().player)continue;
    if(tracers){var entry=matrices.peek();lines.vertex(entry,(float)camera.x,(float)camera.y,(float)camera.z).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);lines.vertex(entry,(float)entity.getX(),(float)(entity.getY()+entity.getHeight()*0.5),(float)entity.getZ()).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);}
    if(entity instanceof ItemEntity){if(items)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox(),0.15f,0.95f,0.8f,1.0f);}
-   else if(entities)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox().offset(-camera.x,-camera.y,-camera.z),1.0f,0.3f,0.25f,1.0f);
+   else if(entities)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox(),1.0f,0.3f,0.25f,1.0f);
   }
   matrices.pop();
  }
