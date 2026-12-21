@@ -1,0 +1,38 @@
+package dev.gtpclient.modules;
+
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.Hand;
+import net.minecraft.util.hit.EntityHitResult;
+import net.minecraft.util.math.Box;
+
+public final class SimpleFeatures {
+ public static int auraRange=4;
+ public static int auraDelay=10;
+ private static int auraWait=0,clickWait=0;
+ private SimpleFeatures(){}
+ public static void tick(MinecraftClient mc){
+  if(mc.player==null||mc.world==null)return;
+  var p=mc.player;
+  if(ModuleManager.on("AutoJump")&&p.isOnGround()&&p.forwardSpeed!=0)p.jump();
+  if(ModuleManager.on("AutoSneak"))p.setSneaking(true);else if(p.isSneaking()&&!mc.options.sneakKey.isPressed())p.setSneaking(false);
+  if(ModuleManager.on("AntiBlindness")){p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}
+  if(ModuleManager.on("TriggerBot")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,4.2)){
+   if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);}
+  }
+  if(ModuleManager.on("AutoClicker")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,4.2)){
+   if(clickWait>0)clickWait--;else if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);clickWait=2;}
+  }else clickWait=0;
+  if(ModuleManager.on("KillAura")){
+   if(auraWait>0)auraWait--;else{
+    LivingEntity target=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(auraRange),e->valid(p,e,auraRange)).stream()
+      .filter(e->!(e instanceof PlayerEntity pl && (pl.isCreative()||pl.isSpectator())))
+      .min((a,b)->Double.compare(p.squaredDistanceTo(a),p.squaredDistanceTo(b))).orElse(null);
+    if(target!=null&&p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);auraWait=Math.max(1,auraDelay);}
+   }
+  }else auraWait=0;
+ }
+ private static boolean valid(PlayerEntity p,LivingEntity e,double range){return e!=p&&e.isAlive()&&!e.isRemoved()&&p.squaredDistanceTo(e)<=range*range;}
+}

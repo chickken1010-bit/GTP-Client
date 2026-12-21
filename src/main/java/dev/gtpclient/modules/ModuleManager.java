@@ -8,36 +8,37 @@ public final class ModuleManager {
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
  private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1;
  static {
-  add("AutoTotem","Automatically equips a totem in offhand",Category.COMBAT,true);
-  add("BaseFinder","Scans loaded chunks for suspicious quartz builds and storage",Category.WORLD,false);
-  add("AutoSprint","Sprint while moving forward",Category.MOVEMENT,false);
-  add("Fullbright","Raises gamma while enabled",Category.RENDER,false);
-  add("AutoRespawn","Respawn after death",Category.PLAYER,false);
-  add("AutoEat","Planned: food automation",Category.PLAYER,false); add("AutoArmor","Planned: armor management",Category.PLAYER,false);
-  add("StorageESP","Planned: visible storage highlighting",Category.RENDER,false); add("EntityESP","Planned: entity highlighting",Category.RENDER,false);
-  add("Tracers","Planned: entity tracers",Category.RENDER,false); add("ItemESP","Planned: dropped item highlighting",Category.RENDER,false);
-  add("XRay","Planned: local rendering only; no anti-xray bypass",Category.RENDER,false);
-  add("StashFinder","Planned: storage cluster analysis",Category.WORLD,false); add("PortalFinder","Planned: portal discovery",Category.WORLD,false);
-  add("QuartzDetector","Quartz build scan is part of BaseFinder",Category.WORLD,false);
-  add("AutoTool","Planned: tool selection",Category.MISC,false); add("FastPlace","Planned: placement assistance",Category.MISC,false);
-  add("FastBreak","Planned: break assistance",Category.MISC,false); add("NoFall","Planned: no packet spoofing",Category.MOVEMENT,false);
-  add("Step","Planned: step assistance",Category.MOVEMENT,false); add("Speed","Planned: movement assistance",Category.MOVEMENT,false);
-  add("Flight","Planned: flight where permitted",Category.MOVEMENT,false); add("AutoFish","Planned: fishing automation",Category.MISC,false);
-  add("FPS","Planned HUD metric",Category.HUD,false); add("Ping","Planned HUD metric",Category.HUD,false);
-  add("Coordinates","Planned coordinates HUD",Category.HUD,false); add("ArmorHUD","Planned armor HUD",Category.HUD,false);
-  add("Keystrokes","Planned key display",Category.HUD,false);
+  add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,true);
+  add("KillAura","Attack nearby living entities in range",Category.COMBAT,false); add("TriggerBot","Attack the entity under the crosshair",Category.COMBAT,false); add("AutoClicker","Repeat attacks while targeting an entity",Category.COMBAT,false);
+  add("AimAssist","Aim assistance (not yet implemented)",Category.COMBAT,false); add("Criticals","Critical hit assistance (not yet implemented)",Category.COMBAT,false); add("Velocity","Knockback control (not yet implemented)",Category.COMBAT,false); add("Reach","Extended reach (server-limited)",Category.COMBAT,false);
+  add("AutoArmor","Automatic armor equip (not yet implemented)",Category.PLAYER,false); add("AutoEat","Automatic eating (not yet implemented)",Category.PLAYER,false); add("AutoMend","Mending automation (not yet implemented)",Category.PLAYER,false); add("AutoRespawn","Respawn automatically after death",Category.PLAYER,false);
+  add("AutoReplenish","Refill depleted hotbar stacks (not yet implemented)",Category.PLAYER,false); add("AntiHunger","Hunger control (not yet implemented)",Category.PLAYER,false); add("InventoryMove","Move while inventory is open (not yet implemented)",Category.PLAYER,false); add("AntiBlindness","Remove blindness and darkness effects locally",Category.PLAYER,false);
+  add("AutoSprint","Sprint while moving forward",Category.MOVEMENT,false); add("AutoJump","Jump while moving on ground",Category.MOVEMENT,false); add("AutoSneak","Hold sneak while enabled",Category.MOVEMENT,false); add("Speed","Movement speed assistance (not yet implemented)",Category.MOVEMENT,false);
+  add("Flight","Flight (server/game-mode limited)",Category.MOVEMENT,false); add("NoFall","Fall damage prevention (not yet implemented)",Category.MOVEMENT,false); add("Step","Step height assistance (not yet implemented)",Category.MOVEMENT,false); add("Jesus","Water walking (not yet implemented)",Category.MOVEMENT,false);
+  add("ElytraFly","Elytra flight controls (not yet implemented)",Category.MOVEMENT,false); add("AutoSwim","Swim automation (not yet implemented)",Category.MOVEMENT,false);
+  add("Fullbright","Raise gamma while enabled",Category.RENDER,false); add("StorageESP","Storage highlighting (not yet implemented)",Category.RENDER,false); add("EntityESP","Entity highlighting (not yet implemented)",Category.RENDER,false);
+  add("Tracers","Entity tracers (not yet implemented)",Category.RENDER,false); add("ItemESP","Dropped item highlighting (not yet implemented)",Category.RENDER,false); add("XRay","Local block visibility (not implemented; no anti-xray bypass)",Category.RENDER,false);
+  add("NameTags","Enhanced name tags (not yet implemented)",Category.RENDER,false); add("FullbrightGamma","Alias reserved for gamma control",Category.RENDER,false); add("AntiBlindnessRender","Local darkness removal",Category.RENDER,false);
+  add("BaseFinder","Scan loaded chunks for suspicious quartz builds and storage",Category.WORLD,false); add("StashFinder","Storage cluster analysis (not yet implemented)",Category.WORLD,false); add("QuartzDetector","Quartz structure scan is part of BaseFinder",Category.WORLD,false);
+  add("PortalFinder","Nether portal discovery (not yet implemented)",Category.WORLD,false); add("NewChunks","New chunk detection (not yet implemented)",Category.WORLD,false); add("BurrowFinder","Burrow detection (not yet implemented)",Category.WORLD,false);
+  add("AutoFish","Fishing automation (not yet implemented)",Category.MISC,false); add("AutoTool","Tool selection (not yet implemented)",Category.MISC,false); add("FastPlace","Placement assistance (not yet implemented)",Category.MISC,false);
+  add("FastBreak","Break assistance (not yet implemented)",Category.MISC,false); add("AntiAFK","Anti-AFK movement (not yet implemented)",Category.MISC,false); add("AutoGG","Send GG after match (not yet implemented)",Category.MISC,false);
+  add("AutoReconnect","Reconnect helper (not yet implemented)",Category.MISC,false); add("ChatCommands","Client chat shortcuts (not yet implemented)",Category.MISC,false); add("Timer","Tick-rate control (not implemented)",Category.MISC,false);
+  add("FPS","FPS HUD (not yet implemented)",Category.HUD,false); add("Ping","Ping HUD (not yet implemented)",Category.HUD,false); add("Coordinates","Coordinate HUD (not yet implemented)",Category.HUD,false);
+  add("ArmorHUD","Armor HUD (not yet implemented)",Category.HUD,false); add("Keystrokes","Keystrokes HUD (not yet implemented)",Category.HUD,false); add("Watermark","Client watermark (not yet implemented)",Category.HUD,false);
  }
  private static void add(String n,String d,Category c,boolean e){MODULES.add(new Module(n,d,c,e));}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
+ public static boolean on(String n){Module m=find(n);return m!=null&&m.enabled;}
  public static void toggle(String n){Module m=find(n);if(m!=null)m.enabled=!m.enabled;}
  public static void tick(MinecraftClient client){
   if(client.player==null||client.world==null)return;
-  if(find("AutoSprint").enabled&&client.player.forwardSpeed>0&&!client.player.isSneaking()&&!client.player.isTouchingWater())client.player.setSprinting(true);
-  if(find("AutoRespawn").enabled&&client.player.isDead())client.player.requestRespawn();
-  if(find("Fullbright").enabled){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();if(o.getValue()<15.0)o.setValue(15.0);}
+  if(on("AutoSprint")&&client.player.forwardSpeed>0&&!client.player.isSneaking()&&!client.player.isTouchingWater())client.player.setSprinting(true);
+  if(on("AutoRespawn")&&client.player.isDead())client.player.requestRespawn();
+  if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();if(o.getValue()<15.0)o.setValue(15.0);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
-  AutoTotem.enabled=find("AutoTotem").enabled; BaseFinder.enabled=find("BaseFinder").enabled;
-  AutoTotem.tick(client); BaseFinder.tick(client);
+  AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
+  AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);
  }
  private ModuleManager(){}
 }
