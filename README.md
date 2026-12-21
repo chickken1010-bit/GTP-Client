@@ -3,21 +3,26 @@ Minecraft Java 1.21.1 client-side Fabric mod. Requires Java 21, Fabric Loader an
 
 ## Controls
 - Right Shift opens/closes ClickGUI.
-- Left click a module to toggle it.
-- Right click a module to open its settings panel.
-- Search by module name or category; mouse wheel scrolls.
-- Settings and enabled modules are stored in `config/gtpclient.properties`.
+- Left click a module to toggle it; right click opens its settings.
+- Search by module name/category; mouse wheel scrolls.
+- Module toggles and supported settings persist in `config/gtpclient.properties`.
 
-## Working modules
-- Combat: AutoTotem (20 tick default refill cooldown), KillAura, TriggerBot, AutoClicker, AimAssist, Criticals.
-- Player: AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiBlindness.
-- Movement: AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, AutoSneak, permission-respecting Flight.
-- Render/HUD: Fullbright, StorageESP, EntityESP, ItemESP, Tracers, FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
-- World: BaseFinder, StashFinder, QuartzDetector, PortalFinder, BurrowFinder.
-- Misc: AutoFish, AutoTool, ChestStealer.
+## Implemented modules (43)
+- **Combat:** AutoTotem (20-tick default refill delay), KillAura, TriggerBot, AutoClicker, AimAssist, Criticals.
+- **Player:** AutoArmor, AutoEat, AutoMend, AutoRespawn, AutoReplenish, AntiHunger, AntiBlindness.
+- **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, AutoSneak, Flight (only where server/game mode permits).
+- **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, ItemESP, FullbrightGamma, AntiBlindnessRender.
+- **World:** BaseFinder, StashFinder, QuartzDetector, PortalFinder, BurrowFinder.
+- **Misc:** AutoFish, AutoTool, ChestStealer, AutoGG.
+- **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
 
 ## BaseFinder
-Scans client-loaded chunks for player-placed quartz building blocks and storage blocks. Ignores natural Nether Quartz Ore. Groups adjacent quartz blocks, applies minimum-size and storage thresholds, and outlines candidate chunks in orange. StorageESP outlines detected containers; PortalFinder outlines visible portal blocks. Scans are incremental to reduce frame/tick load.
+Scans only chunks loaded by the client for player-placed quartz building blocks and storage blocks. Natural Nether Quartz Ore is ignored. Adjacent quartz blocks are grouped; minimum cluster and storage thresholds filter tiny finds. Candidate chunks get large orange outlines and trace lines; StorageESP outlines discovered containers. PortalFinder outlines visible portal blocks. Scanning is incremental.
 
-## Limits and unfinished entries
-The GUI catalogue includes additional planned modules. Entries whose descriptions say “not yet implemented” are placeholders, not working features. Server-authoritative features (such as survival flight, extended reach, no-fall, speed, and anti-cheat bypasses) cannot be guaranteed by a client mod. BaseFinder cannot see unloaded chunks or block data hidden by server anti-xray.
+## Settings
+Right-click AutoTotem to change refill delay, BaseFinder to change scan radius and thresholds, KillAura to change range/delay, and AutoEat to change its hunger threshold. Changes are saved automatically.
+
+## Planned / unavailable modules
+The remaining entries in the 59-module catalogue are visible as roadmap items but are not functional yet (for example Velocity, Reach, NoFall, Step, Jesus, ElytraFly, XRay, NameTags, NewChunks, FastPlace, FastBreak, InventoryMove, Timer and AutoReconnect).
+
+Server-authoritative features cannot be forced by a client mod on every server. BaseFinder cannot inspect unloaded chunks or blocks hidden by server-side anti-xray; there is no anti-cheat or anti-xray bypass.
