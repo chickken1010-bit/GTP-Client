@@ -22,6 +22,7 @@ public final class SimpleFeatures {
   if(ModuleManager.on("AutoJump")&&p.isOnGround()&&p.forwardSpeed!=0)p.jump();
   if(ModuleManager.on("AutoSneak"))p.setSneaking(true);else if(p.isSneaking()&&!mc.options.sneakKey.isPressed())p.setSneaking(false);
   if(ModuleManager.on("AntiBlindness")){p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}
+  if(ModuleManager.on("Criticals")&&mc.crosshairTarget instanceof EntityHitResult critHit&&critHit.getEntity() instanceof LivingEntity critTarget&&valid(p,critTarget,4.2)&&p.fallDistance>0.0f&&!p.isOnGround()&&!p.isTouchingWater()&&p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(critTarget);p.swingHand(Hand.MAIN_HAND);}
   if(ModuleManager.on("TriggerBot")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,4.2)){
    if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);}
   }
