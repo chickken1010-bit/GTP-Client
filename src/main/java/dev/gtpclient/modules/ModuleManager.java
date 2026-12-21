@@ -6,7 +6,7 @@ import java.util.List;
 public final class ModuleManager {
  public enum Category { COMBAT, PLAYER, MOVEMENT, RENDER, WORLD, MISC, HUD }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
- private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1; private static boolean flightWasEnabled=false;
+ private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f;
  static {
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,true);
   add("KillAura","Attack nearby living entities in range",Category.COMBAT,false); add("TriggerBot","Attack the entity under the crosshair",Category.COMBAT,false); add("AutoClicker","Repeat attacks while targeting an entity",Category.COMBAT,false);
@@ -23,7 +23,7 @@ public final class ModuleManager {
   add("PortalFinder","Outline loaded Nether and End portal blocks",Category.WORLD,false); add("NewChunks","Outline chunks first seen by this client session (not proof of generation)",Category.WORLD,false); add("BurrowFinder","Highlight likely burrow blocks beneath loaded players",Category.WORLD,false);
   add("AutoFish","Cast and reel a fishing rod automatically",Category.MISC,false); add("AutoTool","Select fastest hotbar tool for targeted block",Category.MISC,false); add("FastPlace","Repeat block interaction while holding use",Category.MISC,false);
   add("FastBreak","Repeat block-break progress while holding attack",Category.MISC,false);  add("AutoGG","Send gg when server announces victory or match end",Category.MISC,false);
-  add("AutoReconnect","Reconnect helper (not yet implemented)",Category.MISC,false); add("ChatCommands","Register the /gtp client status command",Category.MISC,false); add("Timer","Tick-rate control (not implemented)",Category.MISC,false);
+  add("AutoReconnect","Reconnect helper (not yet implemented)",Category.MISC,false); add("ChatCommands","Register the /gtp client status command",Category.MISC,false); add("Timer","Set a local client-world tick rate (server may correct)",Category.MISC,false);
   add("FPS","Display frames per second",Category.HUD,false); add("Ping","Display server latency",Category.HUD,false); add("Coordinates","Display player coordinates",Category.HUD,false);
   add("ArmorHUD","Display armor points",Category.HUD,false); add("Keystrokes","Display pressed movement keys",Category.HUD,false); add("Watermark","Display GTP Client watermark",Category.HUD,false);
  }
@@ -33,6 +33,7 @@ public final class ModuleManager {
  public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;ConfigManager.save();}}
  public static void tick(MinecraftClient client){
   if(client.player==null||client.world==null)return;
+  if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate(30.0f);}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
   if(on("Flight")&&client.player.getAbilities().allowFlying){client.player.getAbilities().flying=true;flightWasEnabled=true;}else if(flightWasEnabled){client.player.getAbilities().flying=false;flightWasEnabled=false;}
   if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=6)client.player.setSprinting(false);
   if(on("AutoSprint")&&client.player.forwardSpeed>0&&!client.player.isSneaking()&&!client.player.isTouchingWater())client.player.setSprinting(true);
