@@ -11,11 +11,15 @@ import net.minecraft.util.math.Box;
 public final class SimpleFeatures {
  public static int auraRange=4;
  public static int auraDelay=10;
- private static int auraWait=0,clickWait=0;
+ private static int auraWait=0,clickWait=0,afkWait=0;
  private SimpleFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.world==null)return;
   var p=mc.player;
+  if(ModuleManager.on("AutoWalk"))mc.options.forwardKey.setPressed(true);
+  else mc.options.forwardKey.setPressed(false);
+  if(ModuleManager.on("AutoSwim")&&p.isTouchingWater()&&p.forwardSpeed!=0&&p.age%8==0)p.jump();
+  if(ModuleManager.on("AntiAFK")){if(afkWait>0)afkWait--;else{p.setYaw(p.getYaw()+2.0f);afkWait=80;}}
   if(ModuleManager.on("AutoJump")&&p.isOnGround()&&p.forwardSpeed!=0)p.jump();
   if(ModuleManager.on("AutoSneak"))p.setSneaking(true);else if(p.isSneaking()&&!mc.options.sneakKey.isPressed())p.setSneaking(false);
   if(ModuleManager.on("AntiBlindness")){p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}

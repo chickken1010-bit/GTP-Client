@@ -5,6 +5,8 @@ import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.hit.BlockHitResult;
 public final class PlayerFeatures {
  private static int originalSlot=-1;
  private static int foodWait=0,armorWait=0;
@@ -13,6 +15,17 @@ public final class PlayerFeatures {
   if(mc.player==null||mc.interactionManager==null||mc.currentScreen!=null)return;
   var p=mc.player;
   if(foodWait>0)foodWait--;
+  if(ModuleManager.on("AutoTool")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof BlockHitResult hit){
+   var state=mc.world.getBlockState(hit.getBlockPos());int bestSlot=p.getInventory().selectedSlot;float best=p.getMainHandStack().getMiningSpeedMultiplier(state);
+   for(int i=0;i<9;i++){float speed=p.getInventory().getStack(i).getMiningSpeedMultiplier(state);if(speed>best){best=speed;bestSlot=i;}}
+   p.getInventory().selectedSlot=bestSlot;
+  }
+  if(ModuleManager.on("AutoReplenish")){
+   var handler=p.playerScreenHandler;
+   for(int hot=0;hot<9;hot++){ItemStack stack=p.getInventory().getStack(hot);if(stack.isEmpty()||stack.getCount()>2)continue;
+    for(int inv=9;inv<36&&inv<handler.slots.size();inv++){ItemStack candidate=handler.getSlot(inv).getStack();if(!candidate.isEmpty()&&ItemStack.areItemsEqual(stack,candidate)){mc.interactionManager.clickSlot(handler.syncId,inv,hot,SlotActionType.SWAP,p);break;}}
+   }
+  }
   if(ModuleManager.on("AutoEat")&&foodWait==0&&p.getHungerManager().getFoodLevel()<=16&&!p.isUsingItem()){
    int selected=p.getInventory().selectedSlot;
    for(int i=0;i<9;i++){
