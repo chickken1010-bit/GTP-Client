@@ -25,7 +25,8 @@ public final class ClickGuiScreen extends Screen {
    if(y>=TOP+55&&y<height-40){
     int bg=m.name.equals(selected)?0xFF38445B:(m.enabled?0xFF203F35:0xFF252B38);
     c.fill(LEFT+8,y-3,LEFT+WIDTH-8,y+ROW-3,bg);
-    c.drawTextWithShadow(textRenderer,Text.literal(m.category.name()+" / "+m.name),LEFT+14,y+3,0xFFF2F4FA);
+    boolean planned=m.description.contains("not yet implemented")||m.description.contains("not implemented")||m.description.contains("server-limited");
+    c.drawTextWithShadow(textRenderer,Text.literal(m.category.name()+" / "+m.name+(planned?"  [WIP]":"")),LEFT+14,y+3,0xFFF2F4FA);
     c.drawTextWithShadow(textRenderer,Text.literal(m.enabled?"ON":"OFF"),LEFT+WIDTH-42,y+3,m.enabled?0xFF77FFAA:0xFFB4BBC9);
    }
    y+=ROW;
