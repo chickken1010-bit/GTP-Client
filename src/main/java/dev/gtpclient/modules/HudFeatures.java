@@ -1,0 +1,19 @@
+package dev.gtpclient.modules;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.text.Text;
+public final class HudFeatures {
+ private HudFeatures(){}
+ public static void register(){
+  HudRenderCallback.EVENT.register((draw,tick)->{
+   MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null)return;
+   int x=8,y=8;
+   if(ModuleManager.on("Watermark")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("GTP Client 1.0"),x,y,0xFFFFFFFF);y+=11;}
+   if(ModuleManager.on("FPS")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("FPS: "+mc.getCurrentFps()),x,y,0xFFFFFFFF);y+=11;}
+   if(ModuleManager.on("Coordinates")){var p=mc.player.getBlockPos();draw.drawTextWithShadow(mc.textRenderer,Text.literal("XYZ: "+p.getX()+" "+p.getY()+" "+p.getZ()),x,y,0xFFFFFFFF);y+=11;}
+   if(ModuleManager.on("Ping")&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Ping: "+e.getLatency()+" ms"),x,y,0xFFFFFFFF);y+=11;}}
+   if(ModuleManager.on("ArmorHUD")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Armor: "+mc.player.getArmor()),x,y,0xFFFFFFFF);y+=11;}
+   if(ModuleManager.on("Keystrokes")){String keys=(mc.options.forwardKey.isPressed()?"W ":"")+(mc.options.leftKey.isPressed()?"A ":"")+(mc.options.backKey.isPressed()?"S ":"")+(mc.options.rightKey.isPressed()?"D ":"")+(mc.options.jumpKey.isPressed()?"SPACE ":"")+(mc.options.sprintKey.isPressed()?"SPRINT":"");draw.drawTextWithShadow(mc.textRenderer,Text.literal(keys),8,mc.getWindow().getScaledHeight()-18,0xFFFFFFFF);}
+  });
+ }
+}
