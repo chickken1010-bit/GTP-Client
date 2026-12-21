@@ -7,13 +7,13 @@ Minecraft Java 1.21.1 client-side Fabric mod. Requires Java 21, Fabric Loader an
 - Search by module name/category; mouse wheel scrolls.
 - Module toggles and supported settings persist in `config/gtpclient.properties`.
 
-## Implemented modules (50)
+## Implemented modules (51)
 - **Combat:** AutoTotem (20-tick default refill delay), KillAura, TriggerBot, AutoClicker, AimAssist, Criticals.
 - **Player:** AutoArmor, AutoEat, AutoMend, AutoRespawn, AutoReplenish, AntiHunger, AntiBlindness, InventoryMove.
 - **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, AutoSneak, Flight (only where server/game mode permits).
 - **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, ItemESP, NameTags, FullbrightGamma, AntiBlindnessRender.
 - **World:** BaseFinder, StashFinder, QuartzDetector, PortalFinder, BurrowFinder, NewChunks (first-seen session tracker).
-- **Misc:** AutoFish, AutoTool, ChestStealer, AutoGG, FastPlace, FastBreak.
+- **Misc:** AutoFish, AutoTool, ChestStealer, AutoGG, FastPlace, FastBreak, ChatCommands (/gtp).
 - **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
 
 ## BaseFinder
