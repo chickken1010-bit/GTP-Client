@@ -10,7 +10,7 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 public final class PlayerFeatures {
  private static int originalSlot=-1;
- private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0;
+ public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.interactionManager==null||mc.currentScreen!=null)return;
@@ -40,7 +40,7 @@ public final class PlayerFeatures {
     for(int inv=9;inv<36&&inv<handler.slots.size();inv++){ItemStack candidate=handler.getSlot(inv).getStack();if(!candidate.isEmpty()&&ItemStack.areItemsEqual(stack,candidate)){mc.interactionManager.clickSlot(handler.syncId,inv,hot,SlotActionType.SWAP,p);break;}}
    }
   }
-  if(ModuleManager.on("AutoEat")&&foodWait==0&&p.getHungerManager().getFoodLevel()<=16&&!p.isUsingItem()){
+  if(ModuleManager.on("AutoEat")&&foodWait==0&&p.getHungerManager().getFoodLevel()<=hungerThreshold&&!p.isUsingItem()){
    int selected=p.getInventory().selectedSlot;
    for(int i=0;i<9;i++){
     var stack=p.getInventory().getStack(i);
