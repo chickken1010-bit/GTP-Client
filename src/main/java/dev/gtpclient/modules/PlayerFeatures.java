@@ -8,14 +8,28 @@ import net.minecraft.util.Hand;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.enchantment.Enchantments;
+import net.minecraft.registry.RegistryKeys;
 public final class PlayerFeatures {
  private static int originalSlot=-1;
- public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0;
+ public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0,mendWait=0,mendOriginalSlot=-1;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.interactionManager==null)return;
   var p=mc.player;
   if(foodWait>0)foodWait--;
+  if(mendWait>0)mendWait--;
+  if(ModuleManager.on("AutoMend")&&mendWait==0&&!p.isUsingItem()){
+   var enchantments=mc.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
+   var mending=enchantments.getEntry(Enchantments.MENDING).orElse(null);
+   boolean needsRepair=false;
+   if(mending!=null)for(ItemStack gear:p.getArmorItems())if(gear.isDamaged()&&EnchantmentHelper.getLevel(mending,gear)>0){needsRepair=true;break;}
+   if(needsRepair)for(int i=0;i<9;i++)if(p.getInventory().getStack(i).isOf(net.minecraft.item.Items.EXPERIENCE_BOTTLE)){
+    mendOriginalSlot=p.getInventory().selectedSlot;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);mendWait=15;break;
+   }
+  }
+  if(mendOriginalSlot>=0&&!p.isUsingItem()&&mendWait<10){p.getInventory().selectedSlot=mendOriginalSlot;mendOriginalSlot=-1;}
   if(chestWait>0)chestWait--;
   if(ModuleManager.on("ChestStealer")&&chestWait==0&&mc.currentScreen instanceof HandledScreen<?> screen){
    String title=screen.getTitle().getString().toLowerCase();
