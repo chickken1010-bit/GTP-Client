@@ -28,6 +28,10 @@ public final class SimpleFeatures {
   if(ModuleManager.on("AutoClicker")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,4.2)){
    if(clickWait>0)clickWait--;else if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);clickWait=2;}
   }else clickWait=0;
+  if(ModuleManager.on("AimAssist")){
+   LivingEntity aim=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(5.0),e->valid(p,e,5.0)).stream().min((a,b)->Double.compare(p.squaredDistanceTo(a),p.squaredDistanceTo(b))).orElse(null);
+   if(aim!=null){double dx=aim.getX()-p.getX(),dy=aim.getEyeY()-p.getEyeY(),dz=aim.getZ()-p.getZ();double horizontal=Math.sqrt(dx*dx+dz*dz);float yaw=(float)(Math.toDegrees(Math.atan2(dz,dx))-90.0);float pitch=(float)-Math.toDegrees(Math.atan2(dy,horizontal));p.setYaw(p.getYaw()+(yaw-p.getYaw())*0.12f);p.setPitch(p.getPitch()+(pitch-p.getPitch())*0.12f);}
+  }
   if(ModuleManager.on("KillAura")){
    if(auraWait>0)auraWait--;else{
     LivingEntity target=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(auraRange),e->valid(p,e,auraRange)).stream()

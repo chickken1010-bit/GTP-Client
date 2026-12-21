@@ -7,14 +7,23 @@ import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
 public final class PlayerFeatures {
  private static int originalSlot=-1;
- private static int foodWait=0,armorWait=0,fishWait=0;
+ private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.interactionManager==null||mc.currentScreen!=null)return;
   var p=mc.player;
   if(foodWait>0)foodWait--;
+  if(chestWait>0)chestWait--;
+  if(ModuleManager.on("ChestStealer")&&chestWait==0&&mc.currentScreen instanceof HandledScreen<?> screen){
+   String title=screen.getTitle().getString().toLowerCase();
+   if(title.contains("chest")||title.contains("barrel")||title.contains("shulker")){
+    var handler=p.currentScreenHandler;int containerSlots=Math.max(0,handler.slots.size()-36);
+    for(int i=0;i<containerSlots;i++)if(!handler.getSlot(i).getStack().isEmpty()){mc.interactionManager.clickSlot(handler.syncId,i,0,SlotActionType.QUICK_MOVE,p);chestWait=3;break;}
+   }
+  }
   if(fishWait>0)fishWait--;
   if(ModuleManager.on("AutoFish")&&p.getMainHandStack().isOf(net.minecraft.item.Items.FISHING_ROD)&&fishWait==0){
    if(p.fishHook==null){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=40;}
