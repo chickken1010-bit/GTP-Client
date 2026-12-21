@@ -38,7 +38,7 @@ public final class ModuleManager {
   if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();if(o.getValue()<15.0)o.setValue(15.0);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
   AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
-  AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);
+  AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);PlayerFeatures.tick(client);
  }
  private ModuleManager(){}
 }
