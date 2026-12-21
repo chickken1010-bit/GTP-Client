@@ -12,8 +12,8 @@ public final class BaseFinderRenderer {
  public static void register(){WorldRenderEvents.AFTER_ENTITIES.register(BaseFinderRenderer::render);}
  private static void render(WorldRenderContext context){
   if(context.matrixStack()==null||context.consumers()==null||context.world()==null)return;
-  boolean chunks=BaseFinder.enabled,storage=ModuleManager.on("StorageESP");
-  if(!chunks&&!storage)return;
+  boolean chunks=BaseFinder.enabled||ModuleManager.on("StashFinder"),storage=ModuleManager.on("StorageESP"),portals=ModuleManager.on("PortalFinder");
+  if(!chunks&&!storage&&!portals)return;
   Vec3d camera=context.camera().getPos();VertexConsumer lines=context.consumers().getBuffer(RenderLayer.getLines());
   var matrices=context.matrixStack();matrices.push();matrices.translate(-camera.x,-camera.y,-camera.z);
   if(chunks)for(long key:BaseFinder.findings()){
@@ -23,6 +23,7 @@ public final class BaseFinderRenderer {
   if(storage)for(var pos:BaseFinder.storagePositions()){
    WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.15f,0.9f,1.0f,1.0f);
   }
+  if(portals)for(var pos:BaseFinder.portalPositions())WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.7f,0.15f,1.0f,1.0f);
   matrices.pop();
  }
 }
