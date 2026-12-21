@@ -7,7 +7,7 @@ Minecraft Java 1.21.1 client-side Fabric mod. Requires Java 21, Fabric Loader an
 - Search by module name/category; mouse wheel scrolls.
 - Module toggles and supported settings persist in `config/gtpclient.properties`.
 
-## Implemented modules (55)
+## Implemented modules (57)
 - **Combat:** AutoTotem (20-tick default refill delay), KillAura, TriggerBot, AutoClicker, AimAssist, Criticals, Velocity, Reach (server may reject extra range).
 - **Player:** AutoArmor, AutoEat, AutoMend, AutoRespawn, AutoReplenish, AntiHunger, AntiBlindness, InventoryMove.
 - **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, AutoSneak, Speed, Step, Flight (only where server/game mode permits).
@@ -23,6 +23,6 @@ Scans only chunks loaded by the client for player-placed quartz building blocks 
 Right-click AutoTotem to change refill delay, BaseFinder to change scan radius and thresholds, KillAura to change range/delay, AutoClicker to change attack delay, and AutoEat to change its hunger threshold. Changes are saved automatically.
 
 ## Planned / unavailable modules
-The remaining entries in the 59-module catalogue are visible as WIP in ClickGUI (specifically NoFall, Jesus, ElytraFly and XRay).
+The remaining entries in the 59-module catalogue are visible as WIP in ClickGUI (specifically NoFall and XRay).
 
 Server-authoritative features cannot be forced by a client mod on every server. BaseFinder cannot inspect unloaded chunks or blocks hidden by server-side anti-xray; there is no anti-cheat or anti-xray bypass.
