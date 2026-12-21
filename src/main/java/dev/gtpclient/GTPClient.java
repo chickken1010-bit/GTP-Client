@@ -13,10 +13,13 @@ import net.minecraft.text.Text;
 import net.minecraft.client.MinecraftClient;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.gui.screen.DisconnectedScreen;
+import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
+import net.minecraft.client.network.ServerAddress;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 public final class GTPClient implements ClientModInitializer {
- private KeyBinding openGui;
+ private KeyBinding openGui; private boolean reconnectStarted=false;
  @Override public void onInitializeClient(){
   ConfigManager.load();
   ClientReceiveMessageEvents.GAME.register((message,overlay)->{
@@ -35,6 +38,10 @@ public final class GTPClient implements ClientModInitializer {
   })));
   BaseFinderRenderer.register();
   openGui=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.clickgui",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,"category.gtpclient"));
-  ClientTickEvents.END_CLIENT_TICK.register(client->{while(openGui.wasPressed())if(client.currentScreen==null)client.setScreen(new ClickGuiScreen());ModuleManager.tick(client);});
+  ClientTickEvents.END_CLIENT_TICK.register(client->{
+   if(ModuleManager.on("AutoReconnect")&&client.currentScreen instanceof DisconnectedScreen){
+    if(!reconnectStarted){var server=client.getCurrentServerEntry();if(server!=null){reconnectStarted=true;ConnectScreen.connect(client.currentScreen,client,ServerAddress.parse(server.address),server,false,null);}}
+   }else reconnectStarted=false;
+   while(openGui.wasPressed())if(client.currentScreen==null)client.setScreen(new ClickGuiScreen());ModuleManager.tick(client);});
  }
 }

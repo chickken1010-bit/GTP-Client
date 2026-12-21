@@ -23,7 +23,7 @@ public final class ModuleManager {
   add("PortalFinder","Outline loaded Nether and End portal blocks",Category.WORLD,false); add("NewChunks","Outline chunks first seen by this client session (not proof of generation)",Category.WORLD,false); add("BurrowFinder","Highlight likely burrow blocks beneath loaded players",Category.WORLD,false);
   add("AutoFish","Cast and reel a fishing rod automatically",Category.MISC,false); add("AutoTool","Select fastest hotbar tool for targeted block",Category.MISC,false); add("FastPlace","Repeat block interaction while holding use",Category.MISC,false);
   add("FastBreak","Repeat block-break progress while holding attack",Category.MISC,false);  add("AutoGG","Send gg when server announces victory or match end",Category.MISC,false);
-  add("AutoReconnect","Reconnect helper (not yet implemented)",Category.MISC,false); add("ChatCommands","Register the /gtp client status command",Category.MISC,false); add("Timer","Set a local client-world tick rate (server may correct)",Category.MISC,false);
+  add("AutoReconnect","Reconnect to the last multiplayer server after disconnect",Category.MISC,false); add("ChatCommands","Register the /gtp client status command",Category.MISC,false); add("Timer","Set a local client-world tick rate (server may correct)",Category.MISC,false);
   add("FPS","Display frames per second",Category.HUD,false); add("Ping","Display server latency",Category.HUD,false); add("Coordinates","Display player coordinates",Category.HUD,false);
   add("ArmorHUD","Display armor points",Category.HUD,false); add("Keystrokes","Display pressed movement keys",Category.HUD,false); add("Watermark","Display GTP Client watermark",Category.HUD,false);
  }
