@@ -19,6 +19,8 @@ import dev.baoplus.addon.modules.core.Nametags;
 import dev.baoplus.addon.modules.core.BlockHighlight;
 import dev.baoplus.addon.modules.core.ChunkBorders;
 import dev.baoplus.addon.modules.core.Fullbright;
+import dev.baoplus.addon.modules.core.NoFog;
+import dev.baoplus.addon.modules.core.NoWeather;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -58,6 +60,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new BlockHighlight());
         Modules.get().add(new ChunkBorders());
         Modules.get().add(new Fullbright());
+        Modules.get().add(new NoFog());
+        Modules.get().add(new NoWeather());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -65,7 +69,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 27 modules.");
+            "BaoPlus Addon initialized. Registered 29 modules.");
     }
 
     @Override
