@@ -284,6 +284,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | CobwebEscape | `CobwebEscape.java` | Tăng nhẹ vận tốc khi ở trong mạng nhện, có delay/randomize/giới hạn. | Lực thoát, trễ, giới hạn/phút, randomize |
 | EdgeSneak | `EdgeSneak.java` | Tự giữ sneak khi sắp tới mép block và tự nhả theo giới hạn. | Khoảng cách mép, delay min/max, randomize, giữ tối đa |
 
+## Chu kỳ 41 — FastUse / FastBreak
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| FastUse | `FastUse.java` + `MinecraftClientFastUseMixin.java` | Giảm itemUseCooldown phía client. | Cooldown sử dụng |
+| FastBreak | `FastBreak.java` + `ClientPlayerInteractionManagerFastBreakMixin.java` | Giảm blockBreakingCooldown phía client; server vẫn tính tiến độ đào. | Cooldown đào |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
