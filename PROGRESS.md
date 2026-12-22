@@ -58,7 +58,7 @@
 ## Chu kỳ 9 — ESP người chơi / mob
 - [x] PlayerESP — vẽ khung người chơi khác đã được client tải trong tầm nhìn.
 - [x] MobESP — vẽ khung mob thù địch đã được client tải trong tầm nhìn.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 9.
+- [x] Build Gradle thành công trong GitHub Actions run #123.
 - [ ] Kiểm tra renderer và hiệu năng trong game thật.
 
 ## Chu kỳ 10 — ESP vật phẩm / hố
