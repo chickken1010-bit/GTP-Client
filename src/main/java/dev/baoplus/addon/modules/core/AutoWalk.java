@@ -30,7 +30,9 @@ public final class AutoWalk extends Module {
         if (mc.player == null || mc.options == null) return;
         boolean screenAllowed = mc.currentScreen == null || allowInScreens.get();
         boolean shouldWalk = screenAllowed && !(stopInWater.get() && mc.player.isTouchingWater());
-        mc.options.forwardKey.setPressed(shouldWalk || mc.options.forwardKey.isPressed());
+        int code = mc.options.forwardKey.getDefaultKey().getCode();
+        boolean physical = code >= 0 && net.minecraft.client.util.InputUtil.isKeyPressed(mc.getWindow().getHandle(), code);
+        mc.options.forwardKey.setPressed(shouldWalk || physical);
     }
 
     @Override
