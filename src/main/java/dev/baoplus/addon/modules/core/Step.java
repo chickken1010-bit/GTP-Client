@@ -18,8 +18,8 @@ public final class Step extends Module {
             "Tăng độ cao bước lên block phía client qua mixin; không bảo đảm server chấp nhận và có thể bị anti-cheat phát hiện.");
     }
 
-    @Override public void onActivate() { stepHeight = height.get().floatValue(); }
-    @Override public void onDeactivate() { stepHeight = 0.6F; }
+    @Override public void onActivate() { stepHeight = height.get().floatValue(); isStepActive = true; }
+    @Override public void onDeactivate() { isStepActive = false; stepHeight = 0.6F; }
     public static boolean isEnabled() { return isStepActive; }
     private static volatile boolean isStepActive;
     public static float getStepHeight() { return stepHeight; }
