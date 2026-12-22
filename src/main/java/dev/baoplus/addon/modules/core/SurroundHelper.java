@@ -51,12 +51,12 @@ public final class SurroundHelper extends Module {
             if (!mc.world.getBlockState(target).isReplaceable()) continue;
             BlockPos support = target.down();
             if (mc.world.getBlockState(support).isAir()) continue;
-            int oldSlot = mc.player.getInventory().getSelectedSlot();
-            mc.player.getInventory().setSelectedSlot(slot);
+            int oldSlot = mc.player.getInventory().selectedSlot;
+            mc.player.getInventory().selectedSlot = slot;
             BlockHitResult hit = new BlockHitResult(Vec3d.ofCenter(support).add(0, 0.5, 0), Direction.UP, support, false);
             mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND, hit);
             mc.player.swingHand(Hand.MAIN_HAND);
-            mc.player.getInventory().setSelectedSlot(oldSlot);
+            mc.player.getInventory().selectedSlot = oldSlot;
             ticks = 0;
             return;
         }
