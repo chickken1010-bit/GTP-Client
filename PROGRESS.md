@@ -128,7 +128,14 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 20.
 - [ ] Kiểm thử swap trên server có độ trễ và khi mở/đóng inventory.
 
+## Chu kỳ 21 — OffhandSwap / AutoDoubleHand
+- [x] OffhandSwap — tự đổi totem/táo vàng/khiên vào tay phụ theo cấu hình.
+- [x] AutoDoubleHand — thử dùng tay phụ khi nút sử dụng đang giữ và tay chính không có hành động dùng.
+- [x] OffhandUtils — đổi vật phẩm trong inventory người chơi, không đụng container ngoài.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 21.
+- [ ] Kiểm thử input hai tay và tương thích từng loại item.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 41 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem).
-- Module trong danh sách yêu cầu 104: 40/104 hoàn thành qua 20 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 43 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand).
+- Module trong danh sách yêu cầu 104: 42/104 hoàn thành qua 21 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
