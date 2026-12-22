@@ -43,7 +43,13 @@
 - [ ] Build GitHub Actions run #104 đang chạy; chưa xác nhận kết quả.
 - [ ] Kiểm thử hiệu năng quét trên máy yếu/ZalithLauncher; chưa có runtime thiết bị.
 
+## Chu kỳ 7 — Tìm chunk prime / chunk đáng chú ý
+- [x] PrimeChunkFinder — tìm chunk đã tải có mật độ block lưu trữ cao.
+- [x] SusChunkFinder — tìm chunk đã tải có mật độ block obsidian/ancient debris/netherite/respawn anchor cao.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 7.
+- [ ] Kiểm thử hiệu năng và false-positive trên thế giới thử nghiệm.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 13 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder).
-- Module trong danh sách yêu cầu 104: 12/104 hoàn thành qua 6 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 15 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder).
+- Module trong danh sách yêu cầu 104: 14/104 hoàn thành qua 7 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
