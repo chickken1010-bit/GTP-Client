@@ -312,6 +312,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | NukerArea | `NukerArea.java` | Đào tuần tự block trong vùng quanh mục tiêu. | Bán kính, trễ tick, giới hạn/phút |
 | AutoFish | `AutoFish.java` | Tự thả cần và thu dây khi phao có dấu hiệu giật. | Delay min/max, randomize, giới hạn/phút |
 
+## Chu kỳ 45 — ChestStealer / InventorySorter
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| ChestStealer | `ChestStealer.java` | Shift-click item từ container dạng rương vào inventory. | Trễ, randomize, giới hạn/phút |
+| InventorySorter | `InventorySorter.java` | Sắp xếp inventory theo ID item theo từng bước. | Sắp xếp hotbar, trễ, giới hạn thao tác/phút |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
