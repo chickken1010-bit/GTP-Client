@@ -354,6 +354,20 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoSwim | `src/main/java/dev/baoplus/addon/modules/core/AutoSwim.java` | Giữ jump khi đang bơi và khôi phục trạng thái phím vật lý khi rời nước/tắt module. | Áp dụng khi bơi ngập |
 | AntiHunger | `src/main/java/dev/baoplus/addon/modules/core/AntiHunger.java` | Tắt sprint khi thanh thức ăn thấp hơn ngưỡng. | Ngưỡng đói |
 
+## Chu kỳ 51 — HUD phiên chơi / tọa độ
+
+| Module | Đường dẫn Java | Chức năng thực tế |
+|---|---|---|
+| SessionStats | `src/main/java/dev/baoplus/addon/modules/core/SessionStats.java` | Đếm thời gian module hoạt động trong phiên hiện tại. |
+| CoordinatesHUD | `src/main/java/dev/baoplus/addon/modules/core/CoordinatesHUD.java` | Hiển thị XYZ, chunk và tọa độ Nether quy đổi trong thông tin module. |
+
+## Chu kỳ 52 — Ping / cảnh báo độ bền
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting |
+|---|---|---|---|
+| PingHUD | `src/main/java/dev/baoplus/addon/modules/core/PingHUD.java` | Hiển thị ping theo player list của server. | Không có |
+| DurabilityAlert | `src/main/java/dev/baoplus/addon/modules/core/DurabilityAlert.java` | Cảnh báo khi độ bền trang bị/vật phẩm cầm tay thấp. | Ngưỡng độ bền |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
