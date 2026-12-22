@@ -216,13 +216,13 @@
 ## Chu kỳ 35 — ElytraBoost / ElytraFireworkMacro
 - [x] ElytraBoost — tăng gia tốc ngang khi đang bay elytra, có giới hạn tốc độ.
 - [x] ElytraFireworkMacro — tự dùng pháo hoa khi elytra bắt đầu tụt độ cao, có cooldown và khôi phục hotbar.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 35.
+- [x] Build Gradle thành công trong GitHub Actions run #288–#290.
 - [ ] Kiểm thử bay elytra và item swap trong game thật.
 
 ## Chu kỳ 36 — ElytraSwap / Jesus
 - [x] ElytraSwap — đổi áo giáp sang elytra khi rơi và khôi phục giáp cũ khi tiếp đất.
 - [x] Jesus — hỗ trợ nổi lên mặt nước; lava yêu cầu Fire Resistance theo mặc định.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 36.
+- [x] Build Gradle thành công trong GitHub Actions run #294–#295.
 - [ ] Kiểm thử thao tác inventory và water/lava behavior trong game thật.
 
 ## Chu kỳ 37 — Parkour / StrafeAssist
