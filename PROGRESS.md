@@ -228,14 +228,14 @@
 ## Chu kỳ 37 — Parkour / StrafeAssist
 - [x] Parkour — tự nhảy khi tiến tới mép block, có delay/randomize/giới hạn mỗi phút.
 - [x] StrafeAssist — điều hướng vận tốc ngang trên không, có delay/randomize/giới hạn mỗi giây.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 37.
+- [x] Build Gradle thành công trong GitHub Actions run #302.
 - [ ] Kiểm thử di chuyển trong map parkour và server có anti-cheat.
 
 ## Chu kỳ 38 — TimerControl / Blink
 - [x] TimerControl — điều chỉnh tickTime client trong giới hạn 0.8x–1.2x qua mixin.
 - [x] Blink — giữ packet di chuyển có giới hạn, tự xả theo tick/packet và khi tắt.
 - [x] Blink flush guard — tránh packet bị bắt lại khi xả hàng đợi.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 38.
+- [x] Build Gradle thành công trong GitHub Actions run #312.
 - [ ] Kiểm thử kết nối multiplayer và desync trong server thử nghiệm.
 
 ## Chu kỳ 39 — TridentRiptideHelper / SlimeBounce
