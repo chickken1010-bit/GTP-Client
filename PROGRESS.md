@@ -241,13 +241,13 @@
 ## Chu kỳ 39 — TridentRiptideHelper / SlimeBounce
 - [x] TridentRiptideHelper — hỗ trợ dùng trident khi giữ nút, chỉ khi ướt nếu bật điều kiện.
 - [x] SlimeBounce — tự nhảy khi tiếp đất trên slime block, có delay và giới hạn/phút.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 39.
+- [x] Build Gradle thành công trong GitHub Actions run #317.
 - [ ] Kiểm thử điều kiện Riptide và bounce trong game.
 
 ## Chu kỳ 40 — CobwebEscape / EdgeSneak
 - [x] CobwebEscape — tăng nhẹ vận tốc khi ở trong mạng nhện, có delay/randomize/giới hạn mỗi phút.
 - [x] EdgeSneak — tự giữ sneak khi sắp tới mép block, có delay/randomize và giới hạn thời gian giữ.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 40.
+- [x] Build Gradle thành công trong GitHub Actions run #323.
 - [ ] Kiểm thử input sneak và chuyển động trong cobweb.
 
 ## Chu kỳ 41 — FastUse / FastBreak
