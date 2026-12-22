@@ -278,7 +278,7 @@
 ## Chu kỳ 45 — ChestStealer / InventorySorter
 - [x] ChestStealer — shift-click item từ màn hình container dạng rương với delay/randomize/giới hạn.
 - [x] InventorySorter — sắp xếp inventory theo ID item theo từng bước, có delay/giới hạn.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 45.
+- [x] Build #353 phát hiện GenericContainerScreen không generic; đã sửa type check, chờ CI xác nhận bản sửa.
 - [ ] Kiểm thử các loại container, slot sync và thao tác cursor.
 
 ## Chu kỳ 46 — AutoFirework / AutoTPA
