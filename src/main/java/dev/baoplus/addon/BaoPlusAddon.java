@@ -7,6 +7,8 @@ import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
 import dev.baoplus.addon.modules.core.LagMeter;
+import dev.baoplus.addon.modules.core.ProfileSync;
+import dev.baoplus.addon.modules.core.AntiAFK;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
@@ -22,10 +24,12 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new TouchHudLayout());
         Modules.get().add(new AutoReconnect());
         Modules.get().add(new ConfigBackup());
+        Modules.get().add(new ProfileSync());
+        Modules.get().add(new AntiAFK());
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 7 modules.");
+            "BaoPlus Addon initialized. Registered 9 modules.");
     }
 
     @Override
