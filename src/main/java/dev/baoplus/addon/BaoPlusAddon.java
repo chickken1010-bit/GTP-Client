@@ -65,6 +65,8 @@ import dev.baoplus.addon.modules.core.ElytraBoost;
 import dev.baoplus.addon.modules.core.ElytraFireworkMacro;
 import dev.baoplus.addon.modules.core.ElytraSwap;
 import dev.baoplus.addon.modules.core.Jesus;
+import dev.baoplus.addon.modules.core.Parkour;
+import dev.baoplus.addon.modules.core.StrafeAssist;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -150,6 +152,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new ElytraFireworkMacro());
         Modules.get().add(new ElytraSwap());
         Modules.get().add(new Jesus());
+        Modules.get().add(new Parkour());
+        Modules.get().add(new StrafeAssist());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -157,7 +161,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 73 modules.");
+            "BaoPlus Addon initialized. Registered 75 modules.");
     }
 
     @Override
