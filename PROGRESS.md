@@ -61,7 +61,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 9.
 - [ ] Kiểm tra renderer và hiệu năng trong game thật.
 
+## Chu kỳ 10 — ESP vật phẩm / hố
+- [x] ItemESP — vẽ khung vật phẩm rơi đã được client tải.
+- [x] HoleESP — tìm và vẽ hố 1x1 cao 2 block có sàn/tường obsidian hoặc bedrock.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 10.
+- [ ] Kiểm thử trực tiếp trong game và kiểm tra false-positive.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 19 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP).
-- Module trong danh sách yêu cầu 104: 18/104 hoàn thành qua 9 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 21 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP).
+- Module trong danh sách yêu cầu 104: 20/104 hoàn thành qua 10 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
