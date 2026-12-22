@@ -121,7 +121,14 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 19.
 - [ ] Kiểm thử độ ổn định góc nhìn và điều kiện critical trong máy chủ thử nghiệm.
 
+## Chu kỳ 20 — AutoTotem / HoverTotem
+- [x] AutoTotem — đổi totem từ inventory sang tay phụ theo ngưỡng máu hoặc chế độ luôn giữ.
+- [x] HoverTotem — ưu tiên đổi totem khi đang rơi vượt ngưỡng.
+- [x] TotemUtils — chỉ thao tác inventory người chơi, không thao tác khi đang mở container bên ngoài.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 20.
+- [ ] Kiểm thử swap trên server có độ trễ và khi mở/đóng inventory.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 39 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals).
-- Module trong danh sách yêu cầu 104: 38/104 hoàn thành qua 19 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 41 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem).
+- Module trong danh sách yêu cầu 104: 40/104 hoàn thành qua 20 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
