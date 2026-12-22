@@ -340,6 +340,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | NoRenderParticles | `NoRenderParticles.java` | Giảm particle quality xuống Minimal và khôi phục khi tắt. | Giảm hạt tối thiểu |
 | EntityCullHint | `EntityCullHint.java` | Giảm entity distance scaling vanilla và khôi phục khi tắt. | Hệ số khoảng cách thực thể |
 
+## Chu kỳ 49 — Hồi sinh / tự đi bộ
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoRespawn | `src/main/java/dev/baoplus/addon/modules/core/AutoRespawn.java` | Tự yêu cầu hồi sinh sau thời gian chờ cấu hình. | Trễ hồi sinh (tick) |
+| AutoWalk | `src/main/java/dev/baoplus/addon/modules/core/AutoWalk.java` | Giữ phím tiến tự động, khôi phục trạng thái phím vật lý khi tắt. | Cho phép khi mở giao diện, dừng trong nước |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
