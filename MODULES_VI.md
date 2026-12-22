@@ -333,6 +333,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoSellMacro | `AutoSellMacro.java` | Gửi lệnh bán server do người dùng cấu hình khi bật. | Lệnh bán, gửi khi bật, cooldown, giới hạn/phút |
 | AntiTrap | `AntiTrap.java` | Phát hiện bị bao vây/cobweb, cảnh báo và tùy chọn ném pearl. | Số mặt bị chặn, tự ném pearl, hồi chiêu |
 
+## Chu kỳ 48 — NoRenderParticles / EntityCullHint
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| NoRenderParticles | `NoRenderParticles.java` | Giảm particle quality xuống Minimal và khôi phục khi tắt. | Giảm hạt tối thiểu |
+| EntityCullHint | `EntityCullHint.java` | Giảm entity distance scaling vanilla và khôi phục khi tắt. | Hệ số khoảng cách thực thể |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
