@@ -100,19 +100,19 @@
 ## Chu kỳ 16 — Zoom / Freecam
 - [x] Zoom — thu hẹp FOV và khôi phục FOV cũ khi tắt.
 - [x] Freecam — tách vị trí camera khỏi nhân vật, điều khiển camera qua phím di chuyển và chuột.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 16.
+- [x] Build Gradle thành công trong GitHub Actions run #173.
 - [ ] Kiểm thử runtime camera và trạng thái chuột; mixin chưa được kiểm chứng trong game thật.
 
 ## Chu kỳ 17 — Trajectories / Waypoints
 - [x] Trajectories — vẽ quỹ đạo parabol giả lập theo hướng nhìn, có setting tốc độ/trọng lực/số bước.
 - [x] Waypoints — vẽ cột tại tọa độ X/Y/Z và tên do người dùng cấu hình.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 17.
+- [x] Build Gradle thành công trong GitHub Actions run #178.
 - [ ] Kiểm thử quỹ đạo với projectile thật; mô phỏng hiện tại chỉ là đường tham khảo.
 
 ## Chu kỳ 18 — KillAura / TriggerBot
 - [x] KillAura — tìm mục tiêu sống gần nhất, tùy chọn xoay nhìn và đánh theo hồi chiêu.
 - [x] TriggerBot — đánh khi crosshair nhắm sinh vật sống, có lọc người chơi và độ trễ.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 18.
+- [x] Build Gradle thành công trong GitHub Actions run #184.
 - [ ] Kiểm thử PvP trong máy chủ thử nghiệm; không tuyên bố bypass anti-cheat.
 
 ## Chu kỳ 19 — AimAssist / Criticals
