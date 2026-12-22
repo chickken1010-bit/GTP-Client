@@ -133,6 +133,15 @@
 | AimAssist | `AimAssist.java` | Xoay yaw/pitch dần về mục tiêu gần nhất trong FOV. | Tầm hỗ trợ, độ mượt, góc nhìn, chỉ người chơi |
 | Criticals | `Criticals.java` | Canh đòn đánh khi nhân vật đang rơi tự nhiên; không spoof packet. | Chỉ đánh khi rơi |
 
+## Chu kỳ 20 — AutoTotem / HoverTotem
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoTotem | `AutoTotem.java` | Đổi totem sang tay phụ theo ngưỡng máu hoặc luôn giữ. | Ngưỡng máu, trễ tick, luôn giữ totem |
+| HoverTotem | `HoverTotem.java` | Đổi totem khi nhân vật đang rơi nguy hiểm. | Ngưỡng rơi |
+
+Helper `TotemUtils.java` giới hạn thao tác ở inventory người chơi và không tương tác với container ngoài.
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
