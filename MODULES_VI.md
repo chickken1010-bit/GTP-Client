@@ -126,6 +126,13 @@
 | KillAura | `KillAura.java` | Tìm mục tiêu sống gần nhất, tùy chọn xoay nhìn và tấn công theo hồi chiêu. | Tầm đánh, độ trễ, chỉ người chơi, tự xoay nhìn |
 | TriggerBot | `TriggerBot.java` | Tấn công khi crosshair nhắm sinh vật sống. | Độ trễ, chỉ người chơi, theo hồi chiêu |
 
+## Chu kỳ 19 — AimAssist / Criticals
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AimAssist | `AimAssist.java` | Xoay yaw/pitch dần về mục tiêu gần nhất trong FOV. | Tầm hỗ trợ, độ mượt, góc nhìn, chỉ người chơi |
+| Criticals | `Criticals.java` | Canh đòn đánh khi nhân vật đang rơi tự nhiên; không spoof packet. | Chỉ đánh khi rơi |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
