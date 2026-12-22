@@ -15,6 +15,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 public final class Blink extends Module {
     private static final ConcurrentLinkedQueue<Packet<?>> QUEUE = new ConcurrentLinkedQueue<>();
     private static volatile boolean enabled;
+    private static volatile boolean flushing;
     private static volatile int maxPackets = 120;
 
     private final Setting<Integer> packetLimit = settings.getDefaultGroup().add(
@@ -41,7 +42,7 @@ public final class Blink extends Module {
     }
 
     public static boolean capture(Packet<?> packet) {
-        if (!enabled || !(packet instanceof PlayerMoveC2SPacket)) return false;
+        if (!enabled || flushing || !(packet instanceof PlayerMoveC2SPacket)) return false;
         if (QUEUE.size() >= maxPackets) flush();
         QUEUE.add(packet);
         return true;
@@ -49,15 +50,19 @@ public final class Blink extends Module {
 
     @EventHandler
     private void onTick(TickEvent.Post event) {
-        if (++heldTicks >= maxHoldTicks.get() || QUEUE.size() >= packetLimit.get()) flush();
+        if (++heldTicks >= maxHoldTicks.get() || QUEUE.size() >= packetLimit.get()) { flush(); heldTicks = 0; }
     }
 
     private static void flush() {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.getNetworkHandler() == null) { QUEUE.clear(); return; }
-        Packet<?> packet;
-        while ((packet = QUEUE.poll()) != null) mc.getNetworkHandler().getConnection().send(packet);
-        enabled = false;
+        flushing = true;
+        try {
+            Packet<?> packet;
+            while ((packet = QUEUE.poll()) != null) mc.getNetworkHandler().getConnection().send(packet);
+        } finally {
+            flushing = false;
+        }
     }
 
     @Override public void onDeactivate() {
