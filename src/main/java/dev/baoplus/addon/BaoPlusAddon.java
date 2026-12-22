@@ -35,6 +35,8 @@ import dev.baoplus.addon.modules.core.AutoTotem;
 import dev.baoplus.addon.modules.core.HoverTotem;
 import dev.baoplus.addon.modules.core.OffhandSwap;
 import dev.baoplus.addon.modules.core.AutoDoubleHand;
+import dev.baoplus.addon.modules.core.AnchorMacro;
+import dev.baoplus.addon.modules.core.CrystalAura;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -90,6 +92,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new HoverTotem());
         Modules.get().add(new OffhandSwap());
         Modules.get().add(new AutoDoubleHand());
+        Modules.get().add(new AnchorMacro());
+        Modules.get().add(new CrystalAura());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -97,7 +101,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 43 modules.");
+            "BaoPlus Addon initialized. Registered 45 modules.");
     }
 
     @Override
