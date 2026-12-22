@@ -193,6 +193,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | BowAim | `BowAim.java` | Hỗ trợ căn hướng khi kéo cung/crossbow; không mô phỏng chính xác quỹ đạo. | Tầm hỗ trợ, độ mượt, chỉ người chơi |
 | ShieldBreaker | `ShieldBreaker.java` | Chọn rìu trong hotbar khi mục tiêu đang chặn khiên. | Trễ chuyển rìu |
 
+## Chu kỳ 28 — MaceSlamHelper / MaceSwap
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| MaceSlamHelper | `MaceSlamHelper.java` | Nhận biết độ rơi, tìm mục tiêu phía dưới và hỗ trợ căn hướng khi cầm chùy. | Độ cao rơi, tầm mục tiêu, hỗ trợ xoay |
+| MaceSwap | `MaceSwap.java` | Chuyển sang chùy khi rơi đủ độ cao và khôi phục ô cũ khi tiếp đất. | Độ cao đổi chùy, trễ đổi |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
