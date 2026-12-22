@@ -144,7 +144,7 @@
 ## Chu kỳ 23 — AutoHitCrystal / CrystalOptimizer
 - [x] AutoHitCrystal — đánh crystal gần nhất và tùy chọn đặt crystal theo delay min/max, jitter, safe mode.
 - [x] CrystalOptimizer — điều phối nhịp đánh crystal bằng delay min/max, jitter và kiểm tra hồi chiêu.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 23.
+- [x] Build #217 phát hiện lỗi truy cập selectedSlot trong SurroundHelper; đã sửa bằng field PlayerInventory và push commit `e9e3d3b`. Chờ build xác nhận bản sửa.
 - [ ] Kiểm thử nhịp crystal và hành vi đặt/nổ trên server thử nghiệm.
 
 ## Chu kỳ 24 — SurroundHelper / AutoArmor
