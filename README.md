@@ -14,13 +14,23 @@ Independent Minecraft Java **1.21.1** client-side Fabric mod. This branch does *
 - Search by module name or category; mouse wheel scrolls.
 - Settings persist in `config/gtpclient.properties`.
 
-## Module catalogue
-The current GUI contains 58 catalogue entries across Combat, Player, Movement, Render, World, Misc and HUD. This is a smaller independent feature set, not the 104-module Meteor addon catalogue. Some entries are aliases, server-limited, or marked WIP; the menu count is not a claim that every entry is a fully independent feature.
+## Curated module catalogue
+The ClickGUI now exposes **32 curated modules**, not the old 58-entry catalogue or the 104-module Meteor addon list.
+
+- **Combat:** AutoTotem, KillAura, TriggerBot, AimAssist.
+- **Player:** AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove.
+- **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed.
+- **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags.
+- **World:** BaseFinder.
+- **Misc:** AutoFish, AutoTool, AutoReconnect.
+- **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
+
+The smaller catalogue intentionally hides experimental, duplicate, alias and unfinished entries. This is a curated menu, not a claim that every listed module has identical support in single-player and multiplayer.
 
 ## Important limitations
-- XRay is a visible WIP entry and is not implemented.
 - Some render and world scanning features inspect only chunks/entities already loaded by the client.
-- Reach, flight, no-fall, step, timer and movement changes are client-side or permission-dependent; multiplayer servers can correct or reject them.
+- Speed and other movement changes are client-side; multiplayer servers can correct or reject them.
+- BaseFinder is a loaded-chunk heuristic, not a guarantee of finding every base.
 - This client does not bypass server anti-cheat, anti-xray or server-side permissions.
 
 ## Build
