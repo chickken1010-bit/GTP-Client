@@ -46,7 +46,7 @@
 ## Chu kỳ 7 — Tìm chunk prime / chunk đáng chú ý
 - [x] PrimeChunkFinder — tìm chunk đã tải có mật độ block lưu trữ cao.
 - [x] SusChunkFinder — tìm chunk đã tải có mật độ block obsidian/ancient debris/netherite/respawn anchor cao.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 7.
+- [x] Build Gradle thành công trong GitHub Actions run #110.
 - [ ] Kiểm thử hiệu năng và false-positive trên thế giới thử nghiệm.
 
 ## Chu kỳ 8 — Netherite / Storage ESP
