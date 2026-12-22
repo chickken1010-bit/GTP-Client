@@ -254,7 +254,7 @@
 - [x] FastUse — giảm itemUseCooldown client theo cấu hình.
 - [x] FastBreak — giảm blockBreakingCooldown client; tiến độ đào vẫn do server quyết định.
 - [x] Mixins dùng đúng shadow cho các field cooldown không-final.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 41.
+- [x] Build Gradle thành công trong GitHub Actions run #333.
 - [ ] Kiểm thử item use/block break trong survival server.
 
 ## Chu kỳ 42 — AutoTool / AutoEat
