@@ -49,7 +49,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 7.
 - [ ] Kiểm thử hiệu năng và false-positive trên thế giới thử nghiệm.
 
+## Chu kỳ 8 — Netherite / Storage ESP
+- [x] NetheriteFinder — thống kê ancient debris và block netherite trong chunk Nether đã tải.
+- [x] StorageESP — quét từng chunk theo nhịp cấu hình và vẽ viền block lưu trữ đã phát hiện.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 8.
+- [ ] Kiểm thử trực tiếp renderer và tải CPU trên ZalithLauncher.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 15 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder).
-- Module trong danh sách yêu cầu 104: 14/104 hoàn thành qua 7 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 17 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP).
+- Module trong danh sách yêu cầu 104: 16/104 hoàn thành qua 8 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
