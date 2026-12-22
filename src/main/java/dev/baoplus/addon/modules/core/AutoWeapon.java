@@ -39,7 +39,7 @@ public final class AutoWeapon extends Module {
                 break;
             }
         }
-        if (selected >= 0) mc.player.getInventory().setSelectedSlot(selected);
+        if (selected >= 0) mc.player.getInventory().selectedSlot = selected;
     }
 
     @Override public String getInfoString() { return preferAxe.get() ? "rìu ưu tiên" : "kiếm ưu tiên"; }
