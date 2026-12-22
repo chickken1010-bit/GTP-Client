@@ -91,7 +91,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 14.
 - [ ] Kiểm tra tương thích mixin và thời tiết trong game thật.
 
+## Chu kỳ 15 — CameraClip / FreeLook
+- [x] CameraClip — bỏ kiểm tra va chạm camera góc nhìn thứ ba qua mixin.
+- [x] FreeLook — tách hướng camera khỏi hướng nhân vật qua mixin chuột/camera.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 15.
+- [ ] Kiểm thử runtime góc camera, chuột và chuyển thế giới; mixin chưa được xác nhận trong game thật.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 29 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather).
-- Module trong danh sách yêu cầu 104: 28/104 hoàn thành qua 14 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 31 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook).
+- Module trong danh sách yêu cầu 104: 30/104 hoàn thành qua 15 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
