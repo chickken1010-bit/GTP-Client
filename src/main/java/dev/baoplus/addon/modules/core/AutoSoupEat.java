@@ -32,7 +32,7 @@ public final class AutoSoupEat extends Module {
     private void onTick(TickEvent.Post event) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.interactionManager == null || mc.player.getHealth() > health.get()
-            || mc.player.isUsingItem() || mc.player.getHungerManager().isNotFull() == false) return;
+            || mc.player.isUsingItem()) return;
         if (++ticks < delay.get()) return;
         ticks = 0;
         int slot = -1;
