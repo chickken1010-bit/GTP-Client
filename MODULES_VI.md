@@ -172,6 +172,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | SurroundHelper | `SurroundHelper.java` | Đặt obsidian quanh chân người chơi từ hotbar, có safe mode. | Trễ đặt, chế độ an toàn |
 | AutoArmor | `AutoArmor.java` | Tự trang bị giáp vào ô giáp đang trống từ inventory. | Trễ kiểm tra |
 
+## Chu kỳ 25 — AutoWeapon / Velocity
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoWeapon | `AutoWeapon.java` | Tự chọn kiếm/rìu trong hotbar khi nhắm mục tiêu. | Ưu tiên rìu, chỉ khi nhắm mục tiêu |
+| Velocity | `Velocity.java` | Giảm vận tốc ngang/dọc phía client theo hệ số. | Lực ngang, lực dọc |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
