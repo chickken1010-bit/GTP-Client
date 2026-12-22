@@ -115,7 +115,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 18.
 - [ ] Kiểm thử PvP trong máy chủ thử nghiệm; không tuyên bố bypass anti-cheat.
 
+## Chu kỳ 19 — AimAssist / Criticals
+- [x] AimAssist — hỗ trợ xoay yaw/pitch dần về mục tiêu trong phạm vi và FOV.
+- [x] Criticals — chỉ kích hoạt đòn đánh khi người chơi đang rơi tự nhiên (không spoof packet).
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 19.
+- [ ] Kiểm thử độ ổn định góc nhìn và điều kiện critical trong máy chủ thử nghiệm.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 37 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot).
-- Module trong danh sách yêu cầu 104: 36/104 hoàn thành qua 18 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 39 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals).
+- Module trong danh sách yêu cầu 104: 38/104 hoàn thành qua 19 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
