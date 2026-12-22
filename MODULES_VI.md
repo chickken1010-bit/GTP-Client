@@ -242,6 +242,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | InventoryMove | `InventoryMove.java` | Cho phép di chuyển khi mở inventory người chơi, không áp dụng container/chat. | Cho phép cúi |
 | BoatFly | `BoatFly.java` | Điều khiển thuyền theo phím di chuyển và jump/sneak; khôi phục gravity khi tắt. | Tốc độ ngang, tốc độ dọc |
 
+## Chu kỳ 35 — ElytraBoost / ElytraFireworkMacro
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| ElytraBoost | `ElytraBoost.java` | Tăng gia tốc ngang khi bay elytra, có giới hạn tốc độ. | Gia tốc, tốc độ ngang tối đa |
+| ElytraFireworkMacro | `ElytraFireworkMacro.java` | Tự dùng pháo hoa khi bắt đầu tụt độ cao và khôi phục hotbar. | Hồi chiêu, ngưỡng rơi |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
