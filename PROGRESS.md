@@ -19,7 +19,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho commit chu kỳ này.
 - [ ] Kiểm chứng trực tiếp trên ZalithLauncher; chưa có runtime thiết bị trong CI.
 
+## Chu kỳ 3 — Tự phục hồi kết nối / sao lưu
+- [x] AutoReconnect — lưu máy chủ nhiều người chơi gần nhất và thử kết nối lại sau khoảng chờ cấu hình.
+- [x] ConfigBackup — sao lưu định kỳ cấu hình JSON/JSON5/properties và dọn bản cũ theo giới hạn.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 3.
+- [ ] Kiểm tra thực tế trong game: reconnect sau timeout/kick và khôi phục bản sao lưu.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 5 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint).
-- Module trong danh sách yêu cầu 104: 4/104 hoàn thành qua 2 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 7 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup).
+- Module trong danh sách yêu cầu 104: 6/104 hoàn thành qua 3 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
