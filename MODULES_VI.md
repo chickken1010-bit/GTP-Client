@@ -112,6 +112,13 @@
 | Zoom | `Zoom.java` | Thu hẹp FOV client và khôi phục giá trị cũ khi tắt. | FOV zoom |
 | Freecam | `Freecam.java` + `CameraFreecamMixin.java` | Tách camera khỏi nhân vật và điều khiển camera tự do. | Tốc độ |
 
+## Chu kỳ 17 — Trajectories / Waypoints
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| Trajectories | `Trajectories.java` | Vẽ quỹ đạo parabol giả lập theo hướng nhìn; không mô phỏng chính xác từng projectile. | Tốc độ giả lập, trọng lực, số bước |
+| Waypoints | `Waypoints.java` | Vẽ cột đánh dấu tại tọa độ do người dùng cấu hình. | Tên, tọa độ X/Y/Z |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
