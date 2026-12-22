@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.baoplus.addon.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["BackgroundRendererMixin", "CameraClipMixin", "EntityFreeLookMixin", "CameraFreeLookMixin", "CameraFreecamMixin", "StepMixin"],
+  "client": ["BackgroundRendererMixin", "CameraClipMixin", "EntityFreeLookMixin", "CameraFreeLookMixin", "CameraFreecamMixin", "StepMixin", "ClientPlayerNoSlowMixin"],
   "injectors": { "defaultRequire": 1 }
 }
