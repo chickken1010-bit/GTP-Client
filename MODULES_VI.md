@@ -35,6 +35,13 @@
 | PacketLogger | `src/main/java/dev/baoplus/addon/modules/core/PacketLogger.java` | Ghi thời gian, hướng và tên lớp packet vào `config/baoplus-packet-logs/packets.log`; giới hạn file và không lưu payload. | Ghi packet gửi/nhận, kích thước bộ đệm |
 | SelfDestructSafe | `src/main/java/dev/baoplus/addon/modules/core/SelfDestructSafe.java` | Tắt các module BaoPlus khác và xóa bộ đệm log đang chờ; giữ nguyên tệp cấu hình và dữ liệu người dùng. | Không có setting |
 
+## Chu kỳ 6 — Theo dõi chunk / tìm ứng viên căn cứ
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| ChunkFinder | `src/main/java/dev/baoplus/addon/modules/core/ChunkFinder.java` | Đếm chunk client đã tải trong bán kính và hiển thị tọa độ chunk hiện tại. | Bán kính chunk, chu kỳ cập nhật |
+| BaseFinder | `src/main/java/dev/baoplus/addon/modules/core/BaseFinder.java` | Quét chunk đã tải để tìm mật độ block lưu trữ/quartz bất thường; chỉ đưa ra ứng viên, không xác nhận căn cứ. | Bán kính quét, ngưỡng kho, ngưỡng quartz, chunk mỗi đợt |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
