@@ -1,11 +1,24 @@
 {
   "schemaVersion": 1,
-  "id": "gtpclient",
+  "id": "baoplus-addon",
   "version": "${version}",
-  "name": "GTP Client",
-  "description": "A client-side utility and exploration mod for Minecraft 1.21.1.",
-  "authors": ["GTP"],
+  "name": "BaoPlus Addon",
+  "description": "Meteor Client addon for Minecraft 1.21.1.",
+  "authors": ["BaoPlus"],
+  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client" },
   "environment": "client",
-  "entrypoints": { "client": ["dev.gtpclient.GTPClient"] },
-  "depends": { "fabricloader": ">=0.16.0", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "meteor": ["dev.baoplus.addon.BaoPlusAddon"]
+  },
+  "mixins": ["baoplus-addon.mixins.json"],
+  "custom": {
+    "meteor-client:color": "80,180,255",
+    "modmenu": { "parent": { "id": "meteor-client" } }
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "meteor-client": "*"
+  }
 }

@@ -1,9 +1,14 @@
-name: Build GTP Client
+name: Build BaoPlus Addon
 
 on:
   push:
     branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -17,9 +22,26 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
-      - run: gradle build
+      - name: Build addon
+        run: gradle clean build --no-daemon
+      - name: Write recommended mods
+        run: |
+          cat > RECOMMENDED_MODS.txt <<'EOF'
+          Recommended client performance mods for Fabric 1.21.1:
+          - Sodium: rendering optimization
+          - Lithium: game logic optimization
+          - FerriteCore: memory optimization
+          - ImmediatelyFast: immediate-mode rendering optimization
+          - Krypton: networking optimization
+          - EntityCulling: skip rendering hidden entities
+          Install compatible 1.21.1 Fabric builds alongside Meteor Client and this addon.
+          Check each project's release page for exact loader/game compatibility.
+          EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: GTP-Client
-          path: build/libs/*.jar
+          name: baoplus-addon-mc1.21.1
+          path: |
+            build/libs/*.jar
+            RECOMMENDED_MODS.txt
           if-no-files-found: error
+          retention-days: 30
