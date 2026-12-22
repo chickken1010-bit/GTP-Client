@@ -118,21 +118,21 @@
 ## Chu kỳ 19 — AimAssist / Criticals
 - [x] AimAssist — hỗ trợ xoay yaw/pitch dần về mục tiêu trong phạm vi và FOV.
 - [x] Criticals — chỉ kích hoạt đòn đánh khi người chơi đang rơi tự nhiên (không spoof packet).
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 19.
+- [x] Build Gradle thành công trong GitHub Actions run #189.
 - [ ] Kiểm thử độ ổn định góc nhìn và điều kiện critical trong máy chủ thử nghiệm.
 
 ## Chu kỳ 20 — AutoTotem / HoverTotem
 - [x] AutoTotem — đổi totem từ inventory sang tay phụ theo ngưỡng máu hoặc chế độ luôn giữ.
 - [x] HoverTotem — ưu tiên đổi totem khi đang rơi vượt ngưỡng.
 - [x] TotemUtils — chỉ thao tác inventory người chơi, không thao tác khi đang mở container bên ngoài.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 20.
+- [x] Build Gradle thành công trong GitHub Actions run #195.
 - [ ] Kiểm thử swap trên server có độ trễ và khi mở/đóng inventory.
 
 ## Chu kỳ 21 — OffhandSwap / AutoDoubleHand
 - [x] OffhandSwap — tự đổi totem/táo vàng/khiên vào tay phụ theo cấu hình.
 - [x] AutoDoubleHand — thử dùng tay phụ khi nút sử dụng đang giữ và tay chính không có hành động dùng.
 - [x] OffhandUtils — đổi vật phẩm trong inventory người chơi, không đụng container ngoài.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 21.
+- [x] Build Gradle thành công trong GitHub Actions run #201.
 - [ ] Kiểm thử input hai tay và tương thích từng loại item.
 
 ## Chu kỳ 22 — AnchorMacro / CrystalAura
