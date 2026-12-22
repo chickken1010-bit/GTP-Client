@@ -32,7 +32,7 @@ public final class GTPClient implements ClientModInitializer {
   });
   HudFeatures.register();
   ClientCommandRegistrationCallback.EVENT.register((dispatcher,registryAccess)->dispatcher.register(ClientCommandManager.literal("gtp").executes(context->{
-   if(ModuleManager.on("ChatCommands"))context.getSource().sendFeedback(Text.literal("GTP Client 1.0 | 50+ modules | Right Shift opens ClickGUI"));
+   if(ModuleManager.on("ChatCommands"))context.getSource().sendFeedback(Text.literal("GTP Client 1.0 | 32 modules | Right Shift opens ClickGUI"));
    else context.getSource().sendFeedback(Text.literal("Enable ChatCommands in the ClickGUI to use /gtp"));
    return 1;
   })));
