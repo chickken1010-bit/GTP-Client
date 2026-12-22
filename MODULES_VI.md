@@ -14,6 +14,13 @@
 | TouchHudLayout | `src/main/java/dev/baoplus/addon/modules/core/TouchHudLayout.java` | Tính lề an toàn, vùng chạm tối thiểu và kẹp tọa độ HUD theo kích thước màn hình logic. | Lề an toàn, kích thước vùng chạm, lệch đáy, giữ trong màn hình |
 | LagMeter | `src/main/java/dev/baoplus/addon/modules/core/LagMeter.java` | Hiển thị FPS và heap Java; đổi màu khi FPS dưới ngưỡng cảnh báo. | Ngưỡng cảnh báo FPS, hiện bộ nhớ Java, tô màu cảnh báo |
 
+## Chu kỳ 3 — Tự phục hồi kết nối / sao lưu
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoReconnect | `src/main/java/dev/baoplus/addon/modules/core/AutoReconnect.java` | Lưu máy chủ gần nhất và tự thử kết nối lại sau khi bị ngắt. | Độ trễ, số lần thử tối đa, hiển thị trạng thái |
+| ConfigBackup | `src/main/java/dev/baoplus/addon/modules/core/ConfigBackup.java` | Sao lưu cấu hình định kỳ vào `config/baoplus-backups`, giới hạn số bản giữ lại. | Chu kỳ, số bản giữ, sao lưu khi bật |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
