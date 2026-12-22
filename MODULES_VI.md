@@ -21,6 +21,13 @@
 | AutoReconnect | `src/main/java/dev/baoplus/addon/modules/core/AutoReconnect.java` | Lưu máy chủ gần nhất và tự thử kết nối lại sau khi bị ngắt. | Độ trễ, số lần thử tối đa, hiển thị trạng thái |
 | ConfigBackup | `src/main/java/dev/baoplus/addon/modules/core/ConfigBackup.java` | Sao lưu cấu hình định kỳ vào `config/baoplus-backups`, giới hạn số bản giữ lại. | Chu kỳ, số bản giữ, sao lưu khi bật |
 
+## Chu kỳ 4 — Hồ sơ cấu hình / chống AFK
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| ProfileSync | `src/main/java/dev/baoplus/addon/modules/core/ProfileSync.java` | Lưu/khôi phục các tệp cấu hình client theo hồ sơ cục bộ. Không đồng bộ qua mạng. | Tên hồ sơ, khôi phục khi bật |
+| AntiAFK | `src/main/java/dev/baoplus/addon/modules/core/AntiAFK.java` | Nhảy khi đứng đất hoặc vung tay theo chu kỳ để tạo hoạt động nhẹ. | Chu kỳ, nhảy, vung tay dự phòng |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
