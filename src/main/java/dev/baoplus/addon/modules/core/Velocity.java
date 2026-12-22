@@ -9,7 +9,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.math.Vec3d;
 
-/** Giảm vận tốc knockback ở client bằng hệ số ngang/dọc; máy chủ vẫn có thể đồng bộ lại. */
+/** Giảm vận tốc trong cửa sổ bị đánh ở client bằng hệ số ngang/dọc; không làm thay đổi chuyển động nhảy/rơi bình thường. */
 public final class Velocity extends Module {
     private final Setting<Double> horizontal = settings.getDefaultGroup().add(
         new DoubleSetting.Builder().name("luc-ngang")
@@ -22,13 +22,13 @@ public final class Velocity extends Module {
 
     public Velocity() {
         super(BaoPlusAddon.CORE, "velocity",
-            "Giảm vận tốc người chơi phía client theo hệ số ngang/dọc; không chặn packet hoặc bảo đảm chống knockback trên server.");
+            "Giảm vận tốc khi đang trong cửa sổ hurtTime để tránh tác động nhảy/rơi bình thường; server vẫn có thể đồng bộ lại.");
     }
 
     @EventHandler
     private void onTick(TickEvent.Post event) {
         MinecraftClient mc = MinecraftClient.getInstance();
-        if (mc.player == null || mc.player.isOnGround() || mc.player.isSpectator()) return;
+        if (mc.player == null || mc.player.isOnGround() || mc.player.isSpectator() || mc.player.hurtTime <= 0) return;
         Vec3d velocity = mc.player.getVelocity();
         double h = horizontal.get(), v = vertical.get();
         if (h == 1.0 && v == 1.0) return;
