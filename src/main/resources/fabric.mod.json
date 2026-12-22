@@ -1,24 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "baoplus-addon",
+  "id": "gtpclient",
   "version": "${version}",
-  "name": "BaoPlus Addon",
-  "description": "Meteor Client addon for Minecraft 1.21.1.",
+  "name": "GTP Client Standalone",
+  "description": "Independent client-side Fabric utility client for Minecraft 1.21.1. Does not require Meteor Client.",
   "authors": ["BaoPlus"],
-  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client" },
+  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client/tree/standalone-client" },
   "environment": "client",
   "entrypoints": {
-    "meteor": ["dev.baoplus.addon.BaoPlusAddon"]
-  },
-  "mixins": ["baoplus-addon.mixins.json"],
-  "custom": {
-    "meteor-client:color": "80,180,255",
-    "modmenu": { "parent": { "id": "meteor-client" } }
+    "client": ["dev.gtpclient.GTPClient"]
   },
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",
     "java": ">=21",
-    "meteor-client": "*"
+    "fabric-api": "*"
   }
 }
