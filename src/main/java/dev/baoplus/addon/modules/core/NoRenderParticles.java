@@ -5,7 +5,7 @@ import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.particle.ParticleStatus;
+import net.minecraft.client.option.ParticlesMode;
 
 public final class NoRenderParticles extends Module {
     private final Setting<Boolean> minimal = settings.getDefaultGroup().add(
@@ -13,7 +13,7 @@ public final class NoRenderParticles extends Module {
             .description("Đặt particle quality về mức Minimal để giảm hiệu ứng hạt.")
             .defaultValue(true).build());
 
-    private ParticleStatus previous;
+    private ParticlesMode previous;
 
     public NoRenderParticles() {
         super(BaoPlusAddon.CORE, "no-render-particles",
@@ -25,7 +25,7 @@ public final class NoRenderParticles extends Module {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.options == null) return;
         previous = mc.options.getParticles().getValue();
-        if (minimal.get()) mc.options.getParticles().setValue(ParticleStatus.MINIMAL);
+        if (minimal.get()) mc.options.getParticles().setValue(ParticlesMode.MINIMAL);
     }
 
     @Override
