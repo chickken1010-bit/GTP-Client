@@ -158,6 +158,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AnchorMacro | `AnchorMacro.java` | Sạc respawn anchor bằng glowstone; tùy chọn kích nổ ngoài Nether, mặc định tắt. | Tự sạc, tự kích nổ, trễ tick |
 | CrystalAura | `CrystalAura.java` | Tấn công end crystal gần nhất theo tầm và hồi chiêu. | Tầm đánh, trễ tick |
 
+## Chu kỳ 23 — AutoHitCrystal / CrystalOptimizer
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoHitCrystal | `AutoHitCrystal.java` | Đánh crystal gần nhất, tùy chọn đặt crystal theo chu kỳ. | Tầm đánh, delay min/max, jitter, tự đặt, safe mode |
+| CrystalOptimizer | `CrystalOptimizer.java` | Điều phối nhịp đánh crystal bằng delay và hồi chiêu. | Delay min/max, jitter, kiểm tra hồi chiêu, tầm đánh |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
