@@ -103,7 +103,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 16.
 - [ ] Kiểm thử runtime camera và trạng thái chuột; mixin chưa được kiểm chứng trong game thật.
 
+## Chu kỳ 17 — Trajectories / Waypoints
+- [x] Trajectories — vẽ quỹ đạo parabol giả lập theo hướng nhìn, có setting tốc độ/trọng lực/số bước.
+- [x] Waypoints — vẽ cột tại tọa độ X/Y/Z và tên do người dùng cấu hình.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 17.
+- [ ] Kiểm thử quỹ đạo với projectile thật; mô phỏng hiện tại chỉ là đường tham khảo.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 33 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam).
-- Module trong danh sách yêu cầu 104: 32/104 hoàn thành qua 16 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 35 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints).
+- Module trong danh sách yêu cầu 104: 34/104 hoàn thành qua 17 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
