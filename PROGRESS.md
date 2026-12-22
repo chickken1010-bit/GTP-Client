@@ -312,7 +312,17 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 50.
 - [ ] Kiểm thử input bơi và sprint trong game thật.
 
+## Chu kỳ 51 — HUD phiên chơi / tọa độ
+- [x] SessionStats — đếm thời gian module hoạt động trong phiên hiện tại.
+- [x] CoordinatesHUD — hiển thị XYZ, chunk và tọa độ Nether quy đổi.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 51.
+
+## Chu kỳ 52 — Ping / cảnh báo độ bền
+- [x] PingHUD — hiển thị ping tài khoản theo player list của server.
+- [x] DurabilityAlert — cảnh báo độ bền thấp của giáp và vật phẩm đang cầm.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 52.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 101 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak, AutoTool, AutoEat, AutoReplenish, AutoMine, NukerArea, AutoFish, ChestStealer, InventorySorter, AutoFirework, AutoTPA, AutoSellMacro, AntiTrap, NoRenderParticles, EntityCullHint, AutoRespawn, AutoWalk, AutoSwim, AntiHunger).
-- Module trong danh sách yêu cầu 104: 100/104 hoàn thành qua 50 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 105 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak, AutoTool, AutoEat, AutoReplenish, AutoMine, NukerArea, AutoFish, ChestStealer, InventorySorter, AutoFirework, AutoTPA, AutoSellMacro, AntiTrap, NoRenderParticles, EntityCullHint, AutoRespawn, AutoWalk, AutoSwim, AntiHunger, SessionStats, CoordinatesHUD, PingHUD, DurabilityAlert).
+- Module trong danh sách yêu cầu 104: 104/104 hoàn thành qua 52 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
