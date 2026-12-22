@@ -147,7 +147,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 23.
 - [ ] Kiểm thử nhịp crystal và hành vi đặt/nổ trên server thử nghiệm.
 
+## Chu kỳ 24 — SurroundHelper / AutoArmor
+- [x] SurroundHelper — đặt obsidian quanh chân người chơi từ hotbar, có safe mode.
+- [x] AutoArmor — tự trang bị giáp vào ô đang trống từ inventory người chơi.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 24.
+- [ ] Kiểm thử placement và equip trên server có độ trễ.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 47 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer).
-- Module trong danh sách yêu cầu 104: 46/104 hoàn thành qua 23 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 49 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor).
+- Module trong danh sách yêu cầu 104: 48/104 hoàn thành qua 24 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
