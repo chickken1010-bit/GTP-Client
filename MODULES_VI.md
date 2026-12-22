@@ -119,6 +119,13 @@
 | Trajectories | `Trajectories.java` | Vẽ quỹ đạo parabol giả lập theo hướng nhìn; không mô phỏng chính xác từng projectile. | Tốc độ giả lập, trọng lực, số bước |
 | Waypoints | `Waypoints.java` | Vẽ cột đánh dấu tại tọa độ do người dùng cấu hình. | Tên, tọa độ X/Y/Z |
 
+## Chu kỳ 18 — KillAura / TriggerBot
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| KillAura | `KillAura.java` | Tìm mục tiêu sống gần nhất, tùy chọn xoay nhìn và tấn công theo hồi chiêu. | Tầm đánh, độ trễ, chỉ người chơi, tự xoay nhìn |
+| TriggerBot | `TriggerBot.java` | Tấn công khi crosshair nhắm sinh vật sống. | Độ trễ, chỉ người chơi, theo hồi chiêu |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
