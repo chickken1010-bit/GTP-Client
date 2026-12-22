@@ -55,6 +55,8 @@ import dev.baoplus.addon.modules.core.Sprint;
 import dev.baoplus.addon.modules.core.AutoJump;
 import dev.baoplus.addon.modules.core.Step;
 import dev.baoplus.addon.modules.core.ReverseStep;
+import dev.baoplus.addon.modules.core.SafeWalk;
+import dev.baoplus.addon.modules.core.Scaffold;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -130,6 +132,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new AutoJump());
         Modules.get().add(new Step());
         Modules.get().add(new ReverseStep());
+        Modules.get().add(new SafeWalk());
+        Modules.get().add(new Scaffold());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -137,7 +141,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 63 modules.");
+            "BaoPlus Addon initialized. Registered 65 modules.");
     }
 
     @Override
