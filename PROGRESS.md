@@ -73,7 +73,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 11.
 - [ ] Kiểm tra hiệu năng render với số lượng entity lớn.
 
+## Chu kỳ 12 — Nametags / BlockHighlight
+- [x] Nametags — hiển thị tên và khoảng cách người chơi gần đó trong HUD 2D (không giả nhận là nhãn 3D).
+- [x] BlockHighlight — vẽ viền quanh block đang được crosshair nhắm tới.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 12.
+- [ ] Kiểm tra hiển thị HUD và block outline trong game.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 23 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers).
-- Module trong danh sách yêu cầu 104: 22/104 hoàn thành qua 11 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 25 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight).
+- Module trong danh sách yêu cầu 104: 24/104 hoàn thành qua 12 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
