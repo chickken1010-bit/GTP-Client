@@ -49,6 +49,13 @@
 | PrimeChunkFinder | `src/main/java/dev/baoplus/addon/modules/core/PrimeChunkFinder.java` | Tìm chunk đã tải có mật độ block lưu trữ cao; không kiểm tra nội dung rương. | Bán kính chunk, ngưỡng block lưu trữ |
 | SusChunkFinder | `src/main/java/dev/baoplus/addon/modules/core/SusChunkFinder.java` | Thống kê chunk có nhiều block obsidian, crying obsidian, respawn anchor, lodestone, netherite/ancient debris. | Bán kính quét, ngưỡng dấu hiệu |
 
+## Chu kỳ 8 — Netherite / Storage ESP
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| NetheriteFinder | `src/main/java/dev/baoplus/addon/modules/core/NetheriteFinder.java` | Tìm chunk Nether đã tải có ancient debris hoặc block netherite. | Bán kính chunk, ngưỡng phát hiện |
+| StorageESP | `src/main/java/dev/baoplus/addon/modules/core/StorageESP.java` | Vẽ viền các block lưu trữ đã quét; mỗi chu kỳ chỉ quét một chunk để hạn chế tải CPU. | Bán kính chunk, chu kỳ quét |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
