@@ -88,7 +88,7 @@
 ## Chu kỳ 14 — NoFog / NoWeather
 - [x] NoFog — mixin tắt fog shader phía client khi module bật.
 - [x] NoWeather — ẩn mưa/sấm sét phía client và khôi phục gradient khi tắt.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 14.
+- [x] Build Gradle thành công trong GitHub Actions run #154.
 - [ ] Kiểm tra tương thích mixin và thời tiết trong game thật.
 
 ## Chu kỳ 15 — CameraClip / FreeLook
