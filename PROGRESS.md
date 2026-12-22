@@ -85,7 +85,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 13.
 - [ ] Kiểm tra renderer và khôi phục gamma trong game.
 
+## Chu kỳ 14 — NoFog / NoWeather
+- [x] NoFog — mixin tắt fog shader phía client khi module bật.
+- [x] NoWeather — ẩn mưa/sấm sét phía client và khôi phục gradient khi tắt.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 14.
+- [ ] Kiểm tra tương thích mixin và thời tiết trong game thật.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 27 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright).
-- Module trong danh sách yêu cầu 104: 26/104 hoàn thành qua 13 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 29 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather).
+- Module trong danh sách yêu cầu 104: 28/104 hoàn thành qua 14 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
