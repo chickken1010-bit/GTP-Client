@@ -42,6 +42,13 @@
 | ChunkFinder | `src/main/java/dev/baoplus/addon/modules/core/ChunkFinder.java` | Đếm chunk client đã tải trong bán kính và hiển thị tọa độ chunk hiện tại. | Bán kính chunk, chu kỳ cập nhật |
 | BaseFinder | `src/main/java/dev/baoplus/addon/modules/core/BaseFinder.java` | Quét chunk đã tải để tìm mật độ block lưu trữ/quartz bất thường; chỉ đưa ra ứng viên, không xác nhận căn cứ. | Bán kính quét, ngưỡng kho, ngưỡng quartz, chunk mỗi đợt |
 
+## Chu kỳ 7 — Tìm chunk prime / chunk đáng chú ý
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| PrimeChunkFinder | `src/main/java/dev/baoplus/addon/modules/core/PrimeChunkFinder.java` | Tìm chunk đã tải có mật độ block lưu trữ cao; không kiểm tra nội dung rương. | Bán kính chunk, ngưỡng block lưu trữ |
+| SusChunkFinder | `src/main/java/dev/baoplus/addon/modules/core/SusChunkFinder.java` | Thống kê chunk có nhiều block obsidian, crying obsidian, respawn anchor, lodestone, netherite/ancient debris. | Bán kính quét, ngưỡng dấu hiệu |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
