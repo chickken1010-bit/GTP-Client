@@ -8,6 +8,8 @@ import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
 import dev.baoplus.addon.modules.core.LagMeter;
 import dev.baoplus.addon.modules.core.ProfileSync;
+import dev.baoplus.addon.modules.core.PacketLogger;
+import dev.baoplus.addon.modules.core.SelfDestructSafe;
 import dev.baoplus.addon.modules.core.AntiAFK;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Category;
@@ -26,10 +28,12 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new ConfigBackup());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
+        Modules.get().add(new PacketLogger());
+        Modules.get().add(new SelfDestructSafe());
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 9 modules.");
+            "BaoPlus Addon initialized. Registered 11 modules.");
     }
 
     @Override
