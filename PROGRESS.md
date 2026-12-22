@@ -109,7 +109,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 17.
 - [ ] Kiểm thử quỹ đạo với projectile thật; mô phỏng hiện tại chỉ là đường tham khảo.
 
+## Chu kỳ 18 — KillAura / TriggerBot
+- [x] KillAura — tìm mục tiêu sống gần nhất, tùy chọn xoay nhìn và đánh theo hồi chiêu.
+- [x] TriggerBot — đánh khi crosshair nhắm sinh vật sống, có lọc người chơi và độ trễ.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 18.
+- [ ] Kiểm thử PvP trong máy chủ thử nghiệm; không tuyên bố bypass anti-cheat.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 35 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints).
-- Module trong danh sách yêu cầu 104: 34/104 hoàn thành qua 17 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 37 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot).
+- Module trong danh sách yêu cầu 104: 36/104 hoàn thành qua 18 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
