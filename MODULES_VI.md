@@ -207,6 +207,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoSoupEat | `AutoSoupEat.java` | Dùng soup trong hotbar khi máu thấp; phụ thuộc server/plugin để hồi HP. | Ngưỡng máu, trễ tick |
 | PearlCatch | `PearlCatch.java` | Ném pearl khi rơi cao, có kiểm tra máu và môi trường. | Ngưỡng rơi, máu tối thiểu, hồi chiêu, safe mode |
 
+## Chu kỳ 30 — Sprint / AutoJump
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| Sprint | `Sprint.java` | Tự bật sprint tiến hoặc đa hướng theo điều kiện. | Chạy mọi hướng, khi dùng vật phẩm, bỏ qua đói |
+| AutoJump | `AutoJump.java` | Tự nhảy theo nhịp khi di chuyển hoặc gặp vật cản. | Nhịp nhảy, chỉ khi tiến, chỉ khi gặp vật cản |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
