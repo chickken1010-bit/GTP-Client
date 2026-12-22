@@ -98,7 +98,8 @@ public final class ProfileSync extends Module {
     private static String safeName(String value) {
         if (value == null) return "default";
         String safe = value.trim().replaceAll("[^a-zA-Z0-9._-]", "_");
-        return safe.isEmpty() ? "default" : safe.substring(0, Math.min(48, safe.length()));
+        if (safe.isEmpty() || safe.equals(".") || safe.equals("..")) return "default";
+        return safe.substring(0, Math.min(48, safe.length()));
     }
 
     @Override
