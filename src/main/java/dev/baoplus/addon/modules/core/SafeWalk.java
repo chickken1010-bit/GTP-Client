@@ -3,8 +3,6 @@ package dev.baoplus.addon.modules.core;
 import dev.baoplus.addon.BaoPlusAddon;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.DoubleSetting;
-import meteordevelopment.meteorclient.settings.IntSetting;
-import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.client.MinecraftClient;
@@ -16,8 +14,6 @@ public final class SafeWalk extends Module {
         new DoubleSetting.Builder().name("he-so-giam")
             .description("Hệ số vận tốc ngang còn lại khi bước tiếp theo không có block đỡ.")
             .defaultValue(0.0).min(0.0).max(0.5).sliderMin(0.0).sliderMax(0.25).build());
-    private final Setting<IntSetting> unused = null;
-
     public SafeWalk() {
         super(BaoPlusAddon.CORE, "safe-walk",
             "Giảm vận tốc ngang khi bước tiếp theo không có block đỡ để tránh rơi mép; chỉ xử lý phía client.");
