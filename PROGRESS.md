@@ -79,7 +79,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 12.
 - [ ] Kiểm tra hiển thị HUD và block outline trong game.
 
+## Chu kỳ 13 — ChunkBorders / Fullbright
+- [x] ChunkBorders — vẽ biên chunk đã tải quanh người chơi.
+- [x] Fullbright — tăng gamma client và khôi phục gamma ban đầu khi tắt.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 13.
+- [ ] Kiểm tra renderer và khôi phục gamma trong game.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 25 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight).
-- Module trong danh sách yêu cầu 104: 24/104 hoàn thành qua 12 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 27 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright).
+- Module trong danh sách yêu cầu 104: 26/104 hoàn thành qua 13 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
