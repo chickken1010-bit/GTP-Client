@@ -38,7 +38,7 @@ public final class ChestStealer extends Module {
     private void onTick(TickEvent.Post event) {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.interactionManager == null
-            || !(mc.currentScreen instanceof GenericContainerScreen<?>)
+            || !(mc.currentScreen instanceof GenericContainerScreen)
             || !(mc.player.currentScreenHandler instanceof GenericContainerScreenHandler handler)) return;
         if (ticks > 0) { ticks--; return; }
         long now = System.currentTimeMillis();
