@@ -14,6 +14,6 @@
 - [ ] Kiểm chứng trực tiếp trong ZalithLauncher; chưa có thiết bị/game runtime trong CI nên không tuyên bố đã test thực tế.
 
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 5 (GuiScaleGuard, DpiAutoFit, LagMeter, AutoSprint và các module hiện có được đăng ký trong entrypoint).
+- Module được đăng ký trong Meteor Registry: 4 (GuiScaleGuard, DpiAutoFit, LagMeter, AutoSprint).
 - Module trong danh sách yêu cầu 104: 2/104 hoàn thành trong chu kỳ này; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
