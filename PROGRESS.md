@@ -16,7 +16,7 @@
 ## Chu kỳ 2 — HUD cảm ứng / chẩn đoán hiệu năng
 - [x] TouchHudLayout — tính lề an toàn, vùng chạm tối thiểu và giới hạn tọa độ HUD.
 - [x] LagMeter — hiển thị FPS, heap Java và cảnh báo theo ngưỡng FPS; mô tả/setting tiếng Việt.
-- [ ] Kiểm chứng build GitHub Actions cho commit chu kỳ này.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm chứng trực tiếp trên ZalithLauncher; chưa có runtime thiết bị trong CI.
 
 ## Chu kỳ 3 — Tự phục hồi kết nối / sao lưu
@@ -70,7 +70,7 @@
 ## Chu kỳ 11 — ESP mục tiêu / Tracers
 - [x] TargetESP — vẽ khung thực thể đang được crosshair nhắm tới.
 - [x] Tracers — vẽ đường từ camera tới thực thể client đang tải.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 11.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm tra hiệu năng render với số lượng entity lớn.
 
 ## Chu kỳ 12 — Nametags / BlockHighlight
@@ -138,55 +138,55 @@
 ## Chu kỳ 22 — AnchorMacro / CrystalAura
 - [x] AnchorMacro — tự sạc anchor bằng glowstone và tùy chọn kích nổ ngoài Nether (mặc định tắt).
 - [x] CrystalAura — tấn công end crystal gần nhất theo tầm và hồi chiêu.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 22.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử anchor/crystal trong server thử nghiệm; chế độ nổ anchor có nguy cơ tự gây sát thương.
 
 ## Chu kỳ 23 — AutoHitCrystal / CrystalOptimizer
 - [x] AutoHitCrystal — đánh crystal gần nhất và tùy chọn đặt crystal theo delay min/max, jitter, safe mode.
 - [x] CrystalOptimizer — điều phối nhịp đánh crystal bằng delay min/max, jitter và kiểm tra hồi chiêu.
-- [x] Build #217 phát hiện lỗi truy cập selectedSlot trong SurroundHelper; đã sửa bằng field PlayerInventory và push commit `e9e3d3b`. Chờ build xác nhận bản sửa.
+- [x] Build #217 phát hiện lỗi truy cập selectedSlot trong SurroundHelper; đã sửa bằng field PlayerInventory. Build tổng hợp #396 xác nhận thành công.
 - [ ] Kiểm thử nhịp crystal và hành vi đặt/nổ trên server thử nghiệm.
 
 ## Chu kỳ 24 — SurroundHelper / AutoArmor
 - [x] SurroundHelper — đặt obsidian quanh chân người chơi từ hotbar, có safe mode.
 - [x] AutoArmor — tự trang bị giáp vào ô đang trống từ inventory người chơi.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 24.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử placement và equip trên server có độ trễ.
 
 ## Chu kỳ 25 — AutoWeapon / Velocity
 - [x] AutoWeapon — tự chọn kiếm/rìu trong hotbar khi nhắm sinh vật sống.
 - [x] Velocity — giảm vận tốc ngang/dọc phía client theo hệ số cấu hình; server có thể ghi đè.
-- [x] Build #229 phát hiện `setSelectedSlot` không có trong PlayerInventory; đã sửa AutoWeapon/ShieldBreaker sang field `selectedSlot`, chờ CI xác nhận.
+- [x] Build #229 phát hiện `setSelectedSlot` không có trong PlayerInventory; đã sửa AutoWeapon/ShieldBreaker sang field `selectedSlot`. Build tổng hợp #396 xác nhận thành công.
 - [ ] Kiểm thử chuyển vũ khí và knockback trong game thật.
 
 ## Chu kỳ 26 — AutoJumpReset / Hitboxes
 - [x] AutoJumpReset — tự nhảy khi vừa nhận sát thương và đang đứng đất, có cooldown.
 - [x] Hitboxes — vẽ hitbox thực thể sống; mở rộng chỉ tác động hình vẽ.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 26.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử input và hiệu năng render.
 
 ## Chu kỳ 27 — BowAim / ShieldBreaker
 - [x] BowAim — hỗ trợ căn hướng khi kéo cung/crossbow, không giả nhận dự đoán quỹ đạo chính xác.
 - [x] ShieldBreaker — tự chọn rìu khi crosshair nhắm người chơi đang chặn khiên.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 27.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử đổi vũ khí và aim trong game thật.
 
 ## Chu kỳ 28 — MaceSlamHelper / MaceSwap
 - [x] MaceSlamHelper — nhận biết độ rơi, tìm mục tiêu phía dưới và hỗ trợ căn hướng khi cầm chùy.
 - [x] MaceSwap — chuyển sang chùy khi rơi đủ độ cao, khôi phục ô cũ khi tiếp đất.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 28.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử timing, swap slot và combo chùy trong game.
 
 ## Chu kỳ 29 — AutoSoupEat / PearlCatch
 - [x] AutoSoupEat — tự dùng soup trong hotbar khi máu thấp; hiệu quả hồi máu tùy server/plugin.
 - [x] PearlCatch — tự ném ender pearl khi rơi cao, có ngưỡng máu và safe mode.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 29.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử item use, pearl timing và khôi phục hotbar.
 
 ## Chu kỳ 30 — Sprint / AutoJump
 - [x] Sprint — tự bật chạy tiến hoặc đa hướng, có lọc đói và sử dụng vật phẩm.
 - [x] AutoJump — tự nhảy theo nhịp khi di chuyển hoặc gặp va chạm ngang.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 30.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử input và điều kiện nhảy trên địa hình thật.
 
 ## Chu kỳ 31 — Step / ReverseStep
@@ -260,67 +260,67 @@
 ## Chu kỳ 42 — AutoTool / AutoEat
 - [x] AutoTool — chọn công cụ có mining speed cao nhất trong hotbar theo block mục tiêu.
 - [x] AutoEat — tự ăn theo ngưỡng đói, delay/randomize/giới hạn/phút và khôi phục hotbar.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 42.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử lựa chọn công cụ và ăn trong survival.
 
 ## Chu kỳ 43 — AutoReplenish / AutoMine
 - [x] AutoReplenish — bù stack hotbar từ inventory khi số lượng thấp, có delay và giới hạn/phút.
 - [x] AutoMine — liên tục cập nhật phá block đang nhắm, có delay và giới hạn block mới/phút.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 43.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử slot merge, block break progress và container guard.
 
 ## Chu kỳ 44 — NukerArea / AutoFish
 - [x] NukerArea — đào tuần tự block trong vùng quanh mục tiêu, có giới hạn/phút.
 - [x] AutoFish — tự thả cần và thu dây khi phao có dấu hiệu giật, có delay/randomize/giới hạn.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 44.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử phát hiện bite của phao và đào cụm block trên server thử nghiệm.
 
 ## Chu kỳ 45 — ChestStealer / InventorySorter
 - [x] ChestStealer — shift-click item từ màn hình container dạng rương với delay/randomize/giới hạn.
 - [x] InventorySorter — sắp xếp inventory theo ID item theo từng bước, có delay/giới hạn.
-- [x] Build #353 phát hiện GenericContainerScreen không generic; đã sửa type check, chờ CI xác nhận bản sửa.
+- [x] Build #353 phát hiện GenericContainerScreen không generic; đã sửa type check. Build tổng hợp #396 xác nhận thành công.
 - [ ] Kiểm thử các loại container, slot sync và thao tác cursor.
 
 ## Chu kỳ 46 — AutoFirework / AutoTPA
 - [x] AutoFirework — tự dùng rocket khi elytra bay chậm, có cooldown/giới hạn và khôi phục hotbar.
 - [x] AutoTPA — accept TPA theo whitelist, tùy chọn gửi TPA khi bật; giới hạn lệnh/phút.
 - [x] ChatHudAccessor — đọc tin nhắn mới để tránh xử lý lại lịch sử cũ.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 46.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử định dạng chat TPA của từng server và rocket timing.
 
 ## Chu kỳ 47 — AutoSellMacro / AntiTrap
 - [x] AutoSellMacro — gửi lệnh bán do người dùng cấu hình khi bật, có whitelist ký tự và giới hạn/phút.
 - [x] AntiTrap — phát hiện bị bao vây/cobweb, cảnh báo và tùy chọn ném pearl khi máu đủ.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 47.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử cú pháp lệnh bán từng server và cảnh báo bẫy trong game.
 
 ## Chu kỳ 48 — NoRenderParticles / EntityCullHint
 - [x] NoRenderParticles — giảm particle quality xuống Minimal và khôi phục cài đặt cũ khi tắt.
 - [x] EntityCullHint — giảm entity distance scaling vanilla và khôi phục cài đặt cũ khi tắt.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 48.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử cài đặt options và hiệu năng render trong game.
 
 ## Chu kỳ 49 — Hồi sinh / tự đi bộ
 - [x] AutoRespawn — tự yêu cầu hồi sinh sau số tick chờ cấu hình; không bỏ qua luật máy chủ.
 - [x] AutoWalk — giữ phím tiến tự động và khôi phục trạng thái phím vật lý khi tắt.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 49.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử input và hồi sinh trong game thật.
 
 ## Chu kỳ 50 — Bơi tự động / tiết kiệm đói
 - [x] AutoSwim — giữ jump khi bơi và khôi phục trạng thái phím vật lý khi rời nước/tắt.
 - [x] AntiHunger — tắt sprint khi mức thức ăn xuống ngưỡng cấu hình.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 50.
+- [x] Build tổng hợp xác nhận thành công trong GitHub Actions run #396 (commit `62b257a`).
 - [ ] Kiểm thử input bơi và sprint trong game thật.
 
 ## Chu kỳ 51 — HUD phiên chơi / tọa độ
 - [x] SessionStats — đếm thời gian module hoạt động trong phiên hiện tại.
 - [x] CoordinatesHUD — hiển thị XYZ, chunk và tọa độ Nether quy đổi.
-- [ ] CI tổng hợp đang chạy ở run #396; run #386 trước đó thất bại do import enum particle sai package, đã sửa trong commit `62b257a`.
+- [x] Run #396 thành công sau khi sửa enum particle sai package trong commit `62b257a`; JAR artifact đã được upload.
 
 ## Chu kỳ 52 — Ping / cảnh báo độ bền
 - [x] PingHUD — hiển thị ping tài khoản theo player list của server.
 - [x] DurabilityAlert — cảnh báo độ bền thấp của giáp và vật phẩm đang cầm.
-- [ ] Chờ run #396 xác nhận build sau khi sửa enum particle.
+- [x] Build tổng hợp thành công trong GitHub Actions run #396 sau khi sửa enum particle.
 
 ## Số liệu
 - Module được đăng ký trong Meteor Registry: 105 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak, AutoTool, AutoEat, AutoReplenish, AutoMine, NukerArea, AutoFish, ChestStealer, InventorySorter, AutoFirework, AutoTPA, AutoSellMacro, AntiTrap, NoRenderParticles, EntityCullHint, AutoRespawn, AutoWalk, AutoSwim, AntiHunger, SessionStats, CoordinatesHUD, PingHUD, DurabilityAlert).
