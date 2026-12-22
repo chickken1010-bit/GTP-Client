@@ -221,6 +221,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | Step | `Step.java` + `StepMixin.java` | Tăng step height phía client qua mixin. | Độ cao bước |
 | ReverseStep | `ReverseStep.java` | Tăng tốc rơi khi mặt đất gần để xuống bậc gọn. | Tốc độ hạ, độ cao hạ tối đa |
 
+## Chu kỳ 32 — SafeWalk / Scaffold
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| SafeWalk | `SafeWalk.java` | Giảm vận tốc ngang khi bước tiếp theo không có block đỡ. | Hệ số giảm |
+| Scaffold | `Scaffold.java` | Tự đặt block dưới chân khi có mặt block lân cận để đặt. | Trễ đặt, chế độ an toàn |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
