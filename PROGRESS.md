@@ -31,7 +31,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 4.
 - [ ] Kiểm tra thực tế restore profile và hành vi AFK trong máy chủ thử nghiệm.
 
+## Chu kỳ 5 — Nhật ký packet / tắt nhanh an toàn
+- [x] PacketLogger — ghi timestamp, hướng và tên lớp packet; không ghi payload.
+- [x] SelfDestructSafe — tắt các module BaoPlus khác và xóa bộ đệm đang chờ, không xóa tệp người dùng.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 5.
+- [ ] Kiểm thử runtime việc flush log và thao tác tắt nhanh.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 9 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK).
-- Module trong danh sách yêu cầu 104: 8/104 hoàn thành qua 4 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 11 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe).
+- Module trong danh sách yêu cầu 104: 10/104 hoàn thành qua 5 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
