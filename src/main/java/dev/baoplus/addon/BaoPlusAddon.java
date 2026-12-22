@@ -5,6 +5,10 @@ import dev.baoplus.addon.modules.core.AutoRespawn;
 import dev.baoplus.addon.modules.core.AutoWalk;
 import dev.baoplus.addon.modules.core.AutoSwim;
 import dev.baoplus.addon.modules.core.AntiHunger;
+import dev.baoplus.addon.modules.core.SessionStats;
+import dev.baoplus.addon.modules.core.CoordinatesHUD;
+import dev.baoplus.addon.modules.core.PingHUD;
+import dev.baoplus.addon.modules.core.DurabilityAlert;
 import dev.baoplus.addon.modules.core.AutoReconnect;
 import dev.baoplus.addon.modules.core.ConfigBackup;
 import dev.baoplus.addon.modules.core.ChunkFinder;
@@ -212,8 +216,12 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new AutoWalk());
         Modules.get().add(new AutoSwim());
         Modules.get().add(new AntiHunger());
+        Modules.get().add(new SessionStats());
+        Modules.get().add(new CoordinatesHUD());
+        Modules.get().add(new PingHUD());
+        Modules.get().add(new DurabilityAlert());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 101 modules.");
+            "BaoPlus Addon initialized. Registered 105 modules.");
     }
 
     @Override
