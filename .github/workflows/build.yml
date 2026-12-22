@@ -1,10 +1,10 @@
-name: Build BaoPlus Addon
+name: Build GTP Client Standalone
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "standalone-client" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "standalone-client" ]
   workflow_dispatch:
 
 permissions:
@@ -22,26 +22,26 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
-      - name: Build addon
+      - name: Build standalone client
         run: gradle clean build --no-daemon
-      - name: Write recommended mods
+      - name: Write install notes
         run: |
-          cat > RECOMMENDED_MODS.txt <<'EOF'
-          Recommended client performance mods for Fabric 1.21.1:
-          - Sodium: rendering optimization
-          - Lithium: game logic optimization
-          - FerriteCore: memory optimization
-          - ImmediatelyFast: immediate-mode rendering optimization
-          - Krypton: networking optimization
-          - EntityCulling: skip rendering hidden entities
-          Install compatible 1.21.1 Fabric builds alongside Meteor Client and this addon.
-          Check each project's release page for exact loader/game compatibility.
+          cat > INSTALL.txt <<'EOF'
+          GTP Client Standalone for Minecraft 1.21.1
+          Requirements:
+          - Minecraft Java 1.21.1
+          - Fabric Loader 0.16.10 or newer
+          - Fabric API for Minecraft 1.21.1
+          - Java 21
+          Meteor Client is NOT required.
+          Copy gtp-client-standalone-*.jar into the instance mods folder.
+          Right Shift opens the ClickGUI.
           EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: baoplus-addon-mc1.21.1
+          name: gtp-client-standalone-mc1.21.1
           path: |
             build/libs/*.jar
-            RECOMMENDED_MODS.txt
+            INSTALL.txt
           if-no-files-found: error
           retention-days: 30
