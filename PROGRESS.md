@@ -250,7 +250,14 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 40.
 - [ ] Kiểm thử input sneak và chuyển động trong cobweb.
 
+## Chu kỳ 41 — FastUse / FastBreak
+- [x] FastUse — giảm itemUseCooldown client theo cấu hình.
+- [x] FastBreak — giảm blockBreakingCooldown client; tiến độ đào vẫn do server quyết định.
+- [x] Mixins dùng đúng shadow cho các field cooldown không-final.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 41.
+- [ ] Kiểm thử item use/block break trong survival server.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 81 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak).
-- Module trong danh sách yêu cầu 104: 80/104 hoàn thành qua 40 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 83 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak).
+- Module trong danh sách yêu cầu 104: 82/104 hoàn thành qua 41 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
