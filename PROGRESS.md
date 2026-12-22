@@ -82,7 +82,7 @@
 ## Chu kỳ 13 — ChunkBorders / Fullbright
 - [x] ChunkBorders — vẽ biên chunk đã tải quanh người chơi.
 - [x] Fullbright — tăng gamma client và khôi phục gamma ban đầu khi tắt.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 13.
+- [x] Build Gradle thành công trong GitHub Actions run #146.
 - [ ] Kiểm tra renderer và khôi phục gamma trong game.
 
 ## Chu kỳ 14 — NoFog / NoWeather
