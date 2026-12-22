@@ -15,7 +15,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new GuiScaleGuard());
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
-        info("BaoPlus Addon initialized. Core wave: 3 modules registered.");
+        System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
+            "BaoPlus Addon initialized. Core wave: 3 modules registered.");
     }
 
     @Override
@@ -26,10 +27,5 @@ public final class BaoPlusAddon extends MeteorAddon {
     @Override
     public String getPackage() {
         return "dev.baoplus.addon";
-    }
-
-    @Override
-    public String getName() {
-        return "BaoPlus Addon";
     }
 }
