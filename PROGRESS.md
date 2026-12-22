@@ -52,7 +52,7 @@
 ## Chu kỳ 8 — Netherite / Storage ESP
 - [x] NetheriteFinder — thống kê ancient debris và block netherite trong chunk Nether đã tải.
 - [x] StorageESP — quét từng chunk theo nhịp cấu hình và vẽ viền block lưu trữ đã phát hiện.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 8.
+- [x] Build Gradle thành công trong GitHub Actions run #117.
 - [ ] Kiểm thử trực tiếp renderer và tải CPU trên ZalithLauncher.
 
 ## Chu kỳ 9 — ESP người chơi / mob
