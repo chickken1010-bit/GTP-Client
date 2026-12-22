@@ -56,6 +56,13 @@
 | NetheriteFinder | `src/main/java/dev/baoplus/addon/modules/core/NetheriteFinder.java` | Tìm chunk Nether đã tải có ancient debris hoặc block netherite. | Bán kính chunk, ngưỡng phát hiện |
 | StorageESP | `src/main/java/dev/baoplus/addon/modules/core/StorageESP.java` | Vẽ viền các block lưu trữ đã quét; mỗi chu kỳ chỉ quét một chunk để hạn chế tải CPU. | Bán kính chunk, chu kỳ quét |
 
+## Chu kỳ 9 — ESP người chơi / mob
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| PlayerESP | `src/main/java/dev/baoplus/addon/modules/core/PlayerESP.java` | Vẽ khung quanh người chơi khác đã được client tải. | Tầm nhìn |
+| MobESP | `src/main/java/dev/baoplus/addon/modules/core/MobESP.java` | Vẽ khung quanh mob thù địch đã được client tải. | Tầm nhìn |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
