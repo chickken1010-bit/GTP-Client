@@ -81,6 +81,8 @@ import dev.baoplus.addon.modules.core.AutoReplenish;
 import dev.baoplus.addon.modules.core.AutoMine;
 import dev.baoplus.addon.modules.core.NukerArea;
 import dev.baoplus.addon.modules.core.AutoFish;
+import dev.baoplus.addon.modules.core.ChestStealer;
+import dev.baoplus.addon.modules.core.InventorySorter;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -182,6 +184,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new AutoMine());
         Modules.get().add(new NukerArea());
         Modules.get().add(new AutoFish());
+        Modules.get().add(new ChestStealer());
+        Modules.get().add(new InventorySorter());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -189,7 +193,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 89 modules.");
+            "BaoPlus Addon initialized. Registered 91 modules.");
     }
 
     @Override
