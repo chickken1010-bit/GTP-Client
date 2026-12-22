@@ -135,7 +135,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 21.
 - [ ] Kiểm thử input hai tay và tương thích từng loại item.
 
+## Chu kỳ 22 — AnchorMacro / CrystalAura
+- [x] AnchorMacro — tự sạc anchor bằng glowstone và tùy chọn kích nổ ngoài Nether (mặc định tắt).
+- [x] CrystalAura — tấn công end crystal gần nhất theo tầm và hồi chiêu.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 22.
+- [ ] Kiểm thử anchor/crystal trong server thử nghiệm; chế độ nổ anchor có nguy cơ tự gây sát thương.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 43 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand).
-- Module trong danh sách yêu cầu 104: 42/104 hoàn thành qua 21 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 45 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura).
+- Module trong danh sách yêu cầu 104: 44/104 hoàn thành qua 22 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
