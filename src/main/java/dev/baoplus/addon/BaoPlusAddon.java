@@ -1,22 +1,25 @@
 package dev.baoplus.addon;
 
 import dev.baoplus.addon.modules.core.AutoSprint;
+import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
 import dev.baoplus.addon.modules.core.LagMeter;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
 
+/** Điểm khởi tạo addon BaoPlus và đăng ký các module vào Meteor Registry. */
 public final class BaoPlusAddon extends MeteorAddon {
     public static final Category CORE = new Category("BaoPlus");
 
     @Override
     public void onInitialize() {
         Modules.get().add(new GuiScaleGuard());
+        Modules.get().add(new DpiAutoFit());
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Core wave: 3 modules registered.");
+            "BaoPlus Addon initialized. Registered 4 modules.");
     }
 
     @Override
