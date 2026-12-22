@@ -13,7 +13,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho commit chu kỳ này.
 - [ ] Kiểm chứng trực tiếp trong ZalithLauncher; chưa có thiết bị/game runtime trong CI nên không tuyên bố đã test thực tế.
 
+## Chu kỳ 2 — HUD cảm ứng / chẩn đoán hiệu năng
+- [x] TouchHudLayout — tính lề an toàn, vùng chạm tối thiểu và giới hạn tọa độ HUD.
+- [x] LagMeter — hiển thị FPS, heap Java và cảnh báo theo ngưỡng FPS; mô tả/setting tiếng Việt.
+- [ ] Kiểm chứng build GitHub Actions cho commit chu kỳ này.
+- [ ] Kiểm chứng trực tiếp trên ZalithLauncher; chưa có runtime thiết bị trong CI.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 4 (GuiScaleGuard, DpiAutoFit, LagMeter, AutoSprint).
-- Module trong danh sách yêu cầu 104: 2/104 hoàn thành trong chu kỳ này; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 5 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint).
+- Module trong danh sách yêu cầu 104: 4/104 hoàn thành qua 2 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
