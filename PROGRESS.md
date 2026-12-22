@@ -10,7 +10,7 @@
 - [x] DpiAutoFit — module cấu hình tỷ lệ HUD, bù DPI, đệm cảm ứng và căn pixel.
 - [x] ScaleGuard — helper đo scale GUI/window/framebuffer và snap pixel.
 - [x] RenderUtils — helper hình học, giới hạn khoảng cách và tạo cột/hộp cho renderer.
-- [ ] Kiểm chứng build GitHub Actions cho commit chu kỳ này.
+- [x] Build Gradle thành công trong GitHub Actions run #101 (commit `2f7b50d`).
 - [ ] Kiểm chứng trực tiếp trong ZalithLauncher; chưa có thiết bị/game runtime trong CI nên không tuyên bố đã test thực tế.
 
 ## Chu kỳ 2 — HUD cảm ứng / chẩn đoán hiệu năng
@@ -22,25 +22,25 @@
 ## Chu kỳ 3 — Tự phục hồi kết nối / sao lưu
 - [x] AutoReconnect — lưu máy chủ nhiều người chơi gần nhất và thử kết nối lại sau khoảng chờ cấu hình.
 - [x] ConfigBackup — sao lưu định kỳ cấu hình JSON/JSON5/properties và dọn bản cũ theo giới hạn.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 3.
+- [x] Build Gradle tổng hợp thành công ở GitHub Actions run #101 (đã bao gồm module chu kỳ 3).
 - [ ] Kiểm tra thực tế trong game: reconnect sau timeout/kick và khôi phục bản sao lưu.
 
 ## Chu kỳ 4 — Hồ sơ cấu hình / chống AFK
 - [x] ProfileSync — lưu và khôi phục cấu hình theo hồ sơ cục bộ; không tuyên bố đồng bộ đám mây.
 - [x] AntiAFK — hành động nhảy/vung tay theo chu kỳ cấu hình; máy chủ vẫn có thể chặn macro.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 4.
+- [x] Build Gradle tổng hợp thành công ở GitHub Actions run #101 (đã bao gồm module chu kỳ 4).
 - [ ] Kiểm tra thực tế restore profile và hành vi AFK trong máy chủ thử nghiệm.
 
 ## Chu kỳ 5 — Nhật ký packet / tắt nhanh an toàn
 - [x] PacketLogger — ghi timestamp, hướng và tên lớp packet; không ghi payload.
 - [x] SelfDestructSafe — tắt các module BaoPlus khác và xóa bộ đệm đang chờ, không xóa tệp người dùng.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 5.
+- [x] Build Gradle tổng hợp thành công ở GitHub Actions run #101 (đã bao gồm module chu kỳ 5).
 - [ ] Kiểm thử runtime việc flush log và thao tác tắt nhanh.
 
 ## Chu kỳ 6 — Theo dõi chunk / tìm ứng viên căn cứ
 - [x] ChunkFinder — đếm chunk đã tải trong bán kính và hiển thị tọa độ chunk hiện tại.
 - [x] BaseFinder — quét chunk đã tải theo ngân sách cấu hình, tìm mật độ block lưu trữ/quartz bất thường; kết quả chỉ là ứng viên.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 6.
+- [ ] Build GitHub Actions run #104 đang chạy; chưa xác nhận kết quả.
 - [ ] Kiểm thử hiệu năng quét trên máy yếu/ZalithLauncher; chưa có runtime thiết bị.
 
 ## Số liệu
