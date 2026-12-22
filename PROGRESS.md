@@ -37,7 +37,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 5.
 - [ ] Kiểm thử runtime việc flush log và thao tác tắt nhanh.
 
+## Chu kỳ 6 — Theo dõi chunk / tìm ứng viên căn cứ
+- [x] ChunkFinder — đếm chunk đã tải trong bán kính và hiển thị tọa độ chunk hiện tại.
+- [x] BaseFinder — quét chunk đã tải theo ngân sách cấu hình, tìm mật độ block lưu trữ/quartz bất thường; kết quả chỉ là ứng viên.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 6.
+- [ ] Kiểm thử hiệu năng quét trên máy yếu/ZalithLauncher; chưa có runtime thiết bị.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 11 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe).
-- Module trong danh sách yêu cầu 104: 10/104 hoàn thành qua 5 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 13 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder).
+- Module trong danh sách yêu cầu 104: 12/104 hoàn thành qua 6 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
