@@ -28,6 +28,13 @@
 | ProfileSync | `src/main/java/dev/baoplus/addon/modules/core/ProfileSync.java` | Lưu/khôi phục các tệp cấu hình client theo hồ sơ cục bộ. Không đồng bộ qua mạng. | Tên hồ sơ, khôi phục khi bật |
 | AntiAFK | `src/main/java/dev/baoplus/addon/modules/core/AntiAFK.java` | Nhảy khi đứng đất hoặc vung tay theo chu kỳ để tạo hoạt động nhẹ. | Chu kỳ, nhảy, vung tay dự phòng |
 
+## Chu kỳ 5 — Nhật ký packet / tắt nhanh an toàn
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| PacketLogger | `src/main/java/dev/baoplus/addon/modules/core/PacketLogger.java` | Ghi thời gian, hướng và tên lớp packet vào `config/baoplus-packet-logs/packets.log`; giới hạn file và không lưu payload. | Ghi packet gửi/nhận, kích thước bộ đệm |
+| SelfDestructSafe | `src/main/java/dev/baoplus/addon/modules/core/SelfDestructSafe.java` | Tắt các module BaoPlus khác và xóa bộ đệm log đang chờ; giữ nguyên tệp cấu hình và dữ liệu người dùng. | Không có setting |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
