@@ -76,7 +76,7 @@
 ## Chu kỳ 12 — Nametags / BlockHighlight
 - [x] Nametags — hiển thị tên và khoảng cách người chơi gần đó trong HUD 2D (không giả nhận là nhãn 3D).
 - [x] BlockHighlight — vẽ viền quanh block đang được crosshair nhắm tới.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 12.
+- [x] Build Gradle thành công trong GitHub Actions run #141.
 - [ ] Kiểm tra hiển thị HUD và block outline trong game.
 
 ## Chu kỳ 13 — ChunkBorders / Fullbright
