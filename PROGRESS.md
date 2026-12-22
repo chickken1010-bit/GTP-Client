@@ -67,7 +67,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 10.
 - [ ] Kiểm thử trực tiếp trong game và kiểm tra false-positive.
 
+## Chu kỳ 11 — ESP mục tiêu / Tracers
+- [x] TargetESP — vẽ khung thực thể đang được crosshair nhắm tới.
+- [x] Tracers — vẽ đường từ camera tới thực thể client đang tải.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 11.
+- [ ] Kiểm tra hiệu năng render với số lượng entity lớn.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 21 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP).
-- Module trong danh sách yêu cầu 104: 20/104 hoàn thành qua 10 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 23 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers).
+- Module trong danh sách yêu cầu 104: 22/104 hoàn thành qua 11 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
