@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "dev.baoplus.addon.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["BackgroundRendererMixin", "CameraClipMixin", "EntityFreeLookMixin", "CameraFreeLookMixin", "CameraFreecamMixin", "StepMixin", "ClientPlayerNoSlowMixin", "RenderTickCounterMixin", "ClientConnectionBlinkMixin", "MinecraftClientFastUseMixin", "ClientPlayerInteractionManagerFastBreakMixin", "ChatHudAccessor"],
-  "injectors": { "defaultRequire": 1 }
-}
