@@ -198,19 +198,19 @@
 ## Chu kỳ 32 — SafeWalk / Scaffold
 - [x] SafeWalk — giảm vận tốc ngang khi bước tiếp theo không có block đỡ.
 - [x] Scaffold — tự đặt block dưới chân từ hotbar khi có mặt block lân cận để đặt.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 32.
+- [x] Build Gradle thành công trong GitHub Actions run #282 (đã sửa thiếu import Setting).
 - [ ] Kiểm thử edge detection, placement và độ trễ trong game.
 
 ## Chu kỳ 33 — EagleBridge / NoSlow
 - [x] EagleBridge — tự giữ sneak khi sắp bước qua mép block; không tự đặt block.
 - [x] NoSlow — thay hệ số slowdown input khi dùng item qua mixin ClientPlayerEntity.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 33.
+- [x] Build Gradle thành công trong GitHub Actions run #282 (đã bao gồm EagleBridge/NoSlow).
 - [ ] Kiểm thử key state, mixin tickMovement và các item use trong game.
 
 ## Chu kỳ 34 — InventoryMove / BoatFly
 - [x] InventoryMove — cho phép di chuyển khi mở inventory người chơi, không áp dụng container/chat.
 - [x] BoatFly — điều khiển thuyền theo hướng di chuyển và jump/sneak, có phục hồi gravity khi tắt/thoát thuyền.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 34.
+- [x] Build Gradle thành công trong GitHub Actions run #285.
 - [ ] Kiểm thử InventoryScreen key state và boat movement trong game thật.
 
 ## Chu kỳ 35 — ElytraBoost / ElytraFireworkMacro
