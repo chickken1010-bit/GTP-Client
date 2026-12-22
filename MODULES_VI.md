@@ -91,6 +91,13 @@
 | ChunkBorders | `src/main/java/dev/baoplus/addon/modules/core/ChunkBorders.java` | Vẽ biên chunk đã tải quanh người chơi. | Bán kính chunk |
 | Fullbright | `src/main/java/dev/baoplus/addon/modules/core/Fullbright.java` | Tăng gamma client và khôi phục giá trị trước đó khi tắt. | Mức gamma |
 
+## Chu kỳ 14 — NoFog / NoWeather
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| NoFog | `src/main/java/dev/baoplus/addon/modules/core/NoFog.java` + mixin | Bỏ thiết lập fog shader phía client khi bật. | Bật/tắt |
+| NoWeather | `src/main/java/dev/baoplus/addon/modules/core/NoWeather.java` | Ẩn mưa/sấm sét phía client, khôi phục gradient khi tắt. | Bật/tắt |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
