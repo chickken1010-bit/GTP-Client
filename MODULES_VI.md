@@ -142,6 +142,15 @@
 
 Helper `TotemUtils.java` giới hạn thao tác ở inventory người chơi và không tương tác với container ngoài.
 
+## Chu kỳ 21 — OffhandSwap / AutoDoubleHand
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| OffhandSwap | `OffhandSwap.java` | Đổi totem/táo vàng/khiên vào tay phụ theo lựa chọn. | Vật phẩm tay phụ, trễ tick |
+| AutoDoubleHand | `AutoDoubleHand.java` | Thử tương tác tay phụ khi giữ nút dùng và tay chính không có hành động dùng. | Trễ thử lại |
+
+Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory người chơi.
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
