@@ -103,7 +103,7 @@ public final class ConfigBackup extends Module {
         if (!Files.isDirectory(root)) return;
         try (Stream<Path> entries = Files.list(root)) {
             List<Path> backups = entries.filter(Files::isDirectory)
-                .sorted(Comparator.comparing(path -> path.getFileName().toString()).reversed())
+                .sorted(Comparator.<Path, String>comparing(path -> path.getFileName().toString()).reversed())
                 .toList();
             for (int i = keepBackups.get(); i < backups.size(); i++) deleteTree(backups.get(i));
         }
