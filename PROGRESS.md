@@ -141,7 +141,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 22.
 - [ ] Kiểm thử anchor/crystal trong server thử nghiệm; chế độ nổ anchor có nguy cơ tự gây sát thương.
 
+## Chu kỳ 23 — AutoHitCrystal / CrystalOptimizer
+- [x] AutoHitCrystal — đánh crystal gần nhất và tùy chọn đặt crystal theo delay min/max, jitter, safe mode.
+- [x] CrystalOptimizer — điều phối nhịp đánh crystal bằng delay min/max, jitter và kiểm tra hồi chiêu.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 23.
+- [ ] Kiểm thử nhịp crystal và hành vi đặt/nổ trên server thử nghiệm.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 45 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura).
-- Module trong danh sách yêu cầu 104: 44/104 hoàn thành qua 22 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 47 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer).
+- Module trong danh sách yêu cầu 104: 46/104 hoàn thành qua 23 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
