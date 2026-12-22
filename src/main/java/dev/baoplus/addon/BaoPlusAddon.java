@@ -2,6 +2,7 @@ package dev.baoplus.addon;
 
 import dev.baoplus.addon.modules.core.AutoSprint;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
+import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
 import dev.baoplus.addon.modules.core.LagMeter;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -16,10 +17,11 @@ public final class BaoPlusAddon extends MeteorAddon {
     public void onInitialize() {
         Modules.get().add(new GuiScaleGuard());
         Modules.get().add(new DpiAutoFit());
+        Modules.get().add(new TouchHudLayout());
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 4 modules.");
+            "BaoPlus Addon initialized. Registered 5 modules.");
     }
 
     @Override
