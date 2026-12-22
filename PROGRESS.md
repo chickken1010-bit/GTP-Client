@@ -192,7 +192,7 @@
 ## Chu kỳ 31 — Step / ReverseStep
 - [x] Step — tăng step height qua mixin, có giới hạn cấu hình 0.6–2.0 block.
 - [x] ReverseStep — tăng nhẹ tốc độ rơi khi mặt đất gần để xuống bậc gọn.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 31.
+- [x] Build Gradle thành công trong GitHub Actions run #262–#266 (bao gồm module Step/ReverseStep).
 - [ ] Kiểm thử mixin step và fall damage trong game thật.
 
 ## Chu kỳ 32 — SafeWalk / Scaffold
