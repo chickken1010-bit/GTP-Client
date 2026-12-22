@@ -40,7 +40,7 @@
 ## Chu kỳ 6 — Theo dõi chunk / tìm ứng viên căn cứ
 - [x] ChunkFinder — đếm chunk đã tải trong bán kính và hiển thị tọa độ chunk hiện tại.
 - [x] BaseFinder — quét chunk đã tải theo ngân sách cấu hình, tìm mật độ block lưu trữ/quartz bất thường; kết quả chỉ là ứng viên.
-- [ ] Build GitHub Actions run #104 đang chạy; chưa xác nhận kết quả.
+- [x] Build Gradle thành công trong GitHub Actions run #104.
 - [ ] Kiểm thử hiệu năng quét trên máy yếu/ZalithLauncher; chưa có runtime thiết bị.
 
 ## Chu kỳ 7 — Tìm chunk prime / chunk đáng chú ý
