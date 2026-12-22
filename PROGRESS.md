@@ -94,7 +94,7 @@
 ## Chu kỳ 15 — CameraClip / FreeLook
 - [x] CameraClip — bỏ kiểm tra va chạm camera góc nhìn thứ ba qua mixin.
 - [x] FreeLook — tách hướng camera khỏi hướng nhân vật qua mixin chuột/camera.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 15.
+- [x] Build Gradle thành công trong GitHub Actions run #164.
 - [ ] Kiểm thử runtime góc camera, chuột và chuyển thế giới; mixin chưa được xác nhận trong game thật.
 
 ## Chu kỳ 16 — Zoom / Freecam
