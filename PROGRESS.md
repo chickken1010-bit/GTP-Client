@@ -156,7 +156,7 @@
 ## Chu kỳ 25 — AutoWeapon / Velocity
 - [x] AutoWeapon — tự chọn kiếm/rìu trong hotbar khi nhắm sinh vật sống.
 - [x] Velocity — giảm vận tốc ngang/dọc phía client theo hệ số cấu hình; server có thể ghi đè.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 25.
+- [x] Build #229 phát hiện `setSelectedSlot` không có trong PlayerInventory; đã sửa AutoWeapon/ShieldBreaker sang field `selectedSlot`, chờ CI xác nhận.
 - [ ] Kiểm thử chuyển vũ khí và knockback trong game thật.
 
 ## Chu kỳ 26 — AutoJumpReset / Hitboxes
