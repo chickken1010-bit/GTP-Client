@@ -256,6 +256,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | ElytraSwap | `ElytraSwap.java` | Đổi áo giáp sang elytra khi rơi và khôi phục giáp cũ khi tiếp đất. | Ngưỡng rơi |
 | Jesus | `Jesus.java` | Hỗ trợ nổi lên mặt nước; lava mặc định yêu cầu Fire Resistance. | Lực nổi, chỉ lava khi chống cháy |
 
+## Chu kỳ 37 — Parkour / StrafeAssist
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| Parkour | `Parkour.java` | Tự nhảy khi tiến tới mép block, có delay/randomize/giới hạn. | Khoảng cách mép, delay min/max, randomize, giới hạn/phút |
+| StrafeAssist | `StrafeAssist.java` | Điều hướng vận tốc ngang trên không, có delay/randomize/giới hạn. | Độ hỗ trợ, tốc độ tối đa, delay, giới hạn/giây, randomize |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
