@@ -24,6 +24,24 @@ jobs:
           gradle-version: "8.10.2"
       - name: Build standalone client
         run: gradle clean build --no-daemon
+      - name: Verify standalone JAR contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
+          test -n "$JAR"
+          jar tf "$JAR" > jar-contents.txt
+          grep -q '^dev/gtpclient/GTPClient.class$' jar-contents.txt
+          grep -q '^dev/gtpclient/gui/ClickGuiScreen.class$' jar-contents.txt
+          grep -q '^fabric.mod.json$' jar-contents.txt
+          if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
+            echo "Unexpected Meteor or legacy mixin content in standalone JAR"
+            exit 1
+          fi
+          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
+          MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
+          test "$MODULE_COUNT" -eq 32
+          echo "Verified standalone metadata, entrypoint, ClickGUI and $MODULE_COUNT curated modules."
       - name: Write install notes
         run: |
           cat > INSTALL.txt <<'EOF'
@@ -34,8 +52,8 @@ jobs:
           - Fabric API for Minecraft 1.21.1
           - Java 21
           Meteor Client is NOT required.
+          32 curated modules. Right Shift opens the ClickGUI.
           Copy gtp-client-standalone-*.jar into the instance mods folder.
-          Right Shift opens the ClickGUI.
           EOF
       - uses: actions/upload-artifact@v4
         with:
