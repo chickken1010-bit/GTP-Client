@@ -200,6 +200,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | MaceSlamHelper | `MaceSlamHelper.java` | Nhận biết độ rơi, tìm mục tiêu phía dưới và hỗ trợ căn hướng khi cầm chùy. | Độ cao rơi, tầm mục tiêu, hỗ trợ xoay |
 | MaceSwap | `MaceSwap.java` | Chuyển sang chùy khi rơi đủ độ cao và khôi phục ô cũ khi tiếp đất. | Độ cao đổi chùy, trễ đổi |
 
+## Chu kỳ 29 — AutoSoupEat / PearlCatch
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoSoupEat | `AutoSoupEat.java` | Dùng soup trong hotbar khi máu thấp; phụ thuộc server/plugin để hồi HP. | Ngưỡng máu, trễ tick |
+| PearlCatch | `PearlCatch.java` | Ném pearl khi rơi cao, có kiểm tra máu và môi trường. | Ngưỡng rơi, máu tối thiểu, hồi chiêu, safe mode |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
