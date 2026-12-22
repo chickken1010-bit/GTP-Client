@@ -25,7 +25,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 3.
 - [ ] Kiểm tra thực tế trong game: reconnect sau timeout/kick và khôi phục bản sao lưu.
 
+## Chu kỳ 4 — Hồ sơ cấu hình / chống AFK
+- [x] ProfileSync — lưu và khôi phục cấu hình theo hồ sơ cục bộ; không tuyên bố đồng bộ đám mây.
+- [x] AntiAFK — hành động nhảy/vung tay theo chu kỳ cấu hình; máy chủ vẫn có thể chặn macro.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 4.
+- [ ] Kiểm tra thực tế restore profile và hành vi AFK trong máy chủ thử nghiệm.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 7 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup).
-- Module trong danh sách yêu cầu 104: 6/104 hoàn thành qua 3 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 9 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK).
+- Module trong danh sách yêu cầu 104: 8/104 hoàn thành qua 4 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
