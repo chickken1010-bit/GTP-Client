@@ -225,7 +225,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 36.
 - [ ] Kiểm thử thao tác inventory và water/lava behavior trong game thật.
 
+## Chu kỳ 37 — Parkour / StrafeAssist
+- [x] Parkour — tự nhảy khi tiến tới mép block, có delay/randomize/giới hạn mỗi phút.
+- [x] StrafeAssist — điều hướng vận tốc ngang trên không, có delay/randomize/giới hạn mỗi giây.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 37.
+- [ ] Kiểm thử di chuyển trong map parkour và server có anti-cheat.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 73 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus).
-- Module trong danh sách yêu cầu 104: 72/104 hoàn thành qua 36 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 75 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist).
+- Module trong danh sách yêu cầu 104: 74/104 hoàn thành qua 37 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
