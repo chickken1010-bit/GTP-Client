@@ -105,6 +105,13 @@
 | CameraClip | `CameraClip.java` + `CameraClipMixin.java` | Bỏ kiểm tra va chạm camera góc nhìn thứ ba phía client. | Bật/tắt |
 | FreeLook | `FreeLook.java` + `EntityFreeLookMixin.java` + `CameraFreeLookMixin.java` | Điều khiển hướng camera độc lập với hướng nhân vật. | Bật/tắt |
 
+## Chu kỳ 16 — Zoom / Freecam
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| Zoom | `Zoom.java` | Thu hẹp FOV client và khôi phục giá trị cũ khi tắt. | FOV zoom |
+| Freecam | `Freecam.java` + `CameraFreecamMixin.java` | Tách camera khỏi nhân vật và điều khiển camera tự do. | Tốc độ |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
