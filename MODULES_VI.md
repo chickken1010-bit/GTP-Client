@@ -291,6 +291,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | FastUse | `FastUse.java` + `MinecraftClientFastUseMixin.java` | Giảm itemUseCooldown phía client. | Cooldown sử dụng |
 | FastBreak | `FastBreak.java` + `ClientPlayerInteractionManagerFastBreakMixin.java` | Giảm blockBreakingCooldown phía client; server vẫn tính tiến độ đào. | Cooldown đào |
 
+## Chu kỳ 42 — AutoTool / AutoEat
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoTool | `AutoTool.java` | Chọn công cụ có mining speed cao nhất trong hotbar theo block mục tiêu. | Trễ đổi, giới hạn/phút |
+| AutoEat | `AutoEat.java` | Tự ăn theo ngưỡng đói, delay/randomize/giới hạn và khôi phục hotbar. | Ngưỡng đói, delay min/max, randomize, giới hạn/phút |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
