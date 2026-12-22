@@ -98,6 +98,13 @@
 | NoFog | `src/main/java/dev/baoplus/addon/modules/core/NoFog.java` + mixin | Bỏ thiết lập fog shader phía client khi bật. | Bật/tắt |
 | NoWeather | `src/main/java/dev/baoplus/addon/modules/core/NoWeather.java` | Ẩn mưa/sấm sét phía client, khôi phục gradient khi tắt. | Bật/tắt |
 
+## Chu kỳ 15 — CameraClip / FreeLook
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| CameraClip | `CameraClip.java` + `CameraClipMixin.java` | Bỏ kiểm tra va chạm camera góc nhìn thứ ba phía client. | Bật/tắt |
+| FreeLook | `FreeLook.java` + `EntityFreeLookMixin.java` + `CameraFreeLookMixin.java` | Điều khiển hướng camera độc lập với hướng nhân vật. | Bật/tắt |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
