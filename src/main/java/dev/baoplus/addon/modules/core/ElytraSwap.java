@@ -63,7 +63,6 @@ public final class ElytraSwap extends Module {
         mc.interactionManager.clickSlot(handler.syncId, 6, 0, SlotActionType.PICKUP, mc.player);
         mc.interactionManager.clickSlot(handler.syncId, sourceSlot, 0, SlotActionType.PICKUP, mc.player);
         if (originalChestItem != null) mc.interactionManager.clickSlot(handler.syncId, 6, 0, SlotActionType.PICKUP, mc.player);
-        else mc.player.getInventory().offerOrDrop(mc.player.currentScreenHandler.getCursorStack().copy());
         reset();
     }
 
