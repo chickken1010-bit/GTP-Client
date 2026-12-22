@@ -315,12 +315,12 @@
 ## Chu kỳ 51 — HUD phiên chơi / tọa độ
 - [x] SessionStats — đếm thời gian module hoạt động trong phiên hiện tại.
 - [x] CoordinatesHUD — hiển thị XYZ, chunk và tọa độ Nether quy đổi.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 51.
+- [ ] CI tổng hợp đang chạy ở run #396; run #386 trước đó thất bại do import enum particle sai package, đã sửa trong commit `62b257a`.
 
 ## Chu kỳ 52 — Ping / cảnh báo độ bền
 - [x] PingHUD — hiển thị ping tài khoản theo player list của server.
 - [x] DurabilityAlert — cảnh báo độ bền thấp của giáp và vật phẩm đang cầm.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 52.
+- [ ] Chờ run #396 xác nhận build sau khi sửa enum particle.
 
 ## Số liệu
 - Module được đăng ký trong Meteor Registry: 105 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak, AutoTool, AutoEat, AutoReplenish, AutoMine, NukerArea, AutoFish, ChestStealer, InventorySorter, AutoFirework, AutoTPA, AutoSellMacro, AntiTrap, NoRenderParticles, EntityCullHint, AutoRespawn, AutoWalk, AutoSwim, AntiHunger, SessionStats, CoordinatesHUD, PingHUD, DurabilityAlert).
