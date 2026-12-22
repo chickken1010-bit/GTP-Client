@@ -31,7 +31,7 @@ public final class ShieldBreaker extends Module {
         ticks = 0;
         for (int i = 0; i < 9; i++) {
             if (mc.player.getInventory().getStack(i).getItem() instanceof AxeItem) {
-                mc.player.getInventory().setSelectedSlot(i);
+                mc.player.getInventory().selectedSlot = i;
                 return;
             }
         }
