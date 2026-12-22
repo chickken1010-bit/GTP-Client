@@ -18,10 +18,9 @@ public final class SelfDestructSafe extends Module {
         for (Module module : Modules.get().getGroup(BaoPlusAddon.CORE)) {
             if (module == this || !module.isActive()) continue;
             if (module instanceof PacketLogger logger) logger.clearPending();
-            module.disable();
+            module.toggle();
         }
         status = "đã tắt module BaoPlus";
-        info("Đã tắt các module BaoPlus khác; không xóa tệp người dùng.");
     }
 
     @Override
