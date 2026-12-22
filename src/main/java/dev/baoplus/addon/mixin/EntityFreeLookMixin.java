@@ -1,6 +1,7 @@
 package dev.baoplus.addon.mixin;
 
 import dev.baoplus.addon.modules.core.FreeLook;
+import dev.baoplus.addon.modules.core.Freecam;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,6 +14,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class EntityFreeLookMixin {
     @Inject(method = "changeLookDirection(DD)V", at = @At("HEAD"), cancellable = true)
     private void baoplus$redirectLook(double cursorDeltaX, double cursorDeltaY, CallbackInfo ci) {
+        if ((Object) this instanceof ClientPlayerEntity && Freecam.isEnabled()) {
+            Freecam.applyMouseDelta(cursorDeltaX, cursorDeltaY);
+            ci.cancel();
+            return;
+        }
         if ((Object) this instanceof ClientPlayerEntity && FreeLook.isEnabled()) {
             FreeLook.applyMouseDelta(cursorDeltaX, cursorDeltaY);
             ci.cancel();
