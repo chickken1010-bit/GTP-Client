@@ -165,6 +165,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoHitCrystal | `AutoHitCrystal.java` | Đánh crystal gần nhất, tùy chọn đặt crystal theo chu kỳ. | Tầm đánh, delay min/max, jitter, tự đặt, safe mode |
 | CrystalOptimizer | `CrystalOptimizer.java` | Điều phối nhịp đánh crystal bằng delay và hồi chiêu. | Delay min/max, jitter, kiểm tra hồi chiêu, tầm đánh |
 
+## Chu kỳ 24 — SurroundHelper / AutoArmor
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| SurroundHelper | `SurroundHelper.java` | Đặt obsidian quanh chân người chơi từ hotbar, có safe mode. | Trễ đặt, chế độ an toàn |
+| AutoArmor | `AutoArmor.java` | Tự trang bị giáp vào ô giáp đang trống từ inventory. | Trễ kiểm tra |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
