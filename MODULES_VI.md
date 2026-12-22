@@ -84,6 +84,13 @@
 | Nametags | `src/main/java/dev/baoplus/addon/modules/core/Nametags.java` | Hiển thị tên và khoảng cách người chơi gần đó trong HUD 2D. | Tầm nhìn, số người tối đa |
 | BlockHighlight | `src/main/java/dev/baoplus/addon/modules/core/BlockHighlight.java` | Vẽ viền quanh block đang được crosshair nhắm tới. | Tầm nhìn |
 
+## Chu kỳ 13 — ChunkBorders / Fullbright
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| ChunkBorders | `src/main/java/dev/baoplus/addon/modules/core/ChunkBorders.java` | Vẽ biên chunk đã tải quanh người chơi. | Bán kính chunk |
+| Fullbright | `src/main/java/dev/baoplus/addon/modules/core/Fullbright.java` | Tăng gamma client và khôi phục giá trị trước đó khi tắt. | Mức gamma |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
