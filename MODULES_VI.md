@@ -179,6 +179,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoWeapon | `AutoWeapon.java` | Tự chọn kiếm/rìu trong hotbar khi nhắm mục tiêu. | Ưu tiên rìu, chỉ khi nhắm mục tiêu |
 | Velocity | `Velocity.java` | Giảm vận tốc ngang/dọc phía client theo hệ số. | Lực ngang, lực dọc |
 
+## Chu kỳ 26 — AutoJumpReset / Hitboxes
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoJumpReset | `AutoJumpReset.java` | Tự nhảy khi vừa nhận sát thương và đang đứng đất. | Hồi giữa lần nhảy |
+| Hitboxes | `Hitboxes.java` | Vẽ hitbox sinh vật sống; mở rộng chỉ đổi hình vẽ. | Tầm nhìn, mở rộng hiển thị |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
