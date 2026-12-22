@@ -97,7 +97,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 15.
 - [ ] Kiểm thử runtime góc camera, chuột và chuyển thế giới; mixin chưa được xác nhận trong game thật.
 
+## Chu kỳ 16 — Zoom / Freecam
+- [x] Zoom — thu hẹp FOV và khôi phục FOV cũ khi tắt.
+- [x] Freecam — tách vị trí camera khỏi nhân vật, điều khiển camera qua phím di chuyển và chuột.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 16.
+- [ ] Kiểm thử runtime camera và trạng thái chuột; mixin chưa được kiểm chứng trong game thật.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 31 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook).
-- Module trong danh sách yêu cầu 104: 30/104 hoàn thành qua 15 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 33 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam).
+- Module trong danh sách yêu cầu 104: 32/104 hoàn thành qua 16 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
