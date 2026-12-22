@@ -68,8 +68,10 @@ public final class AutoTPA extends Module {
         long now = System.currentTimeMillis();
         if (now - windowStart >= 60_000L) { windowStart = now; commands = 0; }
         if (commands >= maxPerMinute.get()) return;
+        int maxSeenTick = lastSeenTick;
         for (ChatHudLine line : ((ChatHudAccessor) mc.inGameHud.getChatHud()).baoplus$getMessages()) {
             if (line.creationTick() <= lastSeenTick) continue;
+            maxSeenTick = Math.max(maxSeenTick, line.creationTick());
             String message = line.content().getString();
             String lower = message.toLowerCase(Locale.ROOT);
             if (lower.contains("requested to teleport to you") || lower.contains("wants to teleport to you")
@@ -83,8 +85,8 @@ public final class AutoTPA extends Module {
                     }
                 }
             }
-            lastSeenTick = Math.max(lastSeenTick, line.creationTick());
         }
+        lastSeenTick = maxSeenTick;
     }
 
     private void sendTpa(String name) {
