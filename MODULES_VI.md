@@ -186,6 +186,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoJumpReset | `AutoJumpReset.java` | Tự nhảy khi vừa nhận sát thương và đang đứng đất. | Hồi giữa lần nhảy |
 | Hitboxes | `Hitboxes.java` | Vẽ hitbox sinh vật sống; mở rộng chỉ đổi hình vẽ. | Tầm nhìn, mở rộng hiển thị |
 
+## Chu kỳ 27 — BowAim / ShieldBreaker
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| BowAim | `BowAim.java` | Hỗ trợ căn hướng khi kéo cung/crossbow; không mô phỏng chính xác quỹ đạo. | Tầm hỗ trợ, độ mượt, chỉ người chơi |
+| ShieldBreaker | `ShieldBreaker.java` | Chọn rìu trong hotbar khi mục tiêu đang chặn khiên. | Trễ chuyển rìu |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
