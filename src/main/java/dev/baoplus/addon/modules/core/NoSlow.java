@@ -19,8 +19,8 @@ public final class NoSlow extends Module {
             "Giảm slowdown khi dùng vật phẩm bằng cách thay hệ số input client; server có thể phát hiện hoặc ghi đè.");
     }
 
-    @Override public void onActivate() { factor = movementFactor.get().floatValue(); }
-    @Override public void onDeactivate() { factor = 0.2F; }
+    @Override public void onActivate() { factor = movementFactor.get().floatValue(); isActiveFlag = true; }
+    @Override public void onDeactivate() { isActiveFlag = false; factor = 0.2F; }
     public static boolean isEnabled() { return isActiveFlag; }
     private static volatile boolean isActiveFlag;
     public static float getFactor() { return factor; }
