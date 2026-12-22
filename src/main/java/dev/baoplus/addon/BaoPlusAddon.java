@@ -11,6 +11,8 @@ import dev.baoplus.addon.modules.core.NetheriteFinder;
 import dev.baoplus.addon.modules.core.StorageESP;
 import dev.baoplus.addon.modules.core.PlayerESP;
 import dev.baoplus.addon.modules.core.MobESP;
+import dev.baoplus.addon.modules.core.ItemESP;
+import dev.baoplus.addon.modules.core.HoleESP;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -42,6 +44,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new StorageESP());
         Modules.get().add(new PlayerESP());
         Modules.get().add(new MobESP());
+        Modules.get().add(new ItemESP());
+        Modules.get().add(new HoleESP());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -49,7 +53,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 19 modules.");
+            "BaoPlus Addon initialized. Registered 21 modules.");
     }
 
     @Override
