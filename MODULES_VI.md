@@ -277,6 +277,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | TridentRiptideHelper | `TridentRiptideHelper.java` | Hỗ trợ dùng trident khi giữ nút; chỉ khi ướt nếu bật điều kiện. | Chỉ khi ướt, hồi chiêu |
 | SlimeBounce | `SlimeBounce.java` | Tự nhảy khi tiếp đất trên slime block. | Trễ nhảy, giới hạn/phút, yêu cầu di chuyển |
 
+## Chu kỳ 40 — CobwebEscape / EdgeSneak
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| CobwebEscape | `CobwebEscape.java` | Tăng nhẹ vận tốc khi ở trong mạng nhện, có delay/randomize/giới hạn. | Lực thoát, trễ, giới hạn/phút, randomize |
+| EdgeSneak | `EdgeSneak.java` | Tự giữ sneak khi sắp tới mép block và tự nhả theo giới hạn. | Khoảng cách mép, delay min/max, randomize, giữ tối đa |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
