@@ -25,6 +25,8 @@ import dev.baoplus.addon.modules.core.CameraClip;
 import dev.baoplus.addon.modules.core.FreeLook;
 import dev.baoplus.addon.modules.core.Zoom;
 import dev.baoplus.addon.modules.core.Freecam;
+import dev.baoplus.addon.modules.core.Trajectories;
+import dev.baoplus.addon.modules.core.Waypoints;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -70,6 +72,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new FreeLook());
         Modules.get().add(new Zoom());
         Modules.get().add(new Freecam());
+        Modules.get().add(new Trajectories());
+        Modules.get().add(new Waypoints());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -77,7 +81,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 33 modules.");
+            "BaoPlus Addon initialized. Registered 35 modules.");
     }
 
     @Override
