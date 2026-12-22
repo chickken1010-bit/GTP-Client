@@ -347,6 +347,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoRespawn | `src/main/java/dev/baoplus/addon/modules/core/AutoRespawn.java` | Tự yêu cầu hồi sinh sau thời gian chờ cấu hình. | Trễ hồi sinh (tick) |
 | AutoWalk | `src/main/java/dev/baoplus/addon/modules/core/AutoWalk.java` | Giữ phím tiến tự động, khôi phục trạng thái phím vật lý khi tắt. | Cho phép khi mở giao diện, dừng trong nước |
 
+## Chu kỳ 50 — Bơi tự động / tiết kiệm đói
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoSwim | `src/main/java/dev/baoplus/addon/modules/core/AutoSwim.java` | Giữ jump khi đang bơi và khôi phục trạng thái phím vật lý khi rời nước/tắt module. | Áp dụng khi bơi ngập |
+| AntiHunger | `src/main/java/dev/baoplus/addon/modules/core/AntiHunger.java` | Tắt sprint khi thanh thức ăn thấp hơn ngưỡng. | Ngưỡng đói |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
