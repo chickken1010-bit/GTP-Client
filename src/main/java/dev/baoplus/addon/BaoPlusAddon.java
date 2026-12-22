@@ -71,6 +71,8 @@ import dev.baoplus.addon.modules.core.TimerControl;
 import dev.baoplus.addon.modules.core.Blink;
 import dev.baoplus.addon.modules.core.TridentRiptideHelper;
 import dev.baoplus.addon.modules.core.SlimeBounce;
+import dev.baoplus.addon.modules.core.CobwebEscape;
+import dev.baoplus.addon.modules.core.EdgeSneak;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -162,6 +164,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new Blink());
         Modules.get().add(new TridentRiptideHelper());
         Modules.get().add(new SlimeBounce());
+        Modules.get().add(new CobwebEscape());
+        Modules.get().add(new EdgeSneak());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -169,7 +173,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 79 modules.");
+            "BaoPlus Addon initialized. Registered 81 modules.");
     }
 
     @Override
