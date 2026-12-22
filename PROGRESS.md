@@ -281,7 +281,14 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 45.
 - [ ] Kiểm thử các loại container, slot sync và thao tác cursor.
 
+## Chu kỳ 46 — AutoFirework / AutoTPA
+- [x] AutoFirework — tự dùng rocket khi elytra bay chậm, có cooldown/giới hạn và khôi phục hotbar.
+- [x] AutoTPA — accept TPA theo whitelist, tùy chọn gửi TPA khi bật; giới hạn lệnh/phút.
+- [x] ChatHudAccessor — đọc tin nhắn mới để tránh xử lý lại lịch sử cũ.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 46.
+- [ ] Kiểm thử định dạng chat TPA của từng server và rocket timing.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 91 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak, AutoTool, AutoEat, AutoReplenish, AutoMine, NukerArea, AutoFish, ChestStealer, InventorySorter).
-- Module trong danh sách yêu cầu 104: 90/104 hoàn thành qua 45 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 93 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak, AutoTool, AutoEat, AutoReplenish, AutoMine, NukerArea, AutoFish, ChestStealer, InventorySorter, AutoFirework, AutoTPA).
+- Module trong danh sách yêu cầu 104: 92/104 hoàn thành qua 46 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
