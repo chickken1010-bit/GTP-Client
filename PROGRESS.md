@@ -55,7 +55,13 @@
 - [ ] Kiểm chứng build GitHub Actions cho chu kỳ 8.
 - [ ] Kiểm thử trực tiếp renderer và tải CPU trên ZalithLauncher.
 
+## Chu kỳ 9 — ESP người chơi / mob
+- [x] PlayerESP — vẽ khung người chơi khác đã được client tải trong tầm nhìn.
+- [x] MobESP — vẽ khung mob thù địch đã được client tải trong tầm nhìn.
+- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 9.
+- [ ] Kiểm tra renderer và hiệu năng trong game thật.
+
 ## Số liệu
-- Module được đăng ký trong Meteor Registry: 17 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP).
-- Module trong danh sách yêu cầu 104: 16/104 hoàn thành qua 8 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
+- Module được đăng ký trong Meteor Registry: 19 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP).
+- Module trong danh sách yêu cầu 104: 18/104 hoàn thành qua 9 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
