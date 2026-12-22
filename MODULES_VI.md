@@ -326,6 +326,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoFirework | `AutoFirework.java` | Tự dùng rocket khi elytra bay chậm. | Tốc độ tối thiểu, hồi chiêu, giới hạn/phút |
 | AutoTPA | `AutoTPA.java` + `ChatHudAccessor.java` | Accept TPA theo whitelist, tùy chọn gửi TPA khi bật. | Whitelist, tự accept, người nhận TPA, gửi khi bật, giới hạn/phút |
 
+## Chu kỳ 47 — AutoSellMacro / AntiTrap
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoSellMacro | `AutoSellMacro.java` | Gửi lệnh bán server do người dùng cấu hình khi bật. | Lệnh bán, gửi khi bật, cooldown, giới hạn/phút |
+| AntiTrap | `AntiTrap.java` | Phát hiện bị bao vây/cobweb, cảnh báo và tùy chọn ném pearl. | Số mặt bị chặn, tự ném pearl, hồi chiêu |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
