@@ -14,6 +14,7 @@ import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.HashSet;
@@ -27,11 +28,11 @@ public final class StorageESP extends Module {
             .defaultValue(3).range(1, 8).sliderRange(1, 6).build());
     private final Setting<Integer> scanInterval = settings.getDefaultGroup().add(
         new IntSetting.Builder().name("chu-ky-quet-tick")
-            .description("Số tick giữa các lượt quét để giảm tải CPU.")
-            .defaultValue(20).range(5, 100).sliderRange(5, 40).build());
+            .description("Số tick giữa hai chunk được quét; mỗi lượt chỉ xử lý một chunk để hạn chế giật.")
+            .defaultValue(10).range(1, 100).sliderRange(1, 40).build());
 
     private final Set<BlockPos> positions = new HashSet<>();
-    private int ticks;
+    private int ticks, cursor, centerX = Integer.MIN_VALUE, centerZ = Integer.MIN_VALUE;
 
     public StorageESP() {
         super(BaoPlusAddon.CORE, "storage-esp",
@@ -39,8 +40,12 @@ public final class StorageESP extends Module {
         WorldRenderEvents.AFTER_ENTITIES.register(this::render);
     }
 
-    @Override public void onActivate() { positions.clear(); ticks = 0; }
-    @Override public void onDeactivate() { positions.clear(); }
+    @Override public void onActivate() { reset(); }
+    @Override public void onDeactivate() { reset(); }
+
+    private void reset() {
+        positions.clear(); ticks = 0; cursor = 0; centerX = Integer.MIN_VALUE; centerZ = Integer.MIN_VALUE;
+    }
 
     @EventHandler
     private void onTick(TickEvent.Post event) {
@@ -49,18 +54,28 @@ public final class StorageESP extends Module {
         MinecraftClient mc = MinecraftClient.getInstance();
         if (mc.player == null || mc.world == null) { positions.clear(); return; }
         int cx = mc.player.getBlockX() >> 4, cz = mc.player.getBlockZ() >> 4, r = radius.get();
-        positions.removeIf(pos -> Math.abs((pos.getX() >> 4) - cx) > r || Math.abs((pos.getZ() >> 4) - cz) > r);
-        for (int x = cx - r; x <= cx + r; x++) for (int z = cz - r; z <= cz + r; z++) {
-            if (!mc.world.getChunkManager().isChunkLoaded(x, z)) continue;
-            for (int bx = x << 4; bx < (x << 4) + 16; bx++)
-                for (int bz = z << 4; bz < (z << 4) + 16; bz++)
-                    for (int y = mc.world.getBottomY(); y < mc.world.getTopY(); y++) {
-                        BlockPos pos = new BlockPos(bx, y, bz);
-                        var b = mc.world.getBlockState(pos).getBlock();
-                        if (b == Blocks.CHEST || b == Blocks.TRAPPED_CHEST || b == Blocks.BARREL
-                            || b == Blocks.HOPPER || b == Blocks.ENDER_CHEST || b == Blocks.SHULKER_BOX) positions.add(pos.toImmutable());
-                    }
+        if (Math.abs(cx - centerX) > 2 || Math.abs(cz - centerZ) > 2) {
+            positions.clear(); cursor = 0; centerX = cx; centerZ = cz;
         }
+        positions.removeIf(pos -> Math.abs((pos.getX() >> 4) - cx) > r || Math.abs((pos.getZ() >> 4) - cz) > r);
+        int d = r * 2 + 1, total = d * d;
+        for (int tries = 0; tries < total; tries++) {
+            int i = cursor++ % total, x = cx + i % d - r, z = cz + i / d - r;
+            if (!mc.world.getChunkManager().isChunkLoaded(x, z)) continue;
+            scanChunk(mc, x, z);
+            break;
+        }
+    }
+
+    private void scanChunk(MinecraftClient mc, int cx, int cz) {
+        for (int x = cx << 4; x < (cx << 4) + 16; x++)
+            for (int z = cz << 4; z < (cz << 4) + 16; z++)
+                for (int y = mc.world.getBottomY(); y < mc.world.getTopY(); y++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    var b = mc.world.getBlockState(pos).getBlock();
+                    if (b == Blocks.CHEST || b == Blocks.TRAPPED_CHEST || b == Blocks.BARREL
+                        || b == Blocks.HOPPER || b == Blocks.ENDER_CHEST || b == Blocks.SHULKER_BOX) positions.add(pos.toImmutable());
+                }
     }
 
     private void render(WorldRenderContext context) {
