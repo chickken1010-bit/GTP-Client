@@ -64,7 +64,7 @@
 ## Chu kỳ 10 — ESP vật phẩm / hố
 - [x] ItemESP — vẽ khung vật phẩm rơi đã được client tải.
 - [x] HoleESP — tìm và vẽ hố 1x1 cao 2 block có sàn/tường obsidian hoặc bedrock.
-- [ ] Kiểm chứng build GitHub Actions cho chu kỳ 10.
+- [x] Build Gradle thành công trong GitHub Actions run #128.
 - [ ] Kiểm thử trực tiếp trong game và kiểm tra false-positive.
 
 ## Chu kỳ 11 — ESP mục tiêu / Tracers
