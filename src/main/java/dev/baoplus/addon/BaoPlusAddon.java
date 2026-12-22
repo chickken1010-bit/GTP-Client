@@ -5,6 +5,8 @@ import dev.baoplus.addon.modules.core.AutoReconnect;
 import dev.baoplus.addon.modules.core.ConfigBackup;
 import dev.baoplus.addon.modules.core.ChunkFinder;
 import dev.baoplus.addon.modules.core.BaseFinder;
+import dev.baoplus.addon.modules.core.PrimeChunkFinder;
+import dev.baoplus.addon.modules.core.SusChunkFinder;
 import dev.baoplus.addon.modules.core.DpiAutoFit;
 import dev.baoplus.addon.modules.core.TouchHudLayout;
 import dev.baoplus.addon.modules.core.GuiScaleGuard;
@@ -30,6 +32,8 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new ConfigBackup());
         Modules.get().add(new ChunkFinder());
         Modules.get().add(new BaseFinder());
+        Modules.get().add(new PrimeChunkFinder());
+        Modules.get().add(new SusChunkFinder());
         Modules.get().add(new ProfileSync());
         Modules.get().add(new AntiAFK());
         Modules.get().add(new PacketLogger());
@@ -37,7 +41,7 @@ public final class BaoPlusAddon extends MeteorAddon {
         Modules.get().add(new LagMeter());
         Modules.get().add(new AutoSprint());
         System.getLogger("BaoPlus").log(System.Logger.Level.INFO,
-            "BaoPlus Addon initialized. Registered 13 modules.");
+            "BaoPlus Addon initialized. Registered 15 modules.");
     }
 
     @Override
