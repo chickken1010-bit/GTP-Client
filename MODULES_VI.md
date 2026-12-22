@@ -298,6 +298,13 @@ Helper `OffhandUtils.java` bảo đảm thao tác chỉ xảy ra trong inventory
 | AutoTool | `AutoTool.java` | Chọn công cụ có mining speed cao nhất trong hotbar theo block mục tiêu. | Trễ đổi, giới hạn/phút |
 | AutoEat | `AutoEat.java` | Tự ăn theo ngưỡng đói, delay/randomize/giới hạn và khôi phục hotbar. | Ngưỡng đói, delay min/max, randomize, giới hạn/phút |
 
+## Chu kỳ 43 — AutoReplenish / AutoMine
+
+| Module | Đường dẫn Java | Chức năng thực tế | Setting chính |
+|---|---|---|---|
+| AutoReplenish | `AutoReplenish.java` | Bù stack hotbar từ inventory khi số lượng thấp. | Ngưỡng stack, trễ bù, giới hạn/phút |
+| AutoMine | `AutoMine.java` | Liên tục cập nhật phá block đang được crosshair nhắm. | Trễ tick, giới hạn block/phút |
+
 ## Helper nền
 - `src/main/java/dev/baoplus/addon/util/ScaleGuard.java`: đo GUI scale, window scale, framebuffer scale; kẹp hệ số 0.75–2.0 và snap tọa độ.
 - `src/main/java/dev/baoplus/addon/util/RenderUtils.java`: giới hạn khoảng cách và tạo Box hình học cho ESP/Finder. Helper này chưa tự phát lệnh vẽ Render3DEvent hoặc tắt depth test; phần renderer thực tế sẽ được bổ sung và kiểm chứng trước khi đánh dấu ESP hoàn thành.
