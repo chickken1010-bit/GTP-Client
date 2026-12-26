@@ -10,8 +10,8 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 ## Verified source inventory
 - Module registrations: 149.
 - Unique registration names: 149; no duplicate registration names.
-- Typed settings catalog cases: 122; all 122 case names resolve to unique registered modules.
-- Modules awaiting a module-specific typed-settings migration: 27.
+- Typed settings catalog cases: 124; all 124 case names resolve to unique registered modules.
+- Modules awaiting a module-specific typed-settings migration: 25.
 - Module audit rows: 149.
 - Workflow checks the independent mod ID, required classes, absence of Meteor/legacy addon classes, unique module registrations, and parity between source registry and audit rows.
 - Latest successful Gradle build and standalone JAR verification: run [#52012031893](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012031893), commit `2413e1d01cf04bfbd722051cf83a9c0c7cacd370`.
@@ -36,6 +36,11 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Per-element HUD layout manager, render transforms, and editor UI passed Gradle CI in run [52012031893](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012031893).
 - 41 telemetry HUD renderers and 14 core HUD elements use independent position/visibility/scale state.
 - Per-element color/font styling and add/remove controls are not implemented yet.
+
+## Latest unverified reconnect and AutoGG changes
+- AutoReconnect now has bounded retry delay and maximum attempts per disconnect.
+- AutoGG has a configurable outgoing message, cooldown and multiplayer-only guard.
+- These changes were made after build run 52012442907 and require fresh CI verification.
 
 ## Latest unverified module settings changes
 - Added and wired settings for AutoMend durability threshold/delay, AntiHunger threshold, NoWeather rain/thunder toggles, AutoWeapon axe/sword preferences, and AutoTool breaking-only behavior.
