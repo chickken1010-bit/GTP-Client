@@ -121,7 +121,7 @@ public final class BaseFinder {
                 continue;
             }
             if (scanNewChunks) {
-                addBounded(FIRST_SEEN_CHUNKS, key, MAX_FIRST_SEEN_CHUNKS);
+                addBounded(FIRST_SEEN_CHUNKS, key, Math.max(256, Math.min(16384, ModuleManager.settingValue("NewChunks", "maxChunks", Integer.class, MAX_FIRST_SEEN_CHUNKS))));
             }
             if (SCANNED.contains(key)) {
                 continue;
