@@ -19,6 +19,7 @@ import java.util.*;
 public final class ItemStackAggregator {
     public record Group(ItemStack stack, int totalCount, int stackCount, int representativeId) {}
     private record Key(Identifier item, int componentsHash) {}
+    private record CellKey(Key key, int x, int y, int z) {}
     private static final class Builder {
         final ItemEntity representative;
         int total;
@@ -60,20 +61,39 @@ public final class ItemStackAggregator {
         );
         entities.sort(Comparator.comparingInt(ItemEntity::getId));
 
-        Map<Key, List<Builder>> byType = new LinkedHashMap<>();
+        // Bound work on mobile: aggregate only the nearest 1,200 entities in the configured radius.
+        if (entities.size() > 1200) {
+            entities.sort(Comparator.comparingDouble(entity -> entity.squaredDistanceTo(client.player)));
+            entities.subList(1200, entities.size()).clear();
+        }
+        entities.sort(Comparator.comparingInt(ItemEntity::getId));
+
+        // Spatial buckets keep grouping close to O(n): search only the 27 neighboring cells.
+        double cellSize = Math.max(1.0, PerformanceSettings.itemClusterRadius);
+        Map<CellKey, List<Builder>> buckets = new LinkedHashMap<>();
         for (ItemEntity entity : entities) {
             ItemStack stack = entity.getStack();
             Key key = new Key(Registries.ITEM.getId(stack.getItem()), stack.getComponents().hashCode());
-            List<Builder> candidates = byType.computeIfAbsent(key, ignored -> new ArrayList<>());
+            int bx = (int) Math.floor(entity.getX() / cellSize);
+            int by = (int) Math.floor(entity.getY() / cellSize);
+            int bz = (int) Math.floor(entity.getZ() / cellSize);
             Builder found = null;
-            for (Builder candidate : candidates) {
-                if (candidate.representative.squaredDistanceTo(entity) <= radiusSquared) {
-                    found = candidate;
-                    break;
+            for (int dx = -1; dx <= 1 && found == null; dx++) {
+                for (int dy = -1; dy <= 1 && found == null; dy++) {
+                    for (int dz = -1; dz <= 1 && found == null; dz++) {
+                        List<Builder> candidates = buckets.get(new CellKey(key, bx + dx, by + dy, bz + dz));
+                        if (candidates == null) continue;
+                        for (Builder candidate : candidates) {
+                            if (candidate.representative.squaredDistanceTo(entity) <= radiusSquared) {
+                                found = candidate;
+                                break;
+                            }
+                        }
+                    }
                 }
             }
             if (found == null) {
-                candidates.add(new Builder(entity));
+                buckets.computeIfAbsent(new CellKey(key, bx, by, bz), ignored -> new ArrayList<>()).add(new Builder(entity));
             } else {
                 found.total += stack.getCount();
                 found.stacks++;
@@ -81,7 +101,7 @@ public final class ItemStackAggregator {
             }
         }
 
-        for (List<Builder> typedGroups : byType.values()) {
+        for (List<Builder> typedGroups : buckets.values()) {
             for (Builder group : typedGroups) {
                 if (group.stacks > 1) {
                     groups.add(new Group(group.representative.getStack().copy(), group.total, group.stacks, group.representative.getId()));

@@ -7,8 +7,7 @@ import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 /**
  * Krypton-style multi-column ClickGUI.
@@ -24,6 +23,7 @@ public final class ClickGuiScreen extends Screen {
     private TextFieldWidget search;
     private int scroll;
     private String selected;
+    private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
         super(Text.literal("GTP Client"));
@@ -83,9 +83,11 @@ public final class ClickGuiScreen extends Screen {
             ctx.fill(x, y, x + pw, y + HEADER, 0xFF344158);
             ctx.drawTextWithShadow(textRenderer, Text.literal(categories[i].name()), x + 6, y + 7, 0xFFFFFFFF);
 
-            int itemY = y + HEADER + 4;
+            int panelListTop = y + HEADER + 4;
+            int panelListBottom = y + panelHeight - 4;
+            int itemY = panelListTop - categoryScroll.getOrDefault(categories[i], 0);
             for (ModuleManager.Module module : filtered(categories[i])) {
-                if (itemY + ROW > contentBottom || itemY < contentTop) {
+                if (itemY + ROW > panelListBottom || itemY < panelListTop || itemY + ROW > contentBottom || itemY < contentTop) {
                     itemY += ROW;
                     continue;
                 }
@@ -243,7 +245,7 @@ public final class ClickGuiScreen extends Screen {
             int x = OUTER + col * (pw + GAP);
             int y = contentTop + rowGroup * (panelHeight + GAP) - scroll;
             if (mouseX < x || mouseX >= x + pw || mouseY < y + HEADER + 4) continue;
-            int index = (int) ((mouseY - (y + HEADER + 4)) / ROW);
+            int index = (int) ((mouseY - (y + HEADER + 4) + categoryScroll.getOrDefault(categories[i], 0)) / ROW);
             List<ModuleManager.Module> list = filtered(categories[i]);
             if (index < 0 || index >= list.size()) continue;
             ModuleManager.Module module = list.get(index);
@@ -268,9 +270,28 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
         if (selected != null) return true;
-        int rows = (ModuleManager.Category.values().length + columns() - 1) / columns();
-        int panelHeight = Math.max(110, (height - TOP - 100 - GAP * (rows - 1)) / rows);
-        int max = Math.max(0, rows * (panelHeight + GAP) - (height - TOP - 100));
+        int cols = columns();
+        int pw = panelWidth();
+        int contentTop = TOP + 66;
+        int contentBottom = height - 34;
+        int groupCount = (categoriesCount() + cols - 1) / cols;
+        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
+        ModuleManager.Category[] categories = ModuleManager.Category.values();
+        for (int i = 0; i < categories.length; i++) {
+            int col = i % cols;
+            int rowGroup = i / cols;
+            int px = OUTER + col * (pw + GAP);
+            int py = contentTop + rowGroup * (panelHeight + GAP) - scroll;
+            if (x >= px && x < px + pw && y >= py + HEADER && y <= py + panelHeight) {
+                int available = Math.max(1, panelHeight - HEADER - 8);
+                int max = Math.max(0, filtered(categories[i]).size() * ROW - available);
+                int next = Math.max(0, Math.min(max, categoryScroll.getOrDefault(categories[i], 0) - (int) (vertical * ROW * 3)));
+                categoryScroll.put(categories[i], next);
+                return true;
+            }
+        }
+        int rows = (categories.length + cols - 1) / cols;
+        int max = Math.max(0, rows * (panelHeight + GAP) - (contentBottom - contentTop + GAP));
         scroll = Math.max(0, Math.min(max, scroll - (int) (vertical * ROW * 3)));
         return true;
     }
