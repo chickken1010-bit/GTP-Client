@@ -28,10 +28,10 @@ public final class BaseFinder {
     private static final int DEFAULT_MAX_TRACKED_BLOCKS = 4096;
     private static final int MAX_FIRST_SEEN_CHUNKS = 8192;
     private static final Set<Long> SCANNED = new HashSet<>();
-    private static final Set<Long> FIRST_SEEN_CHUNKS = new LinkedHashSet<>();
+    private static final LinkedHashSet<Long> FIRST_SEEN_CHUNKS = new LinkedHashSet<>();
     private static final Map<Long, Integer> FINDINGS = new LinkedHashMap<>();
-    private static final Set<BlockPos> STORAGE_POSITIONS = new LinkedHashSet<>();
-    private static final Set<BlockPos> PORTAL_POSITIONS = new LinkedHashSet<>();
+    private static final LinkedHashSet<BlockPos> STORAGE_POSITIONS = new LinkedHashSet<>();
+    private static final LinkedHashSet<BlockPos> PORTAL_POSITIONS = new LinkedHashSet<>();
 
     private static int centerX = Integer.MIN_VALUE;
     private static int centerZ = Integer.MIN_VALUE;
