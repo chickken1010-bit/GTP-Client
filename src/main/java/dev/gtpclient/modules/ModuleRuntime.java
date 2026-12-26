@@ -1,0 +1,30 @@
+package dev.gtpclient.modules;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.text.Text;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Consumer;
+
+/** Isolated per-module tick handlers; one module failure cannot stop the client tick. */
+public final class ModuleRuntime {
+    private static final Map<String, Consumer<MinecraftClient>> TICKS = new LinkedHashMap<>();
+    private ModuleRuntime() {}
+    public static void register(String moduleName, Consumer<MinecraftClient> tick) {
+        if (ModuleManager.find(moduleName) == null) throw new IllegalArgumentException("Unknown module: " + moduleName);
+        if (TICKS.putIfAbsent(moduleName, tick) != null) throw new IllegalStateException("Tick handler already registered: " + moduleName);
+    }
+    public static void tick(MinecraftClient client) {
+        for (var entry : TICKS.entrySet()) {
+            ModuleManager.Module module = ModuleManager.find(entry.getKey());
+            if (module == null || !ModuleManager.on(module.name)) continue;
+            try {
+                entry.getValue().accept(client);
+            } catch (RuntimeException error) {
+                module.enabled = false;
+                module.lastError = error.getClass().getSimpleName() + ": " + String.valueOf(error.getMessage());
+                if (client.player != null) client.player.sendMessage(Text.literal("[BảoPlusClient] " + module.name + " disabled after an error: " + module.lastError), false);
+                ConfigManager.save();
+            }
+        }
+    }
+}

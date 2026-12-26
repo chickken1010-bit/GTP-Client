@@ -124,6 +124,7 @@ public final class ClickGuiScreen extends Screen {
         ctx.drawTextWithShadow(textRenderer, Text.literal(selected + " SETTINGS"), x + 9, y + 9, 0xFFFFFFFF);
         ctx.drawTextWithShadow(textRenderer, Text.literal("Enabled: " + (module != null && module.enabled)), x + 10, y + 38, 0xFF9BE8B7);
         ctx.drawTextWithShadow(textRenderer, Text.literal("Module information"), x + 10, y + 61, 0xFFE5EAF3);
+        if (module != null && !module.lastError.isEmpty()) ctx.drawTextWithShadow(textRenderer, Text.literal("Error: " + module.lastError), x + 10, y + 100, 0xFFFF9A76);
         if (module != null) {
             drawWrapped(ctx, module.description, x + 10, y + 78, w - 20, 3);
         }
