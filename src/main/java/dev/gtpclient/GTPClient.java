@@ -23,6 +23,7 @@ public final class GTPClient implements ClientModInitializer {
  private KeyBinding openGui; private KeyBinding zoomKey; private boolean reconnectStarted=false;
  @Override public void onInitializeClient(){
   ConfigManager.load();
+  ModuleManager.enforceMatrixProfile();
   WaypointManager.load();
   ClientReceiveMessageEvents.GAME.register((message,overlay)->{
    if(ModuleManager.on("AutoGG")){
@@ -36,9 +37,15 @@ public final class GTPClient implements ClientModInitializer {
   ClientCommandRegistrationCallback.EVENT.register((dispatcher,registryAccess)->dispatcher.register(
    ClientCommandManager.literal("gtp")
     .executes(context->{
-     context.getSource().sendFeedback(Text.literal("GTP Client 1.1 | "+ModuleManager.all().size()+" modules | Right Shift opens ClickGUI"));
+     context.getSource().sendFeedback(Text.literal("GTP Matrix Safe | "+ModuleManager.visible().size()+" visible client modules | "+ModuleManager.all().size()+" audited entries"));
      return 1;
     })
+    .then(ClientCommandManager.literal("gui").executes(context->{
+     MinecraftClient mc=MinecraftClient.getInstance();
+     mc.execute(()->mc.setScreen(new ClickGuiScreen()));
+     context.getSource().sendFeedback(Text.literal("Opening GTP Matrix Safe GUI."));
+     return 1;
+    }))
     .then(ClientCommandManager.literal("waypoint")
      .then(ClientCommandManager.literal("add").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{
       boolean ok=WaypointManager.addCurrent(MinecraftClient.getInstance(),com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name"));
