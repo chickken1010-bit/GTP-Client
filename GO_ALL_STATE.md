@@ -1,0 +1,37 @@
+# GO_ALL_STATE — BảoPlusClient
+
+Updated: 2026-12-27
+Active branch: `baoplus-client`
+Base before this checkpoint: `66e8d3eee75e88e5a699eab580665e96a5dd0ed6`
+
+## Verified source inventory
+- Module registrations: 149.
+- Unique registration names: 149; no duplicate registration names in the audited source.
+- Typed settings catalog cases: 77.
+- Modules still awaiting a module-specific typed-settings migration: 72.
+- Module audit rows: 149.
+- Independent mod ID in `fabric.mod.json`: `baoplusclient`.
+- Legacy Meteor addon source is kept separate from the independent `dev.gtpclient` entrypoint.
+- No compile, Gradle build, JAR packaging, game launch, multiplayer, or device test has been performed in this work batch.
+
+## Work completed in this batch
+- Repaired the GitHub Actions build workflow's stale assumptions: old `gtpclient` mod ID, old 72-module hard-coded count, old artifact name and outdated install text.
+- Workflow now checks the independent BảoPlusClient ID, expected client/HUD/module/mixin classes, absence of Meteor/legacy addon classes, unique registration names, and equality between the source registry count and the module audit count.
+- Updated README typed-settings coverage from 73 to 77 and clarified that a catalog case does not itself prove runtime wiring.
+- Strengthened GO_ALL instructions so substantial work batches leave a durable checkpoint and handoff does not mean project completion.
+
+## Immediate next work
+1. Audit every typed-setting catalog entry against the runtime code; remove or wire any setting that currently has no effect.
+2. Migrate the 72 remaining modules in coherent feature groups, with actual behavior and cleanup—not cosmetic settings.
+3. Fix module lifecycle/state restoration paths and audit tick-handler failures.
+4. Expand HUD editor to independent elements with per-element position, scale, visibility, color and reset controls.
+5. Add tests for registry uniqueness/category coverage, settings, lifecycle cleanup, config/profile round trips and HUD layout bounds.
+6. Continue adding distinct useful modules beyond 149 when feature coverage reveals real gaps. There is no fixed module cap.
+7. Run Gradle/CI build and fix compile/test failures when an authorized build can be launched. The workflow is manual-only; this GitHub connector currently exposes no workflow-dispatch action, so do not claim a remote build was started.
+
+## Accuracy rules
+- Registered != implemented.
+- Catalogued setting != runtime-connected setting.
+- Source test != executed test.
+- Build verified != runtime verified.
+- Never overwrite the archived Meteor-addon branch or merge this independent client into `main` without explicit direction.
