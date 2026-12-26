@@ -9,6 +9,8 @@ public final class ModuleManager {
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; public int keybindCode; public String lastError=""; public final List<ModuleSetting<?>> settings=new ArrayList<>(); Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} public void addSetting(ModuleSetting<?> setting){settings.add(setting);} public ModuleSetting<?> setting(String id){return settings.stream().filter(s->s.id().equals(id)).findFirst().orElse(null);} }
  private static final List<Module> MODULES=new ArrayList<>();
  private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP","BlockRadar"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false,oldFlying=false; private static float oldTickRate=-1.0f,oldFlySpeed=-1.0f,oldRainGradient=-1.0f,oldThunderGradient=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static net.minecraft.entity.player.PlayerEntity attributeOwner,flightPlayer;
+ private static net.minecraft.world.World timerWorld,weatherWorld;
  static {
   // Independent client catalogue. Add new features here or through isolated feature packs.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
@@ -200,6 +202,13 @@ public final class ModuleManager {
   if(!on("InventoryLedger"))InventoryLedger.resetBaseline();
   ModuleRuntime.tick(client);
   if(client.player==null||client.world==null)return;
+  if(attributeOwner!=client.player){
+   oldStepHeight=-1.0;oldEntityReach=-1.0;oldBlockReach=-1.0;oldSafeFall=-1.0;
+   if(flightWasEnabled&&flightPlayer!=client.player){flightWasEnabled=false;oldFlySpeed=-1.0f;flightPlayer=null;}
+   attributeOwner=client.player;
+  }
+  if(timerWorld!=client.world){oldTickRate=-1.0f;timerWorld=client.world;}
+  if(weatherWorld!=client.world){oldRainGradient=-1.0f;oldThunderGradient=-1.0f;weatherWorld=client.world;}
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
   if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(settingValue("NoFall","safeFallDistance",Double.class,100.0));}
   else if(safeFall!=null&&oldSafeFall>=0){safeFall.setBaseValue(oldSafeFall);oldSafeFall=-1.0;}
@@ -213,13 +222,13 @@ public final class ModuleManager {
   if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate(settingValue("Timer","tickRate",Double.class,(double)timerRate).floatValue());}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
   var abilities=client.player.getAbilities();
   if(on("Flight")&&abilities.allowFlying){
-   if(!flightWasEnabled){oldFlying=abilities.flying;oldFlySpeed=abilities.getFlySpeed();flightWasEnabled=true;}
+   if(!flightWasEnabled){oldFlying=abilities.flying;oldFlySpeed=abilities.getFlySpeed();flightPlayer=client.player;flightWasEnabled=true;}
    abilities.flying=true;
    abilities.setFlySpeed(settingValue("Flight","flySpeed",Double.class,0.05).floatValue());
   }else if(flightWasEnabled){
    abilities.flying=oldFlying&&abilities.allowFlying;
    if(oldFlySpeed>=0.0f)abilities.setFlySpeed(oldFlySpeed);
-   oldFlySpeed=-1.0f;flightWasEnabled=false;
+   oldFlySpeed=-1.0f;flightWasEnabled=false;flightPlayer=null;
   }
   if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=settingValue("AntiHunger","hungerThreshold",Integer.class,6))client.player.setSprinting(false);
   if(on("AutoSprint")){
