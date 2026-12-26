@@ -205,12 +205,12 @@ public final class ModuleManager {
   else if(safeFall!=null&&oldSafeFall>=0){safeFall.setBaseValue(oldSafeFall);oldSafeFall=-1.0;}
   var entityReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
   var blockReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE);
-  if(on("Reach")){if(entityReach!=null){if(oldEntityReach<0)oldEntityReach=entityReach.getBaseValue();entityReach.setBaseValue(6.0);}if(blockReach!=null){if(oldBlockReach<0)oldBlockReach=blockReach.getBaseValue();blockReach.setBaseValue(6.0);}}
+  if(on("Reach")){if(entityReach!=null){if(oldEntityReach<0)oldEntityReach=entityReach.getBaseValue();entityReach.setBaseValue(settingValue("Reach","entityReach",Double.class,6.0));}if(blockReach!=null){if(oldBlockReach<0)oldBlockReach=blockReach.getBaseValue();blockReach.setBaseValue(settingValue("Reach","blockReach",Double.class,6.0));}}
   else{if(entityReach!=null&&oldEntityReach>=0){entityReach.setBaseValue(oldEntityReach);oldEntityReach=-1.0;}if(blockReach!=null&&oldBlockReach>=0){blockReach.setBaseValue(oldBlockReach);oldBlockReach=-1.0;}}
   var stepAttribute=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT);
-  if(stepAttribute!=null&&on("Step")){if(oldStepHeight<0)oldStepHeight=stepAttribute.getBaseValue();stepAttribute.setBaseValue(1.0);}
+  if(stepAttribute!=null&&on("Step")){if(oldStepHeight<0)oldStepHeight=stepAttribute.getBaseValue();stepAttribute.setBaseValue(settingValue("Step","height",Double.class,1.0));}
   else if(stepAttribute!=null&&oldStepHeight>=0){stepAttribute.setBaseValue(oldStepHeight);oldStepHeight=-1.0;}
-  if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate(timerRate);}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
+  if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate((float)settingValue("Timer","tickRate",Double.class,(double)timerRate));}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
   if(on("Flight")&&client.player.getAbilities().allowFlying){client.player.getAbilities().flying=true;flightWasEnabled=true;}else if(flightWasEnabled){client.player.getAbilities().flying=false;flightWasEnabled=false;}
   if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=6)client.player.setSprinting(false);
   if(on("AutoSprint")){
