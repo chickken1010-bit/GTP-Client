@@ -15,7 +15,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
 - Settings and keybinds persist in config/baoplusclient.properties; legacy gtpclient.properties is imported when the new file does not exist.
-- AutoSprint is the first module with its own runtime-connected settings: mode, forward-only, ground-only, movement requirement, collision handling, water/sneak pauses and activation delay.
+- Module-specific settings are now connected to live combat, movement, inventory, scanning, rendering and HUD behavior; 117 modules have typed setting definitions, with remaining migrations tracked in GO_ALL_STATE.md.
 
 - **InventoryLedger** records item-count gains/losses in the player's own inventory, keeps a bounded history, optionally includes armor/offhand and can notify via action bar/HUD.
 - **PotionTimer** lists active effects and remaining duration. **ChunkCoordinates** displays chunk, region and local block coordinates. HUD telemetry also includes BiomeTracker, WorldClock, LightLevelHUD, TargetInspector, InventoryCapacity, FoodStats, WeatherHUD, PingTrend and ServerSession.
@@ -54,7 +54,7 @@ PlayerPoseHUD, WorldLightHUD, NearbyHostileCountHUD and NearbyPassiveCountHUD ad
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 
-The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON profile manager, HUD opens the two-group canvas editor, and THEME opens palette/layout controls.
+The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON profile manager, HUD opens a per-element editor for independent position, visibility and scale plus group layout, and THEME opens palette/layout controls.
 
 ## Profile commands
 - `/bao profile list` — list saved profiles.
@@ -78,9 +78,9 @@ The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON pro
 ## Current limitations
 - The independent ClickGUI now has floating category windows, drag/resize, per-window scrolling, search, module settings, numeric sliders, text/selector editing, keybind capture and a persistent layout.
 - The GUI theme editor supports palette, text color, panel/background opacity, window spacing/scale, shadows, hover highlight and borders. Font replacement, rounded corners and animation controls are not implemented yet.
-- The HUD editor currently moves/resizes/hides two composite groups (Core and Telemetry). Independent per-element placement, styling and add/remove remain in progress.
+- The HUD editor now supports independent per-element placement, visibility and scale, plus group movement/resize/hide. Per-element color/font styling and add/remove controls remain in progress.
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
-- 117 module entries currently have typed settings catalog definitions; 32 entries still need module-specific setting migration. Catalog entries are audited against unique registered modules. The catalog count is audited against unique module registrations. A catalog definition is not automatically proof that every option is wired to live behavior. Some source-only settings are not yet connected to runtime behavior.
+- 117 module entries currently have typed settings catalog definitions; 32 entries still need module-specific setting migration. Catalog entries are audited against unique registered modules, and each setting still needs runtime-wiring review. Some source-only settings are not yet connected to runtime behavior.
 - The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations.
 - GitHub Actions build and standalone JAR verification passed on the current source snapshot: [run #52011465213](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52011465213). In-game, multiplayer and device testing remain unverified.
 
