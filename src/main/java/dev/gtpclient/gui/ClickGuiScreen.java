@@ -21,11 +21,11 @@ public final class ClickGuiScreen extends Screen {
     private static final int GAP = 5;
 
     private TextFieldWidget search;
-    private int scroll;
     private String selected;
     private int settingsScroll;
     private boolean awaitingKeybind;
-    private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
+    private ModuleManager.Category draggingWindow,resizingWindow;
+    private int dragOffsetX,dragOffsetY,resizeStartX,resizeStartY,resizeStartWidth,resizeStartHeight;
 
     public ClickGuiScreen() {
         super(Text.literal("BảoPlusClient"));
@@ -37,79 +37,51 @@ public final class ClickGuiScreen extends Screen {
         search = new TextFieldWidget(textRenderer, OUTER, TOP + 25, fieldWidth, 18, Text.literal("Search"));
         search.setPlaceholder(Text.literal("Search modules..."));
         addDrawableChild(search);
+        GuiLayoutManager.ensure(ModuleManager.Category.values(),width,height);
     }
 
     private List<ModuleManager.Module> filtered(ModuleManager.Category category) {
-        String q = search == null ? "" : search.getText().trim().toLowerCase();
-        return ModuleManager.all().stream()
-            .filter(m -> m.category == category)
-            .filter(m -> q.isEmpty() || m.name.toLowerCase().contains(q) || m.description.toLowerCase().contains(q))
-            .toList();
-    }
-
-    private int columns() {
-        return Math.max(2, Math.min(7, (width - OUTER * 2 + GAP) / 118));
-    }
-
-    private int categoriesCount() { return ModuleManager.Category.values().length; }
-
-    private int panelWidth() {
-        return (width - OUTER * 2 - GAP * (columns() - 1)) / columns();
+        String q=search==null?"":search.getText().trim().toLowerCase();
+        return ModuleManager.all().stream().filter(m->m.category==category)
+            .filter(m->q.isEmpty()||m.name.toLowerCase().contains(q)||m.description.toLowerCase().contains(q)).toList();
     }
 
     @Override
-    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
-        ctx.fill(0, 0, width, height, 0x99070A10);
-        ctx.fill(OUTER, TOP, width - OUTER, height - OUTER, 0xFF151923);
-        ctx.fill(OUTER, TOP, width - OUTER, TOP + 21, 0xFF293348);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("BAOPLUS CLIENT  •  1.21.1"), OUTER + 8, TOP + 7, 0xFFFFFFFF);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("LMB: TOGGLE     RMB: SETTINGS"), OUTER + 150, TOP + 7, 0xFFD6DEEF);
-        super.render(ctx, mouseX, mouseY, delta);
-
-        int cols = columns();
-        int pw = panelWidth();
-        int contentTop = TOP + 66;
-        int contentBottom = height - 34;
-        int groupCount = (categoriesCount() + cols - 1) / cols;
-        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
-        ModuleManager.Category[] categories = ModuleManager.Category.values();
-
-        for (int i = 0; i < categories.length; i++) {
-            int col = i % cols;
-            int rowGroup = i / cols;
-            int x = OUTER + col * (pw + GAP);
-            int y = contentTop + rowGroup * (panelHeight + GAP) - scroll;
-            if (y > contentBottom || y + panelHeight < contentTop) continue;
-
-            ctx.fill(x, y, x + pw, y + panelHeight, 0xFF202633);
-            ctx.fill(x, y, x + pw, y + HEADER, 0xFF344158);
-            ctx.drawTextWithShadow(textRenderer, Text.literal(categories[i].name()), x + 6, y + 7, 0xFFFFFFFF);
-
-            int panelListTop = y + HEADER + 4;
-            int panelListBottom = y + panelHeight - 4;
-            int itemY = panelListTop - categoryScroll.getOrDefault(categories[i], 0);
-            for (ModuleManager.Module module : filtered(categories[i])) {
-                if (itemY + ROW > panelListBottom || itemY < panelListTop || itemY + ROW > contentBottom || itemY < contentTop) {
-                    itemY += ROW;
-                    continue;
-                }
-                boolean active = module.enabled;
-                boolean focused = module.name.equals(selected);
-                int bg = focused ? 0xFF45536D : active ? 0xFF214638 : 0xFF292F3B;
-                ctx.fill(x + 3, itemY, x + pw - 3, itemY + ROW - 1, bg);
-                String label = fit(module.name, Math.max(5, (pw - 34) / 6));
-                ctx.drawTextWithShadow(textRenderer, Text.literal(label), x + 7, itemY + 5, 0xFFF1F4FA);
-                ctx.drawTextWithShadow(textRenderer, Text.literal(active ? "●" : "○"), x + pw - 17, itemY + 5,
-                    active ? 0xFF76F0A6 : 0xFF8993A5);
-                itemY += ROW;
+    public void render(DrawContext ctx,int mouseX,int mouseY,float delta) {
+        ctx.fill(0,0,width,height,0x99070A10);
+        ctx.fill(OUTER,TOP,width-OUTER,TOP+21,0xFF293348);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("BAOPLUS CLIENT  •  1.21.1"),OUTER+8,TOP+7,0xFFFFFFFF);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("LMB: TOGGLE   RMB: SETTINGS   DRAG: MOVE   CORNER: RESIZE"),OUTER+155,TOP+7,0xFFD6DEEF);
+        super.render(ctx,mouseX,mouseY,delta);
+        ModuleManager.Category[] categories=ModuleManager.Category.values();
+        for(int i=0;i<categories.length;i++){
+            ModuleManager.Category category=categories[i];
+            GuiLayoutManager.WindowState win=GuiLayoutManager.window(category,i,width,height);
+            if(win.x+win.width<0||win.y+win.height<TOP+45||win.x>width||win.y>height)continue;
+            ctx.fill(win.x-2,win.y-2,win.x+win.width+2,win.y+win.height+2,0xAA000000);
+            ctx.fill(win.x,win.y,win.x+win.width,win.y+win.height,0xFF202633);
+            ctx.fill(win.x,win.y,win.x+win.width,win.y+HEADER,0xFF344158);
+            ctx.drawTextWithShadow(textRenderer,Text.literal(category.name()),win.x+7,win.y+7,0xFFFFFFFF);
+            ctx.drawTextWithShadow(textRenderer,Text.literal(Integer.toString(filtered(category).size())),win.x+win.width-18,win.y+7,0xFFBFC9D9);
+            int listTop=win.y+HEADER+3,listBottom=win.y+win.height-5;
+            int maxRows=Math.max(0,(listBottom-listTop)/ROW);
+            List<ModuleManager.Module> list=filtered(category);
+            int from=Math.min(win.scroll,Math.max(0,list.size()-maxRows));
+            int to=Math.min(list.size(),from+maxRows),rowY=listTop;
+            for(int n=from;n<to;n++){
+                ModuleManager.Module module=list.get(n);
+                boolean active=module.enabled,focused=module.name.equals(selected);
+                int bg=focused?0xFF45536D:active?0xFF214638:0xFF292F3B;
+                ctx.fill(win.x+3,rowY,win.x+win.width-3,rowY+ROW-1,bg);
+                ctx.drawTextWithShadow(textRenderer,Text.literal(fit(module.name,Math.max(5,(win.width-34)/6))),win.x+7,rowY+5,0xFFF1F4FA);
+                ctx.drawTextWithShadow(textRenderer,Text.literal(active?"●":"○"),win.x+win.width-17,rowY+5,active?0xFF76F0A6:0xFF8993A5);
+                rowY+=ROW;
             }
+            ctx.fill(win.x+win.width-10,win.y+win.height-10,win.x+win.width-3,win.y+win.height-3,0xFF8794AA);
+            if(list.size()>maxRows)ctx.drawTextWithShadow(textRenderer,Text.literal("↕ "+list.size()),win.x+win.width-35,win.y+win.height-14,0xFFBFC9D9);
         }
-
-        ctx.drawTextWithShadow(textRenderer,
-            Text.literal("Right Shift: close  •  Left click: toggle  •  Right click: settings  •  Wheel: scroll"),
-            OUTER + 7, height - 20, 0xFFBFC9D9);
-
-        if (selected != null) renderSettings(ctx);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("Right Shift: close  •  Scroll each window  •  Right click a module for settings"),OUTER+7,height-12,0xFFBFC9D9);
+        if(selected!=null)renderSettings(ctx);
     }
 
     private void renderSettings(DrawContext ctx) {
@@ -247,121 +219,77 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (selected != null) {
-            int w = Math.min(310, width - 28);
-            int h = Math.min(270, height - 50);
-            int x = (width - w) / 2;
-            int y = (height - h) / 2;
-            if (mouseX < x || mouseX > x + w || mouseY < y || mouseY > y + h) {
-                selected = null;
+    public boolean mouseClicked(double mouseX,double mouseY,int button) {
+        if(selected!=null){
+            int w=Math.min(310,width-28),h=Math.min(270,height-50),x=(width-w)/2,y=(height-h)/2;
+            if(mouseX<x||mouseX>x+w||mouseY<y||mouseY>y+h){selected=null;awaitingKeybind=false;return true;}
+            ModuleManager.Module keyModule=ModuleManager.find(selected);
+            if(button==0&&mouseY>=y+101&&mouseY<y+126&&keyModule!=null){awaitingKeybind=true;return true;}
+            if(mouseY<y+129||mouseY>y+h-44)return true;
+            int line=(int)((mouseY-(y+129))/22),direction=button==0?1:button==1?-1:0;
+            if(direction==0)return true;
+            ModuleManager.Module selectedModule=ModuleManager.find(selected);
+            if(selectedModule!=null&&!selectedModule.settings.isEmpty()){
+                List<ModuleSetting<?>> visible=selectedModule.settings.stream().filter(ModuleSetting::visible).toList();
+                int index=settingsScroll+line;
+                if(index>=0&&index<visible.size()){visible.get(index).cycle(direction);ConfigManager.save();}
                 return true;
             }
-            ModuleManager.Module keyModule = ModuleManager.find(selected);
-            if (button == 0 && mouseY >= y + 101 && mouseY < y + 126 && keyModule != null) { awaitingKeybind = true; return true; }
-            if (mouseY < y + 129 || mouseY > y + h - 44) return true;
-            ModuleManager.Module keyModule = ModuleManager.find(selected);
-            if (button == 0 && mouseY >= y + 101 && mouseY < y + 126 && keyModule != null) { awaitingKeybind = true; return true; }
-            if (mouseY < y + 129 || mouseY > y + h - 44) return true;
-            int line = (int) ((mouseY - (y + 129)) / 22);
-            int direction = button == 0 ? 1 : button == 1 ? -1 : 0;
-            if (direction == 0) return true;
-            ModuleManager.Module selectedModule = ModuleManager.find(selected);
-            if (selectedModule != null && !selectedModule.settings.isEmpty()) {
-                List<ModuleSetting<?>> visible = selectedModule.settings.stream().filter(ModuleSetting::visible).toList();
-                int index = settingsScroll + line;
-                if (index >= 0 && index < visible.size()) { visible.get(index).cycle(direction); ConfigManager.save(); }
-                return true;
-            }
-            if ("AutoTotem".equals(selected)) AutoTotem.delayTicks = clamp(AutoTotem.delayTicks + direction, 1, 40);
-            else if ("BaseFinder".equals(selected)) {
-                if (line == 0) BaseFinder.radius = clamp(BaseFinder.radius + direction, 1, 12);
-                else if (line == 1) BaseFinder.minQuartz = clamp(BaseFinder.minQuartz + direction * 2, 4, 128);
-                else if (line == 2) BaseFinder.minStorage = clamp(BaseFinder.minStorage + direction, 1, 20);
-            } else if ("KillAura".equals(selected)) {
-                if (line == 0) SimpleFeatures.auraRange = clamp(SimpleFeatures.auraRange + direction, 2, 6);
-                else if (line == 1) SimpleFeatures.auraDelay = clamp(SimpleFeatures.auraDelay + direction, 1, 30);
-            } else if ("AutoEat".equals(selected)) PlayerFeatures.hungerThreshold = clamp(PlayerFeatures.hungerThreshold + direction, 1, 20);
-            else if ("AutoClicker".equals(selected)) SimpleFeatures.clickDelayTicks = clamp(SimpleFeatures.clickDelayTicks + direction, 1, 20);
-            else if ("Timer".equals(selected)) ModuleManager.timerRate = clamp(ModuleManager.timerRate + direction, 15, 60);
-            else if ("AimAssist".equals(selected)) {
-                if (line == 0) ModuleSettings.aimRange = clamp(ModuleSettings.aimRange + direction, 2, 12);
-                else if (line == 1) ModuleSettings.aimStrength = clamp(ModuleSettings.aimStrength + direction, 1, 50);
-            } else if ("TriggerBot".equals(selected)) ModuleSettings.triggerRange = clamp(ModuleSettings.triggerRange + direction, 2, 8);
-            else if ("Speed".equals(selected)) ModuleSettings.speedBoost = clamp(ModuleSettings.speedBoost + direction * 5, 5, 80);
-            else if ("ElytraFly".equals(selected)) ModuleSettings.elytraBoost = clamp(ModuleSettings.elytraBoost + direction * 5, 5, 100);
-            else if ("AutoShield".equals(selected)) ModuleSettings.autoShieldRange = clamp(ModuleSettings.autoShieldRange + direction, 2, 10);
-            else if ("Zoom".equals(selected)) ModuleSettings.zoomDivisor = clamp(ModuleSettings.zoomDivisor + direction, 2, 8);
-            else if ("EntityESP".equals(selected) || "ItemESP".equals(selected) || "Tracers".equals(selected) || "TargetESP".equals(selected)) ModuleSettings.espRange = clamp(ModuleSettings.espRange + direction * 8, 8, 128);
-            else if ("ChunkBorders".equals(selected)) ModuleSettings.chunkBorderRadius = clamp(ModuleSettings.chunkBorderRadius + direction, 0, 4);
-            else if ("DurabilityAlert".equals(selected)) ModuleSettings.durabilityPercent = clamp(ModuleSettings.durabilityPercent + direction * 5, 5, 60);
-            ConfigManager.save();
+            if("AutoTotem".equals(selected))AutoTotem.delayTicks=clamp(AutoTotem.delayTicks+direction,1,40);
+            else if("BaseFinder".equals(selected)){if(line==0)BaseFinder.radius=clamp(BaseFinder.radius+direction,1,12);else if(line==1)BaseFinder.minQuartz=clamp(BaseFinder.minQuartz+direction*2,4,128);else if(line==2)BaseFinder.minStorage=clamp(BaseFinder.minStorage+direction,1,20);}
+            else if("KillAura".equals(selected)){if(line==0)SimpleFeatures.auraRange=clamp(SimpleFeatures.auraRange+direction,2,6);else if(line==1)SimpleFeatures.auraDelay=clamp(SimpleFeatures.auraDelay+direction,1,30);}
+            else if("AutoEat".equals(selected))PlayerFeatures.hungerThreshold=clamp(PlayerFeatures.hungerThreshold+direction,1,20);
+            else if("AutoClicker".equals(selected))SimpleFeatures.clickDelayTicks=clamp(SimpleFeatures.clickDelayTicks+direction,1,20);
+            else if("Timer".equals(selected))ModuleManager.timerRate=clamp(ModuleManager.timerRate+direction,15,60);
+            else if("AimAssist".equals(selected)){if(line==0)ModuleSettings.aimRange=clamp(ModuleSettings.aimRange+direction,2,12);else if(line==1)ModuleSettings.aimStrength=clamp(ModuleSettings.aimStrength+direction,1,50);}
+            else if("TriggerBot".equals(selected))ModuleSettings.triggerRange=clamp(ModuleSettings.triggerRange+direction,2,8);
+            else if("Speed".equals(selected))ModuleSettings.speedBoost=clamp(ModuleSettings.speedBoost+direction*5,5,80);
+            else if("ElytraFly".equals(selected))ModuleSettings.elytraBoost=clamp(ModuleSettings.elytraBoost+direction*5,5,100);
+            else if("AutoShield".equals(selected))ModuleSettings.autoShieldRange=clamp(ModuleSettings.autoShieldRange+direction,2,10);
+            else if("Zoom".equals(selected))ModuleSettings.zoomDivisor=clamp(ModuleSettings.zoomDivisor+direction,2,8);
+            else if("EntityESP".equals(selected)||"ItemESP".equals(selected)||"Tracers".equals(selected)||"TargetESP".equals(selected))ModuleSettings.espRange=clamp(ModuleSettings.espRange+direction*8,8,128);
+            else if("ChunkBorders".equals(selected))ModuleSettings.chunkBorderRadius=clamp(ModuleSettings.chunkBorderRadius+direction,0,4);
+            else if("DurabilityAlert".equals(selected))ModuleSettings.durabilityPercent=clamp(ModuleSettings.durabilityPercent+direction*5,5,60);
+            ConfigManager.save();return true;
+        }
+        if(mouseY<TOP+45)return super.mouseClicked(mouseX,mouseY,button);
+        ModuleManager.Category[] categories=ModuleManager.Category.values();
+        for(int i=categories.length-1;i>=0;i--){
+            ModuleManager.Category category=categories[i];
+            GuiLayoutManager.WindowState win=GuiLayoutManager.window(category,i,width,height);
+            if(mouseX<win.x||mouseX>=win.x+win.width||mouseY<win.y||mouseY>=win.y+win.height)continue;
+            if(button==0&&mouseX>=win.x+win.width-14&&mouseY>=win.y+win.height-14){resizingWindow=category;resizeStartX=(int)mouseX;resizeStartY=(int)mouseY;resizeStartWidth=win.width;resizeStartHeight=win.height;return true;}
+            if(mouseY<win.y+HEADER){if(button==0){draggingWindow=category;dragOffsetX=(int)mouseX-win.x;dragOffsetY=(int)mouseY-win.y;}return true;}
+            int index=win.scroll+(int)((mouseY-(win.y+HEADER+3))/ROW);
+            List<ModuleManager.Module> list=filtered(category);
+            if(index<0||index>=list.size())return true;
+            ModuleManager.Module module=list.get(index);
+            if(button==0){ModuleManager.toggle(module.name);if(module.name.equals("AutoTotem"))AutoTotem.enabled=module.enabled;if(module.name.equals("BaseFinder")){BaseFinder.enabled=module.enabled;if(!module.enabled)BaseFinder.clear();}ConfigManager.save();return true;}
+            if(button==1){selected=module.name;settingsScroll=0;awaitingKeybind=false;return true;}
             return true;
         }
-
-        if (mouseY < TOP + 66 || mouseY > height - 34) return super.mouseClicked(mouseX, mouseY, button);
-        int cols = columns();
-        int pw = panelWidth();
-        int contentTop = TOP + 66;
-        int contentBottom = height - 34;
-        int groupCount = (categoriesCount() + cols - 1) / cols;
-        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
-        ModuleManager.Category[] categories = ModuleManager.Category.values();
-        for (int i = 0; i < categories.length; i++) {
-            int col = i % cols;
-            int rowGroup = i / cols;
-            int x = OUTER + col * (pw + GAP);
-            int y = contentTop + rowGroup * (panelHeight + GAP) - scroll;
-            if (mouseX < x || mouseX >= x + pw || mouseY < y + HEADER + 4) continue;
-            int index = (int) ((mouseY - (y + HEADER + 4) + categoryScroll.getOrDefault(categories[i], 0)) / ROW);
-            List<ModuleManager.Module> list = filtered(categories[i]);
-            if (index < 0 || index >= list.size()) continue;
-            ModuleManager.Module module = list.get(index);
-            if (button == 0) {
-                ModuleManager.toggle(module.name);
-                if (module.name.equals("AutoTotem")) AutoTotem.enabled = module.enabled;
-                if (module.name.equals("BaseFinder")) {
-                    BaseFinder.enabled = module.enabled;
-                    if (!module.enabled) BaseFinder.clear();
-                }
-                ConfigManager.save();
-                return true;
-            }
-            if (button == 1) {
-                selected = module.name;
-                return true;
-            }
-        }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(mouseX,mouseY,button);
     }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-        if (selected != null) { ModuleManager.Module m=ModuleManager.find(selected); if(m!=null&&!m.settings.isEmpty()){int count=(int)m.settings.stream().filter(ModuleSetting::visible).count();int maxRows=Math.max(1,(Math.min(270,height-50)-170)/22);settingsScroll=Math.max(0,Math.min(Math.max(0,count-maxRows),settingsScroll-(int)Math.signum(vertical)));} return true; }
-        int cols = columns();
-        int pw = panelWidth();
-        int contentTop = TOP + 66;
-        int contentBottom = height - 34;
-        int groupCount = (categoriesCount() + cols - 1) / cols;
-        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
-        ModuleManager.Category[] categories = ModuleManager.Category.values();
-        for (int i = 0; i < categories.length; i++) {
-            int col = i % cols;
-            int rowGroup = i / cols;
-            int px = OUTER + col * (pw + GAP);
-            int py = contentTop + rowGroup * (panelHeight + GAP) - scroll;
-            if (x >= px && x < px + pw && y >= py + HEADER && y <= py + panelHeight) {
-                int available = Math.max(1, panelHeight - HEADER - 8);
-                int max = Math.max(0, filtered(categories[i]).size() * ROW - available);
-                int next = Math.max(0, Math.min(max, categoryScroll.getOrDefault(categories[i], 0) - (int) (vertical * ROW * 3)));
-                categoryScroll.put(categories[i], next);
-                return true;
-            }
-        }
-        int rows = (categories.length + cols - 1) / cols;
-        int max = Math.max(0, rows * (panelHeight + GAP) - (contentBottom - contentTop + GAP));
-        scroll = Math.max(0, Math.min(max, scroll - (int) (vertical * ROW * 3)));
-        return true;
+    public boolean mouseDragged(double mouseX,double mouseY,int button,double deltaX,double deltaY){
+        if(button==0&&draggingWindow!=null){int i=Arrays.asList(ModuleManager.Category.values()).indexOf(draggingWindow);GuiLayoutManager.WindowState win=GuiLayoutManager.window(draggingWindow,i,width,height);win.x=(int)mouseX-dragOffsetX;win.y=(int)mouseY-dragOffsetY;GuiLayoutManager.clamp(win,width,height);return true;}
+        if(button==0&&resizingWindow!=null){int i=Arrays.asList(ModuleManager.Category.values()).indexOf(resizingWindow);GuiLayoutManager.WindowState win=GuiLayoutManager.window(resizingWindow,i,width,height);win.width=Math.max(118,Math.min(width-12,resizeStartWidth+(int)mouseX-resizeStartX));win.height=Math.max(100,Math.min(height-60,resizeStartHeight+(int)mouseY-resizeStartY));return true;}
+        return super.mouseDragged(mouseX,mouseY,button,deltaX,deltaY);
+    }
+
+    @Override
+    public boolean mouseReleased(double mouseX,double mouseY,int button){
+        if(button==0&&(draggingWindow!=null||resizingWindow!=null)){draggingWindow=null;resizingWindow=null;GuiLayoutManager.save();return true;}
+        return super.mouseReleased(mouseX,mouseY,button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
+        if(selected!=null){ModuleManager.Module m=ModuleManager.find(selected);if(m!=null&&!m.settings.isEmpty()){int count=(int)m.settings.stream().filter(ModuleSetting::visible).count();int maxRows=Math.max(1,(Math.min(270,height-50)-170)/22);settingsScroll=Math.max(0,Math.min(Math.max(0,count-maxRows),settingsScroll-(int)Math.signum(vertical)));}return true;}
+        ModuleManager.Category[] categories=ModuleManager.Category.values();
+        for(int i=categories.length-1;i>=0;i--){GuiLayoutManager.WindowState win=GuiLayoutManager.window(categories[i],i,width,height);if(x>=win.x&&x<win.x+win.width&&y>=win.y+HEADER&&y<win.y+win.height){int maxRows=Math.max(0,(win.height-HEADER-8)/ROW);int max=Math.max(0,filtered(categories[i]).size()-maxRows);win.scroll=Math.max(0,Math.min(max,win.scroll-(int)Math.signum(vertical)*3));GuiLayoutManager.save();return true;}}
+        return super.mouseScrolled(x,y,horizontal,vertical);
     }
 
     @Override
