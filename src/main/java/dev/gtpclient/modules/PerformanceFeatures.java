@@ -20,8 +20,13 @@ public final class PerformanceFeatures {
         sampleTicks = 0;
 
         int current = client.options.getViewDistance().getValue();
-        int min = Math.min(PerformanceSettings.minViewDistance, PerformanceSettings.maxViewDistance);
-        int max = Math.max(PerformanceSettings.minViewDistance, PerformanceSettings.maxViewDistance);
+        int configuredMin = ModuleManager.settingValue("DynamicRenderDistance", "minViewDistance", Integer.class, PerformanceSettings.minViewDistance);
+        int configuredMax = ModuleManager.settingValue("DynamicRenderDistance", "maxViewDistance", Integer.class, PerformanceSettings.maxViewDistance);
+        int min = Math.min(configuredMin, configuredMax);
+        int max = Math.max(configuredMin, configuredMax);
+        int targetFps = ModuleManager.settingValue("DynamicRenderDistance", "targetFps", Integer.class, PerformanceSettings.targetFps);
+        int lowMargin = ModuleManager.settingValue("DynamicRenderDistance", "lowFpsMargin", Integer.class, 8);
+        int highMargin = ModuleManager.settingValue("DynamicRenderDistance", "highFpsMargin", Integer.class, 12);
         int fps = client.getCurrentFps();
 
         if (originalViewDistance < 0) originalViewDistance = current;
