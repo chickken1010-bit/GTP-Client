@@ -294,10 +294,9 @@ public final class ClickGuiScreen extends Screen {
                     BaseFinder.enabled = module.enabled;
                     if (!module.enabled) BaseFinder.clear();
                 }
-                ConfigManager.save();
                 return true;
-            }
-            if (button == 1) {
+        }
+        if (button == 1) {
                 selected = module.name;
                 return true;
             }
