@@ -8,7 +8,7 @@ public final class ModuleManager {
  public enum Category { COMBAT, MOVEMENT, PLAYER, RENDER, WORLD, EXPLOIT, MISC, AUTOMATION, HUD, UTILITY }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; public int keybindCode; public String lastError=""; public final List<ModuleSetting<?>> settings=new ArrayList<>(); Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} public void addSetting(ModuleSetting<?> setting){settings.add(setting);} public ModuleSetting<?> setting(String id){return settings.stream().filter(s->s.id().equals(id)).findFirst().orElse(null);} }
  private static final List<Module> MODULES=new ArrayList<>();
- private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP","BlockRadar"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false,oldFlying=false; private static float oldTickRate=-1.0f,oldFlySpeed=-1.0f,oldRainGradient=-1.0f,oldThunderGradient=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP","BlockRadar"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false,oldFlying=false; private static float oldTickRate=-1.0f,oldFlySpeed=-1.0f,oldRainGradient=-1.0f,oldThunderGradient=-1.0f; private static boolean rainHidden=false,thunderHidden=false; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  private static net.minecraft.entity.player.PlayerEntity attributeOwner,flightPlayer;
  private static net.minecraft.world.World timerWorld,weatherWorld;
  static {
@@ -208,7 +208,7 @@ public final class ModuleManager {
    attributeOwner=client.player;
   }
   if(timerWorld!=client.world){oldTickRate=-1.0f;timerWorld=client.world;}
-  if(weatherWorld!=client.world){oldRainGradient=-1.0f;oldThunderGradient=-1.0f;weatherWorld=client.world;}
+  if(weatherWorld!=client.world){oldRainGradient=-1.0f;oldThunderGradient=-1.0f;rainHidden=false;thunderHidden=false;weatherWorld=client.world;}
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
   if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(settingValue("NoFall","safeFallDistance",Double.class,100.0));}
   else if(safeFall!=null&&oldSafeFall>=0){safeFall.setBaseValue(oldSafeFall);oldSafeFall=-1.0;}
@@ -246,14 +246,12 @@ public final class ModuleManager {
   }else sprintDelayTicks=0;
   if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();double brightness=settingValue("Fullbright","brightness",Double.class,15.0);if(Math.abs(o.getValue()-brightness)>0.01)o.setValue(brightness);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
-  if(on("NoWeather")){
-   if(oldRainGradient<0.0f){oldRainGradient=client.world.getRainGradient(1.0f);oldThunderGradient=client.world.getThunderGradient(1.0f);}
-   client.world.setRainGradient(settingValue("NoWeather","hideRain",Boolean.class,true)?0.0f:oldRainGradient);
-   client.world.setThunderGradient(settingValue("NoWeather","hideThunder",Boolean.class,true)?0.0f:oldThunderGradient);
-  }else if(oldRainGradient>=0.0f){
-   client.world.setRainGradient(oldRainGradient);client.world.setThunderGradient(oldThunderGradient);
-   oldRainGradient=-1.0f;oldThunderGradient=-1.0f;
-  }
+  boolean hideRain=on("NoWeather")&&settingValue("NoWeather","hideRain",Boolean.class,true);
+  boolean hideThunder=on("NoWeather")&&settingValue("NoWeather","hideThunder",Boolean.class,true);
+  if(hideRain){if(!rainHidden)oldRainGradient=client.world.getRainGradient(1.0f);client.world.setRainGradient(0.0f);rainHidden=true;}
+  else if(rainHidden){client.world.setRainGradient(oldRainGradient);oldRainGradient=-1.0f;rainHidden=false;}
+  if(hideThunder){if(!thunderHidden)oldThunderGradient=client.world.getThunderGradient(1.0f);client.world.setThunderGradient(0.0f);thunderHidden=true;}
+  else if(thunderHidden){client.world.setThunderGradient(oldThunderGradient);oldThunderGradient=-1.0f;thunderHidden=false;}
   AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
   AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);PlayerFeatures.tick(client);
  }
