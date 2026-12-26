@@ -10,7 +10,7 @@ import org.lwjgl.glfw.GLFW;
 import java.util.*;
 
 /**
- * Krypton-style multi-column ClickGUI.
+ * Meteor-inspired floating-window ClickGUI.
  * Left click toggles; right click opens the selected module's settings.
  */
 public final class ClickGuiScreen extends Screen {
@@ -158,8 +158,8 @@ public final class ClickGuiScreen extends Screen {
             settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
         } else if ("Waypoints".equals(selected)) {
             settingLine(ctx, x, lineY, "Saved points: " + WaypointManager.all().size(), w); lineY += 22;
-            settingLine(ctx, x, lineY, "/gtp waypoint add <name>", w); lineY += 22;
-            settingLine(ctx, x, lineY, "/gtp waypoint list / remove <name>", w);
+            settingLine(ctx, x, lineY, "/bao waypoint add <name>", w); lineY += 22;
+            settingLine(ctx, x, lineY, "/bao waypoint list / remove <name>", w);
         } else if ("Zoom".equals(selected)) {
             settingLine(ctx, x, lineY, "Zoom factor: 1/" + ModuleSettings.zoomDivisor, w); lineY += 22;
             settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
@@ -274,7 +274,7 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseDragged(double mouseX,double mouseY,int button,double deltaX,double deltaY){
         if(button==0&&draggingWindow!=null){int i=Arrays.asList(ModuleManager.Category.values()).indexOf(draggingWindow);GuiLayoutManager.WindowState win=GuiLayoutManager.window(draggingWindow,i,width,height);win.x=(int)mouseX-dragOffsetX;win.y=(int)mouseY-dragOffsetY;GuiLayoutManager.clamp(win,width,height);return true;}
-        if(button==0&&resizingWindow!=null){int i=Arrays.asList(ModuleManager.Category.values()).indexOf(resizingWindow);GuiLayoutManager.WindowState win=GuiLayoutManager.window(resizingWindow,i,width,height);win.width=Math.max(118,Math.min(width-12,resizeStartWidth+(int)mouseX-resizeStartX));win.height=Math.max(100,Math.min(height-60,resizeStartHeight+(int)mouseY-resizeStartY));return true;}
+        if(button==0&&resizingWindow!=null){int i=Arrays.asList(ModuleManager.Category.values()).indexOf(resizingWindow);GuiLayoutManager.WindowState win=GuiLayoutManager.window(resizingWindow,i,width,height);win.width=Math.max(118,Math.min(width-12,resizeStartWidth+(int)mouseX-resizeStartX));win.height=Math.max(100,Math.min(height-60,resizeStartHeight+(int)mouseY-resizeStartY));GuiLayoutManager.clamp(win,width,height);return true;}
         return super.mouseDragged(mouseX,mouseY,button,deltaX,deltaY);
     }
 

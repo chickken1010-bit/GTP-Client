@@ -26,7 +26,7 @@
 - ModuleDependencyManager: conflict/dependency rules.
 - ModuleKeybindManager: per-module rising-edge keybind dispatch.
 - ConfigManager: per-module enabled state, settings and keybind persistence.
-- GUI, HUD, render and world-scanning systems remain separate feature services.
+- GUI: floating category windows, persistent layout, searchable module registry and per-module settings/keybinds. Theme editor and HUD canvas are separate follow-on systems.\n- HUD, render and world-scanning systems remain separate feature services.
 
 ## Current work order
 1. Finish auditing inherited module behavior and state cleanup.
