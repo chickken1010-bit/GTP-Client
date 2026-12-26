@@ -87,7 +87,8 @@ public final class ItemStackAggregator {
                         List<Builder> candidates = buckets.get(new CellKey(key, bx + dx, by + dy, bz + dz));
                         if (candidates == null) continue;
                         for (Builder candidate : candidates) {
-                            if (candidate.representative.squaredDistanceTo(entity) <= radiusSquared) {
+                            if (ItemStack.areItemsAndComponentsEqual(candidate.representative.getStack(), stack)
+                                && candidate.representative.squaredDistanceTo(entity) <= radiusSquared) {
                                 found = candidate;
                                 break;
                             }
