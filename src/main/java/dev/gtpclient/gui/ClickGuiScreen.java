@@ -56,7 +56,8 @@ public final class ClickGuiScreen extends Screen {
         ctx.fill(0,0,width,height,GuiTheme.backgroundColor());
         ctx.fill(OUTER,TOP,width-OUTER,TOP+21,GuiTheme.accentColor());
         ctx.drawTextWithShadow(textRenderer,Text.literal("BAOPLUS CLIENT  •  1.21.1"),OUTER+8,TOP+7,0xFFFFFFFF);
-        ctx.drawTextWithShadow(textRenderer,Text.literal("LMB: TOGGLE   RMB: SETTINGS   DRAG: MOVE   CORNER: RESIZE"),OUTER+155,TOP+7,0xFFD6DEEF);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("LMB toggle • RMB settings • drag windows"),OUTER+155,TOP+7,0xFFD6DEEF);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("CFG"),width-137,TOP+7,GuiTheme.textColor());
         ctx.drawTextWithShadow(textRenderer,Text.literal("HUD"),width-92,TOP+7,GuiTheme.textColor());
         ctx.drawTextWithShadow(textRenderer,Text.literal("THEME"),width-54,TOP+7,GuiTheme.textColor());
         super.render(ctx,mouseX,mouseY,delta);
@@ -290,6 +291,7 @@ public final class ClickGuiScreen extends Screen {
             else if("DurabilityAlert".equals(selected))ModuleSettings.durabilityPercent=clamp(ModuleSettings.durabilityPercent+direction*5,5,60);
             ConfigManager.save();return true;
         }
+        if(mouseY>=TOP&&mouseY<TOP+22&&button==0&&mouseX>=width-150&&mouseX<width-105){MinecraftClient.getInstance().setScreen(new ProfileManagerScreen());return true;}
         if(mouseY>=TOP&&mouseY<TOP+22&&button==0&&mouseX>=width-105&&mouseX<width-70){MinecraftClient.getInstance().setScreen(new HudEditorScreen());return true;}
         if(mouseY>=TOP&&mouseY<TOP+22&&mouseX>=width-70&&button==0){selected="__theme__";settingsScroll=0;return true;}
         if(mouseY<TOP+45)return super.mouseClicked(mouseX,mouseY,button);
