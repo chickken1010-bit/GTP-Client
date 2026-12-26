@@ -82,7 +82,7 @@ The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON pro
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
 - 103 module entries currently have typed settings catalog definitions; 46 entries still need module-specific setting migration. Catalog entries are audited against unique registered modules. The catalog count is audited against unique module registrations. A catalog definition is not automatically proof that every option is wired to live behavior. Some source-only settings are not yet connected to runtime behavior.
 - The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations.
-- No Gradle build, JAR packaging or in-game test has been run for this work, by instruction.
+- GitHub Actions build and standalone JAR verification passed on the current source snapshot: [run #52010618895](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52010618895). In-game, multiplayer and device testing remain unverified.
 
 ## Research references
 - Meteor public guide: Right Shift GUI access, left-click toggle, right-click settings, HUD editor and config copy/paste conventions: https://github.com/MeteorDevelopment/meteor-client/wiki
