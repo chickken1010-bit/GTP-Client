@@ -42,6 +42,12 @@ public final class ModuleSettingsCatalog {
  case "Tracers"->{m.addSetting(ModuleSetting.integer("range","Render Range","Maximum tracer range.",64,8,128));}
  case "TargetESP"->{m.addSetting(ModuleSetting.integer("range","Target Range","Maximum target highlight range.",64,8,128));}
  case "Fullbright"->{m.addSetting(ModuleSetting.decimal("brightness","Brightness","Client gamma while enabled.",15.0,1.0,15.0));}
+ case "StorageESP"->{m.addSetting(ModuleSetting.integer("scanRadius","Scan Radius","Loaded chunk radius for storage outlines.",5,1,12));m.addSetting(ModuleSetting.integer("maxTrackedBlocks","Maximum Markers","Maximum storage block positions retained.",4096,256,16384));}
+ case "PortalFinder"->{m.addSetting(ModuleSetting.integer("scanRadius","Scan Radius","Loaded chunk radius for portal scans.",5,1,12));m.addSetting(ModuleSetting.integer("maxTrackedBlocks","Maximum Markers","Maximum portal block positions retained.",4096,256,16384));}
+ case "NewChunks"->{m.addSetting(ModuleSetting.integer("scanRadius","Scan Radius","Loaded chunk radius for first-seen tracking.",5,1,12));m.addSetting(ModuleSetting.integer("maxChunks","Maximum Chunks","Maximum first-seen chunk coordinates retained.",8192,256,16384));}
+ case "BaseFinder"->{m.addSetting(ModuleSetting.integer("maxTrackedBlocks","Maximum Markers","Maximum storage/portal positions retained.",4096,256,16384));}
+ case "StashFinder"->{m.addSetting(ModuleSetting.integer("scanIntervalTicks","Scan Interval","Ticks between chunk scans.",8,1,40));m.addSetting(ModuleSetting.integer("maxTrackedBlocks","Maximum Markers","Maximum storage positions retained.",4096,256,16384));}
+ case "QuartzDetector"->{m.addSetting(ModuleSetting.integer("scanIntervalTicks","Scan Interval","Ticks between chunk scans.",8,1,40));}
  case "BlockBreakEstimator"->{m.addSetting(ModuleSetting.bool("showHardness","Show Hardness","Display block hardness.",true));m.addSetting(ModuleSetting.bool("showTool","Show Tool Speed","Display current tool mining speed.",true));}
  case "ClientTickRateHUD"->{m.addSetting(ModuleSetting.bool("showAverage","Show Average","Display a rolling average.",true));}
  case "PlayerProximityAlert"->{m.addSetting(ModuleSetting.integer("range","Detection Range","Alert radius in blocks.",32,8,128));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts per player.",15,5,120));}
