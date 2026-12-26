@@ -1,49 +1,40 @@
-# GTP Client
+# BảoPlusClient
 
-Minecraft Java **1.21.1** client-side Fabric mod. Requires Java 21, Fabric Loader and Fabric API.
+BảoPlusClient is a Minecraft Java **1.21.1** Fabric addon built on Meteor Client. It uses Meteor's native module registry and ClickGUI, so the in-game interface follows the same UI system as Meteor rather than a separate imitation.
+
+## Requirements
+- Minecraft Java 1.21.1
+- Java 21
+- Fabric Loader 0.16.10+
+- Fabric API for Minecraft 1.21.1
+- Meteor Client build compatible with Minecraft 1.21.1 (project compile target: 0.5.8)
 
 ## Controls
-- **Right Shift** opens/closes ClickGUI.
-- Left-click a module to toggle it; right-click to inspect its settings.
-- Search by module name or category; mouse wheel scrolls.
-- Supported settings and module toggles persist in `config/gtpclient.properties`.
+- **Right Shift** opens/closes Meteor ClickGUI.
+- Left-click a module to toggle it.
+- Right-click a module to open its Meteor settings.
+- Use Meteor's search, category windows, HUD editor, keybinds and config features.
 
 ## Module catalogue
 
-The ClickGUI currently contains **58 catalogue entries**. This is a count of menu entries, not 58 separate Java classes and not a claim that every entry is a fully independent feature. Several features share implementation classes and some are aliases or server-limited.
+The addon currently registers **105 module entries** across Meteor's standard categories and a dedicated BaoPlus category. The count is registrations, not a guarantee that all modules have identical feature depth or work on every server.
 
-### Combat
-AutoTotem, KillAura, TriggerBot, AutoClicker, AimAssist, Criticals, Velocity, Reach.
-
-### Player
-AutoArmor, AutoEat, AutoMend, ChestStealer, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove, AntiBlindness.
-
-### Movement
-AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, AutoSneak, Speed, Flight, NoFall, Step, Jesus, ElytraFly.
-
-### Render
-Fullbright, NoWeather, StorageESP, EntityESP, Tracers, ItemESP, XRay, NameTags, FullbrightGamma, AntiBlindnessRender.
-
-### World
-BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder.
-
-### Misc
-AutoFish, AutoTool, FastPlace, FastBreak, AutoGG, AutoReconnect, ChatCommands, Timer.
-
-### HUD
-FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
-
-## Implementation notes and limitations
-
-- Most active behavior is grouped in shared implementation classes such as `SimpleFeatures`, `PlayerFeatures`, `ModuleManager`, and `BaseFinder`. The number of compiled `.class` files therefore does not equal the number of menu entries.
-- **XRay is not implemented yet.** It is a visible WIP entry.
-- **FullbrightGamma** shares the Fullbright gamma behavior; **AntiBlindnessRender** shares the local blindness/darkness removal behavior.
-- **StashFinder**, **QuartzDetector**, **StorageESP**, **PortalFinder**, and **NewChunks** reuse the loaded-chunk scanner. NewChunks means first observed by this client session; it is not proof that a chunk was newly generated.
-- **NameTags** currently draws player names and distance in the HUD, not full 3D nametags.
-- **FastBreak** repeats the normal client block-breaking progress call; it does not bypass server block-breaking rules. FastPlace similarly cannot bypass server placement limits.
-- **BaseFinder** scans only chunks loaded by the client. It looks for quartz building blocks and storage blocks; natural Nether Quartz Ore is not treated as a base. Server anti-xray and unloaded chunks remain inaccessible.
-- Flight, reach, no-fall, step, timer, and movement changes are client-side or permission-dependent. A multiplayer server can correct or reject them. There is no anti-cheat or anti-xray bypass.
+Feature groups include:
+- **Combat:** KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoWeapon, Velocity, AutoJumpReset, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoDoubleHand.
+- **Movement:** Sprint, AutoSprint, AutoJump, AutoWalk, AutoSwim, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak.
+- **Player / inventory:** AutoArmor, AutoEat, AutoSoupEat, AutoTool, AutoReplenish, AutoMine, AutoFish, ChestStealer, InventoryMove, InventorySorter, AutoFirework, AutoTPA, AutoRespawn.
+- **Render / HUD:** PlayerESP, MobESP, ItemESP, StorageESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, NoRenderParticles, EntityCullHint, Trajectories, CoordinatesHUD, PingHUD, DurabilityAlert, SessionStats, LagMeter.
+- **World / base analysis:** ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, Waypoints.
+- **Client utilities / core:** AutoReconnect, ConfigBackup, ProfileSync, PacketLogger, SelfDestructSafe, GuiScaleGuard, DpiAutoFit, TouchHudLayout, AntiAFK, AntiHunger, AntiTrap.
 
 ## Build
 
-GitHub Actions runs `gradle build` on pushes to `main` and uploads the build output as the `GTP-Client` artifact. Download the ZIP from the Actions run and extract the JAR from it before placing the JAR in the Fabric `mods` folder.
+Run `gradle clean build --no-daemon` with Java 21. The resulting addon JAR is placed in `build/libs`. Install both Meteor Client and BảoPlusClient into the same Fabric 1.21.1 instance.
+
+## Important limitations
+
+- BảoPlusClient is a Meteor addon, not a standalone replacement client. Meteor Client is a required dependency.
+- ESP, scanners and chunk tools only inspect data already known to the client. They do not reveal unloaded or server-hidden data.
+- Movement, combat, timer and interaction modules remain subject to server authority and server rules. No anti-cheat, anti-xray or permission bypass is claimed.
+- Some modules are helpers or heuristics and may share internal utilities. Module count does not equal independent Java implementation count.
+- CI compilation does not prove every module works in-game. Runtime testing on a real 1.21.1 instance and Android/Zalith remains a separate verification step.

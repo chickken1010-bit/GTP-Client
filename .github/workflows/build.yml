@@ -1,10 +1,10 @@
-name: Build BaoPlus Addon
+name: Build BảoPlusClient
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "baoplus-client" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "baoplus-client" ]
   workflow_dispatch:
 
 permissions:
@@ -24,22 +24,32 @@ jobs:
           gradle-version: "8.10.2"
       - name: Build addon
         run: gradle clean build --no-daemon
+      - name: Verify addon metadata and module registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
+          test -n "$JAR"
+          jar tf "$JAR" > jar-contents.txt
+          grep -Fxq 'dev/baoplus/addon/BaoPlusAddon.class' jar-contents.txt
+          grep -Fxq 'fabric.mod.json' jar-contents.txt
+          grep -Fxq 'baoplus-addon.mixins.json' jar-contents.txt
+          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "baoplus-addon"'
+          unzip -p "$JAR" fabric.mod.json | grep -q '"meteor-client":'
+          MODULE_COUNT="$(grep -c 'Modules.get().add(new ' src/main/java/dev/baoplus/addon/BaoPlusAddon.java)"
+          test "$MODULE_COUNT" -eq 105
+          echo "Verified BảoPlusClient addon metadata and $MODULE_COUNT registered modules."
       - name: Write recommended mods
         run: |
           cat > RECOMMENDED_MODS.txt <<'EOF'
-          Recommended client performance mods for Fabric 1.21.1:
-          - Sodium: rendering optimization
-          - Lithium: game logic optimization
-          - FerriteCore: memory optimization
-          - ImmediatelyFast: immediate-mode rendering optimization
-          - Krypton: networking optimization
-          - EntityCulling: skip rendering hidden entities
-          Install compatible 1.21.1 Fabric builds alongside Meteor Client and this addon.
-          Check each project's release page for exact loader/game compatibility.
+          BảoPlusClient for Minecraft 1.21.1
+          Required: Fabric Loader, Fabric API, Meteor Client compatible with Minecraft 1.21.1.
+          Recommended performance mods (optional): Sodium, Lithium, FerriteCore, ImmediatelyFast, Krypton, EntityCulling.
+          Install only releases that explicitly support Minecraft 1.21.1 and your loader.
           EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: baoplus-addon-mc1.21.1
+          name: baoplus-client-mc1.21.1
           path: |
             build/libs/*.jar
             RECOMMENDED_MODS.txt

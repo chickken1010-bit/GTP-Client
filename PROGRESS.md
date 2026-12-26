@@ -1,8 +1,8 @@
-# Tiến độ BaoPlus Addon
+# Tiến độ BảoPlusClient
 
 ## Nền tảng
 - Minecraft 1.21.1 / Fabric / Java 21.
-- Meteor Client addon entrypoint: `dev.baoplus.addon.BaoPlusAddon`.
+- Meteor Client addon entrypoint: `dev.baoplus.addon.BaoPlusAddon` (105 module registrations).
 - Repository: `chickken1010-bit/GTP-Client`.
 
 ## Chu kỳ 1 — Core / Zalith UI

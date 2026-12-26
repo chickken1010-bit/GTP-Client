@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "baoplus-addon",
   "version": "${version}",
-  "name": "BaoPlus Addon",
-  "description": "Meteor Client addon for Minecraft 1.21.1.",
+  "name": "BảoPlusClient",
+  "description": "BảoPlusClient: a 105-module Meteor Client addon for Minecraft Java 1.21.1.",
   "authors": ["BaoPlus"],
-  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client" },
+  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client/tree/baoplus-client" },
   "environment": "client",
   "entrypoints": {
     "meteor": ["dev.baoplus.addon.BaoPlusAddon"]
