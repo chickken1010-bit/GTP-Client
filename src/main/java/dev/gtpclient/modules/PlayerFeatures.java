@@ -17,13 +17,17 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.registry.RegistryKeys;
 public final class PlayerFeatures {
- private static int originalSlot=-1;
+ private static int originalSlot=-1,respawnWait=0;
  public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0,mendWait=0,mendOriginalSlot=-1,shieldWait=0;
  private static boolean shieldStarted=false;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.interactionManager==null)return;
   var p=mc.player;
+  if(respawnWait>0)respawnWait--;
+  if(ModuleManager.on("AutoRespawn")&&!p.isAlive()){
+   if(respawnWait==0){p.requestRespawn();respawnWait=Math.max(1,ModuleManager.settingValue("AutoRespawn","delayTicks",Integer.class,20));}
+  }else if(p.isAlive())respawnWait=0;
   if(shieldWait>0)shieldWait--;
   if(ModuleManager.on("AutoWeapon")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof EntityHitResult weaponHit&&weaponHit.getEntity() instanceof LivingEntity weaponTarget){
    boolean shielded=weaponTarget instanceof net.minecraft.entity.player.PlayerEntity targetPlayer&&targetPlayer.isBlocking();
