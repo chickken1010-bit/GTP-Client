@@ -49,7 +49,7 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public void render(DrawContext ctx,int mouseX,int mouseY,float delta) {
         ctx.fill(0,0,width,height,GuiTheme.backgroundColor());
-        ctx.fill(OUTER,TOP,width-OUTER,TOP+21,0xFF293348);
+        ctx.fill(OUTER,TOP,width-OUTER,TOP+21,GuiTheme.accentColor());
         ctx.drawTextWithShadow(textRenderer,Text.literal("BAOPLUS CLIENT  •  1.21.1"),OUTER+8,TOP+7,0xFFFFFFFF);
         ctx.drawTextWithShadow(textRenderer,Text.literal("LMB: TOGGLE   RMB: SETTINGS   DRAG: MOVE   CORNER: RESIZE"),OUTER+155,TOP+7,0xFFD6DEEF);
         ctx.drawTextWithShadow(textRenderer,Text.literal("THEME"),width-54,TOP+7,GuiTheme.textColor());
@@ -59,9 +59,10 @@ public final class ClickGuiScreen extends Screen {
             ModuleManager.Category category=categories[i];
             GuiLayoutManager.WindowState win=GuiLayoutManager.window(category,i,width,height);
             if(win.x+win.width<0||win.y+win.height<TOP+45||win.x>width||win.y>height)continue;
-            ctx.fill(win.x-2,win.y-2,win.x+win.width+2,win.y+win.height+2,0xAA000000);
-            ctx.fill(win.x,win.y,win.x+win.width,win.y+win.height,0xFF202633);
-            ctx.fill(win.x,win.y,win.x+win.width,win.y+HEADER,0xFF344158);
+            if(GuiTheme.shadows())ctx.fill(win.x-2,win.y-2,win.x+win.width+2,win.y+win.height+2,0xAA000000);
+            ctx.fill(win.x,win.y,win.x+win.width,win.y+win.height,GuiTheme.panelColor());
+            if(GuiTheme.borders()){ctx.fill(win.x,win.y,win.x+win.width,win.y+1,GuiTheme.accentColor());ctx.fill(win.x,win.y+win.height-1,win.x+win.width,win.y+win.height,GuiTheme.accentColor());ctx.fill(win.x,win.y,win.x+1,win.y+win.height,GuiTheme.accentColor());ctx.fill(win.x+win.width-1,win.y,win.x+win.width,win.y+win.height,GuiTheme.accentColor());}
+            ctx.fill(win.x,win.y,win.x+win.width,win.y+HEADER,GuiTheme.accentColor());
             ctx.drawTextWithShadow(textRenderer,Text.literal(category.name()),win.x+7,win.y+7,0xFFFFFFFF);
             ctx.drawTextWithShadow(textRenderer,Text.literal(Integer.toString(filtered(category).size())),win.x+win.width-18,win.y+7,0xFFBFC9D9);
             int listTop=win.y+HEADER+3,listBottom=win.y+win.height-5;
@@ -91,11 +92,12 @@ public final class ClickGuiScreen extends Screen {
         int h = Math.min(270, height - 50);
         int x = (width - w) / 2;
         int y = (height - h) / 2;
-        ctx.fill(x - 3, y - 3, x + w + 3, y + h + 3, 0xCC000000);
-        ctx.fill(x, y, x + w, y + h, 0xFF171D29);
-        ctx.fill(x, y, x + w, y + 25, 0xFF35435B);
+        if(GuiTheme.shadows())ctx.fill(x - 3, y - 3, x + w + 3, y + h + 3, 0xCC000000);
+        ctx.fill(x, y, x + w, y + h, GuiTheme.panelColor());
+        ctx.fill(x, y, x + w, y + 25, GuiTheme.accentColor());
         if ("__theme__".equals(selected)) {
-            ctx.drawTextWithShadow(textRenderer,Text.literal("THEME SETTINGS"),x+9,y+9,GuiTheme.textColor());\n            ctx.drawTextWithShadow(textRenderer,Text.literal("GUI THEME EDITOR"),x+10,y+39,GuiTheme.textColor());
+            ctx.drawTextWithShadow(textRenderer,Text.literal("THEME SETTINGS"),x+9,y+9,GuiTheme.textColor());
+            ctx.drawTextWithShadow(textRenderer,Text.literal("GUI THEME EDITOR"),x+10,y+39,GuiTheme.textColor());
             int count=GuiTheme.settingCount(),maxRows=Math.max(1,(h-95)/22),from=Math.min(settingsScroll,Math.max(0,count-maxRows)),to=Math.min(count,from+maxRows),lineY=y+62;
             for(int i=from;i<to;i++){settingLine(ctx,x,lineY,GuiTheme.label(i)+": "+GuiTheme.value(i),w);lineY+=22;}
             ctx.drawTextWithShadow(textRenderer,Text.literal("Left/Right click to adjust • ESC to return"),x+10,y+h-17,0xFF9DAAC0);
