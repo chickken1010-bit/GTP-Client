@@ -14,7 +14,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Modules awaiting a module-specific typed-settings migration: 0.
 - Module audit rows: 149.
 - Workflow checks the independent mod ID, required classes, absence of Meteor/legacy addon classes, unique module registrations, and parity between source registry and audit rows.
-- Latest successful Gradle build and standalone JAR verification: run [#52012031893](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012031893), commit `2413e1d01cf04bfbd722051cf83a9c0c7cacd370`.
+- Latest successful Gradle build and standalone JAR verification: run [#52013674941](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52013674941), commit `8da3acd42081e14e430d9256b36a5db5c9266b0d`.
 - Build passed `:compileJava`, `:compileTestJava`, `:test`, standalone JAR inspection, source inventory checks and artifact upload.
 - Artifact: `baoplusclient-mc1.21.1`, 211,046 bytes, artifact ID `17937727329`; expires 2027-01-25.
 - In-game, multiplayer-server and Android/Zalith device tests remain unverified.
@@ -33,7 +33,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Updated README and marked the old Meteor-addon progress/catalogue documents as historical archives.
 
 ## Latest HUD editor verification
-- Per-element HUD layout manager, render transforms, and editor UI passed Gradle CI in run [52012031893](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012031893).
+- Per-element HUD layout manager, render transforms, and editor UI passed Gradle CI in run [52013674941](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52013674941).
 - 41 telemetry HUD renderers and 14 core HUD elements use independent position/visibility/scale state.
 - Per-element color/font styling and add/remove controls are not implemented yet.
 
@@ -44,13 +44,14 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - These changes passed Gradle CI and standalone JAR verification in run 52012638476.
 
 ## Latest module settings verification
-- Added and wired settings for AutoMend durability threshold/delay, AntiHunger threshold, NoWeather rain/thunder toggles, AutoWeapon axe/sword preferences, and AutoTool breaking-only behavior.
-- The 130-case catalog and runtime-wired settings passed CI in run 52012638476. Since then, typed definitions have been added for all remaining registrations; the newest 149-case catalog and runtime wiring changes still need fresh CI verification.
+- All 149 registrations have unique typed settings definitions; no registered module is missing a definition.
+- Runtime wiring covers combat, movement, player automation, render, scanning, HUD, reconnect, and ServerSafe policy controls. Continue auditing actual behavior; catalog presence alone is not proof of runtime effect.
+- The 149-case catalog, PlayerESP self-render control, ServerSafe policy, HUD element editor and ModuleRuntime lifecycle hardening passed CI in run 52013674941.
 
-## Latest unverified lifecycle update
+## Latest verified lifecycle update
 - Hardened ModuleRuntime lifecycle registration against duplicate callbacks.
 - Prevented disable callbacks from being executed twice when their own cleanup throws; enable failures still attempt one cleanup pass.
-- This source change was committed after build run 52012327029 and needs fresh CI verification.
+- These changes passed CI in run 52013674941.
 
 ## Immediate next work
 1. Test actual HUD positioning, scaling, visibility, reset and persistence in-game.
