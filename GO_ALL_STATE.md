@@ -18,7 +18,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Build passed `:compileJava`, `:compileTestJava`, `:test`, standalone JAR inspection, source inventory checks and artifact upload.
 - Artifact: `baoplusclient-mc1.21.1`, 190,732 bytes, artifact ID `17937071402`; expires 2027-01-25.
 - In-game, multiplayer-server and Android/Zalith device tests remain unverified.
-- The workflow is manual-only. Do not leave automatic push builds enabled after an explicitly requested verification run.
+- The workflow is restored to manual-only triggering after the requested verification run.
 
 ## Work completed
 - Corrected stale CI identity, artifact naming, install notes and hard-coded module-count checks.
@@ -30,9 +30,9 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Rebuilt the HUD editor with an element list, selection, drag-to-move, right-click visibility toggle, wheel scaling, Home reset, plus group drag/resize/hide.
 - Updated README and marked the old Meteor-addon progress/catalogue documents as historical archives.
 
-## Latest unverified source changes
-- Per-element HUD layout manager, render transforms, and editor UI were added after the last successful build.
-- These changes require a fresh Gradle CI build before being called build-verified.
+## Latest HUD editor verification
+- Per-element HUD layout manager, render transforms, and editor UI passed Gradle CI in run [52012021073](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012021073).
+- 41 telemetry HUD renderers and 14 core HUD elements use independent position/visibility/scale state.
 - Per-element color/font styling and add/remove controls are not implemented yet.
 
 ## Immediate next work
