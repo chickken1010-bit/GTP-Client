@@ -28,7 +28,7 @@ public final class InventoryLedger {
         if (client.player==null || client.world==null) { resetBaseline(); return; }
         UUID playerId=client.player.getUuid();
         if (previous==null || !playerId.equals(lastPlayer) || client.world!=lastWorld) {
-            previous=snapshot(client,false);
+            previous=snapshot(client,ModuleManager.settingValue("InventoryLedger","includeArmor",Boolean.class,true));
             lastPlayer=playerId;
             lastWorld=client.world;
             return;
@@ -54,7 +54,7 @@ public final class InventoryLedger {
 
     private static Map<String,Integer> snapshot(MinecraftClient client,boolean includeArmor) {
         Map<String,Integer> counts=new LinkedHashMap<>();
-        for(int i=0;i<client.player.getInventory().size();i++)add(counts,client.player.getInventory().getStack(i));
+        for(var stack:client.player.getInventory().main)add(counts,stack);
         if(includeArmor){
             for(var stack:client.player.getArmorItems())add(counts,stack);
             add(counts,client.player.getOffHandStack());
