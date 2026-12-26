@@ -139,6 +139,7 @@ public final class ModuleManager {
   add("HighLatencyAlert","Notify when server latency exceeds a threshold",Category.PLAYER,false);
   add("WeatherAlert","Notify when rain or thunder conditions begin",Category.PLAYER,false);
   add("RouteRecorder","Record a bounded local movement route for later review",Category.WORLD,false);
+  add("ChunkVisitLog","Record explored chunk coordinates by dimension",Category.WORLD,false);
   add("ProjectileRadar","Count nearby loaded projectiles and nearest distance",Category.HUD,false);
   add("DroppedItemScanner","Count nearby dropped item entities and stack totals",Category.HUD,false);
   add("ProjectileWarning","Warn when a nearby projectile is moving toward the player",Category.PLAYER,false);
@@ -159,6 +160,8 @@ public final class ModuleManager {
   ModuleRuntime.register("ProjectileWarning",EntitySensors::projectileWarning);
   ModuleRuntime.register("PlayerProximityAlert",EntitySensors::playerProximity);
   ModuleRuntime.registerLifecycle("RouteRecorder",RouteRecorder::start,RouteRecorder::save);
+  ModuleRuntime.register("ChunkVisitLog",ChunkVisitLog::tick);
+  ModuleRuntime.registerLifecycle("ChunkVisitLog",ChunkVisitLog::start,ChunkVisitLog::save);
   ModuleRuntime.register("AirAlert",PlayerAlerts::air);
   ModuleRuntime.register("HighLatencyAlert",PlayerAlerts::latency);
   ModuleRuntime.register("WeatherAlert",PlayerAlerts::weather);

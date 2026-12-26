@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 131 modules.  
+**Current registry size:** 132 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -168,3 +168,5 @@ A module may be marked complete only after:
 | HUD | BlockBreakEstimator | Estimate targeted block break time | New implementation in this branch; build/runtime unverified |
 | HUD | ClientTickRateHUD | Display measured client tick rate | New implementation in this branch; build/runtime unverified |
 | PLAYER | PlayerProximityAlert | Notify when another player enters a radius | New implementation in this branch; build/runtime unverified |
+
+| WORLD | ChunkVisitLog | Record unique explored chunks per dimension and export CSV | New implementation in this branch; build/runtime unverified |
