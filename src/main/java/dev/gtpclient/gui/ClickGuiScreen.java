@@ -1,97 +1,273 @@
 package dev.gtpclient.gui;
+
 import dev.gtpclient.modules.*;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
+
+import java.util.ArrayList;
 import java.util.List;
+
+/**
+ * Krypton-style multi-column ClickGUI.
+ * Left click toggles; right click opens the selected module's settings.
+ */
 public final class ClickGuiScreen extends Screen {
- private static final int LEFT=22,TOP=20,WIDTH=340,ROW=20,SETTINGS=220;
- private TextFieldWidget search;private int scroll=0;private String selected=null;
- public ClickGuiScreen(){super(Text.literal("GTP Client"));}
- @Override protected void init(){search=new TextFieldWidget(textRenderer,LEFT+10,TOP+31,WIDTH-20,20,Text.literal("Search"));search.setPlaceholder(Text.literal("Search modules by name/category"));addDrawableChild(search);}
- private List<ModuleManager.Module> visible(){return ModuleManager.all().stream().filter(m->search==null||search.getText().isBlank()||m.name.toLowerCase().contains(search.getText().toLowerCase())||m.category.name().toLowerCase().contains(search.getText().toLowerCase())).toList();}
- @Override public void render(DrawContext c,int mx,int my,float delta){
-  // Solid dark panels: deliberately no blur shader.
-  c.fill(0,0,width,height,0x55000000);
-  c.fill(LEFT,TOP,LEFT+WIDTH, height-28,0xFF171B25);
-  c.fill(LEFT,TOP,LEFT+WIDTH,TOP+25,0xFF30394D);
-  c.drawTextWithShadow(textRenderer,Text.literal("GTP CLIENT 1.0"),LEFT+10,TOP+8,0xFFFFFFFF);
-  c.drawTextWithShadow(textRenderer,Text.literal("LEFT: TOGGLE  |  RIGHT: SETTINGS"),LEFT+145,TOP+8,0xFFD6DEEF);
-  super.render(c,mx,my,delta);
-  int y=TOP+59-scroll;
-  for(ModuleManager.Module m:visible()){
-   if(y>=TOP+55&&y<height-40){
-    int bg=m.name.equals(selected)?0xFF38445B:(m.enabled?0xFF203F35:0xFF252B38);
-    c.fill(LEFT+8,y-3,LEFT+WIDTH-8,y+ROW-3,bg);
-    boolean planned=m.description.contains("not yet implemented")||m.description.contains("not implemented")||m.description.contains("server-limited");
-    c.drawTextWithShadow(textRenderer,Text.literal(m.category.name()+" / "+m.name+(planned?"  [WIP]":"")),LEFT+14,y+3,0xFFF2F4FA);
-    c.drawTextWithShadow(textRenderer,Text.literal(m.enabled?"ON":"OFF"),LEFT+WIDTH-42,y+3,m.enabled?0xFF77FFAA:0xFFB4BBC9);
-   }
-   y+=ROW;
-  }
-  if(selected!=null){
-   int sx=LEFT+WIDTH+10,sy=TOP+31;
-   c.fill(sx,sy,sx+SETTINGS,sy+210,0xFF171B25);c.fill(sx,sy,sx+SETTINGS,sy+25,0xFF30394D);
-   c.drawTextWithShadow(textRenderer,Text.literal(selected+" SETTINGS"),sx+9,sy+8,0xFFFFFFFF);
-   int yy=sy+39;
-   if(selected.equals("AutoTotem")){
-    c.drawTextWithShadow(textRenderer,Text.literal("Refill delay: "+AutoTotem.delayTicks+" ticks"),sx+10,yy,0xFFFFFFFF);
-    c.drawTextWithShadow(textRenderer,Text.literal("1 tick = 0.05 sec"),sx+10,yy+20,0xFFCDD5E4);
-    c.drawTextWithShadow(textRenderer,Text.literal("Left +1 / Right -1"),sx+10,yy+42,0xFF9EAAC0);
-   }else if(selected.equals("BaseFinder")){
-    c.drawTextWithShadow(textRenderer,Text.literal("Scan radius: "+BaseFinder.radius+" chunks"),sx+10,yy,0xFFFFFFFF);
-    c.drawTextWithShadow(textRenderer,Text.literal("Minimum quartz: "+BaseFinder.minQuartz),sx+10,yy+20,0xFFFFFFFF);
-    c.drawTextWithShadow(textRenderer,Text.literal("Minimum storage: "+BaseFinder.minStorage),sx+10,yy+40,0xFFFFFFFF);
-    c.drawTextWithShadow(textRenderer,Text.literal("Click a line: + / Right: -"),sx+10,yy+65,0xFFCDD5E4);
-   }else if(selected.equals("KillAura")){
-    c.drawTextWithShadow(textRenderer,Text.literal("Range: "+SimpleFeatures.auraRange+" blocks"),sx+10,yy,0xFFFFFFFF);
-    c.drawTextWithShadow(textRenderer,Text.literal("Attack delay: "+SimpleFeatures.auraDelay+" ticks"),sx+10,yy+20,0xFFFFFFFF);
-    c.drawTextWithShadow(textRenderer,Text.literal("Click a line: + / Right: -"),sx+10,yy+45,0xFFCDD5E4);
-   }else if(selected.equals("AutoClicker")){c.drawTextWithShadow(textRenderer,Text.literal("Attack delay: "+SimpleFeatures.clickDelayTicks+" ticks"),sx+10,yy,0xFFFFFFFF);c.drawTextWithShadow(textRenderer,Text.literal("Left +1 / Right -1"),sx+10,yy+22,0xFFCDD5E4);
-   }else if(selected.equals("Timer")){c.drawTextWithShadow(textRenderer,Text.literal("Local tick rate: "+ModuleManager.timerRate+" TPS"),sx+10,yy,0xFFFFFFFF);c.drawTextWithShadow(textRenderer,Text.literal("Left +1 / Right -1"),sx+10,yy+22,0xFFCDD5E4);
-   }else if(selected.equals("AutoEat")){
-    c.drawTextWithShadow(textRenderer,Text.literal("Eat at hunger: "+PlayerFeatures.hungerThreshold),sx+10,yy,0xFFFFFFFF);
-    c.drawTextWithShadow(textRenderer,Text.literal("Left +1 / Right -1"),sx+10,yy+22,0xFFCDD5E4);
-   }else{
-    ModuleManager.Module m=ModuleManager.find(selected);
-    c.drawTextWithShadow(textRenderer,Text.literal(m==null?"No description":m.description),sx+10,yy,0xFFCDD5E4);
-    c.drawTextWithShadow(textRenderer,Text.literal("No extra settings for this module."),sx+10,yy+35,0xFF9EAAC0);
-   }
-  }
-  c.drawTextWithShadow(textRenderer,Text.literal("Right Shift: close  |  Mouse wheel: scroll"),LEFT+10,height-18,0xFFCFD5E2);
- }
- @Override public boolean mouseClicked(double x,double y,int button){
-  int rowTop=TOP+55;
-  if(x>=LEFT+8&&x<=LEFT+WIDTH-8&&y>=rowTop&&y<height-40){
-   int index=((int)y-rowTop+scroll)/ROW;List<ModuleManager.Module> list=visible();
-   if(index>=0&&index<list.size()){
-    ModuleManager.Module module=list.get(index);
-    if(button==0){ModuleManager.toggle(module.name);if(module.name.equals("AutoTotem"))AutoTotem.enabled=module.enabled;if(module.name.equals("BaseFinder")){BaseFinder.enabled=module.enabled;if(!module.enabled)BaseFinder.clear();}ConfigManager.save();return true;}
-    if(button==1){selected=module.name;return true;}
-   }
-  }
-  int sx=LEFT+WIDTH+10,sy=TOP+31;
-  if(selected!=null&&x>=sx&&x<=sx+SETTINGS&&y>=sy+30&&y<=sy+190){
-   int line=(int)(y-(sy+39))/20;
-   int direction=button==0?1:(button==1?-1:0);
-   if(direction==0)return super.mouseClicked(x,y,button);
-   if(selected.equals("AutoTotem"))AutoTotem.delayTicks=clamp(AutoTotem.delayTicks+direction,1,40);
-   else if(selected.equals("BaseFinder")){
-    if(line<=0)BaseFinder.radius=clamp(BaseFinder.radius+direction,1,12);
-    else if(line==1)BaseFinder.minQuartz=clamp(BaseFinder.minQuartz+direction*2,4,128);
-    else BaseFinder.minStorage=clamp(BaseFinder.minStorage+direction,1,20);
-   }else if(selected.equals("KillAura")){
-    if(line<=0)SimpleFeatures.auraRange=clamp(SimpleFeatures.auraRange+direction,2,6);
-    else SimpleFeatures.auraDelay=clamp(SimpleFeatures.auraDelay+direction,1,30);
-   }else if(selected.equals("AutoEat"))PlayerFeatures.hungerThreshold=clamp(PlayerFeatures.hungerThreshold+direction,1,20);else if(selected.equals("AutoClicker"))SimpleFeatures.clickDelayTicks=clamp(SimpleFeatures.clickDelayTicks+direction,1,20);else if(selected.equals("Timer"))ModuleManager.timerRate=clamp(ModuleManager.timerRate+direction,15,60);
-   ConfigManager.save();return true;
-  }
-  return super.mouseClicked(x,y,button);
- }
- private static int clamp(int v,int min,int max){return Math.max(min,Math.min(max,v));}
- @Override public boolean mouseScrolled(double x,double y,double horizontal,double vertical){scroll=Math.max(0,Math.min(Math.max(0,visible().size()*ROW-(height-120)),scroll-(int)(vertical*ROW*3)));return true;}
- @Override public boolean keyPressed(int key,int scan,int modifiers){if(key==GLFW.GLFW_KEY_RIGHT_SHIFT){close();return true;}return super.keyPressed(key,scan,modifiers);}
- @Override public boolean shouldPause(){return false;}
+    private static final int OUTER = 12;
+    private static final int TOP = 18;
+    private static final int HEADER = 22;
+    private static final int ROW = 17;
+    private static final int GAP = 5;
+
+    private TextFieldWidget search;
+    private int scroll;
+    private String selected;
+
+    public ClickGuiScreen() {
+        super(Text.literal("GTP Client"));
+    }
+
+    @Override
+    protected void init() {
+        int fieldWidth = Math.min(260, Math.max(130, width / 3));
+        search = new TextFieldWidget(textRenderer, OUTER, TOP + 25, fieldWidth, 18, Text.literal("Search"));
+        search.setPlaceholder(Text.literal("Search modules..."));
+        addDrawableChild(search);
+    }
+
+    private List<ModuleManager.Module> filtered(ModuleManager.Category category) {
+        String q = search == null ? "" : search.getText().trim().toLowerCase();
+        return ModuleManager.all().stream()
+            .filter(m -> m.category == category)
+            .filter(m -> q.isEmpty() || m.name.toLowerCase().contains(q) || m.description.toLowerCase().contains(q))
+            .toList();
+    }
+
+    private int columns() {
+        return Math.max(2, Math.min(7, (width - OUTER * 2 + GAP) / 118));
+    }
+
+    private int panelWidth() {
+        return (width - OUTER * 2 - GAP * (columns() - 1)) / columns();
+    }
+
+    @Override
+    public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
+        ctx.fill(0, 0, width, height, 0x99070A10);
+        ctx.fill(OUTER, TOP, width - OUTER, height - OUTER, 0xFF151923);
+        ctx.fill(OUTER, TOP, width - OUTER, TOP + 21, 0xFF293348);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("GTP CLIENT  •  1.21.1"), OUTER + 8, TOP + 7, 0xFFFFFFFF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("LMB: TOGGLE     RMB: SETTINGS"), OUTER + 150, TOP + 7, 0xFFD6DEEF);
+        super.render(ctx, mouseX, mouseY, delta);
+
+        int cols = columns();
+        int pw = panelWidth();
+        int contentTop = TOP + 66;
+        int contentBottom = height - 34;
+        int panelHeight = contentBottom - contentTop;
+        ModuleManager.Category[] categories = ModuleManager.Category.values();
+
+        for (int i = 0; i < categories.length; i++) {
+            int col = i % cols;
+            int rowGroup = i / cols;
+            int x = OUTER + col * (pw + GAP);
+            int y = contentTop + rowGroup * (panelHeight + GAP) - scroll;
+            if (y > contentBottom || y + panelHeight < contentTop) continue;
+
+            ctx.fill(x, y, x + pw, y + panelHeight, 0xFF202633);
+            ctx.fill(x, y, x + pw, y + HEADER, 0xFF344158);
+            ctx.drawTextWithShadow(textRenderer, Text.literal(categories[i].name()), x + 6, y + 7, 0xFFFFFFFF);
+
+            int itemY = y + HEADER + 4;
+            for (ModuleManager.Module module : filtered(categories[i])) {
+                if (itemY + ROW > contentBottom || itemY < contentTop) {
+                    itemY += ROW;
+                    continue;
+                }
+                boolean active = module.enabled;
+                boolean focused = module.name.equals(selected);
+                int bg = focused ? 0xFF45536D : active ? 0xFF214638 : 0xFF292F3B;
+                ctx.fill(x + 3, itemY, x + pw - 3, itemY + ROW - 1, bg);
+                String label = fit(module.name, Math.max(5, (pw - 34) / 6));
+                ctx.drawTextWithShadow(textRenderer, Text.literal(label), x + 7, itemY + 5, 0xFFF1F4FA);
+                ctx.drawTextWithShadow(textRenderer, Text.literal(active ? "●" : "○"), x + pw - 17, itemY + 5,
+                    active ? 0xFF76F0A6 : 0xFF8993A5);
+                itemY += ROW;
+            }
+        }
+
+        ctx.drawTextWithShadow(textRenderer,
+            Text.literal("Right Shift: close  •  Left click: toggle  •  Right click: settings  •  Wheel: scroll"),
+            OUTER + 7, height - 20, 0xFFBFC9D9);
+
+        if (selected != null) renderSettings(ctx);
+    }
+
+    private void renderSettings(DrawContext ctx) {
+        int w = Math.min(310, width - 28);
+        int h = Math.min(270, height - 50);
+        int x = (width - w) / 2;
+        int y = (height - h) / 2;
+        ctx.fill(x - 3, y - 3, x + w + 3, y + h + 3, 0xCC000000);
+        ctx.fill(x, y, x + w, y + h, 0xFF171D29);
+        ctx.fill(x, y, x + w, y + 25, 0xFF35435B);
+        ModuleManager.Module module = ModuleManager.find(selected);
+        ctx.drawTextWithShadow(textRenderer, Text.literal(selected + " SETTINGS"), x + 9, y + 9, 0xFFFFFFFF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("Enabled: " + (module != null && module.enabled)), x + 10, y + 38, 0xFF9BE8B7);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("Module information"), x + 10, y + 61, 0xFFE5EAF3);
+        if (module != null) {
+            drawWrapped(ctx, module.description, x + 10, y + 78, w - 20, 3);
+        }
+        int lineY = y + 132;
+        if ("AutoTotem".equals(selected)) {
+            settingLine(ctx, x, lineY, "Delay ticks: " + AutoTotem.delayTicks, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+        } else if ("BaseFinder".equals(selected)) {
+            settingLine(ctx, x, lineY, "Radius: " + BaseFinder.radius + " chunks", w); lineY += 22;
+            settingLine(ctx, x, lineY, "Min quartz: " + BaseFinder.minQuartz, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Min storage: " + BaseFinder.minStorage, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Click a row to adjust", w);
+        } else if ("KillAura".equals(selected)) {
+            settingLine(ctx, x, lineY, "Range: " + SimpleFeatures.auraRange, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Delay: " + SimpleFeatures.auraDelay + " ticks", w); lineY += 22;
+            settingLine(ctx, x, lineY, "Click a row to adjust", w);
+        } else if ("AutoClicker".equals(selected)) {
+            settingLine(ctx, x, lineY, "Delay: " + SimpleFeatures.clickDelayTicks + " ticks", w); lineY += 22;
+            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+        } else if ("Timer".equals(selected)) {
+            settingLine(ctx, x, lineY, "Tick rate: " + ModuleManager.timerRate, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+        } else if ("AutoEat".equals(selected)) {
+            settingLine(ctx, x, lineY, "Hunger threshold: " + PlayerFeatures.hungerThreshold, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+        } else {
+            settingLine(ctx, x, lineY, "No custom values exposed yet.", w); lineY += 20;
+            settingLine(ctx, x, lineY, "More module settings will be added per feature.", w);
+        }
+        ctx.drawTextWithShadow(textRenderer, Text.literal("Right-click outside / ESC: back"), x + 10, y + h - 17, 0xFF9DAAC0);
+    }
+
+    private void settingLine(DrawContext ctx, int x, int y, String text, int width) {
+        ctx.fill(x + 7, y - 3, x + width - 7, y + 15, 0xFF252E3D);
+        ctx.drawTextWithShadow(textRenderer, Text.literal(text), x + 13, y + 2, 0xFFE2E8F0);
+    }
+
+    private void drawWrapped(DrawContext ctx, String text, int x, int y, int maxWidth, int maxLines) {
+        StringBuilder line = new StringBuilder();
+        int lines = 0;
+        for (String word : text.split("\\s+")) {
+            String candidate = line.isEmpty() ? word : line + " " + word;
+            if (textRenderer.getWidth(candidate) > maxWidth && !line.isEmpty()) {
+                ctx.drawTextWithShadow(textRenderer, Text.literal(line.toString()), x, y + lines * 11, 0xFFB9C4D5);
+                lines++;
+                line.setLength(0);
+                if (lines >= maxLines) return;
+                line.append(word);
+            } else {
+                if (!line.isEmpty()) line.append(' ');
+                line.append(word);
+            }
+        }
+        if (!line.isEmpty() && lines < maxLines)
+            ctx.drawTextWithShadow(textRenderer, Text.literal(line.toString()), x, y + lines * 11, 0xFFB9C4D5);
+    }
+
+    private String fit(String value, int maxChars) {
+        if (value.length() <= maxChars) return value;
+        return value.substring(0, Math.max(1, maxChars - 1)) + "…";
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (selected != null) {
+            int w = Math.min(310, width - 28);
+            int h = Math.min(270, height - 50);
+            int x = (width - w) / 2;
+            int y = (height - h) / 2;
+            if (mouseX < x || mouseX > x + w || mouseY < y || mouseY > y + h || button == 1) {
+                selected = null;
+                return true;
+            }
+            int line = (int) ((mouseY - (y + 129)) / 22);
+            int direction = button == 0 ? 1 : button == 1 ? -1 : 0;
+            if (direction == 0) return true;
+            if ("AutoTotem".equals(selected)) AutoTotem.delayTicks = clamp(AutoTotem.delayTicks + direction, 1, 40);
+            else if ("BaseFinder".equals(selected)) {
+                if (line == 0) BaseFinder.radius = clamp(BaseFinder.radius + direction, 1, 12);
+                else if (line == 1) BaseFinder.minQuartz = clamp(BaseFinder.minQuartz + direction * 2, 4, 128);
+                else if (line == 2) BaseFinder.minStorage = clamp(BaseFinder.minStorage + direction, 1, 20);
+            } else if ("KillAura".equals(selected)) {
+                if (line == 0) SimpleFeatures.auraRange = clamp(SimpleFeatures.auraRange + direction, 2, 6);
+                else if (line == 1) SimpleFeatures.auraDelay = clamp(SimpleFeatures.auraDelay + direction, 1, 30);
+            } else if ("AutoEat".equals(selected)) PlayerFeatures.hungerThreshold = clamp(PlayerFeatures.hungerThreshold + direction, 1, 20);
+            else if ("AutoClicker".equals(selected)) SimpleFeatures.clickDelayTicks = clamp(SimpleFeatures.clickDelayTicks + direction, 1, 20);
+            else if ("Timer".equals(selected)) ModuleManager.timerRate = clamp(ModuleManager.timerRate + direction, 15, 60);
+            ConfigManager.save();
+            return true;
+        }
+
+        if (mouseY < TOP + 66 || mouseY > height - 34) return super.mouseClicked(mouseX, mouseY, button);
+        int cols = columns();
+        int pw = panelWidth();
+        int contentTop = TOP + 66;
+        int contentBottom = height - 34;
+        int panelHeight = contentBottom - contentTop;
+        ModuleManager.Category[] categories = ModuleManager.Category.values();
+        for (int i = 0; i < categories.length; i++) {
+            int col = i % cols;
+            int rowGroup = i / cols;
+            int x = OUTER + col * (pw + GAP);
+            int y = contentTop + rowGroup * (panelHeight + GAP) - scroll;
+            if (mouseX < x || mouseX >= x + pw || mouseY < y + HEADER + 4) continue;
+            int index = (int) ((mouseY - (y + HEADER + 4)) / ROW);
+            List<ModuleManager.Module> list = filtered(categories[i]);
+            if (index < 0 || index >= list.size()) continue;
+            ModuleManager.Module module = list.get(index);
+            if (button == 0) {
+                ModuleManager.toggle(module.name);
+                if (module.name.equals("AutoTotem")) AutoTotem.enabled = module.enabled;
+                if (module.name.equals("BaseFinder")) {
+                    BaseFinder.enabled = module.enabled;
+                    if (!module.enabled) BaseFinder.clear();
+                }
+                ConfigManager.save();
+                return true;
+            }
+            if (button == 1) {
+                selected = module.name;
+                return true;
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
+        if (selected != null) return true;
+        int rows = (ModuleManager.Category.values().length + columns() - 1) / columns();
+        int page = Math.max(1, height - TOP - 100);
+        int max = Math.max(0, rows * (page + GAP) - page);
+        scroll = Math.max(0, Math.min(max, scroll - (int) (vertical * ROW * 3)));
+        return true;
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int modifiers) {
+        if (key == GLFW.GLFW_KEY_ESCAPE) {
+            if (selected != null) { selected = null; return true; }
+            close();
+            return true;
+        }
+        if (key == GLFW.GLFW_KEY_RIGHT_SHIFT) { close(); return true; }
+        return super.keyPressed(key, scan, modifiers);
+    }
+
+    private static int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(max, value));
+    }
+
+    @Override
+    public boolean shouldPause() { return false; }
 }
