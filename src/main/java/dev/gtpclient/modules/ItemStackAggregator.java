@@ -47,7 +47,7 @@ public final class ItemStackAggregator {
             clear();
             lastWorld = client.world;
         }
-        if (client.player.age - lastUpdateAge < 4) return;
+        int updateInterval = ModuleManager.settingValue("ItemOptimizer", "updateIntervalTicks", Integer.class, 4);\n        if (client.player.age - lastUpdateAge < updateInterval) return;
         lastUpdateAge = client.player.age;
 
         suppressedIds.clear();
@@ -62,14 +62,14 @@ public final class ItemStackAggregator {
         entities.sort(Comparator.comparingInt(ItemEntity::getId));
 
         // Bound work on mobile: aggregate only the nearest 1,200 entities in the configured radius.
-        if (entities.size() > 1200) {
+        int maxEntities = ModuleManager.settingValue("ItemOptimizer", "maxEntities", Integer.class, 1200);\n        if (entities.size() > maxEntities) {
             entities.sort(Comparator.comparingDouble(entity -> entity.squaredDistanceTo(client.player)));
-            entities.subList(1200, entities.size()).clear();
+            entities.subList(maxEntities, entities.size()).clear();
         }
         entities.sort(Comparator.comparingInt(ItemEntity::getId));
 
         // Spatial buckets keep grouping close to O(n): search only the 27 neighboring cells.
-        double cellSize = Math.max(1.0, PerformanceSettings.itemClusterRadius);
+        double cellSize = Math.max(1.0, clusterRadius);
         Map<CellKey, List<Builder>> buckets = new LinkedHashMap<>();
         for (ItemEntity entity : entities) {
             ItemStack stack = entity.getStack();
