@@ -42,7 +42,7 @@ BlockBreakEstimator, ClientTickRateHUD and PlayerProximityAlert extend the block
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 
-The ClickGUI now has a **CFG** button that opens a profile manager for save-as, load, import and export. JSON exports are stored in `config/baoplusclient/exports`.
+The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON profile manager, HUD opens the two-group canvas editor, and THEME opens palette/layout controls.
 
 ## Profile commands
 - `/bao profile list` — list saved profiles.
@@ -64,11 +64,13 @@ The ClickGUI now has a **CFG** button that opens a profile manager for save-as, 
 5. Do not run a build unless the user explicitly asks. Source review and documentation can proceed without producing a JAR.
 
 ## Current limitations
-- The legacy ClickGUI still uses a compact hand-written settings panel and does not yet expose the complete typed setting catalog.
-- AutoSprint and BlockRadar settings are currently wired end-to-end through the generic setting API. Existing feature-specific values are still being migrated.
+- The independent ClickGUI now has floating category windows, drag/resize, per-window scrolling, search, module settings, numeric sliders, text/selector editing, keybind capture and a persistent layout.
+- The GUI theme editor supports palette, text color, panel/background opacity, window spacing/scale, shadows, hover highlight and borders. Font replacement, rounded corners and animation controls are not implemented yet.
+- The HUD editor currently moves/resizes/hides two composite groups (Core and Telemetry). Independent per-element placement, styling and add/remove remain in progress.
+- JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
+- 60 module entries currently have typed settings catalog definitions; the remaining inherited entries still need module-specific setting migration. Some source-only settings are not yet connected to runtime behavior.
 - The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations.
-- HUD editor, multiple profiles, JSON import/export, theme editor, lifecycle callbacks and automated tests remain in progress.
-- No build or in-game test has been run for this work, by instruction.
+- No Gradle build, JAR packaging or in-game test has been run for this work, by instruction.
 
 ## Research references
 - Meteor public guide: Right Shift GUI access, left-click toggle, right-click settings, HUD editor and config copy/paste conventions: https://github.com/MeteorDevelopment/meteor-client/wiki

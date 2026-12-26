@@ -30,13 +30,13 @@
 - HUD, render and world-scanning systems remain separate feature services.
 
 ## Current work order
-1. Finish auditing inherited module behavior and state cleanup.
-2. Migrate existing feature-specific settings to ModuleSetting, then expose all controls in ClickGUI.
-3. Replace remaining central tick logic with isolated feature handlers.
-4. Add genuinely new modules in small feature packs, with bounded work and cleanup.
-5. Expand the HUD editor from Core/Telemetry groups to independent elements. Profile JSON save/load/import/export and an in-client profile manager are implemented.
-6. Add settings/theme customization and resolution-aware GUI layout.
-7. Add automated tests and runtime/device test instructions. Do not execute builds until requested.
+1. Audit inherited module behavior, conflicts and state cleanup.
+2. Migrate the remaining 72 module entries to module-specific typed settings and real runtime handlers.
+3. Expand HUD editing from Core/Telemetry groups to independently movable, styled elements.
+4. Continue adding genuinely new modules without a fixed cap; reject duplicates and inert entries.
+5. Add automated tests for registry integrity, setting validation, serialization and lifecycle cleanup.
+6. Improve resolution-aware GUI layout and accessibility controls.
+7. Keep build/runtime/device verification pending until the user explicitly requests a build or test.
 
 ## Verification language
 - "Registered" means present in ModuleManager.
