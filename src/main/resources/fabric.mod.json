@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "gtpclient",
+  "id": "gtpclientmatrix",
   "version": "${version}",
-  "name": "GTP Client Standalone",
-  "description": "Independent client-side Fabric utility client for Minecraft 1.21.1. Does not require Meteor Client.",
+  "name": "GTP Client Matrix Safe",
+  "description": "Matrix-safe client-side utility build for Minecraft 1.21.1. Server-interaction automation and ESP modules are locked off.",
   "authors": ["BaoPlus"],
-  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client/tree/standalone-client" },
+  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client/tree/gtp-matrix-safe" },
   "environment": "client",
   "mixins": ["gtpclient.mixins.json"],
   "entrypoints": {
