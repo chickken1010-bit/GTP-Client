@@ -15,7 +15,8 @@ public final class ModuleManager {
   "Zoom", "ItemOptimizer", "NoRender", "DynamicRenderDistance", "BlockHighlight",
   "ChunkBorders", "Waypoints",
   "FPS", "Ping", "Coordinates", "ArmorHUD", "Keystrokes", "Watermark",
-  "PerformanceHUD", "DurabilityAlert", "SessionStats"
+  "PerformanceHUD", "DurabilityAlert", "SessionStats",
+  "EffectsHUD", "DirectionHUD", "FoodHUD", "TotemCounter"
  );
 private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
