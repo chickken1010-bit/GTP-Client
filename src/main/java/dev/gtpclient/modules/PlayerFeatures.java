@@ -52,14 +52,14 @@ public final class PlayerFeatures {
    String title=screen.getTitle().getString().toLowerCase();
    if(title.contains("chest")||title.contains("barrel")||title.contains("shulker")){
     var handler=p.currentScreenHandler;int containerSlots=Math.max(0,handler.slots.size()-36);
-    for(int i=0;i<containerSlots;i++)if(!handler.getSlot(i).getStack().isEmpty()){mc.interactionManager.clickSlot(handler.syncId,i,0,SlotActionType.QUICK_MOVE,p);chestWait=3;break;}
+    for(int i=0;i<containerSlots;i++)if(!handler.getSlot(i).getStack().isEmpty()){mc.interactionManager.clickSlot(handler.syncId,i,0,SlotActionType.QUICK_MOVE,p);chestWait=ModuleManager.settingValue("ChestStealer","delayTicks",Integer.class,3);break;}
    }
   }
   if(mc.currentScreen!=null)return;
   if(fishWait>0)fishWait--;
   if(ModuleManager.on("AutoFish")&&p.getMainHandStack().isOf(net.minecraft.item.Items.FISHING_ROD)&&fishWait==0){
-   if(p.fishHook==null){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=40;}
-   else if(p.fishHook.isTouchingWater()&&p.fishHook.getVelocity().y < -0.08){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=30;}
+   if(p.fishHook==null){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=ModuleManager.settingValue("AutoFish","castDelayTicks",Integer.class,40);}
+   else if(p.fishHook.isTouchingWater()&&p.fishHook.getVelocity().y < ModuleManager.settingValue("AutoFish","biteVelocity",Double.class,-0.08)){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=ModuleManager.settingValue("AutoFish","reelDelayTicks",Integer.class,30);}
   }
   if(ModuleManager.on("AutoTool")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof BlockHitResult hit){
    var state=mc.world.getBlockState(hit.getBlockPos());int bestSlot=p.getInventory().selectedSlot;float best=p.getMainHandStack().getMiningSpeedMultiplier(state);
@@ -68,7 +68,7 @@ public final class PlayerFeatures {
   }
   if(ModuleManager.on("AutoReplenish")){
    var handler=p.playerScreenHandler;
-   for(int hot=0;hot<9;hot++){ItemStack stack=p.getInventory().getStack(hot);if(stack.isEmpty()||stack.getCount()>2)continue;
+   for(int hot=0;hot<9;hot++){ItemStack stack=p.getInventory().getStack(hot);if(stack.isEmpty()||stack.getCount()>ModuleManager.settingValue("AutoReplenish","minimumCount",Integer.class,2))continue;
     for(int inv=9;inv<36&&inv<handler.slots.size();inv++){ItemStack candidate=handler.getSlot(inv).getStack();if(!candidate.isEmpty()&&ItemStack.areItemsEqual(stack,candidate)){mc.interactionManager.clickSlot(handler.syncId,inv,hot,SlotActionType.SWAP,p);break;}}
    }
   }
@@ -90,10 +90,10 @@ public final class PlayerFeatures {
     int bestSlot=-1,best=-1;
     for(int i=9;i<36&&i<handler.slots.size();i++){
      var stack=handler.getSlot(i).getStack();
-     if(stack.getItem() instanceof ArmorItem armor&&armor.getSlotType()==slots[n]&&armor.getProtection()>best){best=armor.getProtection();bestSlot=i;}
+     if(stack.getItem() instanceof ArmorItem armor&&armor.getSlotType()==slots[n]&&armor.getProtection()>=ModuleManager.settingValue("AutoArmor","minimumProtection",Integer.class,1)&&armor.getProtection()>best){best=armor.getProtection();bestSlot=i;}
     }
     var equipped=handler.getSlot(ids[n]).getStack();int current=equipped.getItem() instanceof ArmorItem armor?armor.getProtection():-1;
-    if(bestSlot>=0&&best>current){
+    if(bestSlot>=0&&(!ModuleManager.settingValue("AutoArmor","onlyUpgrade",Boolean.class,true)||best>current)){
      mc.interactionManager.clickSlot(handler.syncId,bestSlot,0,SlotActionType.PICKUP,p);
      mc.interactionManager.clickSlot(handler.syncId,ids[n],0,SlotActionType.PICKUP,p);
      mc.interactionManager.clickSlot(handler.syncId,bestSlot,0,SlotActionType.PICKUP,p);
