@@ -28,17 +28,17 @@ public final class WorldFeatures {
             lastWorld = mc.world;
             lastScan = Integer.MIN_VALUE;
         }
-        if (mc.player.age - lastScan < 10) return;
+        int scanInterval = ModuleManager.settingValue("HoleESP", "scanIntervalTicks", Integer.class, 10);\n        if (mc.player.age - lastScan < scanInterval) return;
         lastScan = mc.player.age;
         HOLES.clear();
         BlockPos center = mc.player.getBlockPos();
-        int radius = Math.max(2, Math.min(16, holeRadius));
+        int radius = ModuleManager.settingValue("HoleESP", "radius", Integer.class, holeRadius);\n        int maxResults = ModuleManager.settingValue("HoleESP", "maxResults", Integer.class, 256);
         int minY = Math.max(mc.world.getBottomY() + 1, center.getY() - 3);
         int maxY = Math.min(mc.world.getTopY() - 2, center.getY() + 1);
         for (int x = center.getX() - radius; x <= center.getX() + radius; x++) {
             for (int z = center.getZ() - radius; z <= center.getZ() + radius; z++) {
                 for (int y = minY; y <= maxY; y++) {
-                    if (HOLES.size() >= 256) return;
+                    if (HOLES.size() >= maxResults) return;
                     BlockPos feet = new BlockPos(x, y, z);
                     if (!mc.world.getBlockState(feet).isAir() || !mc.world.getBlockState(feet.up()).isAir()) continue;
                     if (!isSafe(mc.world.getBlockState(feet.down()).getBlock())) continue;
