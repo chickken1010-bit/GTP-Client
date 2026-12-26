@@ -15,28 +15,21 @@ public final class HudFeatures {
    int x=core.x,y=core.y;
    if(telemetry.visible)HudTelemetry.renderEnabled(draw,mc,telemetry.x,telemetry.y);
    if(!core.visible)return;
-   if(ModuleManager.on("Watermark")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BảoPlusClient 1.0"),x,y,0xFFFFFFFF);y+=11;}
-   if(ModuleManager.on("PotionTimer"))y=PotionTimer.render(draw,mc,x,y);
-   if(ModuleManager.on("ChunkCoordinates"))y=ChunkCoordinates.render(draw,mc,x,y);
-   if(ModuleManager.on("InventoryLedger")&&ModuleManager.settingValue("InventoryLedger","showOnHud",Boolean.class,true)){for(String entry:InventoryLedger.recent()){draw.drawTextWithShadow(mc.textRenderer,Text.literal(entry),x,y,0xFFB9D9FF);y+=11;}}
-   if(ModuleManager.on("BlockRadar")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BlockRadar: "+BlockRadar.matches().size()+" matches"),x,y,0xFF55D6A5);y+=11;}
-   if(ModuleManager.on("FPS")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("FPS: "+mc.getCurrentFps()),x,y,0xFFFFFFFF);y+=11;}
-   if(ModuleManager.on("Coordinates")){var p=mc.player.getBlockPos();draw.drawTextWithShadow(mc.textRenderer,Text.literal("XYZ: "+p.getX()+" "+p.getY()+" "+p.getZ()),x,y,0xFFFFFFFF);y+=11;}
-   if(ModuleManager.on("Ping")&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Ping: "+e.getLatency()+" ms"),x,y,0xFFFFFFFF);y+=11;}}
-   if(ModuleManager.on("NameTags")){for(var other:mc.world.getPlayers()){if(other==mc.player||other.squaredDistanceTo(mc.player)>128.0*128.0)continue;draw.drawTextWithShadow(mc.textRenderer,Text.literal(other.getGameProfile().getName()+"  "+String.format(java.util.Locale.ROOT,"%.1fm",Math.sqrt(other.squaredDistanceTo(mc.player)))),mc.getWindow().getScaledWidth()-150,y,0xFFFFD080);y+=11;}}
-   if(ModuleManager.on("ArmorHUD")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Armor: "+mc.player.getArmor()),x,y,0xFFFFFFFF);y+=11;}
-   if(ModuleManager.on("DurabilityAlert")){
-    for(var stack:mc.player.getInventory().main){if(!stack.isEmpty()&&stack.isDamageable()){int left=stack.getMaxDamage()-stack.getDamage();if(left<=Math.max(5,stack.getMaxDamage()*ModuleSettings.durabilityPercent/100)){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Low durability: "+stack.getName().getString()+" ("+left+")"),x,y,0xFFFF7777);y+=11;}}}
-   }
-   if(ModuleManager.on("SessionStats")){long seconds=Math.max(0,mc.player.age/20L);draw.drawTextWithShadow(mc.textRenderer,Text.literal("Session: "+(seconds/3600)+"h "+((seconds/60)%60)+"m "+(seconds%60)+"s"),x,y,0xFFB5D8FF);y+=11;}
-   if(ModuleManager.on("PerformanceHUD")){
-    Runtime runtime=Runtime.getRuntime();long used=(runtime.totalMemory()-runtime.freeMemory())/(1024L*1024L);long max=runtime.maxMemory()/(1024L*1024L);
-    int view=mc.options.getViewDistance().getValue();
-    boolean sodium=net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("sodium");
-    draw.drawTextWithShadow(mc.textRenderer,Text.literal("Perf: "+mc.getCurrentFps()+" FPS | Heap "+used+"/"+max+" MB | VD "+view+" | Sodium "+(sodium?"ON":"OFF")),x,y,0xFF9BE8B7);y+=11;
-   }
+   if(ModuleManager.on("Watermark"))y=HudLayoutManager.renderElement(draw,mc,"Watermark","core",y,(ctx,client,px,py)->{ctx.drawTextWithShadow(client.textRenderer,Text.literal("BảoPlusClient 1.0"),px,py,0xFFFFFFFF);return 11;});
+   if(ModuleManager.on("PotionTimer"))y=HudLayoutManager.renderElement(draw,mc,"PotionTimer","core",y,PotionTimer::render);
+   if(ModuleManager.on("ChunkCoordinates"))y=HudLayoutManager.renderElement(draw,mc,"ChunkCoordinates","core",y,ChunkCoordinates::render);
+   if(ModuleManager.on("InventoryLedger")&&ModuleManager.settingValue("InventoryLedger","showOnHud",Boolean.class,true))y=HudLayoutManager.renderElement(draw,mc,"InventoryLedger","core",y,(ctx,client,px,py)->{int yy=py;for(String entry:InventoryLedger.recent()){ctx.drawTextWithShadow(client.textRenderer,Text.literal(entry),px,yy,0xFFB9D9FF);yy+=11;}return Math.max(11,yy-py);});
+   if(ModuleManager.on("BlockRadar"))y=HudLayoutManager.renderElement(draw,mc,"BlockRadar","core",y,(ctx,client,px,py)->{ctx.drawTextWithShadow(client.textRenderer,Text.literal("BlockRadar: "+BlockRadar.matches().size()+" matches"),px,py,0xFF55D6A5);return 11;});
+   if(ModuleManager.on("FPS"))y=HudLayoutManager.renderElement(draw,mc,"FPS","core",y,(ctx,client,px,py)->{ctx.drawTextWithShadow(client.textRenderer,Text.literal("FPS: "+client.getCurrentFps()),px,py,0xFFFFFFFF);return 11;});
+   if(ModuleManager.on("Coordinates"))y=HudLayoutManager.renderElement(draw,mc,"Coordinates","core",y,(ctx,client,px,py)->{var p=client.player.getBlockPos();ctx.drawTextWithShadow(client.textRenderer,Text.literal("XYZ: "+p.getX()+" "+p.getY()+" "+p.getZ()),px,py,0xFFFFFFFF);return 11;});
+   if(ModuleManager.on("Ping")&&mc.getNetworkHandler()!=null)y=HudLayoutManager.renderElement(draw,mc,"Ping","core",y,(ctx,client,px,py)->{var e=client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());if(e==null)return 0;ctx.drawTextWithShadow(client.textRenderer,Text.literal("Ping: "+e.getLatency()+" ms"),px,py,0xFFFFFFFF);return 11;});
+   if(ModuleManager.on("NameTags"))y=HudLayoutManager.renderElement(draw,mc,"NameTags","core",y,(ctx,client,px,py)->{int yy=py;for(var other:client.world.getPlayers()){if(other==client.player||other.squaredDistanceTo(client.player)>128.0*128.0)continue;ctx.drawTextWithShadow(client.textRenderer,Text.literal(other.getGameProfile().getName()+"  "+String.format(java.util.Locale.ROOT,"%.1fm",Math.sqrt(other.squaredDistanceTo(client.player)))),px,yy,0xFFFFD080);yy+=11;}return Math.max(11,yy-py);});
+   if(ModuleManager.on("ArmorHUD"))y=HudLayoutManager.renderElement(draw,mc,"ArmorHUD","core",y,(ctx,client,px,py)->{ctx.drawTextWithShadow(client.textRenderer,Text.literal("Armor: "+client.player.getArmor()),px,py,0xFFFFFFFF);return 11;});
+   if(ModuleManager.on("DurabilityAlert"))y=HudLayoutManager.renderElement(draw,mc,"DurabilityAlert","core",y,(ctx,client,px,py)->{int yy=py;for(var stack:client.player.getInventory().main){if(!stack.isEmpty()&&stack.isDamageable()){int left=stack.getMaxDamage()-stack.getDamage();if(left<=Math.max(5,stack.getMaxDamage()*ModuleSettings.durabilityPercent/100)){ctx.drawTextWithShadow(client.textRenderer,Text.literal("Low durability: "+stack.getName().getString()+" ("+left+")"),px,yy,0xFFFF7777);yy+=11;}}}return Math.max(11,yy-py);});
+   if(ModuleManager.on("SessionStats"))y=HudLayoutManager.renderElement(draw,mc,"SessionStats","core",y,(ctx,client,px,py)->{long seconds=Math.max(0,client.player.age/20L);ctx.drawTextWithShadow(client.textRenderer,Text.literal("Session: "+(seconds/3600)+"h "+((seconds/60)%60)+"m "+(seconds%60)+"s"),px,py,0xFFB5D8FF);return 11;});
+   if(ModuleManager.on("PerformanceHUD"))y=HudLayoutManager.renderElement(draw,mc,"PerformanceHUD","core",y,(ctx,client,px,py)->{Runtime runtime=Runtime.getRuntime();long used=(runtime.totalMemory()-runtime.freeMemory())/(1024L*1024L);long max=runtime.maxMemory()/(1024L*1024L);int view=client.options.getViewDistance().getValue();boolean sodium=net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("sodium");ctx.drawTextWithShadow(client.textRenderer,Text.literal("Perf: "+client.getCurrentFps()+" FPS | Heap "+used+"/"+max+" MB | VD "+view+" | Sodium "+(sodium?"ON":"OFF")),px,py,0xFF9BE8B7);return 11;});
    ItemStackAggregator.renderHud(draw,mc);
-   if(ModuleManager.on("Keystrokes")){String keys=(mc.options.forwardKey.isPressed()?"W ":"")+(mc.options.leftKey.isPressed()?"A ":"")+(mc.options.backKey.isPressed()?"S ":"")+(mc.options.rightKey.isPressed()?"D ":"")+(mc.options.jumpKey.isPressed()?"SPACE ":"")+(mc.options.sprintKey.isPressed()?"SPRINT":"");draw.drawTextWithShadow(mc.textRenderer,Text.literal(keys),8,mc.getWindow().getScaledHeight()-18,0xFFFFFFFF);}
+   if(ModuleManager.on("Keystrokes"))HudLayoutManager.renderElement(draw,mc,"Keystrokes","core",mc.getWindow().getScaledHeight()-18,(ctx,client,px,py)->{String keys=(client.options.forwardKey.isPressed()?"W ":"")+(client.options.leftKey.isPressed()?"A ":"")+(client.options.backKey.isPressed()?"S ":"")+(client.options.rightKey.isPressed()?"D ":"")+(client.options.jumpKey.isPressed()?"SPACE ":"")+(client.options.sprintKey.isPressed()?"SPRINT":"");ctx.drawTextWithShadow(client.textRenderer,Text.literal(keys),px,py,0xFFFFFFFF);return 11;});
   });
  }
 }
