@@ -94,13 +94,15 @@ public final class ModuleManager {
   add("SessionStats","Show current player session time and play statistics",Category.HUD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
+  ModuleRuntime.registerLifecycle("BlockRadar",null,BlockRadar::clear);
+  ModuleRuntime.registerLifecycle("InventoryLedger",null,InventoryLedger::resetBaseline);
   ModuleDependencyManager.registerConflict("Flight","ElytraFly");
  }
  private static void add(String n,String d,Category c,boolean e){Module module=new Module(n,d,c,e);ModuleSettingsCatalog.attach(module);MODULES.add(module);}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
  public static boolean on(String n){Module m=find(n);if(m==null||!m.enabled)return false;return !(onRaw("ServerSafe")&&SERVER_SAFE_BLOCKED.contains(n));}
  private static boolean onRaw(String n){Module m=find(n);return m!=null&&m.enabled;}
- public static void toggle(String n){Module m=find(n);if(m==null)return;if(!m.enabled){String conflict=ModuleDependencyManager.conflictFor(n);if(conflict!=null){m.lastError=conflict;MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+conflict),false);return;}}m.enabled=!m.enabled;m.lastError="";ConfigManager.save();}
+ public static void toggle(String n){Module m=find(n);if(m==null)return;if(!m.enabled){String conflict=ModuleDependencyManager.conflictFor(n);if(conflict!=null){m.lastError=conflict;MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+conflict),false);return;}}ModuleRuntime.transition(m,!m.enabled);ConfigManager.save();}
  public static <T> T settingValue(String module,String id,Class<T> type,T fallback){Module m=find(module);if(m==null)return fallback;ModuleSetting<?> raw=m.setting(id);if(raw==null)return fallback;Object value=raw.value();return type.isInstance(value)?type.cast(value):fallback;}
  public static void tick(MinecraftClient client){
   PerformanceFeatures.tick(client);

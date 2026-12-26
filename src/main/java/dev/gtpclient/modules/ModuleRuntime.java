@@ -8,10 +8,28 @@ import java.util.function.Consumer;
 /** Isolated per-module tick handlers; one module failure cannot stop the client tick. */
 public final class ModuleRuntime {
     private static final Map<String, Consumer<MinecraftClient>> TICKS = new LinkedHashMap<>();
+    private static final Map<String,Runnable> ENABLE = new LinkedHashMap<>();
+    private static final Map<String,Runnable> DISABLE = new LinkedHashMap<>();
     private ModuleRuntime() {}
     public static void register(String moduleName, Consumer<MinecraftClient> tick) {
         if (ModuleManager.find(moduleName) == null) throw new IllegalArgumentException("Unknown module: " + moduleName);
         if (TICKS.putIfAbsent(moduleName, tick) != null) throw new IllegalStateException("Tick handler already registered: " + moduleName);
+    }
+    public static void registerLifecycle(String moduleName,Runnable onEnable,Runnable onDisable) {
+        if (ModuleManager.find(moduleName)==null) throw new IllegalArgumentException("Unknown module: "+moduleName);
+        ENABLE.put(moduleName,onEnable==null?()->{}:onEnable);
+        DISABLE.put(moduleName,onDisable==null?()->{}:onDisable);
+    }
+    public static void transition(ModuleManager.Module module,boolean enabled) {
+        try {
+            module.enabled=enabled;
+            Runnable callback=(enabled?ENABLE:DISABLE).get(module.name);
+            if(callback!=null)callback.run();
+            module.lastError="";
+        } catch(RuntimeException error) {
+            module.enabled=false;
+            module.lastError=error.getClass().getSimpleName()+": "+String.valueOf(error.getMessage());
+        }
     }
     public static void tick(MinecraftClient client) {
         for (var entry : TICKS.entrySet()) {

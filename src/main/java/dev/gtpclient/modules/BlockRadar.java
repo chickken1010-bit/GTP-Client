@@ -58,5 +58,6 @@ public final class BlockRadar {
         }
     }
 
+    public static void clear(){MATCHES.clear();lastWorld=null;lastScanTick=Integer.MIN_VALUE;}
     public static Set<BlockPos> matches() { return Collections.unmodifiableSet(MATCHES); }
 }

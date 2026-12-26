@@ -366,7 +366,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        if (awaitingKeybind && selected != null) { ModuleManager.Module m=ModuleManager.find(selected); if(m!=null)m.keybindCode=(key==GLFW.GLFW_KEY_ESCAPE?0:key); awaitingKeybind=false; ConfigManager.save(); return true; }
+        if (awaitingKeybind && selected != null) { ModuleManager.Module m=ModuleManager.find(selected); if(m!=null)ModuleKeybindManager.assign(m,(key==GLFW.GLFW_KEY_ESCAPE?0:key)); awaitingKeybind=false; ConfigManager.save(); return true; }
         if (key == GLFW.GLFW_KEY_ESCAPE) {
             if (selected != null) { selected = null; return true; }
             close();
