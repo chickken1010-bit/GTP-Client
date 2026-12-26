@@ -49,6 +49,8 @@ public final class ClickGuiScreen extends Screen {
         return Math.max(2, Math.min(7, (width - OUTER * 2 + GAP) / 118));
     }
 
+    private int categoriesCount() { return ModuleManager.Category.values().length; }
+
     private int panelWidth() {
         return (width - OUTER * 2 - GAP * (columns() - 1)) / columns();
     }
@@ -66,7 +68,8 @@ public final class ClickGuiScreen extends Screen {
         int pw = panelWidth();
         int contentTop = TOP + 66;
         int contentBottom = height - 34;
-        int panelHeight = contentBottom - contentTop;
+        int groupCount = (categoriesCount() + cols - 1) / cols;
+        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
         ModuleManager.Category[] categories = ModuleManager.Category.values();
 
         for (int i = 0; i < categories.length; i++) {
@@ -186,7 +189,7 @@ public final class ClickGuiScreen extends Screen {
             int h = Math.min(270, height - 50);
             int x = (width - w) / 2;
             int y = (height - h) / 2;
-            if (mouseX < x || mouseX > x + w || mouseY < y || mouseY > y + h || button == 1) {
+            if (mouseX < x || mouseX > x + w || mouseY < y || mouseY > y + h) {
                 selected = null;
                 return true;
             }
@@ -213,7 +216,8 @@ public final class ClickGuiScreen extends Screen {
         int pw = panelWidth();
         int contentTop = TOP + 66;
         int contentBottom = height - 34;
-        int panelHeight = contentBottom - contentTop;
+        int groupCount = (categoriesCount() + cols - 1) / cols;
+        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
         ModuleManager.Category[] categories = ModuleManager.Category.values();
         for (int i = 0; i < categories.length; i++) {
             int col = i % cols;
@@ -247,8 +251,8 @@ public final class ClickGuiScreen extends Screen {
     public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
         if (selected != null) return true;
         int rows = (ModuleManager.Category.values().length + columns() - 1) / columns();
-        int page = Math.max(1, height - TOP - 100);
-        int max = Math.max(0, rows * (page + GAP) - page);
+        int panelHeight = Math.max(110, (height - TOP - 100 - GAP * (rows - 1)) / rows);
+        int max = Math.max(0, rows * (panelHeight + GAP) - (height - TOP - 100));
         scroll = Math.max(0, Math.min(max, scroll - (int) (vertical * ROW * 3)));
         return true;
     }
