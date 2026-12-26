@@ -28,7 +28,7 @@ public final class PlayerFeatures {
   if(ModuleManager.on("AutoWeapon")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof EntityHitResult weaponHit&&weaponHit.getEntity() instanceof LivingEntity weaponTarget){
    boolean shielded=weaponTarget instanceof net.minecraft.entity.player.PlayerEntity targetPlayer&&targetPlayer.isBlocking();
    int bestSlot=-1;
-   for(int slot=0;slot<9;slot++){var item=p.getInventory().getStack(slot).getItem();if(shielded&&item instanceof AxeItem){bestSlot=slot;break;}if(!shielded&&item instanceof SwordItem&&bestSlot<0)bestSlot=slot;}
+   for(int slot=0;slot<9;slot++){var item=p.getInventory().getStack(slot).getItem();if(shielded&&ModuleManager.settingValue("AutoWeapon","preferAxeAgainstShield",Boolean.class,true)&&item instanceof AxeItem){bestSlot=slot;break;}if(!shielded&&ModuleManager.settingValue("AutoWeapon","preferSword",Boolean.class,true)&&item instanceof SwordItem&&bestSlot<0)bestSlot=slot;}
    if(bestSlot>=0)p.getInventory().selectedSlot=bestSlot;
   }
   if(ModuleManager.on("AutoShield")&&shieldWait==0&&p.getOffHandStack().isOf(Items.SHIELD)&&!p.isUsingItem()){
@@ -43,7 +43,7 @@ public final class PlayerFeatures {
    boolean needsRepair=false;
    if(mending!=null)for(ItemStack gear:p.getArmorItems())if(gear.isDamaged()&&EnchantmentHelper.getLevel(mending,gear)>0){needsRepair=true;break;}
    if(needsRepair)for(int i=0;i<9;i++)if(p.getInventory().getStack(i).isOf(net.minecraft.item.Items.EXPERIENCE_BOTTLE)){
-    mendOriginalSlot=p.getInventory().selectedSlot;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);mendWait=15;break;
+    mendOriginalSlot=p.getInventory().selectedSlot;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);mendWait=ModuleManager.settingValue("AutoMend","delayTicks",Integer.class,15);break;
    }
   }
   if(mendOriginalSlot>=0&&!p.isUsingItem()&&mendWait<10){p.getInventory().selectedSlot=mendOriginalSlot;mendOriginalSlot=-1;}
@@ -61,7 +61,7 @@ public final class PlayerFeatures {
    if(p.fishHook==null){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=ModuleManager.settingValue("AutoFish","castDelayTicks",Integer.class,40);}
    else if(p.fishHook.isTouchingWater()&&p.fishHook.getVelocity().y < ModuleManager.settingValue("AutoFish","biteVelocity",Double.class,-0.08)){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=ModuleManager.settingValue("AutoFish","reelDelayTicks",Integer.class,30);}
   }
-  if(ModuleManager.on("AutoTool")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof BlockHitResult hit){
+  if(ModuleManager.on("AutoTool")&&(!ModuleManager.settingValue("AutoTool","onlyWhenBreaking",Boolean.class,true)||mc.options.attackKey.isPressed())&&mc.crosshairTarget instanceof BlockHitResult hit){
    var state=mc.world.getBlockState(hit.getBlockPos());int bestSlot=p.getInventory().selectedSlot;float best=p.getMainHandStack().getMiningSpeedMultiplier(state);
    for(int i=0;i<9;i++){float speed=p.getInventory().getStack(i).getMiningSpeedMultiplier(state);if(speed>best){best=speed;bestSlot=i;}}
    p.getInventory().selectedSlot=bestSlot;
