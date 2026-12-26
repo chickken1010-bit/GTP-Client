@@ -11,11 +11,11 @@ public final class BaseFinder {
  public static Collection<Long> findings(){return Collections.unmodifiableSet(findings.keySet());} public static Collection<Long> firstSeenChunks(){return Collections.unmodifiableSet(firstSeenChunks);} public static Collection<BlockPos> storagePositions(){return Collections.unmodifiableSet(storagePositions);} public static Collection<BlockPos> portalPositions(){return Collections.unmodifiableSet(portalPositions);}
  public static void tick(MinecraftClient client){
   if((!enabled&&!ModuleManager.on("StashFinder")&&!ModuleManager.on("StorageESP")&&!ModuleManager.on("PortalFinder")&&!ModuleManager.on("QuartzDetector")&&!ModuleManager.on("NewChunks"))||client.player==null||client.world==null)return;
-  int cx=client.player.getBlockPos().getX()>>4,cz=client.player.getBlockPos().getZ()>>4;
+  int scanRadius=activeRadius();\n  int cx=client.player.getBlockPos().getX()>>4,cz=client.player.getBlockPos().getZ()>>4;
   if(Math.abs(cx-centerX)>2||Math.abs(cz-centerZ)>2){centerX=cx;centerZ=cz;scanned.clear();findings.clear();storagePositions.clear();portalPositions.clear();cursor=0;}
   if(client.player.age%8!=0)return;
   int diameter=radius*2+1,total=diameter*diameter;
-  for(int n=0;n<total;n++){int index=cursor++%total,x=centerX+index%diameter-radius,z=centerZ+index/diameter-radius;long key=ChunkPos.toLong(x,z);
+  for(int n=0;n<total;n++){int index=cursor++%total,x=centerX+index%diameter-scanRadius,z=centerZ+index/diameter-scanRadius;long key=ChunkPos.toLong(x,z);
    if(!client.world.getChunkManager().isChunkLoaded(x,z))continue;if(ModuleManager.on("NewChunks"))firstSeenChunks.add(key);if(scanned.contains(key))continue;
    scanned.add(key);scanChunk(client,x,z);break;
   }
@@ -34,5 +34,5 @@ public final class BaseFinder {
   while(!remaining.isEmpty()){BlockPos p=remaining.iterator().next();remaining.remove(p);q.add(p);int size=0;while(!q.isEmpty()){BlockPos a=q.removeFirst();size++;for(int[] d:ds){BlockPos b=a.add(d[0],d[1],d[2]);if(remaining.remove(b))q.addLast(b);}}largest=Math.max(largest,size);}return largest;
  }
  private static boolean has(Block b,Block[] list){for(Block x:list)if(x==b)return true;return false;}
- public static void clear(){scanned.clear();findings.clear();storagePositions.clear();portalPositions.clear();firstSeenChunks.clear();centerX=Integer.MIN_VALUE;centerZ=Integer.MIN_VALUE;}
+ private static int activeRadius(){int value=1;if(ModuleManager.on("BaseFinder"))value=Math.max(value,ModuleManager.settingValue("BaseFinder","scanRadius",Integer.class,radius));if(ModuleManager.on("StashFinder"))value=Math.max(value,ModuleManager.settingValue("StashFinder","scanRadius",Integer.class,radius));if(ModuleManager.on("QuartzDetector"))value=Math.max(value,ModuleManager.settingValue("QuartzDetector","scanRadius",Integer.class,radius));return Math.max(1,Math.min(12,value));}\n private static int activeScanInterval(){int value=40;if(ModuleManager.on("BaseFinder"))value=Math.min(value,ModuleManager.settingValue("BaseFinder","scanIntervalTicks",Integer.class,8));if(ModuleManager.on("StashFinder"))value=Math.min(value,8);if(ModuleManager.on("QuartzDetector"))value=Math.min(value,8);return Math.max(4,value);}\n public static void clear(){scanned.clear();findings.clear();storagePositions.clear();portalPositions.clear();firstSeenChunks.clear();centerX=Integer.MIN_VALUE;centerZ=Integer.MIN_VALUE;}
 }
