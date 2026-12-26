@@ -59,7 +59,7 @@ public final class WaypointManager {
     }
 
     private static Path file() {
-        return MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("gtpclient-waypoints.tsv");
+        return MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("gtpclient-matrix-waypoints.tsv");
     }
 
     private static void save() {
