@@ -33,7 +33,10 @@ jobs:
           jar tf "$JAR" > jar-contents.txt
           grep -q '^dev/gtpclient/GTPClient.class$' jar-contents.txt
           grep -q '^dev/gtpclient/gui/ClickGuiScreen.class$' jar-contents.txt
-          grep -q '^fabric.mod.json
+          grep -q '^dev/gtpclient/mixin/ItemEntityRendererMixin.class$' jar-contents.txt
+          grep -q '^dev/gtpclient/mixin/ParticleManagerMixin.class$' jar-contents.txt
+          grep -q '^fabric.mod.json$' jar-contents.txt
+          grep -q '^gtpclient.mixins.json$' jar-contents.txt
           if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
             echo "Unexpected Meteor or legacy mixin content in standalone JAR"
             exit 1
@@ -52,131 +55,10 @@ jobs:
           - Fabric API for Minecraft 1.21.1
           - Java 21
           Meteor Client is NOT required.
-          32 curated modules. Right Shift opens the ClickGUI.
+          53 modules. Right Shift opens the ClickGUI.
           Copy gtp-client-standalone-*.jar into the instance mods folder.
-          EOF
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gtp-client-standalone-mc1.21.1
-          path: |
-            build/libs/*.jar
-            INSTALL.txt
-          if-no-files-found: error
-          retention-days: 30
- jar-contents.txt
-          grep -q '^gtpclient.mixins.json
-          if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
-            echo "Unexpected Meteor or legacy mixin content in standalone JAR"
-            exit 1
-          fi
-          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
-          MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 53
-          echo "Verified standalone metadata, entrypoint, ClickGUI and $MODULE_COUNT curated modules."
-      - name: Write install notes
-        run: |
-          cat > INSTALL.txt <<'EOF'
-          GTP Client Standalone for Minecraft 1.21.1
-          Requirements:
-          - Minecraft Java 1.21.1
-          - Fabric Loader 0.16.10 or newer
-          - Fabric API for Minecraft 1.21.1
-          - Java 21
-          Meteor Client is NOT required.
-          32 curated modules. Right Shift opens the ClickGUI.
-          Copy gtp-client-standalone-*.jar into the instance mods folder.
-          EOF
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gtp-client-standalone-mc1.21.1
-          path: |
-            build/libs/*.jar
-            INSTALL.txt
-          if-no-files-found: error
-          retention-days: 30
- jar-contents.txt
-          grep -q '^dev/gtpclient/mixin/ItemEntityRendererMixin.class
-          if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
-            echo "Unexpected Meteor or legacy mixin content in standalone JAR"
-            exit 1
-          fi
-          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
-          MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 53
-          echo "Verified standalone metadata, entrypoint, ClickGUI and $MODULE_COUNT curated modules."
-      - name: Write install notes
-        run: |
-          cat > INSTALL.txt <<'EOF'
-          GTP Client Standalone for Minecraft 1.21.1
-          Requirements:
-          - Minecraft Java 1.21.1
-          - Fabric Loader 0.16.10 or newer
-          - Fabric API for Minecraft 1.21.1
-          - Java 21
-          Meteor Client is NOT required.
-          32 curated modules. Right Shift opens the ClickGUI.
-          Copy gtp-client-standalone-*.jar into the instance mods folder.
-          EOF
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gtp-client-standalone-mc1.21.1
-          path: |
-            build/libs/*.jar
-            INSTALL.txt
-          if-no-files-found: error
-          retention-days: 30
- jar-contents.txt
-          grep -q '^dev/gtpclient/mixin/ParticleManagerMixin.class
-          if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
-            echo "Unexpected Meteor or legacy mixin content in standalone JAR"
-            exit 1
-          fi
-          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
-          MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 53
-          echo "Verified standalone metadata, entrypoint, ClickGUI and $MODULE_COUNT curated modules."
-      - name: Write install notes
-        run: |
-          cat > INSTALL.txt <<'EOF'
-          GTP Client Standalone for Minecraft 1.21.1
-          Requirements:
-          - Minecraft Java 1.21.1
-          - Fabric Loader 0.16.10 or newer
-          - Fabric API for Minecraft 1.21.1
-          - Java 21
-          Meteor Client is NOT required.
-          32 curated modules. Right Shift opens the ClickGUI.
-          Copy gtp-client-standalone-*.jar into the instance mods folder.
-          EOF
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gtp-client-standalone-mc1.21.1
-          path: |
-            build/libs/*.jar
-            INSTALL.txt
-          if-no-files-found: error
-          retention-days: 30
- jar-contents.txt
-          if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
-            echo "Unexpected Meteor or legacy mixin content in standalone JAR"
-            exit 1
-          fi
-          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
-          MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 53
-          echo "Verified standalone metadata, entrypoint, ClickGUI and $MODULE_COUNT curated modules."
-      - name: Write install notes
-        run: |
-          cat > INSTALL.txt <<'EOF'
-          GTP Client Standalone for Minecraft 1.21.1
-          Requirements:
-          - Minecraft Java 1.21.1
-          - Fabric Loader 0.16.10 or newer
-          - Fabric API for Minecraft 1.21.1
-          - Java 21
-          Meteor Client is NOT required.
-          32 curated modules. Right Shift opens the ClickGUI.
-          Copy gtp-client-standalone-*.jar into the instance mods folder.
+          Optional separate mods: Sodium, Lithium, FerriteCore, ImmediatelyFast,
+          EntityCulling, Krypton and Mod Menu. Use releases compatible with 1.21.1.
           EOF
       - uses: actions/upload-artifact@v4
         with:
