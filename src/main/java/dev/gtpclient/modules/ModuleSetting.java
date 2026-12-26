@@ -12,6 +12,19 @@ public final class ModuleSetting<T>{
  public boolean numeric(){return kind==Kind.INTEGER||kind==Kind.DOUBLE;}
  public double progress(){if(!numeric()||!Double.isFinite(minValue)||maxValue<=minValue)return 0;return Math.max(0,Math.min(1,(((Number)value).doubleValue()-minValue)/(maxValue-minValue)));}
  @SuppressWarnings("unchecked") public void setFromRatio(double ratio){if(!numeric()||!Double.isFinite(minValue)||maxValue<=minValue)return;double v=minValue+Math.max(0,Math.min(1,ratio))*(maxValue-minValue);if(kind==Kind.INTEGER)set((T)Integer.valueOf((int)Math.round(v)));else set((T)Double.valueOf(v));}
+ @SuppressWarnings("unchecked") public void acceptInput(String raw){try{switch(kind){
+ case BOOLEAN->set((T)Boolean.valueOf(Boolean.parseBoolean(raw.trim())));
+ case INTEGER->set((T)Integer.valueOf(Integer.parseInt(raw.trim())));
+ case DOUBLE->set((T)Double.valueOf(Double.parseDouble(raw.trim())));
+ case ENUM,STRING,TEXT_AREA,ITEM,BLOCK,ENTITY->set((T)raw.trim());
+ case COLOR->{String hex=raw.trim().replace("#","");long parsed=Long.parseLong(hex,16);if(hex.length()==6)parsed|=0xFF000000L;set((T)Integer.valueOf((int)parsed));}
+ case KEYBIND->set((T)Integer.valueOf(Integer.parseInt(raw.trim())));
+ case MULTI_SELECT->{Set<String> next=new LinkedHashSet<>();for(String part:raw.split(",")){String v=part.trim();if(!v.isEmpty())next.add(v);}set((T)Set.copyOf(next));}
+ case LIST->{List<String> next=new ArrayList<>();for(String part:raw.split(",")){String v=part.trim();if(!v.isEmpty())next.add(v);}set((T)List.copyOf(next));}
+ case POSITION->{String[] p=raw.split(",");if(p.length!=3)throw new IllegalArgumentException();set((T)new Position(Double.parseDouble(p[0].trim()),Double.parseDouble(p[1].trim()),Double.parseDouble(p[2].trim())));}
+ case RANGE->{String[] p=raw.split(",");if(p.length!=2)throw new IllegalArgumentException();set((T)new NumericRange(Double.parseDouble(p[0].trim()),Double.parseDouble(p[1].trim())));}
+ case GROUP->{}
+ }}catch(RuntimeException ignored){}}
  public void set(T next){if(!validator.test(next))throw new IllegalArgumentException("Invalid value for "+id);value=next;}public void reset(){value=defaultValue;}public String serialize(){return encoder.apply(value);}public void deserialize(String raw){try{T v=decoder.apply(raw);if(validator.test(v))value=v;else reset();}catch(RuntimeException e){reset();}}
  private static String enc(String s){return Base64.getUrlEncoder().withoutPadding().encodeToString(s.getBytes(StandardCharsets.UTF_8));}private static String dec(String s){return new String(Base64.getUrlDecoder().decode(s),StandardCharsets.UTF_8);}private static List<String> split(String s){if(s==null||s.isEmpty())return List.of();List<String> a=new ArrayList<>();for(String p:s.split("\\."))a.add(dec(p));return a;}private static String join(Iterable<String> a){List<String>b=new ArrayList<>();for(String s:a)b.add(enc(s));return String.join(".",b);}
  public static ModuleSetting<Boolean> bool(String i,String l,String d,boolean v){return new ModuleSetting<>(i,l,d,Kind.BOOLEAN,v,Boolean::parseBoolean,Object::toString,x->x!=null,List.of());}

@@ -24,6 +24,9 @@ public final class ClickGuiScreen extends Screen {
     private String selected;
     private int settingsScroll;
     private String draggingSettingId;
+    private boolean editingSetting;
+    private String editingSettingId,searchBeforeEdit;
+    private int searchX,searchY,searchWidth;
     private boolean awaitingKeybind;
     private ModuleManager.Category draggingWindow,resizingWindow;
     private int dragOffsetX,dragOffsetY,resizeStartX,resizeStartY,resizeStartWidth,resizeStartHeight;
@@ -236,6 +239,7 @@ public final class ClickGuiScreen extends Screen {
     public boolean mouseClicked(double mouseX,double mouseY,int button) {
         if(selected!=null){
             int w=Math.min(310,width-28),h=Math.min(270,height-50),x=(width-w)/2,y=(height-h)/2;
+            if(editingSetting)return super.mouseClicked(mouseX,mouseY,button);
             if(mouseX<x||mouseX>x+w||mouseY<y||mouseY>y+h){selected=null;awaitingKeybind=false;return true;}
             if("__theme__".equals(selected)){
                 int line=(int)((mouseY-(y+59))/22),direction=button==0?1:button==1?-1:0;
@@ -251,7 +255,11 @@ public final class ClickGuiScreen extends Screen {
             if(selectedModule!=null&&!selectedModule.settings.isEmpty()){
                 List<ModuleSetting<?>> visible=selectedModule.settings.stream().filter(ModuleSetting::visible).toList();
                 int index=settingsScroll+line;
-                if(index>=0&&index<visible.size()){ModuleSetting<?> setting=visible.get(index);if(setting.numeric()&&mouseX>=x+138){setting.setFromRatio((mouseX-(x+138.0))/Math.max(1,w-150));draggingSettingId=setting.id();}else setting.cycle(direction);ConfigManager.save();}
+                if(index>=0&&index<visible.size()){ModuleSetting<?> setting=visible.get(index);
+                    if(setting.numeric()&&mouseX>=x+138){setting.setFromRatio((mouseX-(x+138.0))/Math.max(1,w-150));draggingSettingId=setting.id();}
+                    else if(setting.kind()==ModuleSetting.Kind.STRING||setting.kind()==ModuleSetting.Kind.TEXT_AREA||setting.kind()==ModuleSetting.Kind.LIST||setting.kind()==ModuleSetting.Kind.POSITION||setting.kind()==ModuleSetting.Kind.RANGE||setting.kind()==ModuleSetting.Kind.COLOR||setting.kind()==ModuleSetting.Kind.KEYBIND||setting.kind()==ModuleSetting.Kind.ITEM||setting.kind()==ModuleSetting.Kind.BLOCK||setting.kind()==ModuleSetting.Kind.ENTITY){
+                        editingSetting=true;editingSettingId=setting.id();searchBeforeEdit=search.getText();search.setText(setting.displayValue());search.setX(x+10);search.setY(y+h-42);search.setWidth(w-20);search.setFocused(true);
+                    }else setting.cycle(direction);ConfigManager.save();}
                 return true;
             }
             if("AutoTotem".equals(selected))AutoTotem.delayTicks=clamp(AutoTotem.delayTicks+direction,1,40);
@@ -326,6 +334,7 @@ public final class ClickGuiScreen extends Screen {
         return super.keyPressed(key, scan, modifiers);
     }
 
+    private void finishSettingEdit(boolean commit){if(commit)ConfigManager.save();editingSetting=false;editingSettingId=null;search.setText(searchBeforeEdit==null?"":searchBeforeEdit);search.setX(searchX);search.setY(searchY);search.setWidth(searchWidth);search.setFocused(false);searchBeforeEdit=null;}
     private static int clamp(int value, int min, int max) {
         return Math.max(min, Math.min(max, value));
     }
