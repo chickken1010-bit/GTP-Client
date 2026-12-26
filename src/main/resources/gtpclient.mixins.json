@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.gtpclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ItemEntityRendererMixin",
+    "ParticleManagerMixin",
+    "EntityRenderDispatcherMixin",
+    "BlockEntityRenderDispatcherMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

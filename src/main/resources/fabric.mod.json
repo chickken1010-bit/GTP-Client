@@ -7,8 +7,18 @@
   "authors": ["BaoPlus"],
   "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client/tree/standalone-client" },
   "environment": "client",
+  "mixins": ["gtpclient.mixins.json"],
   "entrypoints": {
     "client": ["dev.gtpclient.GTPClient"]
+  },
+  "suggests": {
+    "sodium": "*",
+    "lithium": "*",
+    "ferritecore": "*",
+    "immediatelyfast": "*",
+    "entityculling": "*",
+    "krypton": "*",
+    "modmenu": "*"
   },
   "depends": {
     "fabricloader": ">=0.16.0",

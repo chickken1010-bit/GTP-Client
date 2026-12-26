@@ -15,6 +15,14 @@ public final class ConfigManager {
    SimpleFeatures.clickDelayTicks=integer(p,"autoclicker.delay",2,1,20);
    SimpleFeatures.auraRange=integer(p,"killaura.range",4,2,6);SimpleFeatures.auraDelay=integer(p,"killaura.delay",10,1,30);
    PlayerFeatures.hungerThreshold=integer(p,"autoeat.hunger",16,1,20);
+   PerformanceSettings.hideParticles=bool(p,"performance.hideParticles",true);
+   PerformanceSettings.throughWallPlayers=bool(p,"performance.throughWallPlayers",true);
+   PerformanceSettings.throughWallStorage=bool(p,"performance.throughWallStorage",true);
+   PerformanceSettings.itemRange=integer(p,"performance.itemRange",20,4,48);
+   PerformanceSettings.itemClusterRadius=integer(p,"performance.itemClusterRadius",4,1,12);
+   PerformanceSettings.targetFps=integer(p,"performance.targetFps",45,20,120);
+   PerformanceSettings.minViewDistance=integer(p,"performance.minViewDistance",4,2,16);
+   PerformanceSettings.maxViewDistance=integer(p,"performance.maxViewDistance",12,4,32);
   }catch(Exception ignored){}
  }
  public static void save(){
@@ -25,5 +33,6 @@ public final class ConfigManager {
    try(var out=Files.newOutputStream(f)){p.store(out,"GTP Client settings");}
   }catch(Exception ignored){}
  }
+ private static boolean bool(Properties p,String key,boolean fallback){return Boolean.parseBoolean(p.getProperty(key,Boolean.toString(fallback)));}
  private static int integer(Properties p,String key,int fallback,int min,int max){try{return Math.max(min,Math.min(max,Integer.parseInt(p.getProperty(key,Integer.toString(fallback)))));}catch(Exception e){return fallback;}}
 }

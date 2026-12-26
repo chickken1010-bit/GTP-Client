@@ -326,3 +326,13 @@
 - Module được đăng ký trong Meteor Registry: 105 (GuiScaleGuard, DpiAutoFit, TouchHudLayout, LagMeter, AutoSprint, AutoReconnect, ConfigBackup, ProfileSync, AntiAFK, PacketLogger, SelfDestructSafe, ChunkFinder, BaseFinder, PrimeChunkFinder, SusChunkFinder, NetheriteFinder, StorageESP, PlayerESP, MobESP, ItemESP, HoleESP, TargetESP, Tracers, Nametags, BlockHighlight, ChunkBorders, Fullbright, NoFog, NoWeather, CameraClip, FreeLook, Zoom, Freecam, Trajectories, Waypoints, KillAura, TriggerBot, AimAssist, Criticals, AutoTotem, HoverTotem, OffhandSwap, AutoDoubleHand, AnchorMacro, CrystalAura, AutoHitCrystal, CrystalOptimizer, SurroundHelper, AutoArmor, AutoWeapon, Velocity, AutoJumpReset, Hitboxes, BowAim, ShieldBreaker, MaceSlamHelper, MaceSwap, AutoSoupEat, PearlCatch, Sprint, AutoJump, Step, ReverseStep, SafeWalk, Scaffold, EagleBridge, NoSlow, InventoryMove, BoatFly, ElytraBoost, ElytraFireworkMacro, ElytraSwap, Jesus, Parkour, StrafeAssist, TimerControl, Blink, TridentRiptideHelper, SlimeBounce, CobwebEscape, EdgeSneak, FastUse, FastBreak, AutoTool, AutoEat, AutoReplenish, AutoMine, NukerArea, AutoFish, ChestStealer, InventorySorter, AutoFirework, AutoTPA, AutoSellMacro, AntiTrap, NoRenderParticles, EntityCullHint, AutoRespawn, AutoWalk, AutoSwim, AntiHunger, SessionStats, CoordinatesHUD, PingHUD, DurabilityAlert).
 - Module trong danh sách yêu cầu 104: 104/104 hoàn thành qua 52 chu kỳ; các module nền cũ chưa được tính thêm nếu không thuộc danh sách mới.
 - Không đánh dấu module chỉ vì có tên trong tài liệu.
+
+
+## Full standalone performance pass — 2026-12-26
+- Added client-side dropped-item grouping with component-aware matching, representative rendering, duplicate model suppression, and HUD count/stack totals.
+- Added particle suppression, player-model through-wall rendering, and container block-entity through-wall rendering as opt-in modules/settings.
+- Added dynamic client view-distance tuning and performance HUD (FPS, Java heap, view distance, Sodium detection).
+- Added configurable scan/group ranges, through-wall flags, FPS target and min/max view distance to persistent config.
+- Added optional Fabric performance mod recommendations. Sodium/Lithium/FerriteCore/ImmediatelyFast/EntityCulling/Krypton are separate mods, not bundled in the GTP JAR.
+- Protocol limitation: the client cannot ask a multiplayer server to send only one entity packet for many dropped stacks while retaining exact item counts. Aggregation happens after packets arrive; the client suppresses duplicate local rendering only.
+- Build verification and device/runtime testing remain separate; CI passing does not prove the client has been tested on a physical Zalith device.

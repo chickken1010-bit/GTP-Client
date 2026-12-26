@@ -13,6 +13,9 @@ public final class ModuleManager {
   add("KillAura","Attack nearby living entities in range",Category.COMBAT,false);
   add("TriggerBot","Attack the entity under the crosshair",Category.COMBAT,false);
   add("AimAssist","Smoothly aim toward the nearest living target",Category.COMBAT,false);
+  add("AutoClicker","Repeat normal attacks at a configurable delay",Category.COMBAT,false);
+  add("Criticals","Attack during a legitimate falling window",Category.COMBAT,false);
+  add("Velocity","Reduce local horizontal knockback; server may correct it",Category.COMBAT,false);
 
   add("AutoArmor","Automatic armor equip",Category.PLAYER,false);
   add("AutoEat","Eat food automatically below configurable hunger",Category.PLAYER,false);
@@ -20,6 +23,9 @@ public final class ModuleManager {
   add("AutoReplenish","Refill depleted hotbar stacks",Category.PLAYER,false);
   add("AntiHunger","Stop sprinting at critical hunger to conserve food",Category.PLAYER,false);
   add("InventoryMove","Forward movement key states while screens are open",Category.PLAYER,false);
+  add("AutoMend","Use experience bottles to repair equipped Mending gear",Category.PLAYER,false);
+  add("ChestStealer","Quick-move items from supported open containers",Category.PLAYER,false);
+  add("AntiBlindness","Remove local blindness and darkness effects",Category.PLAYER,false);
 
   add("AutoSprint","Sprint while moving forward",Category.MOVEMENT,false);
   add("AutoJump","Jump while moving on ground",Category.MOVEMENT,false);
@@ -27,6 +33,13 @@ public final class ModuleManager {
   add("AutoSwim","Jump periodically while swimming",Category.MOVEMENT,false);
   add("AntiAFK","Small periodic yaw movement",Category.MOVEMENT,false);
   add("Speed","Small client-side movement boost (server may correct)",Category.MOVEMENT,false);
+  add("AutoSneak","Hold sneak while enabled",Category.MOVEMENT,false);
+  add("Jesus","Local surface movement helper; server may correct it",Category.MOVEMENT,false);
+  add("ElytraFly","Adjust glide velocity while elytra flying",Category.MOVEMENT,false);
+  add("Flight","Use flight only when the server grants flight permission",Category.MOVEMENT,false);
+  add("NoFall","Local safe-fall attribute helper; server may override",Category.MOVEMENT,false);
+  add("Reach","Adjust local interaction attribute; server remains authoritative",Category.MOVEMENT,false);
+  add("Step","Adjust local step-height attribute",Category.MOVEMENT,false);
 
   add("Fullbright","Raise gamma while enabled",Category.RENDER,false);
   add("NoWeather","Hide rain and thunder on the local client",Category.RENDER,false);
@@ -34,12 +47,19 @@ public final class ModuleManager {
   add("EntityESP","Highlight loaded entities",Category.RENDER,false);
   add("Tracers","Draw lines to loaded entities",Category.RENDER,false);
   add("NameTags","Show nearby player names and distance in HUD",Category.RENDER,false);
+  add("PlayerESP","Render loaded player models through blocks when enabled",Category.RENDER,false);
+  add("ItemOptimizer","Group nearby matching dropped stacks and skip duplicate item models",Category.RENDER,false);
+  add("NoRender","Suppress local particles and selected visual effects",Category.RENDER,false);
+  add("DynamicRenderDistance","Adapt client view distance to maintain a target FPS",Category.RENDER,false);
 
   add("BaseFinder","Scan loaded chunks for suspicious quartz builds and storage",Category.WORLD,false);
 
   add("AutoFish","Cast and reel a fishing rod automatically",Category.MISC,false);
   add("AutoTool","Select fastest hotbar tool for targeted block",Category.MISC,false);
   add("AutoReconnect","Reconnect to the last multiplayer server after disconnect",Category.MISC,false);
+  add("FastPlace","Repeat normal block-use input; server placement limits still apply",Category.MISC,false);
+  add("FastBreak","Repeat normal block-breaking progress input",Category.MISC,false);
+  add("Timer","Adjust local world tick rate; multiplayer servers may correct it",Category.MISC,false);
 
   add("FPS","Display frames per second",Category.HUD,false);
   add("Ping","Display server latency",Category.HUD,false);
@@ -47,12 +67,15 @@ public final class ModuleManager {
   add("ArmorHUD","Display armor points",Category.HUD,false);
   add("Keystrokes","Display pressed movement keys",Category.HUD,false);
   add("Watermark","Display GTP Client watermark",Category.HUD,false);
+  add("PerformanceHUD","Display FPS, Java heap, view distance and Sodium status",Category.HUD,false);
  }
  private static void add(String n,String d,Category c,boolean e){MODULES.add(new Module(n,d,c,e));}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
  public static boolean on(String n){Module m=find(n);return m!=null&&m.enabled;}
  public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;ConfigManager.save();}}
  public static void tick(MinecraftClient client){
+  PerformanceFeatures.tick(client);
+  ItemStackAggregator.tick(client);
   if(client.player==null||client.world==null)return;
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
   if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(100.0);}

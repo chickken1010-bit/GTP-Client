@@ -35,3 +35,13 @@ The smaller catalogue intentionally hides experimental, duplicate, alias and unf
 
 ## Build
 Pushes and pull requests to `standalone-client` run GitHub Actions and upload a `gtp-client-standalone-mc1.21.1` artifact. Install the built JAR in the Fabric instance `mods` folder. Meteor Client is not needed.
+
+
+## Performance and rendering (1.21.1)
+- Optional compatible Fabric performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton. These are separate mods and are not bundled into the GTP JAR; check their individual 1.21.1 Fabric release compatibility.
+- Item Optimizer groups nearby dropped ItemEntity stacks with matching item/component data on the client, suppresses duplicate item models, and displays total item count plus stack count in the HUD. It does not reduce packets received from the server: the client must receive entity/item data to know the true total.
+- NoRender can suppress client particle creation.
+- PlayerESP and StorageESP can render already-known player/block-entity models through walls. They cannot reveal entities or block entities the server has not sent or the client has not loaded.
+- Dynamic Render Distance can reduce the client's configured view distance when FPS falls below the selected target and restore the original value when disabled.
+- PerformanceHUD reports FPS, Java heap use, view distance and whether Sodium is detected.
+- Settings are saved in config/gtpclient.properties. Right-click module rows for settings; left click toggles.

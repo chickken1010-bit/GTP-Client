@@ -145,6 +145,24 @@ public final class ClickGuiScreen extends Screen {
         } else if ("AutoEat".equals(selected)) {
             settingLine(ctx, x, lineY, "Hunger threshold: " + PlayerFeatures.hungerThreshold, w); lineY += 22;
             settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+        } else if ("ItemOptimizer".equals(selected)) {
+            settingLine(ctx, x, lineY, "Scan range: " + PerformanceSettings.itemRange + " blocks", w); lineY += 22;
+            settingLine(ctx, x, lineY, "Group radius: " + PerformanceSettings.itemClusterRadius + " blocks", w); lineY += 22;
+            settingLine(ctx, x, lineY, "HUD counts: ON", w); lineY += 22;
+            settingLine(ctx, x, lineY, "Client-side aggregation only", w);
+        } else if ("NoRender".equals(selected)) {
+            settingLine(ctx, x, lineY, "Hide particles: " + (PerformanceSettings.hideParticles ? "ON" : "OFF"), w); lineY += 22;
+            settingLine(ctx, x, lineY, "Click row to toggle", w);
+        } else if ("PlayerESP".equals(selected)) {
+            settingLine(ctx, x, lineY, "Through-wall models: " + (PerformanceSettings.throughWallPlayers ? "ON" : "OFF"), w); lineY += 22;
+            settingLine(ctx, x, lineY, "Click row to toggle", w);
+        } else if ("StorageESP".equals(selected)) {
+            settingLine(ctx, x, lineY, "Through-wall storage models: " + (PerformanceSettings.throughWallStorage ? "ON" : "OFF"), w); lineY += 22;
+            settingLine(ctx, x, lineY, "Requires StorageESP enabled", w);
+        } else if ("DynamicRenderDistance".equals(selected)) {
+            settingLine(ctx, x, lineY, "Target FPS: " + PerformanceSettings.targetFps, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Minimum view distance: " + PerformanceSettings.minViewDistance, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Maximum view distance: " + PerformanceSettings.maxViewDistance, w);
         } else {
             settingLine(ctx, x, lineY, "No custom values exposed yet.", w); lineY += 20;
             settingLine(ctx, x, lineY, "More module settings will be added per feature.", w);
