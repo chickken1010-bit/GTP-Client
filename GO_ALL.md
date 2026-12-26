@@ -32,7 +32,7 @@
 
 ## Current work order
 1. Audit inherited module behavior, conflicts and state cleanup.
-2. Migrate the remaining 25 module entries to module-specific typed settings and real runtime handlers.
+2. Migrate the remaining 19 module entries to module-specific typed settings and real runtime handlers.
 3. Expand HUD editing from Core/Telemetry groups to independently movable, styled elements.
 4. Continue adding genuinely new modules without a fixed cap; reject duplicates and inert entries.
 5. Add automated tests for registry integrity, setting validation, serialization and lifecycle cleanup.
