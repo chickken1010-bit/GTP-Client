@@ -7,8 +7,9 @@ import org.lwjgl.glfw.GLFW;
 
 /** Basic HUD canvas editor for the Core and Telemetry HUD groups. */
 public final class HudEditorScreen extends Screen{
+ private final Screen parent;
  private String dragging,resizing;private int dx,dy,sx,sy,sw,sh;
- public HudEditorScreen(){super(Text.literal("BảoPlusClient HUD Editor"));}
+ public HudEditorScreen(){super(Text.literal("BảoPlusClient HUD Editor"));parent=MinecraftClient.getInstance().currentScreen;}
  @Override public void render(DrawContext d,int mx,int my,float delta){
   d.fill(0,0,width,height,0x66000000);
   d.drawTextWithShadow(textRenderer,Text.literal("HUD EDITOR — drag header, resize corner, right-click header to hide/show"),12,12,0xFFFFFFFF);

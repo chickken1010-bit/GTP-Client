@@ -13,9 +13,9 @@ public final class HudFeatures {
    HudLayoutManager.GroupState telemetry=HudLayoutManager.group("telemetry");
    if(!core.visible&&!telemetry.visible)return;
    int x=core.x,y=core.y;
+   if(telemetry.visible)HudTelemetry.renderEnabled(draw,mc,telemetry.x,telemetry.y);
    if(!core.visible)return;
    if(ModuleManager.on("Watermark")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BảoPlusClient 1.0"),x,y,0xFFFFFFFF);y+=11;}
-   if(telemetry.visible)HudTelemetry.renderEnabled(draw,mc,telemetry.x,telemetry.y);
    if(ModuleManager.on("PotionTimer"))y=PotionTimer.render(draw,mc,x,y);
    if(ModuleManager.on("ChunkCoordinates"))y=ChunkCoordinates.render(draw,mc,x,y);
    if(ModuleManager.on("InventoryLedger")&&ModuleManager.settingValue("InventoryLedger","showOnHud",Boolean.class,true)){for(String entry:InventoryLedger.recent()){draw.drawTextWithShadow(mc.textRenderer,Text.literal(entry),x,y,0xFFB9D9FF);y+=11;}}
