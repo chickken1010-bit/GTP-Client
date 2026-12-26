@@ -10,7 +10,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current implementation state
 - New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 143 module registrations (73 inherited plus 70 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- 145 module registrations (73 inherited plus 72 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
@@ -38,7 +38,7 @@ BlockBreakEstimator, ClientTickRateHUD and PlayerProximityAlert extend the block
 
 **ChunkVisitLog** records unique chunk coordinates per dimension and exports a bounded CSV exploration log when disabled.
 
-ContainerLootSummary, HotbarSummaryHUD, InventorySlotMap, SurfaceHeightHUD and BiomeTemperatureHUD add more inventory and environment telemetry.\n\nBlockTargetHistory and EntityTargetHistory maintain bounded local histories of the blocks and entities inspected by the crosshair.\n\nTargetMotionHUD and ServerPlayerCountHUD add target-entity velocity and server tab-list player counts.\n\nTargetEquipmentHUD and TargetEffectHUD inspect the equipment and active effects of the entity under the crosshair.\n\n## Module groups
+ContainerLootSummary, HotbarSummaryHUD, InventorySlotMap, SurfaceHeightHUD and BiomeTemperatureHUD add more inventory and environment telemetry.\n\nBlockTargetHistory and EntityTargetHistory maintain bounded local histories of the blocks and entities inspected by the crosshair.\n\nTargetMotionHUD and ServerPlayerCountHUD add target-entity velocity and server tab-list player counts.\n\nTargetEquipmentHUD and TargetEffectHUD inspect the equipment and active effects of the entity under the crosshair.\n\nChatMentionAlert and ChatKeywordAlert provide local incoming-chat notifications for username mentions and custom keywords.\n\n## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 

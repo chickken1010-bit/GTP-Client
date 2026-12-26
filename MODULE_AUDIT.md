@@ -2,8 +2,8 @@
 
 This is an evidence ledger, not a marketing checklist. Registration does not equal completion.
 
-**Current registry size:** 143 modules.  
-**First-party additions in this branch:** 70.  
+**Current registry size:** 145 modules.  
+**First-party additions in this branch:** 72.  
 **Registry policy:** dynamic list; no fixed upper module cap. Add distinct features only—never pad with duplicate behavior or inert toggles.  
 **Build policy:** no Gradle/CI/package build is run unless the user explicitly requests it.
 
@@ -174,3 +174,6 @@ A module is complete only when:
 
 | HUD | TargetEquipmentHUD | Display equipment carried by crosshair target | First-party implementation in this branch; build/runtime unverified |
 | HUD | TargetEffectHUD | Display active effects on crosshair target | First-party implementation in this branch; build/runtime unverified |
+
+| MISC | ChatMentionAlert | Notify when incoming chat mentions local player | First-party implementation in this branch; build/runtime unverified |
+| MISC | ChatKeywordAlert | Notify when incoming chat contains configured keyword | First-party implementation in this branch; build/runtime unverified |
