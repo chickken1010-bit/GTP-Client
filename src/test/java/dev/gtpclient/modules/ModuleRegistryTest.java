@@ -31,8 +31,11 @@ class ModuleRegistryTest {
                 if (setting.kind() == ModuleSetting.Kind.GROUP) continue;
                 String before = setting.serialize();
                 setting.deserialize(before);
-                assertEquals(before, setting.serialize(),
-                    "Setting failed default round-trip: " + module.name + "." + setting.id());
+                String after = setting.serialize();
+                assertEquals(before, after,
+                    "Setting failed default round-trip: " + module.name + "." + setting.id()
+                        + " (" + setting.kind() + ", value=" + setting.value()
+                        + ", default=" + setting.defaultValue() + ", before=" + before + ", after=" + after + ")");
             }
         }
     }
