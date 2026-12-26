@@ -1,10 +1,11 @@
 # BảoPlusClient module registry audit
 
-This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
+This is an evidence ledger, not a marketing checklist. Registration does not equal completion.
 
 **Current registry size:** 132 modules.  
-**Target:** continue expanding without a fixed module cap.  
-**Build policy:** no build or packaging is run unless the user explicitly requests it.
+**First-party additions in this branch:** 59.  
+**Registry policy:** dynamic list; no fixed upper module cap. Add distinct features only—never pad with duplicate behavior or inert toggles.  
+**Build policy:** no Gradle/CI/package build is run unless the user explicitly requests it.
 
 | Category | Module | Description | Evidence status |
 |---|---|---|---|
@@ -26,7 +27,7 @@ This file is an evidence ledger, not a marketing checklist. A registered name is
 | PLAYER | AutoMend | Use experience bottles to repair equipped Mending gear | Inherited implementation; individual behavior audit pending |
 | PLAYER | ChestStealer | Quick-move items from supported open containers | Inherited implementation; individual behavior audit pending |
 | PLAYER | AntiBlindness | Remove local blindness and darkness effects | Inherited implementation; individual behavior audit pending |
-| MOVEMENT | AutoSprint | Sprint while moving forward | Runtime logic with typed settings connected; build/runtime unverified |
+| MOVEMENT | AutoSprint | Sprint while moving forward | Inherited runtime logic with typed settings connected; build/runtime unverified |
 | MOVEMENT | AutoJump | Jump while moving on ground | Inherited implementation; individual behavior audit pending |
 | MOVEMENT | AutoWalk | Hold forward while enabled | Inherited implementation; individual behavior audit pending |
 | MOVEMENT | AutoSwim | Jump periodically while swimming | Inherited implementation; individual behavior audit pending |
@@ -64,7 +65,7 @@ This file is an evidence ledger, not a marketing checklist. A registered name is
 | WORLD | HoleESP | Find bedrock/obsidian 1x1 safe holes near the player | Inherited implementation; individual behavior audit pending |
 | WORLD | ChunkBorders | Draw the boundaries of nearby loaded chunks | Inherited implementation; individual behavior audit pending |
 | WORLD | Waypoints | Show saved waypoints in the current dimension | Inherited implementation; individual behavior audit pending |
-| WORLD | BlockRadar | Scan nearby loaded blocks for a configurable target list | New implementation in this branch; build/runtime unverified |
+| WORLD | BlockRadar | Scan nearby loaded blocks for a configurable target list | First-party implementation present; build/runtime unverified |
 | AUTOMATION | AutoFish | Cast and reel a fishing rod automatically | Inherited implementation; individual behavior audit pending |
 | AUTOMATION | AutoTool | Select fastest hotbar tool for targeted block | Inherited implementation; individual behavior audit pending |
 | AUTOMATION | AutoReconnect | Reconnect to the last multiplayer server after disconnect | Inherited implementation; individual behavior audit pending |
@@ -73,6 +74,7 @@ This file is an evidence ledger, not a marketing checklist. A registered name is
 | MISC | Timer | Adjust local world tick rate; multiplayer servers may correct it | Inherited implementation; individual behavior audit pending |
 | AUTOMATION | AutoGG | Send gg after common victory messages | Inherited implementation; individual behavior audit pending |
 | UTILITY | ServerSafe | Suppress automation, movement modifiers and through-wall/scanner modules for strict multiplayer servers | Inherited implementation; individual behavior audit pending |
+| UTILITY | InventoryLedger | Track item gains and losses in your own inventory | First-party implementation present; build/runtime unverified |
 | HUD | FPS | Display frames per second | Inherited implementation; individual behavior audit pending |
 | HUD | Ping | Display server latency | Inherited implementation; individual behavior audit pending |
 | HUD | Coordinates | Display player coordinates | Inherited implementation; individual behavior audit pending |
@@ -82,91 +84,78 @@ This file is an evidence ledger, not a marketing checklist. A registered name is
 | HUD | PerformanceHUD | Display FPS, Java heap, view distance and Sodium status | Inherited implementation; individual behavior audit pending |
 | HUD | DurabilityAlert | Show armor and held-item durability warnings | Inherited implementation; individual behavior audit pending |
 | HUD | SessionStats | Show current player session time and play statistics | Inherited implementation; individual behavior audit pending |
+| HUD | BiomeTracker | Display the current biome and optional player coordinates | First-party implementation present; build/runtime unverified |
+| HUD | WorldClock | Display Minecraft day and in-game time | First-party implementation present; build/runtime unverified |
+| HUD | LightLevelHUD | Display light level at the targeted block | First-party implementation present; build/runtime unverified |
+| HUD | TargetInspector | Inspect the entity under the crosshair | First-party implementation present; build/runtime unverified |
+| HUD | InventoryCapacity | Display free inventory slots | First-party implementation present; build/runtime unverified |
+| HUD | FoodStats | Display hunger and saturation values | First-party implementation present; build/runtime unverified |
+| HUD | WeatherHUD | Display current rain and thunder state | First-party implementation present; build/runtime unverified |
+| HUD | PingTrend | Track recent server latency samples | First-party implementation present; build/runtime unverified |
+| HUD | ServerSession | Display time elapsed in the current world session | First-party implementation present; build/runtime unverified |
+| PLAYER | HealthAlert | Notify when player health falls below a threshold | First-party implementation present; build/runtime unverified |
+| PLAYER | FoodAlert | Notify when hunger falls below a threshold | First-party implementation present; build/runtime unverified |
+| PLAYER | InventoryFullAlert | Notify when inventory space is nearly exhausted | First-party implementation present; build/runtime unverified |
+| HUD | TotemCounter | Display total totems in player inventory | First-party implementation present; build/runtime unverified |
+| HUD | NearbyPlayerCount | Count other loaded players within a radius | First-party implementation present; build/runtime unverified |
+| HUD | NearbyMobCount | Count loaded mobs within a radius | First-party implementation present; build/runtime unverified |
+| UTILITY | PortalCoordinate | Convert current coordinates between Overworld and Nether scales | First-party implementation present; build/runtime unverified |
+| HUD | WorldBorderHUD | Display distance to the world border | First-party implementation present; build/runtime unverified |
+| HUD | FallDistanceHUD | Display current fall distance | First-party implementation present; build/runtime unverified |
+| HUD | VelocityHUD | Display player velocity and horizontal speed | First-party implementation present; build/runtime unverified |
+| HUD | BlockStateInspector | Inspect targeted block registry ID and state properties | First-party implementation present; build/runtime unverified |
+| HUD | ContainerInfo | Display information about the open container screen | First-party implementation present; build/runtime unverified |
+| HUD | BiomeHistory | Track the most recently visited biomes | First-party implementation present; build/runtime unverified |
+| HUD | SpawnMarker | Display distance and coordinates to world spawn | First-party implementation present; build/runtime unverified |
+| HUD | TimeSinceDamage | Display time since the last damage event | First-party implementation present; build/runtime unverified |
+| HUD | DirectionHUD | Display compass direction and heading | First-party implementation present; build/runtime unverified |
+| HUD | MovementModeHUD | Display current movement state | First-party implementation present; build/runtime unverified |
+| HUD | VehicleInfoHUD | Display information about the ridden vehicle | First-party implementation present; build/runtime unverified |
+| HUD | BlockFaceHUD | Display the face of the targeted block | First-party implementation present; build/runtime unverified |
+| HUD | ItemCooldownHUD | Display attack cooldown and held item | First-party implementation present; build/runtime unverified |
+| HUD | EntityCountHUD | Display total loaded entity count | First-party implementation present; build/runtime unverified |
+| HUD | OffhandInfoHUD | Display offhand item and stack count | First-party implementation present; build/runtime unverified |
+| WORLD | DeathMarker | Record and display the most recent death location | First-party implementation present; build/runtime unverified |
+| HUD | FPSGraph | Plot recent client FPS samples | First-party implementation present; build/runtime unverified |
+| HUD | ChunkEntityCount | Count entities in the player current chunk | First-party implementation present; build/runtime unverified |
+| HUD | InventoryItemCounter | Count a selected item in player inventory | First-party implementation present; build/runtime unverified |
+| HUD | ArmorSetHUD | Display durability for equipped armor pieces | First-party implementation present; build/runtime unverified |
+| HUD | ModListHUD | Display number of loaded Fabric mods | First-party implementation present; build/runtime unverified |
+| HUD | PerformanceAdvisor | Summarize FPS and memory pressure | First-party implementation present; build/runtime unverified |
+| HUD | MemoryUsageHUD | Display JVM heap usage | First-party implementation present; build/runtime unverified |
+| HUD | WaypointCompass | Point toward the nearest saved waypoint | First-party implementation present; build/runtime unverified |
+| HUD | BlockReachHUD | Display distance to the targeted block | First-party implementation present; build/runtime unverified |
+| HUD | ServerConnectionHUD | Display current server name and latency | First-party implementation present; build/runtime unverified |
+| PLAYER | EffectExpiryAlert | Notify when active status effects are about to expire | First-party implementation present; build/runtime unverified |
+| PLAYER | AirAlert | Notify when underwater air supply becomes low | First-party implementation present; build/runtime unverified |
+| PLAYER | HighLatencyAlert | Notify when server latency exceeds a threshold | First-party implementation present; build/runtime unverified |
+| PLAYER | WeatherAlert | Notify when rain or thunder conditions begin | First-party implementation present; build/runtime unverified |
+| WORLD | RouteRecorder | Record a bounded local movement route for later review | First-party implementation present; build/runtime unverified |
+| WORLD | ChunkVisitLog | Record explored chunk coordinates by dimension | First-party implementation present; build/runtime unverified |
+| HUD | ProjectileRadar | Count nearby loaded projectiles and nearest distance | First-party implementation present; build/runtime unverified |
+| HUD | DroppedItemScanner | Count nearby dropped item entities and stack totals | First-party implementation present; build/runtime unverified |
+| PLAYER | ProjectileWarning | Warn when a nearby projectile is moving toward the player | First-party implementation present; build/runtime unverified |
+| HUD | BlockBreakEstimator | Estimate break time for the targeted block | First-party implementation present; build/runtime unverified |
+| HUD | ClientTickRateHUD | Display measured client tick rate | First-party implementation present; build/runtime unverified |
+| PLAYER | PlayerProximityAlert | Notify when another loaded player enters a radius | First-party implementation present; build/runtime unverified |
+| PLAYER | WorldBorderWarning | Notify when approaching the world border | First-party implementation present; build/runtime unverified |
+| HUD | PotionTimer | Display active potion effects and remaining duration | First-party implementation present; build/runtime unverified |
+| HUD | ChunkCoordinates | Display chunk, region and local block coordinates | First-party implementation present; build/runtime unverified |
 
-## Completion rules
+## Completion criteria
 
-A module may be marked complete only after:
-1. Its behavior is implemented in a dedicated handler or a clearly identified shared feature service.
-2. Its settings are specific to the module, validated, persisted and exposed in the GUI.
-3. Enable/disable cleanup restores changed client state.
-4. Conflicts and dependencies are declared.
-5. Errors are isolated to the failing module and surfaced to the user.
+A module is complete only when:
+1. It has real behavior in a dedicated handler or identified shared service.
+2. Its module-specific settings are validated, persisted and exposed in ClickGUI.
+3. Enable/disable cleanup restores client state.
+4. Dependencies and conflicts are declared.
+5. Errors are isolated to the module and reported.
 6. Static review and runtime verification are recorded separately.
 
 ## Current honest state
 
-- 109 registrations are present in the source at this commit.
-- BlockRadar and InventoryLedger are new first-party features that scans only already-loaded client chunks for a user-selected block set, stores bounded results, renders markers and reports match count.
-- AutoSprint is the first migrated module using the typed setting API end-to-end.
-- The other inherited entries have existing code paths, but have not yet all passed an individual audit. Do not describe all 74 as fully complete.
-- The Exploit category is intentionally empty until a safe, genuinely useful and permission-respecting feature is implemented.
-
-| UTILITY | InventoryLedger | Track item gains and losses in your own inventory | New implementation in this branch; build/runtime unverified |
-
-| HUD | PotionTimer | Display active potion effects and remaining duration | New implementation in this branch; build/runtime unverified |
-| HUD | ChunkCoordinates | Display chunk, region and local block coordinates | New implementation in this branch; build/runtime unverified |
-
-| HUD | BiomeTracker | Display current biome and optional coordinates | New implementation in this branch; build/runtime unverified |
-| HUD | WorldClock | Display world day and in-game time | New implementation in this branch; build/runtime unverified |
-| HUD | LightLevelHUD | Display target block light level | New implementation in this branch; build/runtime unverified |
-| HUD | TargetInspector | Inspect crosshair entity health and distance | New implementation in this branch; build/runtime unverified |
-| HUD | InventoryCapacity | Display free inventory slots | New implementation in this branch; build/runtime unverified |
-| HUD | FoodStats | Display hunger and saturation | New implementation in this branch; build/runtime unverified |
-| HUD | WeatherHUD | Display rain and thunder state | New implementation in this branch; build/runtime unverified |
-| HUD | PingTrend | Track recent latency samples | New implementation in this branch; build/runtime unverified |
-| HUD | ServerSession | Display elapsed time in current world | New implementation in this branch; build/runtime unverified |
-
-| PLAYER | HealthAlert | Notify when health falls below threshold | New implementation in this branch; build/runtime unverified |
-| PLAYER | FoodAlert | Notify when hunger falls below threshold | New implementation in this branch; build/runtime unverified |
-| PLAYER | InventoryFullAlert | Notify when inventory space is nearly exhausted | New implementation in this branch; build/runtime unverified |
-| HUD | TotemCounter | Count totems in inventory | New implementation in this branch; build/runtime unverified |
-| HUD | NearbyPlayerCount | Count nearby loaded players | New implementation in this branch; build/runtime unverified |
-| HUD | NearbyMobCount | Count nearby loaded mobs | New implementation in this branch; build/runtime unverified |
-| UTILITY | PortalCoordinate | Convert coordinates between Overworld and Nether scales | New implementation in this branch; build/runtime unverified |
-| HUD | WorldBorderHUD | Display distance to world border | New implementation in this branch; build/runtime unverified |
-| HUD | FallDistanceHUD | Display current fall distance | New implementation in this branch; build/runtime unverified |
-| HUD | VelocityHUD | Display velocity and horizontal speed | New implementation in this branch; build/runtime unverified |
-| HUD | BlockStateInspector | Inspect targeted block state | New implementation in this branch; build/runtime unverified |
-| HUD | ContainerInfo | Display open container metadata | New implementation in this branch; build/runtime unverified |
-| HUD | BiomeHistory | Track recently visited biomes | New implementation in this branch; build/runtime unverified |
-| HUD | SpawnMarker | Display distance to world spawn | New implementation in this branch; build/runtime unverified |
-| HUD | TimeSinceDamage | Display time since last damage | New implementation in this branch; build/runtime unverified |
-
-| HUD | DirectionHUD | Display compass direction and heading | New implementation in this branch; build/runtime unverified |
-| HUD | MovementModeHUD | Display current movement state | New implementation in this branch; build/runtime unverified |
-| HUD | VehicleInfoHUD | Display information about the ridden vehicle | New implementation in this branch; build/runtime unverified |
-| HUD | BlockFaceHUD | Display the face of the targeted block | New implementation in this branch; build/runtime unverified |
-| HUD | ItemCooldownHUD | Display attack cooldown and held item | New implementation in this branch; build/runtime unverified |
-| HUD | EntityCountHUD | Display total loaded entity count | New implementation in this branch; build/runtime unverified |
-| HUD | OffhandInfoHUD | Display offhand item and stack count | New implementation in this branch; build/runtime unverified |
-| WORLD | DeathMarker | Record and display the most recent death location | New implementation in this branch; build/runtime unverified |
-
-| HUD | FPSGraph | Plot recent client FPS samples | New implementation in this branch; build/runtime unverified |
-| HUD | ChunkEntityCount | Count entities in current chunk | New implementation in this branch; build/runtime unverified |
-| HUD | InventoryItemCounter | Count a selected item | New implementation in this branch; build/runtime unverified |
-| HUD | ArmorSetHUD | Display equipped armor durability | New implementation in this branch; build/runtime unverified |
-| HUD | ModListHUD | Display loaded Fabric mod count | New implementation in this branch; build/runtime unverified |
-| HUD | PerformanceAdvisor | Summarize FPS and memory pressure | New implementation in this branch; build/runtime unverified |
-| HUD | MemoryUsageHUD | Display JVM heap usage | New implementation in this branch; build/runtime unverified |
-| PLAYER | WorldBorderWarning | Notify when approaching world border | New implementation in this branch; build/runtime unverified |
-
-| HUD | WaypointCompass | Point toward nearest saved waypoint | New implementation in this branch; build/runtime unverified |
-| HUD | BlockReachHUD | Display distance to targeted block | New implementation in this branch; build/runtime unverified |
-| HUD | ServerConnectionHUD | Display server name and latency | New implementation in this branch; build/runtime unverified |
-| PLAYER | EffectExpiryAlert | Notify before active effects expire | New implementation in this branch; build/runtime unverified |
-
-| PLAYER | AirAlert | Notify when underwater air is low | New implementation in this branch; build/runtime unverified |
-| PLAYER | HighLatencyAlert | Notify when latency exceeds threshold | New implementation in this branch; build/runtime unverified |
-| PLAYER | WeatherAlert | Notify when rain or thunder begins | New implementation in this branch; build/runtime unverified |
-
-| WORLD | RouteRecorder | Record bounded local movement route and export CSV | New implementation in this branch; build/runtime unverified |
-
-| HUD | ProjectileRadar | Count nearby projectiles and nearest distance | New implementation in this branch; build/runtime unverified |
-| HUD | DroppedItemScanner | Count nearby dropped items | New implementation in this branch; build/runtime unverified |
-| PLAYER | ProjectileWarning | Warn about incoming projectiles | New implementation in this branch; build/runtime unverified |
-
-| HUD | BlockBreakEstimator | Estimate targeted block break time | New implementation in this branch; build/runtime unverified |
-| HUD | ClientTickRateHUD | Display measured client tick rate | New implementation in this branch; build/runtime unverified |
-| PLAYER | PlayerProximityAlert | Notify when another player enters a radius | New implementation in this branch; build/runtime unverified |
-
-| WORLD | ChunkVisitLog | Record unique explored chunks per dimension and export CSV | New implementation in this branch; build/runtime unverified |
+- 132 module registrations are present. This is a registry count, not a claim that every inherited feature has passed a new audit.
+- First-party feature work includes BlockRadar (loaded-chunk scan), InventoryLedger (local inventory deltas), RouteRecorder (bounded movement CSV), ChunkVisitLog (explored chunk CSV), HUD telemetry, alerts and diagnostics.
+- Typed settings, per-module keybinds, numeric sliders, text/selector editing, conditional visibility, nested-setting traversal, JSON profiles, draggable ClickGUI windows and a basic HUD group editor are present.
+- Inherited entries still require individual behavior, cleanup and settings audits. Some first-party modules are source-complete but uncompiled and untested.
+- The Exploit category remains reserved for safe, permission-respecting gameplay utilities; it is not filled with server-bypass features.
