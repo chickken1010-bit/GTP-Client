@@ -64,7 +64,7 @@ jobs:
       - name: Write install notes
         run: |
           cat > INSTALL.txt <<'EOF'
-          GTP Client Matrix Safe for Minecraft 1.21.1
+          GTP Client Matrix Safe 1.1.0 for Minecraft 1.21.1
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
           Separate Fabric mod id: gtpclientmatrix. Meteor Client is not required.
           76 registered entries; only 20 client-side utility modules are exposed.
