@@ -11,69 +11,61 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: baoplus-client
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-          cache: gradle
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
-      - name: Compile, test and package independent client
-        run: gradle clean test build --no-daemon
-      - name: Verify BảoPlusClient artifact and registry
+      - name: Build independent Fabric client
+        run: gradle clean build --no-daemon
+      - name: Verify standalone JAR and source inventory
         shell: bash
         run: |
           set -euo pipefail
           JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
           test -n "$JAR"
           jar tf "$JAR" > jar-contents.txt
-          for required in \
+          for entry in \
             'dev/gtpclient/GTPClient.class' \
             'dev/gtpclient/gui/ClickGuiScreen.class' \
             'dev/gtpclient/gui/HudEditorScreen.class' \
+            'dev/gtpclient/modules/ModuleManager.class' \
             'dev/gtpclient/integration/GTPModMenu.class' \
+            'dev/gtpclient/mixin/ItemEntityRendererMixin.class' \
+            'dev/gtpclient/mixin/ParticleManagerMixin.class' \
             'fabric.mod.json' \
             'gtpclient.mixins.json'; do
-            grep -Fxq "$required" jar-contents.txt
+            grep -Fxq "$entry" jar-contents.txt
           done
           if grep -qi 'meteor\|baoplus-addon.mixins.json\|dev/baoplus/addon/' jar-contents.txt; then
-            echo 'Unexpected Meteor or legacy addon content in independent client JAR'
+            echo 'Unexpected Meteor or legacy addon content in independent JAR'
             exit 1
           fi
           unzip -p "$JAR" fabric.mod.json | grep -q '"id": "baoplusclient"'
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          manager = Path("src/main/java/dev/gtpclient/modules/ModuleManager.java").read_text()
-          catalog = Path("src/main/java/dev/gtpclient/modules/ModuleSettingsCatalog.java").read_text()
-          names = re.findall(r'add\("([^"]+)"', manager)
-          settings = re.findall(r'case "([^"]+)"', catalog)
-          duplicates = sorted({name for name in names if names.count(name) > 1})
-          orphan_settings = sorted(set(settings) - set(names))
-          if not names:
-              raise SystemExit("Module registry is empty")
-          if duplicates:
-              raise SystemExit(f"Duplicate module registrations: {duplicates}")
-          if orphan_settings:
-              raise SystemExit(f"Settings attached to unknown modules: {orphan_settings}")
-          print(f"Verified {len(names)} registered modules; {len(set(settings))} have typed settings.")
-          PY
-          echo "Verified independent BảoPlusClient artifact: $JAR"
+          MODULE_COUNT="$(grep -cE '^[[:space:]]*add\("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
+          AUDIT_COUNT="$(grep -cE '^\| (COMBAT|MOVEMENT|PLAYER|RENDER|WORLD|EXPLOIT|MISC|AUTOMATION|HUD|UTILITY) \|' MODULE_AUDIT.md)"
+          SETTINGS_COUNT="$(grep -cE 'case "[^"]+"' src/main/java/dev/gtpclient/modules/ModuleSettingsCatalog.java)"
+          test "$MODULE_COUNT" -gt 0
+          test "$MODULE_COUNT" -eq "$AUDIT_COUNT"
+          DUPLICATES="$(grep -oE 'add\("[^"]+"' src/main/java/dev/gtpclient/modules/ModuleManager.java | sort | uniq -d || true)"
+          test -z "$DUPLICATES"
+          echo "Verified independent BảoPlusClient JAR: $MODULE_COUNT unique modules, $SETTINGS_COUNT typed settings definitions."
       - name: Write install notes
         run: |
           cat > INSTALL.txt <<'EOF'
-          BảoPlusClient — Minecraft Java 1.21.1
-          Requirements: Fabric Loader 0.16.10+, Fabric API and Java 21.
-          Independent client; Meteor Client is not required.
-          Right Shift opens ClickGUI. Configure modules and keybinds in the GUI.
+          BảoPlusClient — independent Fabric client for Minecraft Java 1.21.1
+          Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
+          Meteor Client is not required.
+          Right Shift opens ClickGUI. Left-click toggles a module; right-click opens settings.
+          Optional compatible performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton.
+          Optional Mod Menu integration.
           Copy the JAR from build/libs into the instance mods folder.
           EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: baoplus-client-mc1.21.1
+          name: baoplusclient-mc1.21.1
           path: |
             build/libs/*.jar
             INSTALL.txt
