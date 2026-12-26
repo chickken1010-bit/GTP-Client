@@ -41,6 +41,11 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Added and wired settings for AutoMend durability threshold/delay, AntiHunger threshold, NoWeather rain/thunder toggles, AutoWeapon axe/sword preferences, and AutoTool breaking-only behavior.
 - These settings changes were made after the last successful build and require fresh CI verification.
 
+## Latest unverified lifecycle update
+- Hardened ModuleRuntime lifecycle registration against duplicate callbacks.
+- Prevented disable callbacks from being executed twice when their own cleanup throws; enable failures still attempt one cleanup pass.
+- This source change was committed after build run 52012327029 and needs fresh CI verification.
+
 ## Immediate next work
 1. Test actual HUD positioning, scaling, visibility, reset and persistence in-game.
 2. Add per-element color/font styling and safe add/remove controls to the HUD editor.
