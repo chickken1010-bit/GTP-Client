@@ -93,6 +93,17 @@ public final class ClickGuiScreen extends Screen {
         if(selected!=null)renderSettings(ctx);
     }
 
+    private static List<ModuleSetting<?>> visibleSettings(ModuleManager.Module module){
+        List<ModuleSetting<?>> result=new ArrayList<>();
+        for(ModuleSetting<?> setting:module.settings)collectVisible(result,setting);
+        return result;
+    }
+    private static void collectVisible(List<ModuleSetting<?>> out,ModuleSetting<?> setting){
+        if(!setting.visible())return;
+        out.add(setting);
+        for(ModuleSetting<?> child:setting.children())collectVisible(out,child);
+    }
+
     private void renderSettings(DrawContext ctx) {
         int w = Math.min(310, width - 28);
         int h = Math.min(270, height - 50);
@@ -120,7 +131,7 @@ public final class ClickGuiScreen extends Screen {
         ctx.drawTextWithShadow(textRenderer, Text.literal("Module Keybind: " + (module == null || module.keybindCode == 0 ? "None" : module.keybindCode) + (awaitingKeybind ? " — press a key (ESC clears)" : " — click to edit")), x + 10, y + 111, awaitingKeybind ? 0xFFFFD080 : 0xFFB9C4D5);
         int lineY = y + 132;
         if (module != null && !module.settings.isEmpty()) {
-            List<ModuleSetting<?>> visible = module.settings.stream().filter(ModuleSetting::visible).toList();
+            List<ModuleSetting<?>> visible = visibleSettings(module);
             int maxRows = Math.max(1, (h - 170) / 22);
             int from = Math.min(settingsScroll, Math.max(0, visible.size() - maxRows));
             int to = Math.min(visible.size(), from + maxRows);
@@ -253,7 +264,7 @@ public final class ClickGuiScreen extends Screen {
             if(direction==0)return true;
             ModuleManager.Module selectedModule=ModuleManager.find(selected);
             if(selectedModule!=null&&!selectedModule.settings.isEmpty()){
-                List<ModuleSetting<?>> visible=selectedModule.settings.stream().filter(ModuleSetting::visible).toList();
+                List<ModuleSetting<?>> visible=visibleSettings(selectedModule);
                 int index=settingsScroll+line;
                 if(index>=0&&index<visible.size()){ModuleSetting<?> setting=visible.get(index);
                     if(setting.numeric()&&mouseX>=x+138){setting.setFromRatio((mouseX-(x+138.0))/Math.max(1,w-150));draggingSettingId=setting.id();}
@@ -316,7 +327,7 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
         if("__theme__".equals(selected)){settingsScroll=Math.max(0,Math.min(Math.max(0,GuiTheme.settingCount()-Math.max(1,(Math.min(270,height-50)-95)/22)),settingsScroll-(int)Math.signum(vertical)));return true;}
-        if(selected!=null){ModuleManager.Module m=ModuleManager.find(selected);if(m!=null&&!m.settings.isEmpty()){int count=(int)m.settings.stream().filter(ModuleSetting::visible).count();int maxRows=Math.max(1,(Math.min(270,height-50)-170)/22);settingsScroll=Math.max(0,Math.min(Math.max(0,count-maxRows),settingsScroll-(int)Math.signum(vertical)));}return true;}
+        if(selected!=null){ModuleManager.Module m=ModuleManager.find(selected);if(m!=null&&!m.settings.isEmpty()){int count=(int)visibleSettings(m).size();int maxRows=Math.max(1,(Math.min(270,height-50)-170)/22);settingsScroll=Math.max(0,Math.min(Math.max(0,count-maxRows),settingsScroll-(int)Math.signum(vertical)));}return true;}
         ModuleManager.Category[] categories=ModuleManager.Category.values();
         for(int i=categories.length-1;i>=0;i--){GuiLayoutManager.WindowState win=GuiLayoutManager.window(categories[i],i,width,height);if(x>=win.x&&x<win.x+win.width&&y>=win.y+HEADER&&y<win.y+win.height){int maxRows=Math.max(0,(win.height-HEADER-8)/ROW);int max=Math.max(0,filtered(categories[i]).size()-maxRows);win.scroll=Math.max(0,Math.min(max,win.scroll-(int)Math.signum(vertical)*3));GuiLayoutManager.save();return true;}}
         return super.mouseScrolled(x,y,horizontal,vertical);
