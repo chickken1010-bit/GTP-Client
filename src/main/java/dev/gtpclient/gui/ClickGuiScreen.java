@@ -23,7 +23,7 @@ public final class ClickGuiScreen extends Screen {
     private TextFieldWidget search;
     private int scroll;
     private String selected;
-    private int settingsScroll;
+    private int settingsScroll;\n    private boolean awaitingKeybind;
     private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
@@ -255,7 +255,7 @@ public final class ClickGuiScreen extends Screen {
                 selected = null;
                 return true;
             }
-            int line = (int) ((mouseY - (y + 129)) / 22);
+            ModuleManager.Module keyModule = ModuleManager.find(selected);\n            if (button == 0 && mouseY >= y + 101 && mouseY < y + 126 && keyModule != null) { awaitingKeybind = true; return true; }\n            if (mouseY < y + 129 || mouseY > y + h - 44) return true;\n            int line = (int) ((mouseY - (y + 129)) / 22);
             int direction = button == 0 ? 1 : button == 1 ? -1 : 0;
             if (direction == 0) return true;
             ModuleManager.Module selectedModule = ModuleManager.find(selected);

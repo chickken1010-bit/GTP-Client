@@ -72,14 +72,14 @@ public final class ModuleManager {
   add("ChunkBorders","Draw the boundaries of nearby loaded chunks",Category.WORLD,false);
   add("Waypoints","Show saved waypoints in the current dimension",Category.WORLD,false);
 
-  add("AutoFish","Cast and reel a fishing rod automatically",Category.MISC,false);
-  add("AutoTool","Select fastest hotbar tool for targeted block",Category.MISC,false);
-  add("AutoReconnect","Reconnect to the last multiplayer server after disconnect",Category.MISC,false);
+  add("AutoFish","Cast and reel a fishing rod automatically",Category.AUTOMATION,false);
+  add("AutoTool","Select fastest hotbar tool for targeted block",Category.AUTOMATION,false);
+  add("AutoReconnect","Reconnect to the last multiplayer server after disconnect",Category.AUTOMATION,false);
   add("FastPlace","Repeat normal block-use input; server placement limits still apply",Category.MISC,false);
   add("FastBreak","Repeat normal block-breaking progress input",Category.MISC,false);
   add("Timer","Adjust local world tick rate; multiplayer servers may correct it",Category.MISC,false);
-  add("AutoGG","Send gg after common victory messages",Category.MISC,false);
-  add("ServerSafe","Suppress automation, movement modifiers and through-wall/scanner modules for strict multiplayer servers",Category.MISC,false);
+  add("AutoGG","Send gg after common victory messages",Category.AUTOMATION,false);
+  add("ServerSafe","Suppress automation, movement modifiers and through-wall/scanner modules for strict multiplayer servers",Category.UTILITY,false);
 
   add("FPS","Display frames per second",Category.HUD,false);
   add("Ping","Display server latency",Category.HUD,false);
