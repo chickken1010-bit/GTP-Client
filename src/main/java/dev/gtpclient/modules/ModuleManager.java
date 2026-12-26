@@ -70,7 +70,8 @@ public final class ModuleManager {
   add("BurrowFinder","Highlight known burrow block positions under nearby players",Category.WORLD,false);
   add("HoleESP","Find bedrock/obsidian 1x1 safe holes near the player",Category.WORLD,false);
   add("ChunkBorders","Draw the boundaries of nearby loaded chunks",Category.WORLD,false);
-  add("Waypoints","Show saved waypoints in the current dimension",Category.WORLD,false);\n  add("BlockRadar","Scan nearby loaded blocks for a configurable target list",Category.WORLD,false);
+  add("Waypoints","Show saved waypoints in the current dimension",Category.WORLD,false);
+  add("BlockRadar","Scan nearby loaded blocks for a configurable target list",Category.WORLD,false);
 
   add("AutoFish","Cast and reel a fishing rod automatically",Category.AUTOMATION,false);
   add("AutoTool","Select fastest hotbar tool for targeted block",Category.AUTOMATION,false);
@@ -100,7 +101,8 @@ public final class ModuleManager {
  public static void tick(MinecraftClient client){
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
-  WorldFeatures.tick(client);\n  BlockRadar.tick(client);
+  WorldFeatures.tick(client);
+  BlockRadar.tick(client);
   if(client.player==null||client.world==null)return;
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
   if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(100.0);}

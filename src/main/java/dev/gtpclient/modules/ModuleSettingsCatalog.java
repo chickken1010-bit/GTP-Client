@@ -1,5 +1,6 @@
 package dev.gtpclient.modules;
 import java.util.List;
+import java.util.Set;
 /** Defaults for modules currently migrated to the typed setting API. */
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
