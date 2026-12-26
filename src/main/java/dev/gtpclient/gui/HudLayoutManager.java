@@ -62,12 +62,12 @@ public final class HudLayoutManager {
     public static void load() {
         if (loaded) return;
         loaded = true;
-        GROUPS.put("core", new GroupState(8, 8, 280, 250));
-        GROUPS.put("telemetry", new GroupState(8, 270, 320, 520));
+        GROUPS.put("core", new GroupState(8, 8, 300, 220));
+        GROUPS.put("telemetry", new GroupState(8, 230, 340, 560));
         int y = 0;
-        for (String id : CORE_IDS) { ELEMENTS.put(id, new ElementState(id, "core", 0, y)); y += 13; }
+        for (String id : CORE_IDS) { ELEMENTS.put(id, new ElementState(id, "core", 0, y + 24)); y += 13; }
         y = 0;
-        for (String id : TELEMETRY_IDS) { ELEMENTS.put(id, new ElementState(id, "telemetry", 0, y)); y += 13; }
+        for (String id : TELEMETRY_IDS) { ELEMENTS.put(id, new ElementState(id, "telemetry", 0, y + 24)); y += 13; }
         try {
             Path file = file();
             if (!Files.exists(file)) return;
@@ -84,6 +84,7 @@ public final class HudLayoutManager {
                 e.x = num(p, key + "x", e.x); e.y = num(p, key + "y", e.y);
                 e.visible = Boolean.parseBoolean(p.getProperty(key + "visible", "true"));
                 e.scale = decimal(p, key + "scale", 1.0);
+                e.x = Math.max(0, Math.min(1000, e.x)); e.y = Math.max(0, Math.min(1000, e.y));
             }
         } catch (IOException ignored) {}
     }
@@ -138,7 +139,18 @@ public final class HudLayoutManager {
                 p.setProperty(key + "x", Integer.toString(e.x)); p.setProperty(key + "y", Integer.toString(e.y));
                 p.setProperty(key + "visible", Boolean.toString(e.visible)); p.setProperty(key + "scale", Double.toString(e.scale));
             }
-            try (var out = Files.newOutputStream(file)) { p.store(out, "BảoPlusClient HUD layout and per-element positions"); }
+            Path temporary = file.resolveSibling(file.getFileName() + ".tmp");
+            try {
+                try (var out = Files.newOutputStream(temporary)) { p.store(out, "BảoPlusClient HUD layout and per-element positions"); }
+                try {
+                    Files.move(temporary, file, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                } catch (java.nio.file.AtomicMoveNotSupportedException ignored) {
+                    Files.move(temporary, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                }
+            } finally {
+                Files.deleteIfExists(temporary);
+            }
         } catch (IOException ignored) {}
     }
 
