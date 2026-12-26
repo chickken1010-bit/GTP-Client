@@ -128,7 +128,9 @@ public final class BaseFinder {
             }
 
             SCANNED.add(key);
-            scanChunk(client, chunkX, chunkZ, scanBase, scanStash, scanQuartz, scanStorage, scanPortals);
+            if (scanBase || scanStash || scanQuartz || scanStorage || scanPortals) {
+                scanChunk(client, chunkX, chunkZ, scanBase, scanStash, scanQuartz, scanStorage, scanPortals);
+            }
             break;
         }
     }
