@@ -46,7 +46,7 @@ public final class ItemStackAggregator {
 
         int age = client.player.age;
         int updateInterval = Math.max(1, Math.min(20,
-            ModuleManager.settingValue("ItemOptimizer", "refreshTicks", Integer.class, 4)));
+            ModuleManager.settingValue("ItemOptimizer", "updateIntervalTicks", Integer.class, 4)));
         if (lastUpdateAge != Integer.MIN_VALUE && age - lastUpdateAge < updateInterval) return;
         lastUpdateAge = age;
 
