@@ -1,10 +1,6 @@
 name: Build GTP Client Standalone
 
 on:
-  push:
-    branches: ["main", "standalone-client"]
-  pull_request:
-    branches: ["main", "standalone-client"]
   workflow_dispatch:
 
 permissions:
