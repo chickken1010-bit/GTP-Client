@@ -1,4 +1,5 @@
 name: Build BảoPlusClient — Minecraft 1.21.1
+# Verification revision: compiler fixes for typed Timer and AimAssist settings
 
 on:
   workflow_dispatch:
