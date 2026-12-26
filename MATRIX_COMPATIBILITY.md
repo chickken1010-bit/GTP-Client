@@ -76,4 +76,4 @@ The original `gtpclient` config and waypoint files are not read or overwritten.
 
 A locally successful Gradle build proves compilation and packaged metadata, not that a particular Matrix server accepts the client. There is no access to KingMCRuvat's IP, server version, Matrix edition/configuration, ViaVersion setup, mod policy, or server logs. No live join or anti-cheat false-positive test can be claimed.
 
-The intended behavior is normal vanilla gameplay plus client-side utilities. Do not interpret the name “Matrix Safe” as a guarantee, certification, or promise of zero flags.
+The intended behavior is normal vanilla gameplay plus client-side utilities. On phones, use the local chat command `/gtp gui` if the launcher does not expose a Right Shift key. Do not interpret the name “Matrix Safe” as a guarantee, certification, or promise of zero flags.
