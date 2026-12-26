@@ -28,7 +28,7 @@ public abstract class EntityRenderDispatcherMixin {
         MinecraftClient client = MinecraftClient.getInstance();
         boolean through = client.player != null
             && entity instanceof PlayerEntity
-            && entity != client.player
+            && (entity != client.player || ModuleManager.settingValue("PlayerESP", "showSelf", Boolean.class, false))
             && ModuleManager.on("PlayerESP")
             && ModuleManager.settingValue("PlayerESP", "throughWalls", Boolean.class, PerformanceSettings.throughWallPlayers)
             && entity.squaredDistanceTo(client.player) <= Math.pow(ModuleManager.settingValue("PlayerESP", "renderRange", Integer.class, 64), 2);
