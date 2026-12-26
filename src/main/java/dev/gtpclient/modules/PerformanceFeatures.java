@@ -15,7 +15,7 @@ public final class PerformanceFeatures {
             return;
         }
         if (client.options == null || client.player == null || client.world == null) return;
-        if (sampleTicks++ < 40) return;
+        int sampleInterval = ModuleManager.settingValue("DynamicRenderDistance", "sampleIntervalTicks", Integer.class, 40);\n        if (sampleTicks++ < sampleInterval) return;
         sampleTicks = 0;
 
         int current = client.options.getViewDistance().getValue();
@@ -24,9 +24,9 @@ public final class PerformanceFeatures {
         int fps = client.getCurrentFps();
 
         if (originalViewDistance < 0) originalViewDistance = current;
-        if (fps > 0 && fps < PerformanceSettings.targetFps - 8 && current > min) {
+        if (fps > 0 && fps < targetFps - lowMargin && current > min) {
             client.options.getViewDistance().setValue(current - 1);
-        } else if (fps >= PerformanceSettings.targetFps + 12 && current < Math.min(max, originalViewDistance)) {
+        } else if (fps >= targetFps + highMargin && current < Math.min(max, originalViewDistance)) {
             client.options.getViewDistance().setValue(current + 1);
         }
     }
