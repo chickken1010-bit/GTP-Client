@@ -59,6 +59,8 @@ public final class HudTelemetry {
         if(ModuleManager.on("WaypointCompass"))y=waypointCompass(draw,mc,x,y);
         if(ModuleManager.on("BlockReachHUD"))y=blockReach(draw,mc,x,y);
         if(ModuleManager.on("ServerConnectionHUD"))y=serverConnection(draw,mc,x,y);
+        if(ModuleManager.on("BlockBreakEstimator"))y=blockBreak(draw,mc,x,y);
+        if(ModuleManager.on("ClientTickRateHUD"))y=tickRate(draw,mc,x,y);
         return y;
     }
 
@@ -255,6 +257,18 @@ public final class HudTelemetry {
         if(mc.getCurrentServerEntry()==null)return y;String value="Server: "+mc.getCurrentServerEntry().name;
         if(ModuleManager.settingValue("ServerConnectionHUD","showPing",Boolean.class,true)&&mc.player!=null&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null)value+=" | "+e.getLatency()+" ms";}
         d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB9D9FF);return y+11;
+    }
+
+    private static int blockBreak(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null||!(mc.crosshairTarget instanceof BlockHitResult hit))return y;var state=mc.world.getBlockState(hit.getBlockPos());float hardness=state.getHardness(mc.world,hit.getBlockPos());if(hardness<0){d.drawTextWithShadow(mc.textRenderer,Text.literal("Break estimate: unbreakable"),x,y,0xFFFF9B9B);return y+11;}
+        float speed=mc.player.getBlockBreakingSpeed(state);boolean harvest=mc.player.canHarvest(state);double progress=speed/Math.max(0.01,hardness)/(harvest?30.0:100.0);long ticks=progress<=0?Long.MAX_VALUE:(long)Math.ceil(1.0/progress);
+        String value="Break estimate: "+(ticks==Long.MAX_VALUE?"—":ticks+" ticks");if(ModuleManager.settingValue("BlockBreakEstimator","showHardness",Boolean.class,true))value+=" | Hardness "+String.format(java.util.Locale.ROOT,"%.2f",hardness);if(ModuleManager.settingValue("BlockBreakEstimator","showTool",Boolean.class,true))value+=" | Speed "+String.format(java.util.Locale.ROOT,"%.2f",speed);
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFE7A0);return y+11;
+    }
+    private static long lastTickSample=0;private static int lastTickAge=-1_000_000_000;private static double tickRate=20.0;
+    private static int tickRate(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;long now=System.nanoTime();if(mc.player.age<lastTickAge)lastTickAge=-1_000_000_000;if(lastTickSample==0){lastTickSample=now;lastTickAge=mc.player.age;}else if(mc.player.age-lastTickAge>=20){double seconds=(now-lastTickSample)/1_000_000_000.0;tickRate=seconds<=0?20.0:20.0/seconds;lastTickSample=now;lastTickAge=mc.player.age;}
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Client tick rate: "+String.format(java.util.Locale.ROOT,"%.1f",tickRate)+" TPS"),x,y,0xFFB9D9FF);return y+11;
     }
 
 }

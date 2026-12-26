@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 128 modules.  
+**Current registry size:** 131 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -164,3 +164,7 @@ A module may be marked complete only after:
 | HUD | ProjectileRadar | Count nearby projectiles and nearest distance | New implementation in this branch; build/runtime unverified |
 | HUD | DroppedItemScanner | Count nearby dropped items | New implementation in this branch; build/runtime unverified |
 | PLAYER | ProjectileWarning | Warn about incoming projectiles | New implementation in this branch; build/runtime unverified |
+
+| HUD | BlockBreakEstimator | Estimate targeted block break time | New implementation in this branch; build/runtime unverified |
+| HUD | ClientTickRateHUD | Display measured client tick rate | New implementation in this branch; build/runtime unverified |
+| PLAYER | PlayerProximityAlert | Notify when another player enters a radius | New implementation in this branch; build/runtime unverified |

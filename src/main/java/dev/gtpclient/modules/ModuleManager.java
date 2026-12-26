@@ -142,6 +142,9 @@ public final class ModuleManager {
   add("ProjectileRadar","Count nearby loaded projectiles and nearest distance",Category.HUD,false);
   add("DroppedItemScanner","Count nearby dropped item entities and stack totals",Category.HUD,false);
   add("ProjectileWarning","Warn when a nearby projectile is moving toward the player",Category.PLAYER,false);
+  add("BlockBreakEstimator","Estimate break time for the targeted block",Category.HUD,false);
+  add("ClientTickRateHUD","Display measured client tick rate",Category.HUD,false);
+  add("PlayerProximityAlert","Notify when another loaded player enters a radius",Category.PLAYER,false);
   add("WorldBorderWarning","Notify when approaching the world border",Category.PLAYER,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
@@ -154,6 +157,7 @@ public final class ModuleManager {
   ModuleRuntime.register("EffectExpiryAlert",EffectExpiryAlert::tick);
   ModuleRuntime.register("RouteRecorder",RouteRecorder::tick);
   ModuleRuntime.register("ProjectileWarning",EntitySensors::projectileWarning);
+  ModuleRuntime.register("PlayerProximityAlert",EntitySensors::playerProximity);
   ModuleRuntime.registerLifecycle("RouteRecorder",RouteRecorder::start,RouteRecorder::save);
   ModuleRuntime.register("AirAlert",PlayerAlerts::air);
   ModuleRuntime.register("HighLatencyAlert",PlayerAlerts::latency);
