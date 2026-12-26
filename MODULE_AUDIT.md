@@ -1,32 +1,39 @@
-# GTP Client implementation audit
+# GTP Client Standalone — implementation audit
 
-Audit basis: source at commit `cbe0d8dc44db7330b76f1ea998b66b0c7249f271`.
+Audit basis: branch `standalone-client`, commit `db6aeb45cc6ab72b50c61d81b948d8b43e70ccc6`.
 
-This audit separates catalogue entries from actual behavior. A menu entry is not counted as a separately implemented Java class. Most behavior is grouped in shared classes.
+The ClickGUI registers **72 module entries**. This is a menu/registry count; many features are grouped into shared Java classes and render/event handlers. The registry count is not equivalent to 72 separate Java classes or a guarantee that every feature works on every multiplayer server.
 
-## Working behavior found in source
+## Implemented behavior found in source
 
-- Combat: AutoTotem, KillAura, TriggerBot, AutoClicker, AimAssist, Criticals, Velocity, Reach (local attribute only).
-- Player: AutoArmor, AutoEat, AutoMend, ChestStealer, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove, AntiBlindness.
-- Movement: AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, AutoSneak, Speed, Flight (only if flight permission exists), NoFall (local attribute), Step (local attribute), Jesus, ElytraFly.
-- Render/HUD: Fullbright, NoWeather, StorageESP, EntityESP, Tracers, ItemESP, NameTags (HUD text), FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
-- World: BaseFinder, StashFinder (shared storage scan), QuartzDetector (shared quartz scan), PortalFinder, NewChunks (session-first-observed tracking), BurrowFinder.
-- Misc: AutoFish, AutoTool, FastPlace, FastBreak, AutoGG, AutoReconnect, ChatCommands, Timer (local world tick manager).
+- **Combat:** AutoTotem, KillAura, TriggerBot, AimAssist, AutoClicker, Criticals, Velocity, AutoWeapon, AutoShield.
+- **Player:** AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove, AutoMend, ChestStealer, AntiBlindness.
+- **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed, AutoSneak, Jesus, ElytraFly, Flight (requires server-granted flight), NoFall (local safe-fall attribute), Reach (local interaction attributes), Step (local step-height attribute), SafeWalk, Parkour, Zoom.
+- **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags (2D HUD list), PlayerESP (client-known player models through walls), ItemOptimizer (client-side aggregation and duplicate model suppression), NoRender (particle creation suppression), DynamicRenderDistance, ItemESP, TargetESP, BlockHighlight.
+- **World:** BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks (first observed in this client session), BurrowFinder, HoleESP, ChunkBorders, Waypoints.
+- **Misc:** AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG.
+- **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats.
 
-## Not full standalone implementations
+## Configuration coverage
 
-- XRay: explicitly marked not implemented.
-- FullbrightGamma: alias of Fullbright gamma behavior.
-- AntiBlindnessRender: alias of AntiBlindness behavior.
-- StashFinder, QuartzDetector, StorageESP, PortalFinder and NewChunks use the same BaseFinder scan/cache pipeline rather than independent scanners.
-- FastBreak does not accelerate server-authoritative block breaking; it repeats the normal progress call.
-- NameTags is a HUD text list, not a world-space nametag renderer.
-- Several movement/range/timer effects are local and can be corrected by a multiplayer server.
+Numeric settings are persisted in `config/gtpclient.properties` for AutoTotem delay, BaseFinder radius/thresholds, Timer rate, AutoClicker delay, KillAura range/delay, AutoEat hunger threshold, item grouping range/radius, particle/through-wall flags, dynamic view-distance target/min/max, HoleESP radius, AimAssist range/strength, TriggerBot range, Speed/Elytra boost, Zoom factor, AutoShield threat range, ESP distance, chunk-border radius and durability alert threshold.
 
-## Known technical risks to address in subsequent work
+The ClickGUI exposes deep controls for these settings by right-clicking the module. Other modules use fixed/default behavior or have no additional numeric control yet.
 
-- BaseFinder scans an entire chunk vertically and currently scans at most one chunk every 8 player ticks. Large radii can cause noticeable work.
-- BaseFinder's findings and ESP caches are cleared when the player's chunk center moves beyond the reset threshold; long-distance findings are not retained.
-- AutoWalk and some key-state modules can overwrite key state and should preserve/restore the user's physical key state more carefully.
-- AutoTotem uses inventory slot swaps and needs in-game verification across open/closed inventory and server latency cases.
-- No automated unit/integration tests currently cover module behavior or GUI interaction.
+## Data and server-authority limits
+
+- ItemOptimizer aggregates only after dropped-item entity data arrives. It reduces duplicate local model rendering, **not server-to-client packet traffic**.
+- PlayerESP/StorageESP can only render entities/block entities already known to the client. They do not expose server-hidden or unloaded objects.
+- BaseFinder and related world tools inspect client-loaded chunks. Results are heuristics, can be incomplete and can contain false positives.
+- FastBreak repeats the regular client block-breaking progress call; it does not bypass server block-breaking rules.
+- FastPlace repeats normal client block-use input; server placement limits still apply.
+- Movement/range/timer/attack behavior is client-side or permission-dependent. Servers can correct, reject or flag it.
+- No anti-cheat, anti-xray or packet-bypass claim is made.
+
+## Verification status
+
+- GitHub Actions run #416: Java 21 Gradle build succeeded.
+- JAR verification succeeded for standalone entrypoint, ClickGUI, Mod Menu integration, required mixins, Fabric metadata and 72 registry entries.
+- Artifact packaging succeeded.
+- No automated in-game integration tests currently exercise every module.
+- No physical Zalith/Android runtime test has been performed. Renderer compatibility, touchscreen layout, memory pressure and actual FPS must be checked on device.
