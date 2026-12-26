@@ -28,7 +28,7 @@ public abstract class EntityRenderDispatcherMixin {
         boolean through = entity instanceof PlayerEntity
             && entity != MinecraftClient.getInstance().player
             && ModuleManager.on("PlayerESP")
-            && PerformanceSettings.throughWallPlayers;
+            && ModuleManager.settingValue("PlayerESP", "throughWalls", Boolean.class, PerformanceSettings.throughWallPlayers)\n            && entity.squaredDistanceTo(MinecraftClient.getInstance().player) <= Math.pow(ModuleManager.settingValue("PlayerESP", "renderRange", Integer.class, 64), 2);
         Deque<Boolean> stack = gtp$stack.get();
         stack.push(through);
         if (through) {
