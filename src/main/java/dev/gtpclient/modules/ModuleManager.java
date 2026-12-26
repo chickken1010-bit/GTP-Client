@@ -3,10 +3,12 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.SimpleOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 public final class ModuleManager {
  public enum Category { COMBAT, PLAYER, MOVEMENT, RENDER, WORLD, MISC, HUD }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
- private static final List<Module> MODULES=new ArrayList<>(); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static final List<Module> MODULES=new ArrayList<>();
+ private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP"); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
   // Curated, practical catalogue: 32 visible modules instead of the old 58-entry list.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
@@ -77,6 +79,7 @@ public final class ModuleManager {
   add("FastBreak","Repeat normal block-breaking progress input",Category.MISC,false);
   add("Timer","Adjust local world tick rate; multiplayer servers may correct it",Category.MISC,false);
   add("AutoGG","Send gg after common victory messages",Category.MISC,false);
+  add("ServerSafe","Suppress automation, movement modifiers and through-wall/scanner modules for strict multiplayer servers",Category.MISC,false);
 
   add("FPS","Display frames per second",Category.HUD,false);
   add("Ping","Display server latency",Category.HUD,false);
@@ -90,7 +93,8 @@ public final class ModuleManager {
  }
  private static void add(String n,String d,Category c,boolean e){MODULES.add(new Module(n,d,c,e));}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
- public static boolean on(String n){Module m=find(n);return m!=null&&m.enabled;}
+ public static boolean on(String n){Module m=find(n);if(m==null||!m.enabled)return false;return !(onRaw("ServerSafe")&&SERVER_SAFE_BLOCKED.contains(n));}
+ private static boolean onRaw(String n){Module m=find(n);return m!=null&&m.enabled;}
  public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;ConfigManager.save();}}
  public static void tick(MinecraftClient client){
   PerformanceFeatures.tick(client);
