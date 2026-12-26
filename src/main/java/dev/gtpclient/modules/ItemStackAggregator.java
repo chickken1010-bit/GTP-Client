@@ -11,15 +11,11 @@ import net.minecraft.world.World;
 
 import java.util.*;
 
-/**
- * Client-side dropped-item aggregation.
- * It intentionally does not cancel or filter network packets: counts are only correct
- * after the client has received the nearby ItemEntity data.
- */
 public final class ItemStackAggregator {
     public record Group(ItemStack stack, int totalCount, int stackCount, int representativeId) {}
     private record Key(Identifier item, int componentsHash) {}
     private record CellKey(Key key, int x, int y, int z) {}
+
     private static final class Builder {
         final ItemEntity representative;
         int total;
@@ -47,28 +43,34 @@ public final class ItemStackAggregator {
             clear();
             lastWorld = client.world;
         }
-        int updateInterval = ModuleManager.settingValue("ItemOptimizer", "updateIntervalTicks", Integer.class, 4);\n        if (client.player.age - lastUpdateAge < updateInterval) return;
-        lastUpdateAge = client.player.age;
+
+        int age = client.player.age;
+        int updateInterval = Math.max(1, Math.min(20,
+            ModuleManager.settingValue("ItemOptimizer", "refreshTicks", Integer.class, 4)));
+        if (lastUpdateAge != Integer.MIN_VALUE && age - lastUpdateAge < updateInterval) return;
+        lastUpdateAge = age;
 
         suppressedIds.clear();
         groups.clear();
-        double range = PerformanceSettings.itemRange;
-        double radiusSquared = (double) PerformanceSettings.itemClusterRadius * PerformanceSettings.itemClusterRadius;
+        double range = ModuleManager.settingValue("ItemOptimizer", "range", Double.class, 24.0);
+        double clusterRadius = ModuleManager.settingValue("ItemOptimizer", "clusterRadius", Double.class, 2.5);
+        double rangeSquared = range * range;
+        double radiusSquared = clusterRadius * clusterRadius;
+        int maxEntities = Math.max(100, Math.min(5000,
+            ModuleManager.settingValue("ItemOptimizer", "maxEntities", Integer.class, 1200)));
+
         List<ItemEntity> entities = client.world.getEntitiesByClass(
             ItemEntity.class,
             client.player.getBoundingBox().expand(range),
             entity -> entity.isAlive() && !entity.getStack().isEmpty()
+                && entity.squaredDistanceTo(client.player) <= rangeSquared
         );
-        entities.sort(Comparator.comparingInt(ItemEntity::getId));
-
-        // Bound work on mobile: aggregate only the nearest 1,200 entities in the configured radius.
-        int maxEntities = ModuleManager.settingValue("ItemOptimizer", "maxEntities", Integer.class, 1200);\n        if (entities.size() > maxEntities) {
+        if (entities.size() > maxEntities) {
             entities.sort(Comparator.comparingDouble(entity -> entity.squaredDistanceTo(client.player)));
             entities.subList(maxEntities, entities.size()).clear();
         }
         entities.sort(Comparator.comparingInt(ItemEntity::getId));
 
-        // Spatial buckets keep grouping close to O(n): search only the 27 neighboring cells.
         double cellSize = Math.max(1.0, clusterRadius);
         Map<CellKey, List<Builder>> buckets = new LinkedHashMap<>();
         for (ItemEntity entity : entities) {
@@ -78,6 +80,7 @@ public final class ItemStackAggregator {
             int by = (int) Math.floor(entity.getY() / cellSize);
             int bz = (int) Math.floor(entity.getZ() / cellSize);
             Builder found = null;
+
             for (int dx = -1; dx <= 1 && found == null; dx++) {
                 for (int dy = -1; dy <= 1 && found == null; dy++) {
                     for (int dz = -1; dz <= 1 && found == null; dz++) {
@@ -92,8 +95,10 @@ public final class ItemStackAggregator {
                     }
                 }
             }
+
             if (found == null) {
-                buckets.computeIfAbsent(new CellKey(key, bx, by, bz), ignored -> new ArrayList<>()).add(new Builder(entity));
+                buckets.computeIfAbsent(new CellKey(key, bx, by, bz), ignored -> new ArrayList<>())
+                    .add(new Builder(entity));
             } else {
                 found.total += stack.getCount();
                 found.stacks++;
@@ -104,7 +109,8 @@ public final class ItemStackAggregator {
         for (List<Builder> typedGroups : buckets.values()) {
             for (Builder group : typedGroups) {
                 if (group.stacks > 1) {
-                    groups.add(new Group(group.representative.getStack().copy(), group.total, group.stacks, group.representative.getId()));
+                    groups.add(new Group(group.representative.getStack().copy(),
+                        group.total, group.stacks, group.representative.getId()));
                 }
             }
         }
@@ -116,14 +122,19 @@ public final class ItemStackAggregator {
     }
 
     public static List<Group> groups() {
-        return Collections.unmodifiableList(groups);
+        return List.copyOf(groups);
     }
 
     public static int renderHud(DrawContext draw, MinecraftClient client, int x, int y) {
-        if (!ModuleManager.on("ItemOptimizer") || groups.isEmpty()) return y;
+        if (!ModuleManager.on("ItemOptimizer")
+            || !ModuleManager.settingValue("ItemOptimizer", "showSummary", Boolean.class, true)
+            || groups.isEmpty()) return y;
+
+        int maxGroups = Math.max(1, Math.min(12,
+            ModuleManager.settingValue("ItemOptimizer", "maxGroups", Integer.class, 5)));
         int shown = 0;
         for (Group group : groups) {
-            if (shown++ >= 5) break;
+            if (shown++ >= maxGroups) break;
             draw.fill(x - 4, y - 3, x + 124, y + 19, 0x990A0D14);
             draw.drawItem(group.stack(), x, y - 1);
             String itemName = group.stack().getName().getString();
