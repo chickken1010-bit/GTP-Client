@@ -8,7 +8,7 @@ public final class ModuleManager {
  public enum Category { COMBAT, MOVEMENT, PLAYER, RENDER, WORLD, EXPLOIT, MISC, AUTOMATION, HUD, UTILITY }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; public int keybindCode; public String lastError=""; public final List<ModuleSetting<?>> settings=new ArrayList<>(); Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} public void addSetting(ModuleSetting<?> setting){settings.add(setting);} public ModuleSetting<?> setting(String id){return settings.stream().filter(s->s.id().equals(id)).findFirst().orElse(null);} }
  private static final List<Module> MODULES=new ArrayList<>();
- private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP","BlockRadar"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP","BlockRadar"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false,oldFlying=false; private static float oldTickRate=-1.0f,oldFlySpeed=-1.0f,oldRainGradient=-1.0f,oldThunderGradient=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
   // Independent client catalogue. Add new features here or through isolated feature packs.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
@@ -201,7 +201,7 @@ public final class ModuleManager {
   ModuleRuntime.tick(client);
   if(client.player==null||client.world==null)return;
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
-  if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(100.0);}
+  if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(settingValue("NoFall","safeFallDistance",Double.class,100.0));}
   else if(safeFall!=null&&oldSafeFall>=0){safeFall.setBaseValue(oldSafeFall);oldSafeFall=-1.0;}
   var entityReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
   var blockReach=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE);
@@ -211,7 +211,16 @@ public final class ModuleManager {
   if(stepAttribute!=null&&on("Step")){if(oldStepHeight<0)oldStepHeight=stepAttribute.getBaseValue();stepAttribute.setBaseValue(settingValue("Step","height",Double.class,1.0));}
   else if(stepAttribute!=null&&oldStepHeight>=0){stepAttribute.setBaseValue(oldStepHeight);oldStepHeight=-1.0;}
   if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate(settingValue("Timer","tickRate",Double.class,(double)timerRate).floatValue());}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
-  if(on("Flight")&&client.player.getAbilities().allowFlying){client.player.getAbilities().flying=true;flightWasEnabled=true;}else if(flightWasEnabled){client.player.getAbilities().flying=false;flightWasEnabled=false;}
+  var abilities=client.player.getAbilities();
+  if(on("Flight")&&abilities.allowFlying){
+   if(!flightWasEnabled){oldFlying=abilities.flying;oldFlySpeed=abilities.getFlySpeed();flightWasEnabled=true;}
+   abilities.flying=true;
+   abilities.setFlySpeed(settingValue("Flight","flySpeed",Double.class,0.05).floatValue());
+  }else if(flightWasEnabled){
+   abilities.flying=oldFlying&&abilities.allowFlying;
+   if(oldFlySpeed>=0.0f)abilities.setFlySpeed(oldFlySpeed);
+   oldFlySpeed=-1.0f;flightWasEnabled=false;
+  }
   if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=settingValue("AntiHunger","hungerThreshold",Integer.class,6))client.player.setSprinting(false);
   if(on("AutoSprint")){
    String mode=settingValue("AutoSprint","mode",String.class,"SMART");
@@ -226,10 +235,16 @@ public final class ModuleManager {
    boolean eligible=(!forwardOnly||client.player.forwardSpeed>0.01f)&&(!requireMovement||client.player.forwardSpeed!=0||client.player.sidewaysSpeed!=0)&&(!onlyGround||client.player.isOnGround())&&(!stopCollision||!client.player.horizontalCollision)&&(!pauseWater||!client.player.isTouchingWater())&&(!pauseSneak||!client.player.isSneaking());
    if(eligible){if(sprintDelayTicks>=delay)client.player.setSprinting(true);else sprintDelayTicks++;}else{client.player.setSprinting(false);sprintDelayTicks=0;}
   }else sprintDelayTicks=0;
-  if(on("AutoRespawn")&&client.player.isDead())client.player.requestRespawn();
   if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();double brightness=settingValue("Fullbright","brightness",Double.class,15.0);if(Math.abs(o.getValue()-brightness)>0.01)o.setValue(brightness);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
-  if(on("NoWeather")){if(settingValue("NoWeather","hideRain",Boolean.class,true))client.world.setRainGradient(0.0f);if(settingValue("NoWeather","hideThunder",Boolean.class,true))client.world.setThunderGradient(0.0f);}
+  if(on("NoWeather")){
+   if(oldRainGradient<0.0f){oldRainGradient=client.world.getRainGradient(1.0f);oldThunderGradient=client.world.getThunderGradient(1.0f);}
+   client.world.setRainGradient(settingValue("NoWeather","hideRain",Boolean.class,true)?0.0f:oldRainGradient);
+   client.world.setThunderGradient(settingValue("NoWeather","hideThunder",Boolean.class,true)?0.0f:oldThunderGradient);
+  }else if(oldRainGradient>=0.0f){
+   client.world.setRainGradient(oldRainGradient);client.world.setThunderGradient(oldThunderGradient);
+   oldRainGradient=-1.0f;oldThunderGradient=-1.0f;
+  }
   AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
   AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);PlayerFeatures.tick(client);
  }
