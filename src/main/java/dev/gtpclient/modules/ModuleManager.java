@@ -4,10 +4,13 @@ import net.minecraft.client.option.SimpleOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.Map;
+import java.util.HashMap;
 public final class ModuleManager {
  public enum Category { COMBAT, PLAYER, MOVEMENT, RENDER, WORLD, MISC, HUD }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
  private static final List<Module> MODULES=new ArrayList<>();
+ private static final Map<String, Module> MODULE_INDEX = new HashMap<>();
  private static final Set<String> MATRIX_SAFE_MODULES = Set.of(
   "Zoom", "ItemOptimizer", "NoRender", "DynamicRenderDistance", "BlockHighlight",
   "ChunkBorders", "Waypoints",
@@ -95,13 +98,17 @@ private static double oldGamma=-1; private static boolean flightWasEnabled=false
   add("PerformanceHUD","Display FPS, Java heap, view distance and Sodium status",Category.HUD,false);
   add("DurabilityAlert","Show armor and held-item durability warnings",Category.HUD,false);
   add("SessionStats","Show current player session time and play statistics",Category.HUD,false);
+  add("EffectsHUD","Show active potion effects and their remaining duration",Category.HUD,false);
+  add("DirectionHUD","Show the current cardinal facing direction",Category.HUD,false);
+  add("FoodHUD","Show food and saturation levels",Category.HUD,false);
+  add("TotemCounter","Count totems in the player's inventory and offhand",Category.HUD,false);
  }
- private static void add(String n,String d,Category c,boolean e){MODULES.add(new Module(n,d,c,e));}
+ private static void add(String n,String d,Category c,boolean e){Module module=new Module(n,d,c,e);MODULES.add(module);MODULE_INDEX.put(n,module);}
  public static List<Module> all(){return MODULES;}
  public static List<Module> visible(){return MODULES.stream().filter(m->MATRIX_SAFE_MODULES.contains(m.name)).toList();}
  public static Category[] visibleCategories(){return java.util.Arrays.stream(Category.values()).filter(c->visible().stream().anyMatch(m->m.category==c)).toArray(Category[]::new);}
  public static boolean isMatrixSafeModule(String name){return MATRIX_SAFE_MODULES.contains(name);}
- public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
+ public static Module find(String n){return MODULE_INDEX.get(n);}
  public static boolean on(String n){Module m=find(n);return m!=null&&m.enabled&&MATRIX_SAFE_MODULES.contains(n);}
  public static void enforceMatrixProfile(){for(Module m:MODULES)if(!MATRIX_SAFE_MODULES.contains(m.name))m.enabled=false;}
  public static void toggle(String n){Module m=find(n);if(m!=null&&MATRIX_SAFE_MODULES.contains(n)){m.enabled=!m.enabled;ConfigManager.save();}}
