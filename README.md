@@ -10,7 +10,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current implementation state
 - New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 86 module registrations (73 inherited plus 13 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- 101 module registrations (73 inherited plus 28 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
@@ -19,6 +19,8 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 - **InventoryLedger** records item-count gains/losses in the player's own inventory, keeps a bounded history, optionally includes armor/offhand and can notify via action bar/HUD.
 - **PotionTimer** lists active effects and remaining duration. **ChunkCoordinates** displays chunk, region and local block coordinates. HUD telemetry also includes BiomeTracker, WorldClock, LightLevelHUD, TargetInspector, InventoryCapacity, FoodStats, WeatherHUD, PingTrend and ServerSession.
+
+Additional HUD/player telemetry includes health, hunger and inventory alerts; totem count; nearby player/mob counts; portal-coordinate conversion; world-border distance; fall distance; velocity; block-state inspection; container metadata; biome history; spawn distance; and time since damage.
 
 ## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.

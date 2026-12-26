@@ -5,6 +5,21 @@ import java.util.Set;
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
  public static void attach(ModuleManager.Module m){switch(m.name){
+ case "HealthAlert"->{m.addSetting(ModuleSetting.decimal("threshold","Health Threshold","Alert at or below this health.",8.0,1.0,20.0));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",10,5,120));}
+ case "FoodAlert"->{m.addSetting(ModuleSetting.integer("threshold","Hunger Threshold","Alert at or below this hunger level.",8,1,20));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",10,5,120));}
+ case "InventoryFullAlert"->{m.addSetting(ModuleSetting.integer("freeSlotThreshold","Free Slot Threshold","Alert when free main inventory slots are at or below this number.",2,0,9));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",15,5,180));}
+ case "TotemCounter"->{m.addSetting(ModuleSetting.bool("includeOffhand","Include Offhand","Count the offhand slot.",true));}
+ case "NearbyPlayerCount"->{m.addSetting(ModuleSetting.integer("range","Range","Radius for loaded player counting.",64,8,128));}
+ case "NearbyMobCount"->{m.addSetting(ModuleSetting.integer("range","Range","Radius for loaded mob counting.",48,8,128));}
+ case "PortalCoordinate"->{m.addSetting(ModuleSetting.bool("showY","Show Y Coordinate","Include current Y coordinate.",true));}
+ case "WorldBorderHUD"->{m.addSetting(ModuleSetting.bool("showCenter","Show Border Center","Display the border center coordinates.",false));}
+ case "FallDistanceHUD"->{m.addSetting(ModuleSetting.bool("showOnGround","Show On Ground","Keep the display visible while grounded.",false));}
+ case "VelocityHUD"->{m.addSetting(ModuleSetting.bool("showVertical","Show Vertical Velocity","Include vertical motion.",true));}
+ case "BlockStateInspector"->{m.addSetting(ModuleSetting.bool("showProperties","Show State Properties","Include block state properties.",true));m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Include targeted block coordinates.",true));}
+ case "ContainerInfo"->{m.addSetting(ModuleSetting.bool("showSlots","Show Slot Count","Display handler slot count.",true));}
+ case "BiomeHistory"->{m.addSetting(ModuleSetting.integer("historySize","History Size","Number of recent biomes to remember.",5,2,12));}
+ case "SpawnMarker"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Display world spawn coordinates.",true));}
+ case "TimeSinceDamage"->{m.addSetting(ModuleSetting.bool("showTicks","Show Ticks","Display elapsed ticks rather than seconds.",false));}
  case "BiomeTracker"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Append player coordinates.",false));}
  case "WorldClock"->{m.addSetting(ModuleSetting.bool("showDay","Show Day Count","Display the current world day.",true));}
  case "LightLevelHUD"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Append the targeted block coordinates.",true));}

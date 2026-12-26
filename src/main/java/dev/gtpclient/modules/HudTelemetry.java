@@ -29,6 +29,18 @@ public final class HudTelemetry {
         if(ModuleManager.on("WeatherHUD"))y=weather(draw,mc,x,y);
         if(ModuleManager.on("PingTrend"))y=ping(draw,mc,x,y);
         if(ModuleManager.on("ServerSession"))y=session(draw,mc,x,y);
+        if(ModuleManager.on("TotemCounter"))y=totems(draw,mc,x,y);
+        if(ModuleManager.on("NearbyPlayerCount"))y=players(draw,mc,x,y);
+        if(ModuleManager.on("NearbyMobCount"))y=mobs(draw,mc,x,y);
+        if(ModuleManager.on("PortalCoordinate"))y=portal(draw,mc,x,y);
+        if(ModuleManager.on("WorldBorderHUD"))y=border(draw,mc,x,y);
+        if(ModuleManager.on("FallDistanceHUD"))y=fall(draw,mc,x,y);
+        if(ModuleManager.on("VelocityHUD"))y=velocity(draw,mc,x,y);
+        if(ModuleManager.on("BlockStateInspector"))y=blockState(draw,mc,x,y);
+        if(ModuleManager.on("ContainerInfo"))y=container(draw,mc,x,y);
+        if(ModuleManager.on("BiomeHistory"))y=biomeHistory(draw,mc,x,y);
+        if(ModuleManager.on("SpawnMarker"))y=spawn(draw,mc,x,y);
+        if(ModuleManager.on("TimeSinceDamage"))y=damageTime(draw,mc,x,y);
         return y;
     }
 
@@ -101,4 +113,76 @@ public final class HudTelemetry {
         if(ModuleManager.settingValue("ServerSession","showTicks",Boolean.class,false))value+=" | "+Math.max(0,mc.player.age-sessionStartAge)+" ticks";
         d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB5D8FF);return y+11;
     }
+    private static int totems(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;int count=0;for(var stack:mc.player.getInventory().main)if(stack.isOf(net.minecraft.item.Items.TOTEM_OF_UNDYING))count+=stack.getCount();
+        if(ModuleManager.settingValue("TotemCounter","includeOffhand",Boolean.class,true)&&mc.player.getOffHandStack().isOf(net.minecraft.item.Items.TOTEM_OF_UNDYING))count+=mc.player.getOffHandStack().getCount();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Totems: "+count),x,y,0xFFFFD58A);return y+11;
+    }
+    private static int players(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null)return y;int range=ModuleManager.settingValue("NearbyPlayerCount","range",Integer.class,64);
+        long count=mc.world.getPlayers().stream().filter(p->p!=mc.player&&p.isAlive()&&p.squaredDistanceTo(mc.player)<=range*(double)range).count();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Players nearby: "+count+" / "+range+"m"),x,y,0xFFFFB0A0);return y+11;
+    }
+    private static int mobs(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null)return y;int range=ModuleManager.settingValue("NearbyMobCount","range",Integer.class,48);
+        int count=mc.world.getEntitiesByClass(net.minecraft.entity.mob.MobEntity.class,mc.player.getBoundingBox().expand(range),e->e.isAlive()).size();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Mobs nearby: "+count+" / "+range+"m"),x,y,0xFFB8E8C4);return y+11;
+    }
+    private static int portal(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null)return y;String dim=mc.world.getRegistryKey().getValue().toString();if(dim.equals("minecraft:the_end"))return y;
+        double factor=dim.equals("minecraft:the_nether")?8.0:1.0/8.0;String label=dim.equals("minecraft:the_nether")?"Overworld":"Nether";
+        String value=label+" coords: "+Math.round(mc.player.getX()*factor)+", "+Math.round(mc.player.getZ()*factor);
+        if(ModuleManager.settingValue("PortalCoordinate","showY",Boolean.class,true))value+=" | Y "+mc.player.getBlockY();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFD58A);return y+11;
+    }
+    private static int border(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null)return y;double distance=mc.world.getWorldBorder().getDistanceInsideBorder(mc.player);
+        String value="World border: "+String.format(java.util.Locale.ROOT,"%.1f blocks",distance);
+        if(ModuleManager.settingValue("WorldBorderHUD","showCenter",Boolean.class,false)){var b=mc.world.getWorldBorder();value+=" | Center "+Math.round(b.getCenterX())+", "+Math.round(b.getCenterZ());}
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB5D8FF);return y+11;
+    }
+    private static int fall(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;if(mc.player.isOnGround()&&!ModuleManager.settingValue("FallDistanceHUD","showOnGround",Boolean.class,false))return y;
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Fall distance: "+String.format(java.util.Locale.ROOT,"%.2f",mc.player.fallDistance)),x,y,0xFFFFB0A0);return y+11;
+    }
+    private static int velocity(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;var v=mc.player.getVelocity();double horizontal=Math.sqrt(v.x*v.x+v.z*v.z);
+        String value="Speed: "+String.format(java.util.Locale.ROOT,"%.3f",horizontal*20.0)+" b/s";
+        if(ModuleManager.settingValue("VelocityHUD","showVertical",Boolean.class,true))value+=" | Y "+String.format(java.util.Locale.ROOT,"%.3f",v.y);
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB8E8C4);return y+11;
+    }
+    private static int blockState(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.world==null||!(mc.crosshairTarget instanceof BlockHitResult hit))return y;var state=mc.world.getBlockState(hit.getBlockPos());
+        String id=net.minecraft.registry.Registries.BLOCK.getId(state.getBlock()).toString();
+        if(ModuleManager.settingValue("BlockStateInspector","showProperties",Boolean.class,true)&&!state.getEntries().isEmpty())id+=" "+state.getEntries();
+        if(ModuleManager.settingValue("BlockStateInspector","showCoordinates",Boolean.class,true)){var p=hit.getBlockPos();id+=" @ "+p.getX()+","+p.getY()+","+p.getZ();}
+        if(id.length()>100)id=id.substring(0,97)+"...";
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Block: "+id),x,y,0xFFFFE7A0);return y+11;
+    }
+    private static int container(DrawContext d,MinecraftClient mc,int x,int y){
+        if(!(mc.currentScreen instanceof net.minecraft.client.gui.screen.ingame.HandledScreen<?> screen)||mc.player==null)return y;
+        String value="Container: "+screen.getTitle().getString();
+        if(ModuleManager.settingValue("ContainerInfo","showSlots",Boolean.class,true))value+=" | Slots "+mc.player.currentScreenHandler.slots.size();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB9D9FF);return y+11;
+    }
+    private static final Deque<String> BIOME_HISTORY=new ArrayDeque<>();private static String lastBiome="";
+    private static int biomeHistory(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null)return y;String id=mc.world.getBiome(mc.player.getBlockPos()).getKey().map(k->k.getValue().toString()).orElse("unknown");
+        if(!id.equals(lastBiome)){lastBiome=id;BIOME_HISTORY.addFirst(id);int limit=ModuleManager.settingValue("BiomeHistory","historySize",Integer.class,5);while(BIOME_HISTORY.size()>limit)BIOME_HISTORY.removeLast();}
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Biome history: "+String.join(" → ",BIOME_HISTORY)),x,y,0xFFB9D9FF);return y+11;
+    }
+    private static int spawn(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null)return y;var p=mc.world.getSpawnPos();double distance=Math.sqrt(mc.player.squaredDistanceTo(p.getX()+0.5,p.getY()+0.5,p.getZ()+0.5));
+        String value="Spawn: "+String.format(java.util.Locale.ROOT,"%.1fm",distance);
+        if(ModuleManager.settingValue("SpawnMarker","showCoordinates",Boolean.class,true))value+=" @ "+p.getX()+", "+p.getY()+", "+p.getZ();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFD58A);return y+11;
+    }
+    private static int lastDamageAge=-1;
+    private static int damageTime(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;if(mc.player.hurtTime>0)lastDamageAge=mc.player.age;
+        String value=lastDamageAge<0?"Damage: none recorded":"Since damage: ";
+        if(lastDamageAge>=0){int elapsed=Math.max(0,mc.player.age-lastDamageAge);value+=ModuleManager.settingValue("TimeSinceDamage","showTicks",Boolean.class,false)?elapsed+" ticks":(elapsed/20)+"s";}
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFB0A0);return y+11;
+    }
+
 }

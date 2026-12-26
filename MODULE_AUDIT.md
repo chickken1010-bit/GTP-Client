@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 86 modules.  
+**Current registry size:** 101 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -95,7 +95,7 @@ A module may be marked complete only after:
 
 ## Current honest state
 
-- 86 registrations are present in the source at this commit.
+- 101 registrations are present in the source at this commit.
 - BlockRadar and InventoryLedger are new first-party features that scans only already-loaded client chunks for a user-selected block set, stores bounded results, renders markers and reports match count.
 - AutoSprint is the first migrated module using the typed setting API end-to-end.
 - The other inherited entries have existing code paths, but have not yet all passed an individual audit. Do not describe all 74 as fully complete.
@@ -115,3 +115,19 @@ A module may be marked complete only after:
 | HUD | WeatherHUD | Display rain and thunder state | New implementation in this branch; build/runtime unverified |
 | HUD | PingTrend | Track recent latency samples | New implementation in this branch; build/runtime unverified |
 | HUD | ServerSession | Display elapsed time in current world | New implementation in this branch; build/runtime unverified |
+
+| PLAYER | HealthAlert | Notify when health falls below threshold | New implementation in this branch; build/runtime unverified |
+| PLAYER | FoodAlert | Notify when hunger falls below threshold | New implementation in this branch; build/runtime unverified |
+| PLAYER | InventoryFullAlert | Notify when inventory space is nearly exhausted | New implementation in this branch; build/runtime unverified |
+| HUD | TotemCounter | Count totems in inventory | New implementation in this branch; build/runtime unverified |
+| HUD | NearbyPlayerCount | Count nearby loaded players | New implementation in this branch; build/runtime unverified |
+| HUD | NearbyMobCount | Count nearby loaded mobs | New implementation in this branch; build/runtime unverified |
+| UTILITY | PortalCoordinate | Convert coordinates between Overworld and Nether scales | New implementation in this branch; build/runtime unverified |
+| HUD | WorldBorderHUD | Display distance to world border | New implementation in this branch; build/runtime unverified |
+| HUD | FallDistanceHUD | Display current fall distance | New implementation in this branch; build/runtime unverified |
+| HUD | VelocityHUD | Display velocity and horizontal speed | New implementation in this branch; build/runtime unverified |
+| HUD | BlockStateInspector | Inspect targeted block state | New implementation in this branch; build/runtime unverified |
+| HUD | ContainerInfo | Display open container metadata | New implementation in this branch; build/runtime unverified |
+| HUD | BiomeHistory | Track recently visited biomes | New implementation in this branch; build/runtime unverified |
+| HUD | SpawnMarker | Display distance to world spawn | New implementation in this branch; build/runtime unverified |
+| HUD | TimeSinceDamage | Display time since last damage | New implementation in this branch; build/runtime unverified |
