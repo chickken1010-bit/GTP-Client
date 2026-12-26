@@ -39,7 +39,7 @@ public final class ClickGuiScreen extends Screen {
 
     private List<ModuleManager.Module> filtered(ModuleManager.Category category) {
         String q = search == null ? "" : search.getText().trim().toLowerCase();
-        return ModuleManager.all().stream()
+        return ModuleManager.visible().stream()
             .filter(m -> m.category == category)
             .filter(m -> q.isEmpty() || m.name.toLowerCase().contains(q) || m.description.toLowerCase().contains(q))
             .toList();
@@ -49,7 +49,7 @@ public final class ClickGuiScreen extends Screen {
         return Math.max(2, Math.min(7, (width - OUTER * 2 + GAP) / 118));
     }
 
-    private int categoriesCount() { return ModuleManager.Category.values().length; }
+    private int categoriesCount() { return ModuleManager.visibleCategories().length; }
 
     private int panelWidth() {
         return (width - OUTER * 2 - GAP * (columns() - 1)) / columns();
@@ -60,8 +60,8 @@ public final class ClickGuiScreen extends Screen {
         ctx.fill(0, 0, width, height, 0x99070A10);
         ctx.fill(OUTER, TOP, width - OUTER, height - OUTER, 0xFF151923);
         ctx.fill(OUTER, TOP, width - OUTER, TOP + 21, 0xFF293348);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("GTP CLIENT  •  1.21.1"), OUTER + 8, TOP + 7, 0xFFFFFFFF);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("LMB: TOGGLE     RMB: SETTINGS"), OUTER + 150, TOP + 7, 0xFFD6DEEF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("GTP MATRIX SAFE  •  1.21.1"), OUTER + 8, TOP + 7, 0xFFFFFFFF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("CLIENT-ONLY PROFILE     LMB: TOGGLE"), OUTER + 150, TOP + 7, 0xFFD6DEEF);
         super.render(ctx, mouseX, mouseY, delta);
 
         int cols = columns();
@@ -70,7 +70,7 @@ public final class ClickGuiScreen extends Screen {
         int contentBottom = height - 34;
         int groupCount = (categoriesCount() + cols - 1) / cols;
         int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
-        ModuleManager.Category[] categories = ModuleManager.Category.values();
+        ModuleManager.Category[] categories = ModuleManager.visibleCategories();
 
         for (int i = 0; i < categories.length; i++) {
             int col = i % cols;
@@ -104,7 +104,7 @@ public final class ClickGuiScreen extends Screen {
         }
 
         ctx.drawTextWithShadow(textRenderer,
-            Text.literal("Right Shift: close  •  Left click: toggle  •  Right click: settings  •  Wheel: scroll"),
+            Text.literal("Right Shift / /gtp gui: close or open  •  RMB: settings  •  Wheel: scroll"),
             OUTER + 7, height - 20, 0xFFBFC9D9);
 
         if (selected != null) renderSettings(ctx);
@@ -276,7 +276,7 @@ public final class ClickGuiScreen extends Screen {
         int contentBottom = height - 34;
         int groupCount = (categoriesCount() + cols - 1) / cols;
         int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
-        ModuleManager.Category[] categories = ModuleManager.Category.values();
+        ModuleManager.Category[] categories = ModuleManager.visibleCategories();
         for (int i = 0; i < categories.length; i++) {
             int col = i % cols;
             int rowGroup = i / cols;
@@ -314,7 +314,7 @@ public final class ClickGuiScreen extends Screen {
         int contentBottom = height - 34;
         int groupCount = (categoriesCount() + cols - 1) / cols;
         int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
-        ModuleManager.Category[] categories = ModuleManager.Category.values();
+        ModuleManager.Category[] categories = ModuleManager.visibleCategories();
         for (int i = 0; i < categories.length; i++) {
             int col = i % cols;
             int rowGroup = i / cols;
