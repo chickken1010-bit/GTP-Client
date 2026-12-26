@@ -1,10 +1,10 @@
-name: Build GTP Client Standalone
+name: Build GTP Client Matrix Safe
 
 on:
   push:
-    branches: ["main", "standalone-client"]
+    branches: ["main", "standalone-client", "gtp-matrix-safe"]
   pull_request:
-    branches: ["main", "standalone-client"]
+    branches: ["main", "standalone-client", "gtp-matrix-safe"]
   workflow_dispatch:
 
 permissions:
@@ -22,9 +22,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
-      - name: Build standalone client
+      - name: Build Matrix-safe client
         run: gradle clean build --no-daemon
-      - name: Verify standalone JAR
+      - name: Verify Matrix-safe JAR and source invariants
         shell: bash
         run: |
           set -euo pipefail
@@ -39,29 +39,49 @@ jobs:
           grep -Fxq 'fabric.mod.json' jar-contents.txt
           grep -Fxq 'gtpclient.mixins.json' jar-contents.txt
           if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
-            echo 'Unexpected Meteor or legacy addon content in standalone JAR'
+            echo 'Unexpected Meteor or legacy addon content in Matrix-safe JAR'
             exit 1
           fi
-          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
+
+          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclientmatrix"'
+          unzip -p "$JAR" gtpclient.mixins.json > mixins.json
+          grep -q 'ItemEntityRendererMixin' mixins.json
+          grep -q 'ParticleManagerMixin' mixins.json
+          if grep -Eq 'EntityRenderDispatcherMixin|BlockEntityRenderDispatcherMixin' mixins.json; then
+            echo 'Unsafe through-wall render mixin found'
+            exit 1
+          fi
+
+          grep -Fq 'MATRIX_SAFE_MODULES = Set.of' src/main/java/dev/gtpclient/modules/ModuleManager.java
+          grep -Fq 'ModuleManager.enforceMatrixProfile();' src/main/java/dev/gtpclient/GTPClient.java
+          grep -Fq 'gtpclient-matrix.properties' src/main/java/dev/gtpclient/modules/ConfigManager.java
           MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
           test "$MODULE_COUNT" -eq 72
-          echo "Verified standalone JAR, optional Mod Menu integration and $MODULE_COUNT modules."
+          SAFE_COUNT="$(sed -n '/MATRIX_SAFE_MODULES = Set.of(/,/);/p' src/main/java/dev/gtpclient/modules/ModuleManager.java | grep -o '"[A-Za-z][A-Za-z0-9]*"' | wc -l)"
+          test "$SAFE_COUNT" -eq 16
+          echo "Verified Matrix-safe JAR: $MODULE_COUNT registered entries, $SAFE_COUNT exposed modules."
+
       - name: Write install notes
         run: |
           cat > INSTALL.txt <<'EOF'
-          GTP Client Standalone for Minecraft 1.21.1
+          GTP Client Matrix Safe for Minecraft 1.21.1
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
-          Meteor Client is not required.
-          72 module entries. Right Shift opens ClickGUI; enable Zoom and hold C.
-          Optional compatible performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton.
+          Separate Fabric mod id: gtpclientmatrix. Meteor Client is not required.
+          72 registered entries; only 16 client-side utility modules are exposed.
+          Right Shift or /gtp gui opens ClickGUI. Enable Zoom and hold C.
+          Config: config/gtpclient-matrix.properties
+          Gameplay automation, movement modifiers, scanners and ESP modules are locked off.
+          This is not an anti-cheat bypass or a guarantee of server acceptance.
           Optional Mod Menu 11.0.3 integration.
           Copy the JAR from build/libs into the instance mods folder.
           EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: gtp-client-standalone-mc1.21.1
+          name: gtp-client-matrix-safe-mc1.21.1
           path: |
             build/libs/*.jar
             INSTALL.txt
+            MATRIX_COMPATIBILITY.md
+            THIRD_PARTY_NOTICES.md
           if-no-files-found: error
           retention-days: 30
