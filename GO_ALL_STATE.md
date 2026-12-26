@@ -14,11 +14,13 @@ Base before this checkpoint: `66e8d3eee75e88e5a699eab580665e96a5dd0ed6`
 - Module audit rows: 149.
 - Independent mod ID in `fabric.mod.json`: `baoplusclient`.
 - Legacy Meteor addon source is kept separate from the independent `dev.gtpclient` entrypoint.
-- No compile, Gradle build, JAR packaging, game launch, multiplayer, or device test has been performed yet in this work batch.
+- GitHub Actions build and standalone JAR verification passed at commit `9a8fe81267bd7ac9b34eda8aa6fc156d1cd0c49b` (run [52010618895](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52010618895)); in-game, multiplayer and device tests remain unverified.
 
 ## Work completed in this batch
 - Repaired the GitHub Actions build workflow's stale assumptions: old `gtpclient` mod ID, old 72-module hard-coded count, old artifact name and outdated install text.
 - Workflow now checks the independent BảoPlusClient ID, expected client/HUD/module/mixin classes, absence of Meteor/legacy addon classes, unique registration names, and equality between the source registry count and the module audit count.
+- Successful build produced artifact `baoplusclient-mc1.21.1` (186,275 bytes; artifact ID `17935804226`).
+- Restored workflow to manual-only triggering after the explicitly requested build verification.
 - Updated README typed-settings coverage to 92; 26 additional module settings definitions have been added across combat, movement, inventory and player controls, with the migrated options connected to live logic.
 - Strengthened GO_ALL instructions so substantial work batches leave a durable checkpoint and handoff does not mean project completion.
 
