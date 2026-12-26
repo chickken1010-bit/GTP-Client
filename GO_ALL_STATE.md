@@ -2,6 +2,7 @@
 
 Updated: 2026-12-27
 Build verification requested by user; branch push trigger temporarily enabled.
+Latest compiler fixes: use Float.value conversions for Timer and AimAssist settings; these fixes are committed after the preceding failed run.
 Active branch: `baoplus-client`
 Base before this checkpoint: `66e8d3eee75e88e5a699eab580665e96a5dd0ed6`
 
