@@ -37,6 +37,7 @@ public final class ClickGuiScreen extends Screen {
         search = new TextFieldWidget(textRenderer, OUTER, TOP + 25, fieldWidth, 18, Text.literal("Search"));
         search.setPlaceholder(Text.literal("Search modules..."));
         addDrawableChild(search);
+        GuiTheme.load();
         GuiLayoutManager.ensure(ModuleManager.Category.values(),width,height);
     }
 

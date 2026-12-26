@@ -28,6 +28,7 @@ public final class ModuleRuntime {
             module.lastError="";
         } catch(RuntimeException error) {
             module.enabled=false;
+            try { Runnable cleanup=DISABLE.get(module.name); if(cleanup!=null)cleanup.run(); } catch(RuntimeException ignored) {}
             module.lastError=error.getClass().getSimpleName()+": "+String.valueOf(error.getMessage());
         }
     }
@@ -39,7 +40,9 @@ public final class ModuleRuntime {
                 entry.getValue().accept(client);
             } catch (RuntimeException error) {
                 module.enabled = false;
-                module.lastError = error.getClass().getSimpleName() + ": " + String.valueOf(error.getMessage());
+                String failure=error.getClass().getSimpleName() + ": " + String.valueOf(error.getMessage());
+                try { Runnable cleanup=DISABLE.get(module.name); if(cleanup!=null)cleanup.run(); } catch(RuntimeException cleanupError) { failure += " | cleanup: "+cleanupError.getMessage(); }
+                module.lastError = failure;
                 if (client.player != null) client.player.sendMessage(Text.literal("[BảoPlusClient] " + module.name + " disabled after an error: " + module.lastError), false);
                 ConfigManager.save();
             }
