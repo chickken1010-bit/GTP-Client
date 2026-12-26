@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "gtpclient",
+  "id": "baoplusclient",
   "version": "${version}",
-  "name": "GTP Client Standalone",
-  "description": "Independent client-side Fabric utility client for Minecraft 1.21.1. Does not require Meteor Client.",
+  "name": "BảoPlusClient",
+  "description": "Independent, extensible Minecraft Java 1.21.1 Fabric client. Meteor Client is not required.",
   "authors": ["BaoPlus"],
-  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client/tree/standalone-client" },
+  "contact": { "sources": "https://github.com/chickken1010-bit/GTP-Client/tree/baoplus-independent" },
   "environment": "client",
   "mixins": ["gtpclient.mixins.json"],
   "entrypoints": {

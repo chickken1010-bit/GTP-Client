@@ -1,63 +1,41 @@
-# GTP Client Standalone
+# BảoPlusClient — Independent Fabric Client
 
-Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend on Meteor Client.
+BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Client is a UX and architecture reference only; it is not a runtime dependency and no Meteor branding or assets are bundled.
 
-## Requirements
-- Minecraft Java 1.21.1
-- Fabric Loader 0.16.10 or newer
-- Fabric API for Minecraft 1.21.1
+## Technical baseline
+- Minecraft Java 1.21.1, Yarn 1.21.1+build.3
+- Fabric Loader 0.16.10, Fabric API 0.116.1+1.21.1
 - Java 21
-- Optional: Mod Menu 11.0.3 (adds a settings-screen entry)
+- Standalone Fabric client entrypoint and its own module registry
 
-## GUI controls
-- **Right Shift** opens/closes ClickGUI.
-- **Left-click** a module to toggle it.
-- **Right-click** a module to open its settings.
-- **Escape** returns from settings or closes the GUI.
-- Search filters modules by name/description; mouse wheel scrolls.
-- Zoom: enable the Zoom module, then hold **C**.
-- Module toggles and supported numeric options persist in `config/gtpclient.properties`.
+## Current implementation state
+- 73 inherited module registrations. Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
+- Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
+- Per-module keybind storage and rising-edge dispatch.
+- Settings and keybinds persist in config/baoplusclient.properties; legacy gtpclient.properties is imported when the new file does not exist.
+- AutoSprint is the first module with its own runtime-connected settings: mode, forward-only, ground-only, movement requirement, collision handling, water/sneak pauses and activation delay.
 
-## Module catalogue — 72 entries
+## Controls
+- Right Shift opens/closes ClickGUI.
+- Left-click toggles a module; right-click opens its settings.
+- /bao displays client status; /bao waypoint add|list|remove manages waypoints.
+- Per-module keybind values are stored independently. A dedicated keybind editor UI remains in progress.
 
-| Category | Modules |
-|---|---|
-| Combat | AutoTotem, KillAura, TriggerBot, AimAssist, AutoClicker, Criticals, Velocity, AutoWeapon, AutoShield |
-| Player | AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove, AutoMend, ChestStealer, AntiBlindness |
-| Movement | AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed, AutoSneak, Jesus, ElytraFly, Flight, NoFall, Reach, Step, SafeWalk, Parkour, Zoom |
-| Render | Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags, PlayerESP, ItemOptimizer, NoRender, DynamicRenderDistance, ItemESP, TargetESP, BlockHighlight |
-| World | BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder, HoleESP, ChunkBorders, Waypoints |
-| Misc | AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG |
-| HUD | FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats |
+## Design principles
+1. A module is not complete merely because it is registered. It needs real behavior, validated settings, state cleanup and documented limitations.
+2. Client-side rendering and analysis may only use data known to the client.
+3. Movement/combat interactions remain subject to server authority and server rules.
+4. Feature packs should register independently; growing the catalogue must not require rewriting the registry.
+5. Do not run a build unless the user explicitly asks. Source review and documentation can proceed without producing a JAR.
 
-The count is **72 registered module entries**, not a claim that each entry is a separate Java class or that every action is accepted by every server.
+## Current limitations
+- The legacy ClickGUI still uses a compact hand-written settings panel and does not yet expose the complete typed setting catalog.
+- Only AutoSprint settings are currently wired end-to-end through the generic setting API. Existing feature-specific values are still being migrated.
+- The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations.
+- HUD editor, multiple profiles, JSON import/export, theme editor, lifecycle callbacks, dependency/conflict graph and automated tests remain in progress.
+- No build or in-game test has been run for this work, by instruction.
 
-## Performance and rendering
-- ItemOptimizer groups nearby dropped stacks with matching item/component data, renders a representative model, and displays the combined item count and stack count.
-- Aggregation happens after the client receives entity data. It does **not** reduce packets sent by the server.
-- NoRender can suppress client-side particle creation.
-- DynamicRenderDistance reduces the configured client view distance when FPS falls below the selected target and restores the prior value when disabled.
-- PerformanceHUD reports FPS, Java heap use, view distance and whether Sodium is detected.
-- PlayerESP and StorageESP use client-known entities/block entities. They cannot reveal objects the server has not sent or the client has not loaded.
-- ESP, item aggregation and world scanning are client-side visual/analysis features; they do not bypass anti-cheat, anti-xray or server permissions.
-
-## Optional performance mods
-Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton are separate mods and are **not bundled** in the GTP JAR. Install Fabric builds that explicitly support Minecraft 1.21.1. Mod Menu is also optional.
-
-## World tools
-Waypoints are saved to `config/gtpclient-waypoints.tsv`.
-- `/gtp waypoint add <name>` saves the current position.
-- `/gtp waypoint list` lists saved markers.
-- `/gtp waypoint remove <name>` removes one.
-
-HoleESP scans only a nearby loaded area for 1×1 holes with bedrock/obsidian floor and walls. BaseFinder/StashFinder/QuartzDetector and portal/chunk tracking only inspect client-loaded chunks; results can be incomplete or produce false positives.
-
-## Known limitations and testing
-- Speed, Reach, Flight, NoFall, Step, FastBreak, FastPlace, Timer and other movement/combat interactions remain subject to server authority. Multiplayer servers can correct or reject local changes.
-- AutoWeapon and AutoShield are simple client-side helpers, not a guaranteed PvP automation suite.
-- Some modules share scanner/render code; the menu count should not be read as 72 independent implementations.
-- GitHub Actions verifies Java compilation, JAR metadata/classes, the 72-entry registry and artifact packaging.
-- Runtime testing on a physical Zalith/Android device has **not** been performed by CI. Input behavior, touch/scale and GPU rendering still need device testing.
-
-## Build and install
-Pushes to `standalone-client` run the build workflow and publish a `gtp-client-standalone-mc1.21.1` artifact. Install the JAR into the Fabric instance `mods` folder. Meteor Client is not required.
+## Research references
+- Meteor public guide: Right Shift GUI access, left-click toggle, right-click settings, HUD editor and config copy/paste conventions: https://github.com/MeteorDevelopment/meteor-client/wiki
+- Meteor public source is used to study architecture and interaction patterns only. BảoPlusClient maintains independent code, identity and assets.

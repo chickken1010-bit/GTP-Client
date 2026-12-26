@@ -26,7 +26,7 @@ public final class ClickGuiScreen extends Screen {
     private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
-        super(Text.literal("GTP Client"));
+        super(Text.literal("BảoPlusClient"));
     }
 
     @Override
@@ -60,7 +60,7 @@ public final class ClickGuiScreen extends Screen {
         ctx.fill(0, 0, width, height, 0x99070A10);
         ctx.fill(OUTER, TOP, width - OUTER, height - OUTER, 0xFF151923);
         ctx.fill(OUTER, TOP, width - OUTER, TOP + 21, 0xFF293348);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("GTP CLIENT  •  1.21.1"), OUTER + 8, TOP + 7, 0xFFFFFFFF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("BAOPLUS CLIENT  •  1.21.1"), OUTER + 8, TOP + 7, 0xFFFFFFFF);
         ctx.drawTextWithShadow(textRenderer, Text.literal("LMB: TOGGLE     RMB: SETTINGS"), OUTER + 150, TOP + 7, 0xFFD6DEEF);
         super.render(ctx, mouseX, mouseY, delta);
 

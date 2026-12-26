@@ -34,9 +34,9 @@ public final class GTPClient implements ClientModInitializer {
   });
   HudFeatures.register();
   ClientCommandRegistrationCallback.EVENT.register((dispatcher,registryAccess)->dispatcher.register(
-   ClientCommandManager.literal("gtp")
+   ClientCommandManager.literal("bao")
     .executes(context->{
-     context.getSource().sendFeedback(Text.literal("GTP Client 1.1 | "+ModuleManager.all().size()+" modules | Right Shift opens ClickGUI"));
+     context.getSource().sendFeedback(Text.literal("BảoPlusClient 1.1 | "+ModuleManager.all().size()+" modules | Right Shift opens ClickGUI"));
      return 1;
     })
     .then(ClientCommandManager.literal("waypoint")
@@ -66,6 +66,6 @@ public final class GTPClient implements ClientModInitializer {
    }else reconnectStarted=false;
    while(openGui.wasPressed())if(client.currentScreen==null)client.setScreen(new ClickGuiScreen());
    dev.gtpclient.modules.SimpleFeatures.zoomHeld=zoomKey.isPressed();
-   ModuleManager.tick(client);});
+   ModuleKeybindManager.tick(client);\n   ModuleManager.tick(client);});
  }
 }

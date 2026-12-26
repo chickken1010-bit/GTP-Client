@@ -5,12 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 public final class ModuleManager {
- public enum Category { COMBAT, PLAYER, MOVEMENT, RENDER, WORLD, MISC, HUD }
- public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
+ public enum Category { COMBAT, MOVEMENT, PLAYER, RENDER, WORLD, EXPLOIT, MISC, AUTOMATION, HUD, UTILITY }
+ public static final class Module { public final String name,description; public final Category category; public boolean enabled; public int keybindCode; public String lastError=""; public final List<ModuleSetting<?>> settings=new ArrayList<>(); Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} public void addSetting(ModuleSetting<?> setting){settings.add(setting);} public ModuleSetting<?> setting(String id){return settings.stream().filter(s->s.id().equals(id)).findFirst().orElse(null);} }
  private static final List<Module> MODULES=new ArrayList<>();
- private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP"); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
-  // Curated, practical catalogue: 32 visible modules instead of the old 58-entry list.
+  // Independent client catalogue. Add new features here or through isolated feature packs.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
   add("KillAura","Attack nearby living entities in range",Category.COMBAT,false);
   add("TriggerBot","Attack the entity under the crosshair",Category.COMBAT,false);
@@ -91,11 +91,11 @@ public final class ModuleManager {
   add("DurabilityAlert","Show armor and held-item durability warnings",Category.HUD,false);
   add("SessionStats","Show current player session time and play statistics",Category.HUD,false);
  }
- private static void add(String n,String d,Category c,boolean e){MODULES.add(new Module(n,d,c,e));}
+ private static void add(String n,String d,Category c,boolean e){Module module=new Module(n,d,c,e);ModuleSettingsCatalog.attach(module);MODULES.add(module);}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
  public static boolean on(String n){Module m=find(n);if(m==null||!m.enabled)return false;return !(onRaw("ServerSafe")&&SERVER_SAFE_BLOCKED.contains(n));}
  private static boolean onRaw(String n){Module m=find(n);return m!=null&&m.enabled;}
- public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;ConfigManager.save();}}
+ public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;m.lastError="";ConfigManager.save();}}\n public static <T> T settingValue(String module,String id,Class<T> type,T fallback){Module m=find(module);if(m==null)return fallback;ModuleSetting<?> raw=m.setting(id);if(raw==null)return fallback;Object value=raw.value();return type.isInstance(value)?type.cast(value):fallback;}
  public static void tick(MinecraftClient client){
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
@@ -114,7 +114,19 @@ public final class ModuleManager {
   if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate(timerRate);}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
   if(on("Flight")&&client.player.getAbilities().allowFlying){client.player.getAbilities().flying=true;flightWasEnabled=true;}else if(flightWasEnabled){client.player.getAbilities().flying=false;flightWasEnabled=false;}
   if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=6)client.player.setSprinting(false);
-  if(on("AutoSprint")&&client.player.forwardSpeed>0&&!client.player.isSneaking()&&!client.player.isTouchingWater())client.player.setSprinting(true);
+  if(on("AutoSprint")){
+   String mode=settingValue("AutoSprint","mode",String.class,"SMART");
+   boolean onlyForward=settingValue("AutoSprint","onlyForward",Boolean.class,true);
+   boolean onlyGround=settingValue("AutoSprint","onlyOnGround",Boolean.class,false);
+   boolean requireMovement=settingValue("AutoSprint","requireMovement",Boolean.class,true);
+   boolean stopCollision=settingValue("AutoSprint","stopWhenColliding",Boolean.class,true);
+   boolean pauseWater=settingValue("AutoSprint","pauseInWater",Boolean.class,true);
+   boolean pauseSneak=settingValue("AutoSprint","pauseWhileSneaking",Boolean.class,true);
+   int delay=settingValue("AutoSprint","activationDelay",Integer.class,0);
+   boolean forwardOnly=mode.equals("FORWARD_ONLY")||(mode.equals("SMART")&&onlyForward);
+   boolean eligible=(!forwardOnly||client.player.forwardSpeed>0.01f)&&(!requireMovement||client.player.forwardSpeed!=0||client.player.sidewaysSpeed!=0)&&(!onlyGround||client.player.isOnGround())&&(!stopCollision||!client.player.horizontalCollision)&&(!pauseWater||!client.player.isTouchingWater())&&(!pauseSneak||!client.player.isSneaking());
+   if(eligible){if(sprintDelayTicks>=delay)client.player.setSprinting(true);else sprintDelayTicks++;}else{client.player.setSprinting(false);sprintDelayTicks=0;}
+  }else sprintDelayTicks=0;
   if(on("AutoRespawn")&&client.player.isDead())client.player.requestRespawn();
   if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();if(o.getValue()<15.0)o.setValue(15.0);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
