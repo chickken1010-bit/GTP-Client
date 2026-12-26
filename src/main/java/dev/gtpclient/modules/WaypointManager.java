@@ -21,7 +21,11 @@ public final class WaypointManager {
     public static void load() {
         WAYPOINTS.clear();
         Path file = file();
-        if (!Files.exists(file)) return;
+        if (!Files.exists(file)) {
+            Path legacy = MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("gtpclient-waypoints.tsv");
+            if (!Files.exists(legacy)) return;
+            try { Files.copy(legacy, file); } catch (IOException ignored) { file = legacy; }
+        }
         try {
             for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
                 String[] p = line.split("\\t", 5);

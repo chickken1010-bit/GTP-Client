@@ -25,7 +25,6 @@ public final class ClickGuiScreen extends Screen {
     private String selected;
     private int settingsScroll;
     private boolean awaitingKeybind;
-    private boolean awaitingKeybind;
     private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
