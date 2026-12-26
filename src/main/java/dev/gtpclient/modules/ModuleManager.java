@@ -149,6 +149,8 @@ public final class ModuleManager {
   add("EntityTargetHistory","Track recently inspected targeted entities",Category.HUD,false);
   add("TargetMotionHUD","Display velocity of the entity under the crosshair",Category.HUD,false);
   add("ServerPlayerCountHUD","Display online player count from the server tab list",Category.HUD,false);
+  add("TargetEquipmentHUD","Display equipment carried by the crosshair target",Category.HUD,false);
+  add("TargetEffectHUD","Display active effects on the crosshair target",Category.HUD,false);
   add("ProjectileRadar","Count nearby loaded projectiles and nearest distance",Category.HUD,false);
   add("DroppedItemScanner","Count nearby dropped item entities and stack totals",Category.HUD,false);
   add("ProjectileWarning","Warn when a nearby projectile is moving toward the player",Category.PLAYER,false);

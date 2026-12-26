@@ -11,6 +11,8 @@ public final class ModuleSettingsCatalog {
  case "ProjectileRadar"->{m.addSetting(ModuleSetting.integer("range","Range","Projectile scan radius.",32,8,96));}
  case "DroppedItemScanner"->{m.addSetting(ModuleSetting.integer("range","Range","Dropped item scan radius.",24,4,64));}
  case "ProjectileWarning"->{m.addSetting(ModuleSetting.integer("range","Warning Range","Maximum distance for incoming projectile alerts.",16,4,48));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between warnings.",3,1,30));}
+ case "TargetEquipmentHUD"->{m.addSetting(ModuleSetting.bool("showArmor","Show Armor","Display target armor pieces.",true));m.addSetting(ModuleSetting.bool("showHands","Show Hand Items","Display target main/offhand items.",true));}
+ case "TargetEffectHUD"->{m.addSetting(ModuleSetting.integer("maxEffects","Maximum Effects","Maximum effect rows to display.",5,1,12));m.addSetting(ModuleSetting.bool("showDuration","Show Duration","Display remaining effect duration.",true));}
  case "TargetMotionHUD"->{m.addSetting(ModuleSetting.bool("showVertical","Show Vertical Velocity","Display vertical target velocity.",true));}
  case "ServerPlayerCountHUD"->{m.addSetting(ModuleSetting.bool("showMaxPlayers","Show Max Players","Display configured server player capacity when available.",false));}
  case "BlockTargetHistory"->{m.addSetting(ModuleSetting.integer("historySize","History Size","Number of targeted blocks to retain.",5,2,12));}
