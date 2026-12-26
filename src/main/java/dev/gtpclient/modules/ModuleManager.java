@@ -138,6 +138,7 @@ public final class ModuleManager {
   add("AirAlert","Notify when underwater air supply becomes low",Category.PLAYER,false);
   add("HighLatencyAlert","Notify when server latency exceeds a threshold",Category.PLAYER,false);
   add("WeatherAlert","Notify when rain or thunder conditions begin",Category.PLAYER,false);
+  add("RouteRecorder","Record a bounded local movement route for later review",Category.WORLD,false);
   add("WorldBorderWarning","Notify when approaching the world border",Category.PLAYER,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
@@ -148,6 +149,8 @@ public final class ModuleManager {
   ModuleRuntime.register("InventoryFullAlert",PlayerAlerts::inventoryFull);
   ModuleRuntime.register("WorldBorderWarning",PlayerAlerts::worldBorder);
   ModuleRuntime.register("EffectExpiryAlert",EffectExpiryAlert::tick);
+  ModuleRuntime.register("RouteRecorder",RouteRecorder::tick);
+  ModuleRuntime.registerLifecycle("RouteRecorder",RouteRecorder::start,RouteRecorder::save);
   ModuleRuntime.register("AirAlert",PlayerAlerts::air);
   ModuleRuntime.register("HighLatencyAlert",PlayerAlerts::latency);
   ModuleRuntime.register("WeatherAlert",PlayerAlerts::weather);
