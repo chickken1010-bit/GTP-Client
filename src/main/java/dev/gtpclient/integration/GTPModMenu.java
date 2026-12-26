@@ -7,6 +7,6 @@ import dev.gtpclient.gui.ClickGuiScreen;
 public final class GTPModMenu implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return ClickGuiScreen::new;
+        return parent -> new ClickGuiScreen();
     }
 }
