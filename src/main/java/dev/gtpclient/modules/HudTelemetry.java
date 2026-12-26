@@ -40,7 +40,15 @@ public final class HudTelemetry {
         if(ModuleManager.on("ContainerInfo"))y=container(draw,mc,x,y);
         if(ModuleManager.on("BiomeHistory"))y=biomeHistory(draw,mc,x,y);
         if(ModuleManager.on("SpawnMarker"))y=spawn(draw,mc,x,y);
-        if(ModuleManager.on("TimeSinceDamage"))y=damageTime(draw,mc,x,y);\n        if(ModuleManager.on("DirectionHUD"))y=direction(draw,mc,x,y);\n        if(ModuleManager.on("MovementModeHUD"))y=movementMode(draw,mc,x,y);\n        if(ModuleManager.on("VehicleInfoHUD"))y=vehicle(draw,mc,x,y);\n        if(ModuleManager.on("BlockFaceHUD"))y=blockFace(draw,mc,x,y);\n        if(ModuleManager.on("ItemCooldownHUD"))y=cooldown(draw,mc,x,y);\n        if(ModuleManager.on("EntityCountHUD"))y=entityCount(draw,mc,x,y);\n        if(ModuleManager.on("OffhandInfoHUD"))y=offhand(draw,mc,x,y);\n        if(ModuleManager.on("DeathMarker"))y=DeathMarker.render(draw,mc,x,y);
+        if(ModuleManager.on("TimeSinceDamage"))y=damageTime(draw,mc,x,y);
+        if(ModuleManager.on("DirectionHUD"))y=direction(draw,mc,x,y);
+        if(ModuleManager.on("MovementModeHUD"))y=movementMode(draw,mc,x,y);
+        if(ModuleManager.on("VehicleInfoHUD"))y=vehicle(draw,mc,x,y);
+        if(ModuleManager.on("BlockFaceHUD"))y=blockFace(draw,mc,x,y);
+        if(ModuleManager.on("ItemCooldownHUD"))y=cooldown(draw,mc,x,y);
+        if(ModuleManager.on("EntityCountHUD"))y=entityCount(draw,mc,x,y);
+        if(ModuleManager.on("OffhandInfoHUD"))y=offhand(draw,mc,x,y);
+        if(ModuleManager.on("DeathMarker"))y=DeathMarker.render(draw,mc,x,y);
         return y;
     }
 
