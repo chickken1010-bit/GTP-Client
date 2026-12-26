@@ -80,7 +80,7 @@ The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON pro
 - The GUI theme editor supports palette, text color, panel/background opacity, window spacing/scale, shadows, hover highlight and borders. Font replacement, rounded corners and animation controls are not implemented yet.
 - The HUD editor now supports independent per-element placement, visibility and scale, plus group movement/resize/hide. Per-element color/font styling and add/remove controls remain in progress.
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
-- 124 module entries currently have typed settings catalog definitions; 25 entries still need module-specific setting migration. Catalog entries are audited against unique registered modules, and each setting still needs runtime-wiring review. Some source-only settings are not yet connected to runtime behavior.
+- 130 module entries currently have typed settings catalog definitions; 19 entries still need module-specific setting migration. Catalog entries are audited against unique registered modules, and each setting still needs runtime-wiring review. Some source-only settings are not yet connected to runtime behavior.
 - The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations.
 - GitHub Actions build and standalone JAR verification passed on the per-element HUD editor snapshot: [run #52012031893](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012031893). In-game, multiplayer and device testing remain unverified.
 
