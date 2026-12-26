@@ -2,9 +2,6 @@ name: Build BảoPlusClient — Minecraft 1.21.1
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - baoplus-client
 
 permissions:
   contents: read
