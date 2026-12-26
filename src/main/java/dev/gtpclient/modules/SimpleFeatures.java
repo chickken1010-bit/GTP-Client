@@ -1,6 +1,9 @@
 package dev.gtpclient.modules;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ChatScreen;
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.client.gui.screen.ingame.InventoryScreen;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -16,9 +19,12 @@ public final class SimpleFeatures {
  public static int auraRange=4;
  public static int auraDelay=10;
  public static boolean zoomHeld=false;
- private static int auraWait=0,clickWait=0,afkWait=0,parkourWait=0; private static boolean autoWalkWasOn=false,safeWalkForced=false;
+ private static int auraWait=0,clickWait=0,afkWait=0,parkourWait=0; private static boolean autoWalkWasOn=false,safeWalkForced=false,inventoryMoveWasActive=false;
  private static double originalFov=-1.0;
  private SimpleFeatures(){}
+ private static void applyInventoryMoveKeys(MinecraftClient mc){long window=mc.getWindow().getHandle();mc.options.forwardKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_W));mc.options.leftKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_A));mc.options.backKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_S));mc.options.rightKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_D));mc.options.jumpKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_SPACE));mc.options.sneakKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_LEFT_SHIFT));}
+ private static void syncInventoryMoveKeys(MinecraftClient mc){long window=mc.getWindow().getHandle();mc.options.forwardKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_W));mc.options.leftKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_A));mc.options.backKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_S));mc.options.rightKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_D));mc.options.jumpKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_SPACE));mc.options.sneakKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_LEFT_SHIFT));}
+
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.world==null)return;
   var p=mc.player;
@@ -27,19 +33,19 @@ public final class SimpleFeatures {
   if(ModuleManager.on("SafeWalk")&&p.isOnGround()&&p.forwardSpeed!=0){var v=p.getRotationVector();double edgeDistance=ModuleManager.settingValue("SafeWalk","edgeDistance",Double.class,0.55);var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*edgeDistance,p.getY()-0.1,p.getZ()+v.z*edgeDistance);safeWalkForced=mc.world.getBlockState(edge).isAir();if(safeWalkForced)p.setSneaking(true);}
   else if(safeWalkForced){if(!mc.options.sneakKey.isPressed()&&!ModuleManager.on("AutoSneak"))p.setSneaking(false);safeWalkForced=false;}
   if(ModuleManager.on("Parkour")&&p.isOnGround()&&p.forwardSpeed>0.05f){if(parkourWait>0)parkourWait--;else{var v=p.getRotationVector();double edgeDistance=ModuleManager.settingValue("Parkour","edgeDistance",Double.class,0.8);var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*edgeDistance,p.getY()-0.1,p.getZ()+v.z*edgeDistance);if(mc.world.getBlockState(edge).isAir()){p.jump();parkourWait=ModuleManager.settingValue("Parkour","cooldownTicks",Integer.class,6);}}}else if(parkourWait>0)parkourWait--;
-  if(ModuleManager.on("Jesus")&&p.isTouchingWater()&&!p.isSubmergedInWater()){var waterVelocity=p.getVelocity();if(waterVelocity.y<0.0)p.setVelocity(waterVelocity.x,0.08,waterVelocity.z);}
+  if(ModuleManager.on("Jesus")&&p.isTouchingWater()&&(!ModuleManager.settingValue("Jesus","requireSurface",Boolean.class,true)||!p.isSubmergedInWater())){var waterVelocity=p.getVelocity();double surfaceVelocity=ModuleManager.settingValue("Jesus","surfaceVelocity",Double.class,0.08);if(waterVelocity.y<surfaceVelocity)p.setVelocity(waterVelocity.x,surfaceVelocity,waterVelocity.z);}
   if(ModuleManager.on("ElytraFly")&&p.isFallFlying()){var look=p.getRotationVector();var glide=p.getVelocity();p.setVelocity(glide.x*0.99+look.x*(ModuleManager.settingValue("ElytraFly","boost",Double.class,ModuleSettings.elytraBoost/1000.0)),glide.y*0.99+look.y*((ModuleManager.settingValue("ElytraFly","boost",Double.class,ModuleSettings.elytraBoost/1000.0)/1.4)),glide.z*0.99+look.z*(ModuleSettings.elytraBoost/1000.0));}
   if(ModuleManager.on("Speed")&&p.forwardSpeed!=0&&p.isOnGround()){var look=p.getRotationVector();p.addVelocity(look.x*(ModuleManager.settingValue("Speed","boost",Double.class,ModuleSettings.speedBoost/1000.0)),0.0,look.z*(ModuleSettings.speedBoost/1000.0));}
   if(ModuleManager.on("Velocity")&&p.hurtTime>0){var v=p.getVelocity();p.setVelocity(v.x*ModuleManager.settingValue("Velocity","horizontalScale",Double.class,0.45),v.y,v.z*ModuleManager.settingValue("Velocity","horizontalScale",Double.class,0.45));}
-  if(mc.currentScreen!=null&&ModuleManager.on("InventoryMove")){
-   long window=mc.getWindow().getHandle();
-   mc.options.forwardKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_W));
-   mc.options.leftKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_A));
-   mc.options.backKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_S));
-   mc.options.rightKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_D));
-   mc.options.jumpKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_SPACE));
-   mc.options.sneakKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_LEFT_SHIFT));
-  }
+  if(ModuleManager.on("InventoryMove")&&mc.currentScreen!=null){
+   boolean allowed;
+   if(mc.currentScreen instanceof InventoryScreen)allowed=ModuleManager.settingValue("InventoryMove","allowInventory",Boolean.class,true);
+   else if(mc.currentScreen instanceof ChatScreen)allowed=ModuleManager.settingValue("InventoryMove","allowChat",Boolean.class,false);
+   else if(mc.currentScreen instanceof HandledScreen<?>)allowed=ModuleManager.settingValue("InventoryMove","allowContainers",Boolean.class,true);
+   else allowed=ModuleManager.settingValue("InventoryMove","allowOtherScreens",Boolean.class,false);
+   if(allowed){applyInventoryMoveKeys(mc);inventoryMoveWasActive=true;}
+   else if(inventoryMoveWasActive){syncInventoryMoveKeys(mc);inventoryMoveWasActive=false;}
+  }else if(inventoryMoveWasActive){syncInventoryMoveKeys(mc);inventoryMoveWasActive=false;}
   if(mc.currentScreen==null&&ModuleManager.on("FastPlace")&&mc.options.useKey.isPressed()&&mc.crosshairTarget instanceof net.minecraft.util.hit.BlockHitResult placeHit&&p.getMainHandStack().getItem() instanceof BlockItem&&p.age%2==0){mc.interactionManager.interactBlock(p,Hand.MAIN_HAND,placeHit);p.swingHand(Hand.MAIN_HAND);}
   if(mc.currentScreen==null&&ModuleManager.on("FastBreak")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof net.minecraft.util.hit.BlockHitResult breakHit){mc.interactionManager.updateBlockBreakingProgress(breakHit.getBlockPos(),breakHit.getSide());}
   if(ModuleManager.on("AutoWalk")&&(mc.currentScreen==null||ModuleManager.settingValue("AutoWalk","whileScreenOpen",Boolean.class,false))){mc.options.forwardKey.setPressed(true);autoWalkWasOn=true;}else if(autoWalkWasOn){mc.options.forwardKey.setPressed(false);autoWalkWasOn=false;}
@@ -47,7 +53,7 @@ public final class SimpleFeatures {
   if(ModuleManager.on("AntiAFK")){if(afkWait>0)afkWait--;else{p.setYaw(p.getYaw()+ModuleManager.settingValue("AntiAFK","yawDegrees",Double.class,2.0).floatValue());afkWait=ModuleManager.settingValue("AntiAFK","intervalTicks",Integer.class,80);}}
   if(ModuleManager.on("AutoJump")&&p.isOnGround()&&(!ModuleManager.settingValue("AutoJump","forwardOnly",Boolean.class,true)||p.forwardSpeed>0.01f)&&p.age%ModuleManager.settingValue("AutoJump","intervalTicks",Integer.class,4)==0)p.jump();
   if(ModuleManager.on("AutoSneak")&&(!ModuleManager.settingValue("AutoSneak","onlyWhileMoving",Boolean.class,false)||p.forwardSpeed!=0||p.sidewaysSpeed!=0))p.setSneaking(true);else if(p.isSneaking()&&!mc.options.sneakKey.isPressed()&&!safeWalkForced)p.setSneaking(false);
-  if(ModuleManager.on("AntiBlindness")){p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}
+  if(ModuleManager.on("AntiBlindness")){if(ModuleManager.settingValue("AntiBlindness","removeBlindness",Boolean.class,true))p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);if(ModuleManager.settingValue("AntiBlindness","removeDarkness",Boolean.class,true))p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}
   if(ModuleManager.on("Criticals")&&mc.crosshairTarget instanceof EntityHitResult critHit&&critHit.getEntity() instanceof LivingEntity critTarget&&valid(p,critTarget,ModuleManager.settingValue("Criticals","range",Double.class,(double)ModuleSettings.triggerRange))&&p.fallDistance>0.0f&&!p.isOnGround()&&!p.isTouchingWater()&&p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(critTarget);p.swingHand(Hand.MAIN_HAND);}
   if(ModuleManager.on("TriggerBot")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,ModuleManager.settingValue("TriggerBot","range",Double.class,(double)ModuleSettings.triggerRange))){
    if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);}
