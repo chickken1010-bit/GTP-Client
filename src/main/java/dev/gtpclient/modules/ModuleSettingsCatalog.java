@@ -11,6 +11,8 @@ public final class ModuleSettingsCatalog {
  case "ProjectileRadar"->{m.addSetting(ModuleSetting.integer("range","Range","Projectile scan radius.",32,8,96));}
  case "DroppedItemScanner"->{m.addSetting(ModuleSetting.integer("range","Range","Dropped item scan radius.",24,4,64));}
  case "ProjectileWarning"->{m.addSetting(ModuleSetting.integer("range","Warning Range","Maximum distance for incoming projectile alerts.",16,4,48));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between warnings.",3,1,30));}
+ case "BlockTargetHistory"->{m.addSetting(ModuleSetting.integer("historySize","History Size","Number of targeted blocks to retain.",5,2,12));}
+ case "EntityTargetHistory"->{m.addSetting(ModuleSetting.integer("historySize","History Size","Number of targeted entities to retain.",5,2,12));}
  case "ContainerLootSummary"->{m.addSetting(ModuleSetting.bool("showItemTotal","Show Item Total","Display total item count in current handler.",true));}
  case "HotbarSummaryHUD"->{m.addSetting(ModuleSetting.bool("showItemName","Show Selected Item","Display the selected hotbar item name.",true));}
  case "InventorySlotMap"->{m.addSetting(ModuleSetting.bool("showSelected","Highlight Selected Slot","Mark the currently selected hotbar slot.",true));}

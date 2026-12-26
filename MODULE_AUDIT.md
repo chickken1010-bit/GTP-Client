@@ -2,8 +2,8 @@
 
 This is an evidence ledger, not a marketing checklist. Registration does not equal completion.
 
-**Current registry size:** 137 modules.  
-**First-party additions in this branch:** 64.  
+**Current registry size:** 139 modules.  
+**First-party additions in this branch:** 66.  
 **Registry policy:** dynamic list; no fixed upper module cap. Add distinct features only—never pad with duplicate behavior or inert toggles.  
 **Build policy:** no Gradle/CI/package build is run unless the user explicitly requests it.
 
@@ -165,3 +165,6 @@ A module is complete only when:
 | HUD | InventorySlotMap | Display hotbar occupancy map | First-party implementation in this branch; build/runtime unverified |
 | HUD | SurfaceHeightHUD | Display surface height and player depth | First-party implementation in this branch; build/runtime unverified |
 | HUD | BiomeTemperatureHUD | Display current biome temperature | First-party implementation in this branch; build/runtime unverified |
+
+| HUD | BlockTargetHistory | Track recently inspected targeted blocks | First-party implementation in this branch; build/runtime unverified |
+| HUD | EntityTargetHistory | Track recently inspected targeted entities | First-party implementation in this branch; build/runtime unverified |

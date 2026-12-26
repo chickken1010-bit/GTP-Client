@@ -145,6 +145,8 @@ public final class ModuleManager {
   add("InventorySlotMap","Display a compact hotbar occupancy map",Category.HUD,false);
   add("SurfaceHeightHUD","Display terrain surface height and player depth",Category.HUD,false);
   add("BiomeTemperatureHUD","Display temperature of the current biome",Category.HUD,false);
+  add("BlockTargetHistory","Track recently inspected targeted blocks",Category.HUD,false);
+  add("EntityTargetHistory","Track recently inspected targeted entities",Category.HUD,false);
   add("ProjectileRadar","Count nearby loaded projectiles and nearest distance",Category.HUD,false);
   add("DroppedItemScanner","Count nearby dropped item entities and stack totals",Category.HUD,false);
   add("ProjectileWarning","Warn when a nearby projectile is moving toward the player",Category.PLAYER,false);
