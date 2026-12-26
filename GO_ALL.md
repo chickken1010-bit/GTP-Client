@@ -8,7 +8,8 @@
 - Do not run Gradle, CI, packaging or release builds unless the user explicitly asks. Source inspection, static consistency checks and documentation are allowed.
 - If a source issue is found, fix it and continue. Isolate optional module failures so one module cannot stop the client.
 - Keep all project changes on the BảoPlusClient branch and keep the legacy Meteor addon source excluded from the independent client build.
-- Record implementation state accurately. Do not claim compile, runtime, device or multiplayer tests unless they actually ran.
+- Record implementation state accurately in `GO_ALL_STATE.md` after each substantial work batch. Do not claim compile, runtime, device or multiplayer tests unless they actually ran.
+- A handoff or near-finished response is not a project completion signal. Continue the next useful improvement while the session is active; if the session ends, leave a precise checkpoint for the next run.
 
 ## Product constraints
 - Product: BảoPlusClient, independent Minecraft Java 1.21.1 Fabric client.
