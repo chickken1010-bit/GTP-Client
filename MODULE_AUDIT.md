@@ -1,39 +1,102 @@
-# GTP Client Standalone — implementation audit
+# BảoPlusClient module registry audit
 
-Audit basis: branch `standalone-client`, commit `db6aeb45cc6ab72b50c61d81b948d8b43e70ccc6`.
+This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-The ClickGUI registers **72 module entries**. This is a menu/registry count; many features are grouped into shared Java classes and render/event handlers. The registry count is not equivalent to 72 separate Java classes or a guarantee that every feature works on every multiplayer server.
+**Current registry size:** 74 modules.  
+**Target:** continue expanding without a fixed module cap.  
+**Build policy:** no build or packaging is run unless the user explicitly requests it.
 
-## Implemented behavior found in source
+| Category | Module | Description | Evidence status |
+|---|---|---|---|
+| COMBAT | AutoTotem | Equip offhand totem with configurable delay | Inherited implementation; individual behavior audit pending |
+| COMBAT | KillAura | Attack nearby living entities in range | Inherited implementation; individual behavior audit pending |
+| COMBAT | TriggerBot | Attack the entity under the crosshair | Inherited implementation; individual behavior audit pending |
+| COMBAT | AimAssist | Smoothly aim toward the nearest living target | Inherited implementation; individual behavior audit pending |
+| COMBAT | AutoClicker | Repeat normal attacks at a configurable delay | Inherited implementation; individual behavior audit pending |
+| COMBAT | Criticals | Attack during a legitimate falling window | Inherited implementation; individual behavior audit pending |
+| COMBAT | Velocity | Reduce local horizontal knockback; server may correct it | Inherited implementation; individual behavior audit pending |
+| COMBAT | AutoWeapon | Choose a sword or axe for the current target | Inherited implementation; individual behavior audit pending |
+| COMBAT | AutoShield | Raise an offhand shield when a nearby target threatens you | Inherited implementation; individual behavior audit pending |
+| PLAYER | AutoArmor | Automatic armor equip | Inherited implementation; individual behavior audit pending |
+| PLAYER | AutoEat | Eat food automatically below configurable hunger | Inherited implementation; individual behavior audit pending |
+| PLAYER | AutoRespawn | Respawn automatically after death | Inherited implementation; individual behavior audit pending |
+| PLAYER | AutoReplenish | Refill depleted hotbar stacks | Inherited implementation; individual behavior audit pending |
+| PLAYER | AntiHunger | Stop sprinting at critical hunger to conserve food | Inherited implementation; individual behavior audit pending |
+| PLAYER | InventoryMove | Forward movement key states while screens are open | Inherited implementation; individual behavior audit pending |
+| PLAYER | AutoMend | Use experience bottles to repair equipped Mending gear | Inherited implementation; individual behavior audit pending |
+| PLAYER | ChestStealer | Quick-move items from supported open containers | Inherited implementation; individual behavior audit pending |
+| PLAYER | AntiBlindness | Remove local blindness and darkness effects | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | AutoSprint | Sprint while moving forward | Runtime logic with typed settings connected; build/runtime unverified |
+| MOVEMENT | AutoJump | Jump while moving on ground | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | AutoWalk | Hold forward while enabled | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | AutoSwim | Jump periodically while swimming | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | AntiAFK | Small periodic yaw movement | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | Speed | Small client-side movement boost (server may correct) | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | AutoSneak | Hold sneak while enabled | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | Jesus | Local surface movement helper; server may correct it | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | ElytraFly | Adjust glide velocity while elytra flying | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | Flight | Use flight only when the server grants flight permission | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | NoFall | Local safe-fall attribute helper; server may override | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | Reach | Adjust local interaction attribute; server remains authoritative | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | Step | Adjust local step-height attribute | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | SafeWalk | Prevent walking off edges while grounded | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | Parkour | Auto-jump across a one-block gap while moving | Inherited implementation; individual behavior audit pending |
+| MOVEMENT | Zoom | Hold the configured zoom key while this module is enabled | Inherited implementation; individual behavior audit pending |
+| RENDER | Fullbright | Raise gamma while enabled | Inherited implementation; individual behavior audit pending |
+| RENDER | NoWeather | Hide rain and thunder on the local client | Inherited implementation; individual behavior audit pending |
+| RENDER | StorageESP | Highlight storage blocks in loaded chunks | Inherited implementation; individual behavior audit pending |
+| RENDER | EntityESP | Highlight loaded entities | Inherited implementation; individual behavior audit pending |
+| RENDER | Tracers | Draw lines to loaded entities | Inherited implementation; individual behavior audit pending |
+| RENDER | NameTags | Show nearby player names and distance in HUD | Inherited implementation; individual behavior audit pending |
+| RENDER | PlayerESP | Render loaded player models through blocks when enabled | Inherited implementation; individual behavior audit pending |
+| RENDER | ItemOptimizer | Group nearby matching dropped stacks and skip duplicate item models | Inherited implementation; individual behavior audit pending |
+| RENDER | NoRender | Suppress local particles and selected visual effects | Inherited implementation; individual behavior audit pending |
+| RENDER | DynamicRenderDistance | Adapt client view distance to maintain a target FPS | Inherited implementation; individual behavior audit pending |
+| RENDER | ItemESP | Highlight dropped item entities known to the client | Inherited implementation; individual behavior audit pending |
+| RENDER | TargetESP | Highlight the entity under the crosshair | Inherited implementation; individual behavior audit pending |
+| RENDER | BlockHighlight | Highlight the block under the crosshair | Inherited implementation; individual behavior audit pending |
+| WORLD | BaseFinder | Scan loaded chunks for suspicious quartz builds and storage | Inherited implementation; individual behavior audit pending |
+| WORLD | StashFinder | Flag loaded chunks with unusually dense storage blocks | Inherited implementation; individual behavior audit pending |
+| WORLD | QuartzDetector | Flag loaded chunks with large quartz-build clusters | Inherited implementation; individual behavior audit pending |
+| WORLD | PortalFinder | Mark portal blocks in loaded chunks | Inherited implementation; individual behavior audit pending |
+| WORLD | NewChunks | Mark chunks first observed during this client session | Inherited implementation; individual behavior audit pending |
+| WORLD | BurrowFinder | Highlight known burrow block positions under nearby players | Inherited implementation; individual behavior audit pending |
+| WORLD | HoleESP | Find bedrock/obsidian 1x1 safe holes near the player | Inherited implementation; individual behavior audit pending |
+| WORLD | ChunkBorders | Draw the boundaries of nearby loaded chunks | Inherited implementation; individual behavior audit pending |
+| WORLD | Waypoints | Show saved waypoints in the current dimension | Inherited implementation; individual behavior audit pending |
+| WORLD | BlockRadar | Scan nearby loaded blocks for a configurable target list | New implementation in this branch; build/runtime unverified |
+| AUTOMATION | AutoFish | Cast and reel a fishing rod automatically | Inherited implementation; individual behavior audit pending |
+| AUTOMATION | AutoTool | Select fastest hotbar tool for targeted block | Inherited implementation; individual behavior audit pending |
+| AUTOMATION | AutoReconnect | Reconnect to the last multiplayer server after disconnect | Inherited implementation; individual behavior audit pending |
+| MISC | FastPlace | Repeat normal block-use input; server placement limits still apply | Inherited implementation; individual behavior audit pending |
+| MISC | FastBreak | Repeat normal block-breaking progress input | Inherited implementation; individual behavior audit pending |
+| MISC | Timer | Adjust local world tick rate; multiplayer servers may correct it | Inherited implementation; individual behavior audit pending |
+| AUTOMATION | AutoGG | Send gg after common victory messages | Inherited implementation; individual behavior audit pending |
+| UTILITY | ServerSafe | Suppress automation, movement modifiers and through-wall/scanner modules for strict multiplayer servers | Inherited implementation; individual behavior audit pending |
+| HUD | FPS | Display frames per second | Inherited implementation; individual behavior audit pending |
+| HUD | Ping | Display server latency | Inherited implementation; individual behavior audit pending |
+| HUD | Coordinates | Display player coordinates | Inherited implementation; individual behavior audit pending |
+| HUD | ArmorHUD | Display armor points | Inherited implementation; individual behavior audit pending |
+| HUD | Keystrokes | Display pressed movement keys | Inherited implementation; individual behavior audit pending |
+| HUD | Watermark | Display GTP Client watermark | Inherited implementation; individual behavior audit pending |
+| HUD | PerformanceHUD | Display FPS, Java heap, view distance and Sodium status | Inherited implementation; individual behavior audit pending |
+| HUD | DurabilityAlert | Show armor and held-item durability warnings | Inherited implementation; individual behavior audit pending |
+| HUD | SessionStats | Show current player session time and play statistics | Inherited implementation; individual behavior audit pending |
 
-- **Combat:** AutoTotem, KillAura, TriggerBot, AimAssist, AutoClicker, Criticals, Velocity, AutoWeapon, AutoShield.
-- **Player:** AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove, AutoMend, ChestStealer, AntiBlindness.
-- **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed, AutoSneak, Jesus, ElytraFly, Flight (requires server-granted flight), NoFall (local safe-fall attribute), Reach (local interaction attributes), Step (local step-height attribute), SafeWalk, Parkour, Zoom.
-- **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags (2D HUD list), PlayerESP (client-known player models through walls), ItemOptimizer (client-side aggregation and duplicate model suppression), NoRender (particle creation suppression), DynamicRenderDistance, ItemESP, TargetESP, BlockHighlight.
-- **World:** BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks (first observed in this client session), BurrowFinder, HoleESP, ChunkBorders, Waypoints.
-- **Misc:** AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG.
-- **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats.
+## Completion rules
 
-## Configuration coverage
+A module may be marked complete only after:
+1. Its behavior is implemented in a dedicated handler or a clearly identified shared feature service.
+2. Its settings are specific to the module, validated, persisted and exposed in the GUI.
+3. Enable/disable cleanup restores changed client state.
+4. Conflicts and dependencies are declared.
+5. Errors are isolated to the failing module and surfaced to the user.
+6. Static review and runtime verification are recorded separately.
 
-Numeric settings are persisted in `config/gtpclient.properties` for AutoTotem delay, BaseFinder radius/thresholds, Timer rate, AutoClicker delay, KillAura range/delay, AutoEat hunger threshold, item grouping range/radius, particle/through-wall flags, dynamic view-distance target/min/max, HoleESP radius, AimAssist range/strength, TriggerBot range, Speed/Elytra boost, Zoom factor, AutoShield threat range, ESP distance, chunk-border radius and durability alert threshold.
+## Current honest state
 
-The ClickGUI exposes deep controls for these settings by right-clicking the module. Other modules use fixed/default behavior or have no additional numeric control yet.
-
-## Data and server-authority limits
-
-- ItemOptimizer aggregates only after dropped-item entity data arrives. It reduces duplicate local model rendering, **not server-to-client packet traffic**.
-- PlayerESP/StorageESP can only render entities/block entities already known to the client. They do not expose server-hidden or unloaded objects.
-- BaseFinder and related world tools inspect client-loaded chunks. Results are heuristics, can be incomplete and can contain false positives.
-- FastBreak repeats the regular client block-breaking progress call; it does not bypass server block-breaking rules.
-- FastPlace repeats normal client block-use input; server placement limits still apply.
-- Movement/range/timer/attack behavior is client-side or permission-dependent. Servers can correct, reject or flag it.
-- No anti-cheat, anti-xray or packet-bypass claim is made.
-
-## Verification status
-
-- GitHub Actions run #416: Java 21 Gradle build succeeded.
-- JAR verification succeeded for standalone entrypoint, ClickGUI, Mod Menu integration, required mixins, Fabric metadata and 72 registry entries.
-- Artifact packaging succeeded.
-- No automated in-game integration tests currently exercise every module.
-- No physical Zalith/Android runtime test has been performed. Renderer compatibility, touchscreen layout, memory pressure and actual FPS must be checked on device.
+- 74 registrations are present in the source at this commit.
+- BlockRadar is a new original feature that scans only already-loaded client chunks for a user-selected block set, stores bounded results, renders markers and reports match count.
+- AutoSprint is the first migrated module using the typed setting API end-to-end.
+- The other inherited entries have existing code paths, but have not yet all passed an individual audit. Do not describe all 74 as fully complete.
+- The Exploit category is intentionally empty until a safe, genuinely useful and permission-respecting feature is implemented.

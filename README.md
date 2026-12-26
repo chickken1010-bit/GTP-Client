@@ -36,9 +36,9 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current limitations
 - The legacy ClickGUI still uses a compact hand-written settings panel and does not yet expose the complete typed setting catalog.
-- Only AutoSprint settings are currently wired end-to-end through the generic setting API. Existing feature-specific values are still being migrated.
+- AutoSprint and BlockRadar settings are currently wired end-to-end through the generic setting API. Existing feature-specific values are still being migrated.
 - The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations.
-- HUD editor, multiple profiles, JSON import/export, theme editor, lifecycle callbacks, dependency/conflict graph and automated tests remain in progress.
+- HUD editor, multiple profiles, JSON import/export, theme editor, lifecycle callbacks and automated tests remain in progress.
 - No build or in-game test has been run for this work, by instruction.
 
 ## Research references
