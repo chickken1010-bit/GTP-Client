@@ -32,7 +32,7 @@ public final class PlayerFeatures {
    if(bestSlot>=0)p.getInventory().selectedSlot=bestSlot;
   }
   if(ModuleManager.on("AutoShield")&&shieldWait==0&&p.getOffHandStack().isOf(Items.SHIELD)&&!p.isUsingItem()){
-   boolean threat=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(ModuleSettings.autoShieldRange),e->e!=p&&e.isAlive()&&!(e instanceof net.minecraft.entity.passive.PassiveEntity)).size()>0;
+   boolean threat=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(ModuleManager.settingValue("AutoShield","range",Double.class,(double)ModuleSettings.autoShieldRange)),e->e!=p&&e.isAlive()&&!(e instanceof net.minecraft.entity.passive.PassiveEntity)).size()>0;
    if(threat){mc.interactionManager.interactItem(p,Hand.OFF_HAND);shieldWait=24;shieldStarted=true;}
   }else if(shieldStarted&&(!ModuleManager.on("AutoShield")||shieldWait==0)&&p.isUsingItem()&&p.getActiveHand()==Hand.OFF_HAND){p.stopUsingItem();shieldStarted=false;}
   if(foodWait>0)foodWait--;
@@ -72,7 +72,7 @@ public final class PlayerFeatures {
     for(int inv=9;inv<36&&inv<handler.slots.size();inv++){ItemStack candidate=handler.getSlot(inv).getStack();if(!candidate.isEmpty()&&ItemStack.areItemsEqual(stack,candidate)){mc.interactionManager.clickSlot(handler.syncId,inv,hot,SlotActionType.SWAP,p);break;}}
    }
   }
-  if(ModuleManager.on("AutoEat")&&foodWait==0&&p.getHungerManager().getFoodLevel()<=hungerThreshold&&!p.isUsingItem()){
+  if(ModuleManager.on("AutoEat")&&foodWait==0&&p.getHungerManager().getFoodLevel()<=ModuleManager.settingValue("AutoEat","hungerThreshold",Integer.class,hungerThreshold)&&!p.isUsingItem()){
    int selected=p.getInventory().selectedSlot;
    for(int i=0;i<9;i++){
     var stack=p.getInventory().getStack(i);
