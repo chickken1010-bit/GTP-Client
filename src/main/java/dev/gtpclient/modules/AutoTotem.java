@@ -20,7 +20,7 @@ public final class AutoTotem {
   for(int slot=9;slot<=35&&slot<handler.slots.size();slot++){
    if(handler.getSlot(slot).getStack().isOf(Items.TOTEM_OF_UNDYING)){
     client.interactionManager.clickSlot(handler.syncId,slot,40,SlotActionType.SWAP,player);
-    wait=Math.max(1,delayTicks);return;
+    wait=Math.max(1,ModuleManager.settingValue("AutoTotem","delayTicks",Integer.class,delayTicks));return;
    }
   }
  }
