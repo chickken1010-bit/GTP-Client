@@ -5,6 +5,21 @@ import java.util.Set;
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
  public static void attach(ModuleManager.Module m){switch(m.name){
+ case "KillAura"->{m.addSetting(ModuleSetting.decimal("range","Attack Range","Maximum target distance in blocks.",4.0,2.0,6.0));m.addSetting(ModuleSetting.integer("delayTicks","Attack Delay","Ticks between successful attacks.",10,1,30));}
+ case "TriggerBot"->{m.addSetting(ModuleSetting.decimal("range","Trigger Range","Maximum crosshair target distance.",4.0,2.0,8.0));}
+ case "Criticals"->{m.addSetting(ModuleSetting.decimal("range","Critical Range","Maximum target distance.",4.0,2.0,8.0));}
+ case "AimAssist"->{m.addSetting(ModuleSetting.decimal("range","Aim Range","Target acquisition radius.",5.0,2.0,12.0));m.addSetting(ModuleSetting.decimal("strength","Aim Strength","Yaw correction strength percentage.",12.0,1.0,50.0));}
+ case "AutoClicker"->{m.addSetting(ModuleSetting.decimal("range","Attack Range","Maximum target distance.",4.2,2.0,6.0));m.addSetting(ModuleSetting.integer("delayTicks","Click Delay","Minimum ticks between attacks.",2,1,20));}
+ case "Speed"->{m.addSetting(ModuleSetting.decimal("boost","Movement Boost","Local ground movement boost.",0.025,0.005,0.08));}
+ case "ElytraFly"->{m.addSetting(ModuleSetting.decimal("boost","Glide Boost","Directional glide assistance.",0.35,0.05,1.0));}
+ case "Zoom"->{m.addSetting(ModuleSetting.integer("fovDivisor","FOV Divisor","Divide the current FOV by this value.",3,2,8));}
+ case "Velocity"->{m.addSetting(ModuleSetting.decimal("horizontalScale","Horizontal Scale","Horizontal knockback multiplier.",0.45,0.0,1.0));}
+ case "AutoShield"->{m.addSetting(ModuleSetting.decimal("range","Threat Range","Nearby threat detection radius.",4.0,2.0,10.0));}
+ case "AutoEat"->{m.addSetting(ModuleSetting.integer("hungerThreshold","Hunger Threshold","Eat at or below this hunger level.",16,1,20));}
+ case "AutoTotem"->{m.addSetting(ModuleSetting.integer("delayTicks","Swap Delay","Ticks between offhand totem swaps.",20,1,40));}
+ case "Timer"->{m.addSetting(ModuleSetting.decimal("tickRate","Tick Rate","Requested local world tick rate.",30.0,15.0,60.0));}
+ case "Reach"->{m.addSetting(ModuleSetting.decimal("entityReach","Entity Reach","Requested entity interaction range.",6.0,3.0,6.0));m.addSetting(ModuleSetting.decimal("blockReach","Block Reach","Requested block interaction range.",6.0,3.0,6.0));}
+ case "Step"->{m.addSetting(ModuleSetting.decimal("height","Step Height","Requested step height.",1.0,0.6,2.5));}
  case "BlockBreakEstimator"->{m.addSetting(ModuleSetting.bool("showHardness","Show Hardness","Display block hardness.",true));m.addSetting(ModuleSetting.bool("showTool","Show Tool Speed","Display current tool mining speed.",true));}
  case "ClientTickRateHUD"->{m.addSetting(ModuleSetting.bool("showAverage","Show Average","Display a rolling average.",true));}
  case "PlayerProximityAlert"->{m.addSetting(ModuleSetting.integer("range","Detection Range","Alert radius in blocks.",32,8,128));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts per player.",15,5,120));}
