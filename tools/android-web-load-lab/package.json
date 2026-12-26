@@ -1,0 +1,8 @@
+{
+  "name": "android-web-load-lab",
+  "version": "2.0.1",
+  "private": true,
+  "description": "Capped localhost-only load test UI for Termux",
+  "scripts": {"start": "node server.js"},
+  "engines": {"node": ">=18"}
+}
