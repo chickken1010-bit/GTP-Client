@@ -1,3 +1,5 @@
+> **Tài liệu lưu trữ:** Danh mục này mô tả nhánh Meteor-addon cũ với mã nguồn `dev/baoplus/addon`. Nó không đại diện cho danh mục BảoPlusClient độc lập hiện tại. Xem [MODULE_AUDIT.md](MODULE_AUDIT.md) để biết 149 module trên nhánh standalone và trạng thái triển khai hiện tại. Mã độc lập nằm trong `dev/gtpclient`; không thêm phụ thuộc Meteor.
+
 # Danh mục module BaoPlus — tiếng Việt
 
 ## Chu kỳ 1 — Core / Zalith UI
