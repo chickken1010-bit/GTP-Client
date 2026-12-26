@@ -81,6 +81,7 @@ public final class ModuleManager {
   add("Timer","Adjust local world tick rate; multiplayer servers may correct it",Category.MISC,false);
   add("AutoGG","Send gg after common victory messages",Category.AUTOMATION,false);
   add("ServerSafe","Suppress automation, movement modifiers and through-wall/scanner modules for strict multiplayer servers",Category.UTILITY,false);
+  add("InventoryLedger","Track item gains and losses in your own inventory",Category.UTILITY,false);
 
   add("FPS","Display frames per second",Category.HUD,false);
   add("Ping","Display server latency",Category.HUD,false);
@@ -92,6 +93,7 @@ public final class ModuleManager {
   add("DurabilityAlert","Show armor and held-item durability warnings",Category.HUD,false);
   add("SessionStats","Show current player session time and play statistics",Category.HUD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
+  ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleDependencyManager.registerConflict("Flight","ElytraFly");
  }
  private static void add(String n,String d,Category c,boolean e){Module module=new Module(n,d,c,e);ModuleSettingsCatalog.attach(module);MODULES.add(module);}
@@ -104,6 +106,7 @@ public final class ModuleManager {
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
   WorldFeatures.tick(client);
+  if(!on("InventoryLedger"))InventoryLedger.resetBaseline();
   ModuleRuntime.tick(client);
   if(client.player==null||client.world==null)return;
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);

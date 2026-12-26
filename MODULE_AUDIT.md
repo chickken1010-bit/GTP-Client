@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 74 modules.  
+**Current registry size:** 75 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -95,8 +95,10 @@ A module may be marked complete only after:
 
 ## Current honest state
 
-- 74 registrations are present in the source at this commit.
-- BlockRadar is a new original feature that scans only already-loaded client chunks for a user-selected block set, stores bounded results, renders markers and reports match count.
+- 75 registrations are present in the source at this commit.
+- BlockRadar and InventoryLedger are new first-party features that scans only already-loaded client chunks for a user-selected block set, stores bounded results, renders markers and reports match count.
 - AutoSprint is the first migrated module using the typed setting API end-to-end.
 - The other inherited entries have existing code paths, but have not yet all passed an individual audit. Do not describe all 74 as fully complete.
 - The Exploit category is intentionally empty until a safe, genuinely useful and permission-respecting feature is implemented.
+
+| UTILITY | InventoryLedger | Track item gains and losses in your own inventory | New implementation in this branch; build/runtime unverified |

@@ -9,15 +9,15 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 - Standalone Fabric client entrypoint and its own module registry
 
 ## Current implementation state
-- New original module: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 74 module registrations (73 inherited plus the new BlockRadar module). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
+- 75 module registrations (73 inherited plus BlockRadar and InventoryLedger). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
 - Settings and keybinds persist in config/baoplusclient.properties; legacy gtpclient.properties is imported when the new file does not exist.
 - AutoSprint is the first module with its own runtime-connected settings: mode, forward-only, ground-only, movement requirement, collision handling, water/sneak pauses and activation delay.
 
-## Module groups
+- **InventoryLedger** records item-count gains/losses in the player's own inventory, keeps a bounded history, optionally includes armor/offhand and can notify via action bar/HUD.\n\n## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 

@@ -9,7 +9,9 @@ public final class HudFeatures {
    MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null)return;
    int x=8,y=8;
    if(ModuleManager.on("Watermark")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BảoPlusClient 1.0"),x,y,0xFFFFFFFF);y+=11;}
-   if(ModuleManager.on("BlockRadar")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BlockRadar: "+BlockRadar.matches().size()+" matches"),x,y,0xFF55D6A5);y+=11;}\n   if(ModuleManager.on("FPS")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("FPS: "+mc.getCurrentFps()),x,y,0xFFFFFFFF);y+=11;}
+   if(ModuleManager.on("InventoryLedger")&&ModuleManager.settingValue("InventoryLedger","showOnHud",Boolean.class,true)){for(String entry:InventoryLedger.recent()){draw.drawTextWithShadow(mc.textRenderer,Text.literal(entry),x,y,0xFFB9D9FF);y+=11;}}
+   if(ModuleManager.on("BlockRadar")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BlockRadar: "+BlockRadar.matches().size()+" matches"),x,y,0xFF55D6A5);y+=11;}
+   if(ModuleManager.on("FPS")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("FPS: "+mc.getCurrentFps()),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("Coordinates")){var p=mc.player.getBlockPos();draw.drawTextWithShadow(mc.textRenderer,Text.literal("XYZ: "+p.getX()+" "+p.getY()+" "+p.getZ()),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("Ping")&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Ping: "+e.getLatency()+" ms"),x,y,0xFFFFFFFF);y+=11;}}
    if(ModuleManager.on("NameTags")){for(var other:mc.world.getPlayers()){if(other==mc.player||other.squaredDistanceTo(mc.player)>128.0*128.0)continue;draw.drawTextWithShadow(mc.textRenderer,Text.literal(other.getGameProfile().getName()+"  "+String.format(java.util.Locale.ROOT,"%.1fm",Math.sqrt(other.squaredDistanceTo(mc.player)))),mc.getWindow().getScaledWidth()-150,y,0xFFFFD080);y+=11;}}
