@@ -165,6 +165,15 @@ public final class ClickGuiScreen extends Screen {
             settingLine(ctx, x, lineY, "Target FPS: " + PerformanceSettings.targetFps, w); lineY += 22;
             settingLine(ctx, x, lineY, "Minimum view distance: " + PerformanceSettings.minViewDistance, w); lineY += 22;
             settingLine(ctx, x, lineY, "Maximum view distance: " + PerformanceSettings.maxViewDistance, w);
+        } else if ("HoleESP".equals(selected)) {
+            settingLine(ctx, x, lineY, "Scan radius: " + WorldFeatures.holeRadius + " blocks", w); lineY += 22;
+            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+        } else if ("Waypoints".equals(selected)) {
+            settingLine(ctx, x, lineY, "Saved points: " + WaypointManager.all().size(), w); lineY += 22;
+            settingLine(ctx, x, lineY, "/gtp waypoint add <name>", w); lineY += 22;
+            settingLine(ctx, x, lineY, "/gtp waypoint list / remove <name>", w);
+        } else if ("Zoom".equals(selected)) {
+            settingLine(ctx, x, lineY, "Hold C while module is enabled", w);
         } else {
             settingLine(ctx, x, lineY, "No custom values exposed yet.", w); lineY += 20;
             settingLine(ctx, x, lineY, "More module settings will be added per feature.", w);

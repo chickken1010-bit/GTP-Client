@@ -9,6 +9,10 @@ import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.WorldRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.EntityHitResult;
+import dev.gtpclient.modules.WorldFeatures;
+import dev.gtpclient.modules.WaypointManager;
 import net.minecraft.util.math.Vec3d;
 public final class BaseFinderRenderer {
  private BaseFinderRenderer(){}
@@ -18,7 +22,9 @@ public final class BaseFinderRenderer {
   boolean chunks=BaseFinder.enabled||ModuleManager.on("StashFinder")||ModuleManager.on("QuartzDetector"),newChunks=ModuleManager.on("NewChunks");
   boolean storage=ModuleManager.on("StorageESP"),portals=ModuleManager.on("PortalFinder");
   boolean entities=ModuleManager.on("EntityESP"),items=ModuleManager.on("ItemESP"),tracers=ModuleManager.on("Tracers"),burrow=ModuleManager.on("BurrowFinder");
-  if(!chunks&&!newChunks&&!storage&&!portals&&!entities&&!items&&!tracers&&!burrow)return;
+  boolean holes=ModuleManager.on("HoleESP"),borders=ModuleManager.on("ChunkBorders"),waypoints=ModuleManager.on("Waypoints");
+  boolean target=ModuleManager.on("TargetESP"),block=ModuleManager.on("BlockHighlight");
+  if(!chunks&&!newChunks&&!storage&&!portals&&!entities&&!items&&!tracers&&!burrow&&!holes&&!borders&&!waypoints&&!target&&!block)return;
   Vec3d camera=context.camera().getPos();VertexConsumer lines=context.consumers().getBuffer(RenderLayer.getLines());
   var matrices=context.matrixStack();matrices.push();matrices.translate(-camera.x,-camera.y,-camera.z);
   if(chunks)for(long key:BaseFinder.findings()){
@@ -27,8 +33,13 @@ public final class BaseFinderRenderer {
   }
   if(newChunks)for(long key:BaseFinder.firstSeenChunks()){int cx=(int)key,cz=(int)(key>>32);double x=cx*16.0,z=cz*16.0;WorldRenderer.drawBox(matrices,lines,x,context.world().getBottomY(),z,x+16.0,context.world().getTopY(),z+16.0,0.15f,0.55f,1.0f,0.55f);}
   if(storage)for(var pos:BaseFinder.storagePositions())WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.15f,0.9f,1.0f,1.0f);
+  if(holes)for(var pos:WorldFeatures.holes())WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+2.0,pos.getZ()+1.0,0.2f,1.0f,0.45f,1.0f);
+  if(borders&&MinecraftClient.getInstance().player!=null){var cp=MinecraftClient.getInstance().player.getChunkPos();for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){double bx=(cp.x+dx)*16.0,bz=(cp.z+dz)*16.0;WorldRenderer.drawBox(matrices,lines,bx,context.world().getBottomY(),bz,bx+16.0,context.world().getTopY(),bz+16.0,0.3f,0.7f,1.0f,0.45f);}}
+  if(waypoints)for(var wp:WaypointManager.all())if(wp.dimension().equals(context.world().getRegistryKey().getValue().toString())){double wx=wp.x()+0.5,wz=wp.z()+0.5;WorldRenderer.drawBox(matrices,lines,wx-0.3,wp.y(),wz-0.3,wx+0.3,wp.y()+2.0,wz+0.3,1.0f,0.8f,0.15f,1.0f);var entry=matrices.peek();lines.vertex(entry,(float)camera.x,(float)camera.y,(float)camera.z).color(1.0f,0.8f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);lines.vertex(entry,(float)wx,(float)(wp.y()+1.0),(float)wz).color(1.0f,0.8f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);}
   if(portals)for(var pos:BaseFinder.portalPositions())WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.7f,0.15f,1.0f,1.0f);
   if(burrow)for(var player:context.world().getPlayers()){if(player==MinecraftClient.getInstance().player)continue;var pos=player.getBlockPos();var block=context.world().getBlockState(pos).getBlock();if(block==net.minecraft.block.Blocks.OBSIDIAN||block==net.minecraft.block.Blocks.ENDER_CHEST||block==net.minecraft.block.Blocks.ANVIL||block==net.minecraft.block.Blocks.CHIPPED_ANVIL||block==net.minecraft.block.Blocks.DAMAGED_ANVIL)WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,1.0f,0.1f,0.1f,1.0f);}
+  if(target&&MinecraftClient.getInstance().crosshairTarget instanceof EntityHitResult hit&&hit.getEntity()!=MinecraftClient.getInstance().player)WorldRenderer.drawBox(matrices,lines,hit.getEntity().getBoundingBox(),1.0f,0.75f,0.05f,1.0f);
+  if(block&&MinecraftClient.getInstance().crosshairTarget instanceof BlockHitResult blockHit){var pos=blockHit.getBlockPos();WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.95f,0.95f,0.95f,1.0f);}
   if(entities||items||tracers)for(Entity entity:context.world().getEntities()){
    if(entity.squaredDistanceTo(camera)>64.0*64.0||entity==MinecraftClient.getInstance().player)continue;
    if(tracers){var entry=matrices.peek();lines.vertex(entry,(float)camera.x,(float)camera.y,(float)camera.z).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);lines.vertex(entry,(float)entity.getX(),(float)(entity.getY()+entity.getHeight()*0.5),(float)entity.getZ()).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);}

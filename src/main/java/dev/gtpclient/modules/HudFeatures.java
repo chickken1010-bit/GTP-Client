@@ -14,6 +14,10 @@ public final class HudFeatures {
    if(ModuleManager.on("Ping")&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Ping: "+e.getLatency()+" ms"),x,y,0xFFFFFFFF);y+=11;}}
    if(ModuleManager.on("NameTags")){for(var other:mc.world.getPlayers()){if(other==mc.player||other.squaredDistanceTo(mc.player)>128.0*128.0)continue;draw.drawTextWithShadow(mc.textRenderer,Text.literal(other.getGameProfile().getName()+"  "+String.format(java.util.Locale.ROOT,"%.1fm",Math.sqrt(other.squaredDistanceTo(mc.player)))),mc.getWindow().getScaledWidth()-150,y,0xFFFFD080);y+=11;}}
    if(ModuleManager.on("ArmorHUD")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Armor: "+mc.player.getArmor()),x,y,0xFFFFFFFF);y+=11;}
+   if(ModuleManager.on("DurabilityAlert")){
+    for(var stack:mc.player.getInventory().main){if(!stack.isEmpty()&&stack.isDamageable()){int left=stack.getMaxDamage()-stack.getDamage();if(left<=Math.max(5,stack.getMaxDamage()/5)){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Low durability: "+stack.getName().getString()+" ("+left+")"),x,y,0xFFFF7777);y+=11;}}}
+   }
+   if(ModuleManager.on("SessionStats")){long seconds=Math.max(0,mc.player.age/20L);draw.drawTextWithShadow(mc.textRenderer,Text.literal("Session: "+(seconds/3600)+"h "+((seconds/60)%60)+"m "+(seconds%60)+"s"),x,y,0xFFB5D8FF);y+=11;}
    if(ModuleManager.on("PerformanceHUD")){
     Runtime runtime=Runtime.getRuntime();long used=(runtime.totalMemory()-runtime.freeMemory())/(1024L*1024L);long max=runtime.maxMemory()/(1024L*1024L);
     int view=mc.options.getViewDistance().getValue();

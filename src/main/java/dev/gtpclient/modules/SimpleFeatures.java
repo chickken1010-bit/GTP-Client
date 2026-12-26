@@ -15,11 +15,18 @@ public final class SimpleFeatures {
  public static int clickDelayTicks=2;
  public static int auraRange=4;
  public static int auraDelay=10;
- private static int auraWait=0,clickWait=0,afkWait=0; private static boolean autoWalkWasOn=false;
+ public static boolean zoomHeld=false;
+ private static int auraWait=0,clickWait=0,afkWait=0,parkourWait=0; private static boolean autoWalkWasOn=false,safeWalkForced=false;
+ private static double originalFov=-1.0;
  private SimpleFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.world==null)return;
   var p=mc.player;
+  if(ModuleManager.on("Zoom")&&zoomHeld){if(originalFov<0)originalFov=mc.options.getFov().getValue();mc.options.getFov().setValue((int)Math.max(25,originalFov/3.0));}
+  else if(originalFov>=0){mc.options.getFov().setValue((int)originalFov);originalFov=-1.0;}
+  if(ModuleManager.on("SafeWalk")&&p.isOnGround()&&p.forwardSpeed!=0){var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.55,p.getY()-0.1,p.getZ()+v.z*0.55);safeWalkForced=mc.world.getBlockState(edge).isAir();if(safeWalkForced)p.setSneaking(true);}
+  else if(safeWalkForced){if(!mc.options.sneakKey.isPressed()&&!ModuleManager.on("AutoSneak"))p.setSneaking(false);safeWalkForced=false;}
+  if(ModuleManager.on("Parkour")&&p.isOnGround()&&p.forwardSpeed>0.05f){if(parkourWait>0)parkourWait--;else{var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.8,p.getY()-0.1,p.getZ()+v.z*0.8);if(mc.world.getBlockState(edge).isAir()){p.jump();parkourWait=6;}}}else if(parkourWait>0)parkourWait--;
   if(ModuleManager.on("Jesus")&&p.isTouchingWater()&&!p.isSubmergedInWater()){var waterVelocity=p.getVelocity();if(waterVelocity.y<0.0)p.setVelocity(waterVelocity.x,0.08,waterVelocity.z);}
   if(ModuleManager.on("ElytraFly")&&p.isFallFlying()){var look=p.getRotationVector();var glide=p.getVelocity();p.setVelocity(glide.x*0.99+look.x*0.035,glide.y*0.99+look.y*0.025,glide.z*0.99+look.z*0.035);}
   if(ModuleManager.on("Speed")&&p.forwardSpeed!=0&&p.isOnGround()){var look=p.getRotationVector();p.addVelocity(look.x*0.025,0.0,look.z*0.025);}

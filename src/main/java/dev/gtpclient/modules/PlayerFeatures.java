@@ -3,6 +3,11 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ArmorItem;
+import net.minecraft.item.AxeItem;
+import net.minecraft.item.SwordItem;
+import net.minecraft.item.Items;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.hit.EntityHitResult;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
 import net.minecraft.item.ItemStack;
@@ -13,11 +18,23 @@ import net.minecraft.enchantment.Enchantments;
 import net.minecraft.registry.RegistryKeys;
 public final class PlayerFeatures {
  private static int originalSlot=-1;
- public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0,mendWait=0,mendOriginalSlot=-1;
+ public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0,mendWait=0,mendOriginalSlot=-1,shieldWait=0;
+ private static boolean shieldStarted=false;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.interactionManager==null)return;
   var p=mc.player;
+  if(shieldWait>0)shieldWait--;
+  if(ModuleManager.on("AutoWeapon")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof EntityHitResult weaponHit&&weaponHit.getEntity() instanceof LivingEntity weaponTarget){
+   boolean shielded=weaponTarget instanceof net.minecraft.entity.player.PlayerEntity targetPlayer&&targetPlayer.isBlocking();
+   int bestSlot=-1;
+   for(int slot=0;slot<9;slot++){var item=p.getInventory().getStack(slot).getItem();if(shielded&&item instanceof AxeItem){bestSlot=slot;break;}if(!shielded&&item instanceof SwordItem&&bestSlot<0)bestSlot=slot;}
+   if(bestSlot>=0)p.getInventory().selectedSlot=bestSlot;
+  }
+  if(ModuleManager.on("AutoShield")&&shieldWait==0&&p.getOffHandStack().isOf(Items.SHIELD)&&!p.isUsingItem()){
+   boolean threat=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(4.0),e->e!=p&&e.isAlive()&&!(e instanceof net.minecraft.entity.passive.PassiveEntity)).size()>0;
+   if(threat){mc.interactionManager.interactItem(p,Hand.OFF_HAND);shieldWait=24;shieldStarted=true;}
+  }else if(shieldStarted&&(!ModuleManager.on("AutoShield")||shieldWait==0)&&p.isUsingItem()&&p.getActiveHand()==Hand.OFF_HAND){p.stopUsingItem();shieldStarted=false;}
   if(foodWait>0)foodWait--;
   if(mendWait>0)mendWait--;
   if(ModuleManager.on("AutoMend")&&mendWait==0&&!p.isUsingItem()){

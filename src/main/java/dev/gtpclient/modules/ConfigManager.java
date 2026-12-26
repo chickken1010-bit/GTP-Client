@@ -23,6 +23,7 @@ public final class ConfigManager {
    PerformanceSettings.targetFps=integer(p,"performance.targetFps",45,20,120);
    PerformanceSettings.minViewDistance=integer(p,"performance.minViewDistance",4,2,16);
    PerformanceSettings.maxViewDistance=integer(p,"performance.maxViewDistance",12,4,32);
+   WorldFeatures.holeRadius=integer(p,"world.holeRadius",8,2,16);
   }catch(Exception ignored){}
  }
  public static void save(){

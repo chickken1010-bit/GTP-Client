@@ -16,6 +16,8 @@ public final class ModuleManager {
   add("AutoClicker","Repeat normal attacks at a configurable delay",Category.COMBAT,false);
   add("Criticals","Attack during a legitimate falling window",Category.COMBAT,false);
   add("Velocity","Reduce local horizontal knockback; server may correct it",Category.COMBAT,false);
+  add("AutoWeapon","Choose a sword or axe for the current target",Category.COMBAT,false);
+  add("AutoShield","Raise an offhand shield when a nearby target threatens you",Category.COMBAT,false);
 
   add("AutoArmor","Automatic armor equip",Category.PLAYER,false);
   add("AutoEat","Eat food automatically below configurable hunger",Category.PLAYER,false);
@@ -40,6 +42,9 @@ public final class ModuleManager {
   add("NoFall","Local safe-fall attribute helper; server may override",Category.MOVEMENT,false);
   add("Reach","Adjust local interaction attribute; server remains authoritative",Category.MOVEMENT,false);
   add("Step","Adjust local step-height attribute",Category.MOVEMENT,false);
+  add("SafeWalk","Prevent walking off edges while grounded",Category.MOVEMENT,false);
+  add("Parkour","Auto-jump across a one-block gap while moving",Category.MOVEMENT,false);
+  add("Zoom","Hold the configured zoom key while this module is enabled",Category.MOVEMENT,false);
 
   add("Fullbright","Raise gamma while enabled",Category.RENDER,false);
   add("NoWeather","Hide rain and thunder on the local client",Category.RENDER,false);
@@ -51,8 +56,19 @@ public final class ModuleManager {
   add("ItemOptimizer","Group nearby matching dropped stacks and skip duplicate item models",Category.RENDER,false);
   add("NoRender","Suppress local particles and selected visual effects",Category.RENDER,false);
   add("DynamicRenderDistance","Adapt client view distance to maintain a target FPS",Category.RENDER,false);
+  add("ItemESP","Highlight dropped item entities known to the client",Category.RENDER,false);
+  add("TargetESP","Highlight the entity under the crosshair",Category.RENDER,false);
+  add("BlockHighlight","Highlight the block under the crosshair",Category.RENDER,false);
 
   add("BaseFinder","Scan loaded chunks for suspicious quartz builds and storage",Category.WORLD,false);
+  add("StashFinder","Flag loaded chunks with unusually dense storage blocks",Category.WORLD,false);
+  add("QuartzDetector","Flag loaded chunks with large quartz-build clusters",Category.WORLD,false);
+  add("PortalFinder","Mark portal blocks in loaded chunks",Category.WORLD,false);
+  add("NewChunks","Mark chunks first observed during this client session",Category.WORLD,false);
+  add("BurrowFinder","Highlight known burrow block positions under nearby players",Category.WORLD,false);
+  add("HoleESP","Find bedrock/obsidian 1x1 safe holes near the player",Category.WORLD,false);
+  add("ChunkBorders","Draw the boundaries of nearby loaded chunks",Category.WORLD,false);
+  add("Waypoints","Show saved waypoints in the current dimension",Category.WORLD,false);
 
   add("AutoFish","Cast and reel a fishing rod automatically",Category.MISC,false);
   add("AutoTool","Select fastest hotbar tool for targeted block",Category.MISC,false);
@@ -60,6 +76,7 @@ public final class ModuleManager {
   add("FastPlace","Repeat normal block-use input; server placement limits still apply",Category.MISC,false);
   add("FastBreak","Repeat normal block-breaking progress input",Category.MISC,false);
   add("Timer","Adjust local world tick rate; multiplayer servers may correct it",Category.MISC,false);
+  add("AutoGG","Send gg after common victory messages",Category.MISC,false);
 
   add("FPS","Display frames per second",Category.HUD,false);
   add("Ping","Display server latency",Category.HUD,false);
@@ -68,6 +85,8 @@ public final class ModuleManager {
   add("Keystrokes","Display pressed movement keys",Category.HUD,false);
   add("Watermark","Display GTP Client watermark",Category.HUD,false);
   add("PerformanceHUD","Display FPS, Java heap, view distance and Sodium status",Category.HUD,false);
+  add("DurabilityAlert","Show armor and held-item durability warnings",Category.HUD,false);
+  add("SessionStats","Show current player session time and play statistics",Category.HUD,false);
  }
  private static void add(String n,String d,Category c,boolean e){MODULES.add(new Module(n,d,c,e));}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
@@ -76,6 +95,7 @@ public final class ModuleManager {
  public static void tick(MinecraftClient client){
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
+  WorldFeatures.tick(client);
   if(client.player==null||client.world==null)return;
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
   if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(100.0);}

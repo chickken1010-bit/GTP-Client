@@ -9,7 +9,8 @@
   "environment": "client",
   "mixins": ["gtpclient.mixins.json"],
   "entrypoints": {
-    "client": ["dev.gtpclient.GTPClient"]
+    "client": ["dev.gtpclient.GTPClient"],
+    "modmenu": ["dev.gtpclient.integration.GTPModMenu"]
   },
   "suggests": {
     "sodium": "*",

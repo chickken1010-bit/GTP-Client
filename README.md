@@ -45,3 +45,14 @@ Pushes and pull requests to `standalone-client` run GitHub Actions and upload a 
 - Dynamic Render Distance can reduce the client's configured view distance when FPS falls below the selected target and restore the original value when disabled.
 - PerformanceHUD reports FPS, Java heap use, view distance and whether Sodium is detected.
 - Settings are saved in config/gtpclient.properties. Right-click module rows for settings; left click toggles.
+
+
+## Additional module coverage
+- Combat additions: AutoWeapon and AutoShield, plus existing AutoTotem, KillAura, TriggerBot, AimAssist, AutoClicker, Criticals and Velocity.
+- Movement additions: SafeWalk, Parkour and hold-key Zoom (C), alongside existing movement modules.
+- Render additions: ItemESP, TargetESP and BlockHighlight.
+- World additions: StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder, HoleESP, ChunkBorders and Waypoints.
+- Utility/HUD additions: AutoGG, DurabilityAlert and SessionStats.
+- Waypoints persist in `config/gtpclient-waypoints.tsv`. Commands: `/gtp waypoint add <name>`, `/gtp waypoint list`, `/gtp waypoint remove <name>`.
+- HoleESP checks only the nearby client-loaded area for 1x1 bedrock/obsidian holes; it is not a server data bypass.
+- Mod Menu integration is optional and uses Mod Menu 11.0.3 for Minecraft 1.21–1.21.1. The mod remains launchable without Mod Menu.

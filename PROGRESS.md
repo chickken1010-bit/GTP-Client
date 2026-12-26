@@ -336,3 +336,13 @@
 - Added optional Fabric performance mod recommendations. Sodium/Lithium/FerriteCore/ImmediatelyFast/EntityCulling/Krypton are separate mods, not bundled in the GTP JAR.
 - Protocol limitation: the client cannot ask a multiplayer server to send only one entity packet for many dropped stacks while retaining exact item counts. Aggregation happens after packets arrive; the client suppresses duplicate local rendering only.
 - Build verification and device/runtime testing remain separate; CI passing does not prove the client has been tested on a physical Zalith device.
+
+
+## Module completion pass — 2026-12-26
+- Added 19 named modules to the standalone catalogue, expanding the registry from 53 to 72 entries.
+- Ported orphaned renderer/scanner features into the visible menu: StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder and ItemESP.
+- Added SafeWalk, Parkour, Zoom, AutoWeapon, AutoShield, AutoGG, HoleESP, ChunkBorders, Waypoints, TargetESP, BlockHighlight, DurabilityAlert and SessionStats.
+- Added persistent local waypoints and command interface.
+- Added optional Mod Menu 11.0.3 config-screen entrypoint; it remains an optional integration, not a mandatory runtime dependency.
+- All behavior remains client-side and limited to data/blocks/entities already loaded or supplied to the client; no server anti-cheat or anti-xray bypass is claimed.
+- CI builds and validates the standalone jar; physical-device runtime verification is still required on Zalith.
