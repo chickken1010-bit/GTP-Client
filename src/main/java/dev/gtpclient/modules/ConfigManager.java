@@ -24,6 +24,16 @@ public final class ConfigManager {
    PerformanceSettings.minViewDistance=integer(p,"performance.minViewDistance",4,2,16);
    PerformanceSettings.maxViewDistance=integer(p,"performance.maxViewDistance",12,4,32);
    WorldFeatures.holeRadius=integer(p,"world.holeRadius",8,2,16);
+   ModuleSettings.aimRange=integer(p,"aim.range",5,2,12);
+   ModuleSettings.aimStrength=integer(p,"aim.strength",12,1,50);
+   ModuleSettings.triggerRange=integer(p,"trigger.range",4,2,8);
+   ModuleSettings.speedBoost=integer(p,"speed.boost",25,5,80);
+   ModuleSettings.elytraBoost=integer(p,"elytra.boost",35,5,100);
+   ModuleSettings.zoomDivisor=integer(p,"zoom.divisor",3,2,8);
+   ModuleSettings.autoShieldRange=integer(p,"shield.range",4,2,10);
+   ModuleSettings.espRange=integer(p,"esp.range",64,8,128);
+   ModuleSettings.chunkBorderRadius=integer(p,"chunk.radius",1,0,4);
+   ModuleSettings.durabilityPercent=integer(p,"durability.percent",20,5,60);
   }catch(Exception ignored){}
  }
  public static void save(){

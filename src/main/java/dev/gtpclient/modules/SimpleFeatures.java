@@ -22,14 +22,14 @@ public final class SimpleFeatures {
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.world==null)return;
   var p=mc.player;
-  if(ModuleManager.on("Zoom")&&zoomHeld){if(originalFov<0)originalFov=mc.options.getFov().getValue();mc.options.getFov().setValue((int)Math.max(25,originalFov/3.0));}
+  if(ModuleManager.on("Zoom")&&zoomHeld){if(originalFov<0)originalFov=mc.options.getFov().getValue();mc.options.getFov().setValue((int)Math.max(25,originalFov/(double)ModuleSettings.zoomDivisor));}
   else if(originalFov>=0){mc.options.getFov().setValue((int)originalFov);originalFov=-1.0;}
   if(ModuleManager.on("SafeWalk")&&p.isOnGround()&&p.forwardSpeed!=0){var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.55,p.getY()-0.1,p.getZ()+v.z*0.55);safeWalkForced=mc.world.getBlockState(edge).isAir();if(safeWalkForced)p.setSneaking(true);}
   else if(safeWalkForced){if(!mc.options.sneakKey.isPressed()&&!ModuleManager.on("AutoSneak"))p.setSneaking(false);safeWalkForced=false;}
   if(ModuleManager.on("Parkour")&&p.isOnGround()&&p.forwardSpeed>0.05f){if(parkourWait>0)parkourWait--;else{var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.8,p.getY()-0.1,p.getZ()+v.z*0.8);if(mc.world.getBlockState(edge).isAir()){p.jump();parkourWait=6;}}}else if(parkourWait>0)parkourWait--;
   if(ModuleManager.on("Jesus")&&p.isTouchingWater()&&!p.isSubmergedInWater()){var waterVelocity=p.getVelocity();if(waterVelocity.y<0.0)p.setVelocity(waterVelocity.x,0.08,waterVelocity.z);}
-  if(ModuleManager.on("ElytraFly")&&p.isFallFlying()){var look=p.getRotationVector();var glide=p.getVelocity();p.setVelocity(glide.x*0.99+look.x*0.035,glide.y*0.99+look.y*0.025,glide.z*0.99+look.z*0.035);}
-  if(ModuleManager.on("Speed")&&p.forwardSpeed!=0&&p.isOnGround()){var look=p.getRotationVector();p.addVelocity(look.x*0.025,0.0,look.z*0.025);}
+  if(ModuleManager.on("ElytraFly")&&p.isFallFlying()){var look=p.getRotationVector();var glide=p.getVelocity();p.setVelocity(glide.x*0.99+look.x*(ModuleSettings.elytraBoost/1000.0),glide.y*0.99+look.y*(ModuleSettings.elytraBoost/1400.0),glide.z*0.99+look.z*(ModuleSettings.elytraBoost/1000.0));}
+  if(ModuleManager.on("Speed")&&p.forwardSpeed!=0&&p.isOnGround()){var look=p.getRotationVector();p.addVelocity(look.x*(ModuleSettings.speedBoost/1000.0),0.0,look.z*(ModuleSettings.speedBoost/1000.0));}
   if(ModuleManager.on("Velocity")&&p.hurtTime>0){var v=p.getVelocity();p.setVelocity(v.x*0.45,v.y,v.z*0.45);}
   if(mc.currentScreen!=null&&ModuleManager.on("InventoryMove")){
    long window=mc.getWindow().getHandle();
@@ -48,16 +48,16 @@ public final class SimpleFeatures {
   if(ModuleManager.on("AutoJump")&&p.isOnGround()&&p.forwardSpeed!=0)p.jump();
   if(ModuleManager.on("AutoSneak"))p.setSneaking(true);else if(p.isSneaking()&&!mc.options.sneakKey.isPressed())p.setSneaking(false);
   if(ModuleManager.on("AntiBlindness")){p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}
-  if(ModuleManager.on("Criticals")&&mc.crosshairTarget instanceof EntityHitResult critHit&&critHit.getEntity() instanceof LivingEntity critTarget&&valid(p,critTarget,4.2)&&p.fallDistance>0.0f&&!p.isOnGround()&&!p.isTouchingWater()&&p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(critTarget);p.swingHand(Hand.MAIN_HAND);}
-  if(ModuleManager.on("TriggerBot")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,4.2)){
+  if(ModuleManager.on("Criticals")&&mc.crosshairTarget instanceof EntityHitResult critHit&&critHit.getEntity() instanceof LivingEntity critTarget&&valid(p,critTarget,ModuleSettings.triggerRange)&&p.fallDistance>0.0f&&!p.isOnGround()&&!p.isTouchingWater()&&p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(critTarget);p.swingHand(Hand.MAIN_HAND);}
+  if(ModuleManager.on("TriggerBot")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,ModuleSettings.triggerRange)){
    if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);}
   }
   if(ModuleManager.on("AutoClicker")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,4.2)){
    if(clickWait>0)clickWait--;else if(p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(target);p.swingHand(Hand.MAIN_HAND);clickWait=Math.max(1,clickDelayTicks);}
   }else clickWait=0;
   if(ModuleManager.on("AimAssist")){
-   LivingEntity aim=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(5.0),e->valid(p,e,5.0)).stream().min((a,b)->Double.compare(p.squaredDistanceTo(a),p.squaredDistanceTo(b))).orElse(null);
-   if(aim!=null){double dx=aim.getX()-p.getX(),dy=aim.getEyeY()-p.getEyeY(),dz=aim.getZ()-p.getZ();double horizontal=Math.sqrt(dx*dx+dz*dz);float yaw=(float)(Math.toDegrees(Math.atan2(dz,dx))-90.0);float pitch=(float)-Math.toDegrees(Math.atan2(dy,horizontal));p.setYaw(p.getYaw()+(yaw-p.getYaw())*0.12f);p.setPitch(p.getPitch()+(pitch-p.getPitch())*0.12f);}
+   LivingEntity aim=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(ModuleSettings.aimRange),e->valid(p,e,ModuleSettings.aimRange)).stream().min((a,b)->Double.compare(p.squaredDistanceTo(a),p.squaredDistanceTo(b))).orElse(null);
+   if(aim!=null){double dx=aim.getX()-p.getX(),dy=aim.getEyeY()-p.getEyeY(),dz=aim.getZ()-p.getZ();double horizontal=Math.sqrt(dx*dx+dz*dz);float yaw=(float)(Math.toDegrees(Math.atan2(dz,dx))-90.0);float pitch=(float)-Math.toDegrees(Math.atan2(dy,horizontal));p.setYaw(p.getYaw()+(yaw-p.getYaw())*(ModuleSettings.aimStrength/100.0f));p.setPitch(p.getPitch()+(pitch-p.getPitch())*0.12f);}
   }
   if(ModuleManager.on("KillAura")){
    if(auraWait>0)auraWait--;else{

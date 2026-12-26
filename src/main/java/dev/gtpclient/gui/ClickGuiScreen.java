@@ -173,7 +173,25 @@ public final class ClickGuiScreen extends Screen {
             settingLine(ctx, x, lineY, "/gtp waypoint add <name>", w); lineY += 22;
             settingLine(ctx, x, lineY, "/gtp waypoint list / remove <name>", w);
         } else if ("Zoom".equals(selected)) {
-            settingLine(ctx, x, lineY, "Hold C while module is enabled", w);
+            settingLine(ctx, x, lineY, "Zoom factor: 1/" + ModuleSettings.zoomDivisor, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+        } else if ("AimAssist".equals(selected)) {
+            settingLine(ctx, x, lineY, "Target range: " + ModuleSettings.aimRange, w); lineY += 22;
+            settingLine(ctx, x, lineY, "Turn strength: " + ModuleSettings.aimStrength + "%", w);
+        } else if ("TriggerBot".equals(selected)) {
+            settingLine(ctx, x, lineY, "Attack range: " + ModuleSettings.triggerRange, w);
+        } else if ("Speed".equals(selected)) {
+            settingLine(ctx, x, lineY, "Movement boost: " + ModuleSettings.speedBoost, w);
+        } else if ("ElytraFly".equals(selected)) {
+            settingLine(ctx, x, lineY, "Glide boost: " + ModuleSettings.elytraBoost, w);
+        } else if ("AutoShield".equals(selected)) {
+            settingLine(ctx, x, lineY, "Threat range: " + ModuleSettings.autoShieldRange, w);
+        } else if ("EntityESP".equals(selected) || "ItemESP".equals(selected) || "Tracers".equals(selected) || "TargetESP".equals(selected)) {
+            settingLine(ctx, x, lineY, "Render distance: " + ModuleSettings.espRange + " blocks", w);
+        } else if ("ChunkBorders".equals(selected)) {
+            settingLine(ctx, x, lineY, "Chunk radius: " + ModuleSettings.chunkBorderRadius, w);
+        } else if ("DurabilityAlert".equals(selected)) {
+            settingLine(ctx, x, lineY, "Warn below: " + ModuleSettings.durabilityPercent + "%", w);
         } else {
             settingLine(ctx, x, lineY, "No custom values exposed yet.", w); lineY += 20;
             settingLine(ctx, x, lineY, "More module settings will be added per feature.", w);
@@ -236,6 +254,17 @@ public final class ClickGuiScreen extends Screen {
             } else if ("AutoEat".equals(selected)) PlayerFeatures.hungerThreshold = clamp(PlayerFeatures.hungerThreshold + direction, 1, 20);
             else if ("AutoClicker".equals(selected)) SimpleFeatures.clickDelayTicks = clamp(SimpleFeatures.clickDelayTicks + direction, 1, 20);
             else if ("Timer".equals(selected)) ModuleManager.timerRate = clamp(ModuleManager.timerRate + direction, 15, 60);
+            else if ("AimAssist".equals(selected)) {
+                if (line == 0) ModuleSettings.aimRange = clamp(ModuleSettings.aimRange + direction, 2, 12);
+                else if (line == 1) ModuleSettings.aimStrength = clamp(ModuleSettings.aimStrength + direction, 1, 50);
+            } else if ("TriggerBot".equals(selected)) ModuleSettings.triggerRange = clamp(ModuleSettings.triggerRange + direction, 2, 8);
+            else if ("Speed".equals(selected)) ModuleSettings.speedBoost = clamp(ModuleSettings.speedBoost + direction * 5, 5, 80);
+            else if ("ElytraFly".equals(selected)) ModuleSettings.elytraBoost = clamp(ModuleSettings.elytraBoost + direction * 5, 5, 100);
+            else if ("AutoShield".equals(selected)) ModuleSettings.autoShieldRange = clamp(ModuleSettings.autoShieldRange + direction, 2, 10);
+            else if ("Zoom".equals(selected)) ModuleSettings.zoomDivisor = clamp(ModuleSettings.zoomDivisor + direction, 2, 8);
+            else if ("EntityESP".equals(selected) || "ItemESP".equals(selected) || "Tracers".equals(selected) || "TargetESP".equals(selected)) ModuleSettings.espRange = clamp(ModuleSettings.espRange + direction * 8, 8, 128);
+            else if ("ChunkBorders".equals(selected)) ModuleSettings.chunkBorderRadius = clamp(ModuleSettings.chunkBorderRadius + direction, 0, 4);
+            else if ("DurabilityAlert".equals(selected)) ModuleSettings.durabilityPercent = clamp(ModuleSettings.durabilityPercent + direction * 5, 5, 60);
             ConfigManager.save();
             return true;
         }

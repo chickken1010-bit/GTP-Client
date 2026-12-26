@@ -32,7 +32,7 @@ public final class PlayerFeatures {
    if(bestSlot>=0)p.getInventory().selectedSlot=bestSlot;
   }
   if(ModuleManager.on("AutoShield")&&shieldWait==0&&p.getOffHandStack().isOf(Items.SHIELD)&&!p.isUsingItem()){
-   boolean threat=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(4.0),e->e!=p&&e.isAlive()&&!(e instanceof net.minecraft.entity.passive.PassiveEntity)).size()>0;
+   boolean threat=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(ModuleSettings.autoShieldRange),e->e!=p&&e.isAlive()&&!(e instanceof net.minecraft.entity.passive.PassiveEntity)).size()>0;
    if(threat){mc.interactionManager.interactItem(p,Hand.OFF_HAND);shieldWait=24;shieldStarted=true;}
   }else if(shieldStarted&&(!ModuleManager.on("AutoShield")||shieldWait==0)&&p.isUsingItem()&&p.getActiveHand()==Hand.OFF_HAND){p.stopUsingItem();shieldStarted=false;}
   if(foodWait>0)foodWait--;
