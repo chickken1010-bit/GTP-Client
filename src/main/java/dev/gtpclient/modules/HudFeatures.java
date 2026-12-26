@@ -1,4 +1,5 @@
 package dev.gtpclient.modules;
+import dev.gtpclient.gui.HudLayoutManager;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.text.Text;

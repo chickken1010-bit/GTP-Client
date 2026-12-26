@@ -1,4 +1,5 @@
 package dev.gtpclient.gui;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -38,6 +39,6 @@ public final class HudEditorScreen extends Screen{
   return super.mouseDragged(x,y,button,deltaX,deltaY);
  }
  @Override public boolean mouseReleased(double x,double y,int button){if(button==0&&(dragging!=null||resizing!=null)){dragging=null;resizing=null;HudLayoutManager.save();return true;}return super.mouseReleased(x,y,button);}
- @Override public boolean keyPressed(int key,int scan,int modifiers){if(key==GLFW.GLFW_KEY_ESCAPE){close();return true;}return super.keyPressed(key,scan,modifiers);}
+ @Override public boolean keyPressed(int key,int scan,int modifiers){if(key==GLFW.GLFW_KEY_ESCAPE){MinecraftClient.getInstance().setScreen(parent);return true;}return super.keyPressed(key,scan,modifiers);}
  @Override public boolean shouldPause(){return false;}
 }

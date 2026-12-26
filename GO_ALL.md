@@ -33,7 +33,7 @@
 2. Migrate existing feature-specific settings to ModuleSetting, then expose all controls in ClickGUI.
 3. Replace remaining central tick logic with isolated feature handlers.
 4. Add genuinely new modules in small feature packs, with bounded work and cleanup.
-5. Build a full HUD editor and profile/config import/export system.
+5. Expand the HUD editor from Core/Telemetry groups to independent elements, then build profile/config import/export.
 6. Add settings/theme customization and resolution-aware GUI layout.
 7. Add automated tests and runtime/device test instructions. Do not execute builds until requested.
 
