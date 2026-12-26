@@ -95,7 +95,8 @@ public final class ModuleManager {
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
  public static boolean on(String n){Module m=find(n);if(m==null||!m.enabled)return false;return !(onRaw("ServerSafe")&&SERVER_SAFE_BLOCKED.contains(n));}
  private static boolean onRaw(String n){Module m=find(n);return m!=null&&m.enabled;}
- public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;m.lastError="";ConfigManager.save();}}\n public static <T> T settingValue(String module,String id,Class<T> type,T fallback){Module m=find(module);if(m==null)return fallback;ModuleSetting<?> raw=m.setting(id);if(raw==null)return fallback;Object value=raw.value();return type.isInstance(value)?type.cast(value):fallback;}
+ public static void toggle(String n){Module m=find(n);if(m!=null){m.enabled=!m.enabled;m.lastError="";ConfigManager.save();}}
+ public static <T> T settingValue(String module,String id,Class<T> type,T fallback){Module m=find(module);if(m==null)return fallback;ModuleSetting<?> raw=m.setting(id);if(raw==null)return fallback;Object value=raw.value();return type.isInstance(value)?type.cast(value):fallback;}
  public static void tick(MinecraftClient client){
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);

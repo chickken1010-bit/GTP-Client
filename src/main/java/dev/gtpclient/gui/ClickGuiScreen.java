@@ -22,7 +22,8 @@ public final class ClickGuiScreen extends Screen {
 
     private TextFieldWidget search;
     private int scroll;
-    private String selected;\n    private int settingsScroll;
+    private String selected;
+    private int settingsScroll;
     private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
