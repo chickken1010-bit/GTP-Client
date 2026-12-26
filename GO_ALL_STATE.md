@@ -10,8 +10,8 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 ## Verified source inventory
 - Module registrations: 149.
 - Unique registration names: 149; no duplicate registration names.
-- Typed settings catalog cases: 130; all 130 case names resolve to unique registered modules.
-- Modules awaiting a module-specific typed-settings migration: 19.
+- Typed settings catalog cases: 149; all 149 case names resolve to unique registered modules.
+- Modules awaiting a module-specific typed-settings migration: 0.
 - Module audit rows: 149.
 - Workflow checks the independent mod ID, required classes, absence of Meteor/legacy addon classes, unique module registrations, and parity between source registry and audit rows.
 - Latest successful Gradle build and standalone JAR verification: run [#52012031893](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012031893), commit `2413e1d01cf04bfbd722051cf83a9c0c7cacd370`.
@@ -45,7 +45,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 
 ## Latest module settings verification
 - Added and wired settings for AutoMend durability threshold/delay, AntiHunger threshold, NoWeather rain/thunder toggles, AutoWeapon axe/sword preferences, and AutoTool breaking-only behavior.
-- The 130-case catalog and runtime-wired settings passed the latest CI build; 19 registered modules remain to migrate.
+- The 130-case catalog and runtime-wired settings passed CI in run 52012638476. Since then, typed definitions have been added for all remaining registrations; the newest 149-case catalog and runtime wiring changes still need fresh CI verification.
 
 ## Latest unverified lifecycle update
 - Hardened ModuleRuntime lifecycle registration against duplicate callbacks.
@@ -56,7 +56,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 1. Test actual HUD positioning, scaling, visibility, reset and persistence in-game.
 2. Add per-element color/font styling and safe add/remove controls to the HUD editor.
 3. Audit every typed setting against live runtime behavior; wire or remove settings that do not affect their feature.
-4. Migrate the remaining 32 modules in coherent feature groups with real behavior, validation and cleanup.
+4. Audit all 149 module settings definitions for actual runtime effect, edge cases and cleanup; continue improving behavior beyond catalog coverage.
 5. Audit inherited module behavior, conflict rules, lifecycle/state restoration and tick-handler failure handling.
 6. Add tests for registry/category integrity, settings, lifecycle cleanup, config/profile round trips and HUD layout bounds.
 7. Continue adding distinct useful modules beyond 149 whenever real feature gaps remain. There is no fixed module cap.
