@@ -141,7 +141,6 @@ public final class ClickGuiScreen extends Screen {
             }
             if (visible.size() > maxRows) settingLine(ctx, x, y + h - 42, "Scroll settings • " + (from + 1) + "-" + to + "/" + visible.size(), w);
         } else {
-        int lineY = y + 132;
         if ("AutoTotem".equals(selected)) {
             settingLine(ctx, x, lineY, "Delay ticks: " + AutoTotem.delayTicks, w); lineY += 22;
             settingLine(ctx, x, lineY, "Left +1 / Right -1", w);

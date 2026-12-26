@@ -25,7 +25,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 - Right Shift opens/closes ClickGUI.
 - Left-click toggles a module; right-click opens its settings.
 - /bao displays client status; /bao waypoint add|list|remove manages waypoints.
-- Per-module keybind values are stored independently. A dedicated keybind editor UI remains in progress.
+- Per-module keybind values are stored independently. Right-click a module, then click its keybind row and press a key; Escape clears the binding.
 
 ## Design principles
 1. A module is not complete merely because it is registered. It needs real behavior, validated settings, state cleanup and documented limitations.
