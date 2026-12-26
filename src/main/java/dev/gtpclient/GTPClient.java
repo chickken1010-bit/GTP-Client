@@ -29,14 +29,16 @@ public final class GTPClient implements ClientModInitializer {
   WaypointManager.load();
   DeathMarker.load();
   ClientReceiveMessageEvents.GAME.register((message,overlay)->{
-   if(!overlay&&mcMentionReady()){
-    MinecraftClient mc=MinecraftClient.getInstance();
-    if(mc.player!=null&&ModuleManager.on("ChatMentionAlert")&&(!ModuleManager.settingValue("ChatMentionAlert","ignoreOverlay",Boolean.class,true)||!overlay)){
-     String name=mc.player.getName().getString();if(message.getString().toLowerCase(java.util.Locale.ROOT).contains(name.toLowerCase(java.util.Locale.ROOT)))mc.player.sendMessage(Text.literal("[BảoPlusClient] You were mentioned in chat."),true);
+   MinecraftClient messageClient=MinecraftClient.getInstance();
+   if(messageClient.player!=null){
+    boolean ignoreOverlay=ModuleManager.settingValue("ChatMentionAlert","ignoreOverlay",Boolean.class,true);
+    if(ModuleManager.on("ChatMentionAlert")&&(!overlay||!ignoreOverlay)){
+     String name=messageClient.player.getName().getString();
+     if(message.getString().toLowerCase(java.util.Locale.ROOT).contains(name.toLowerCase(java.util.Locale.ROOT)))messageClient.player.sendMessage(Text.literal("[BảoPlusClient] You were mentioned in chat."),true);
     }
-    if(mc.player!=null&&ModuleManager.on("ChatKeywordAlert")){
+    if(!overlay&&ModuleManager.on("ChatKeywordAlert")){
      String keyword=ModuleManager.settingValue("ChatKeywordAlert","keyword",String.class,"base");String body=message.getString();boolean matchCase=ModuleManager.settingValue("ChatKeywordAlert","matchCase",Boolean.class,false);
-     if(!keyword.isBlank()&&(matchCase?body.contains(keyword):body.toLowerCase(java.util.Locale.ROOT).contains(keyword.toLowerCase(java.util.Locale.ROOT))))mc.player.sendMessage(Text.literal("[BảoPlusClient] Chat keyword detected: "+keyword),true);
+     if(!keyword.isBlank()&&(matchCase?body.contains(keyword):body.toLowerCase(java.util.Locale.ROOT).contains(keyword.toLowerCase(java.util.Locale.ROOT))))messageClient.player.sendMessage(Text.literal("[BảoPlusClient] Chat keyword detected: "+keyword),true);
     }
    }
    if(ModuleManager.on("AutoGG")){
