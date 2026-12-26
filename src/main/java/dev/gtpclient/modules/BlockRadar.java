@@ -15,7 +15,7 @@ import java.util.Set;
 public final class BlockRadar {
     private static final Set<BlockPos> MATCHES = new LinkedHashSet<>();
     private static World lastWorld;
-    private static int lastScanTick = Integer.MIN_VALUE;
+    private static int lastScanTick = -1_000_000_000;
     private BlockRadar() {}
 
     public static void tick(MinecraftClient client) {

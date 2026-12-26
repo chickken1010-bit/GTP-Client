@@ -13,7 +13,7 @@ import java.util.Deque;
 /** Independent HUD telemetry renderers for the modules in this feature pack. */
 public final class HudTelemetry {
     private static final Deque<Integer> PING_SAMPLES=new ArrayDeque<>();
-    private static int lastPingSampleAge=Integer.MIN_VALUE;
+    private static int lastPingSampleAge=-1_000_000_000;
     private static World sessionWorld;
     private static long sessionStartedAt;
     private static int sessionStartAge;
@@ -113,7 +113,7 @@ public final class HudTelemetry {
     }
     private static int ping(DrawContext d,MinecraftClient mc,int x,int y){
         if(mc.player==null||mc.getNetworkHandler()==null)return y;
-        if(mc.player.age-lastPingSampleAge>=20){var entry=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(entry!=null){PING_SAMPLES.addLast(entry.getLatency());lastPingSampleAge=mc.player.age;}}
+        if(mc.player.age<lastPingSampleAge)lastPingSampleAge=-1_000_000_000;if(mc.player.age-lastPingSampleAge>=20){var entry=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(entry!=null){PING_SAMPLES.addLast(entry.getLatency());lastPingSampleAge=mc.player.age;}}
         int max=ModuleManager.settingValue("PingTrend","sampleCount",Integer.class,30);while(PING_SAMPLES.size()>max)PING_SAMPLES.removeFirst();
         if(PING_SAMPLES.isEmpty())return y;
         int sum=0,min=Integer.MAX_VALUE,maxPing=0;for(int sample:PING_SAMPLES){sum+=sample;min=Math.min(min,sample);maxPing=Math.max(maxPing,sample);}
