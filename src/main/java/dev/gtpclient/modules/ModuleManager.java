@@ -124,6 +124,14 @@ public final class ModuleManager {
   add("EntityCountHUD","Display total loaded entity count",Category.HUD,false);
   add("OffhandInfoHUD","Display offhand item and stack count",Category.HUD,false);
   add("DeathMarker","Record and display the most recent death location",Category.WORLD,false);
+  add("FPSGraph","Plot recent client FPS samples",Category.HUD,false);
+  add("ChunkEntityCount","Count entities in the player current chunk",Category.HUD,false);
+  add("InventoryItemCounter","Count a selected item in player inventory",Category.HUD,false);
+  add("ArmorSetHUD","Display durability for equipped armor pieces",Category.HUD,false);
+  add("ModListHUD","Display number of loaded Fabric mods",Category.HUD,false);
+  add("PerformanceAdvisor","Summarize FPS and memory pressure",Category.HUD,false);
+  add("MemoryUsageHUD","Display JVM heap usage",Category.HUD,false);
+  add("WorldBorderWarning","Notify when approaching the world border",Category.PLAYER,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
@@ -131,6 +139,7 @@ public final class ModuleManager {
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
   ModuleRuntime.register("FoodAlert",PlayerAlerts::food);
   ModuleRuntime.register("InventoryFullAlert",PlayerAlerts::inventoryFull);
+  ModuleRuntime.register("WorldBorderWarning",PlayerAlerts::worldBorder);
   ModuleRuntime.register("DeathMarker",DeathMarker::tick);
   ModuleRuntime.registerLifecycle("BlockRadar",null,BlockRadar::clear);
   ModuleRuntime.registerLifecycle("InventoryLedger",null,InventoryLedger::resetBaseline);

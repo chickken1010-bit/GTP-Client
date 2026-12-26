@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 109 modules.  
+**Current registry size:** 117 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -140,3 +140,12 @@ A module may be marked complete only after:
 | HUD | EntityCountHUD | Display total loaded entity count | New implementation in this branch; build/runtime unverified |
 | HUD | OffhandInfoHUD | Display offhand item and stack count | New implementation in this branch; build/runtime unverified |
 | WORLD | DeathMarker | Record and display the most recent death location | New implementation in this branch; build/runtime unverified |
+
+| HUD | FPSGraph | Plot recent client FPS samples | New implementation in this branch; build/runtime unverified |
+| HUD | ChunkEntityCount | Count entities in current chunk | New implementation in this branch; build/runtime unverified |
+| HUD | InventoryItemCounter | Count a selected item | New implementation in this branch; build/runtime unverified |
+| HUD | ArmorSetHUD | Display equipped armor durability | New implementation in this branch; build/runtime unverified |
+| HUD | ModListHUD | Display loaded Fabric mod count | New implementation in this branch; build/runtime unverified |
+| HUD | PerformanceAdvisor | Summarize FPS and memory pressure | New implementation in this branch; build/runtime unverified |
+| HUD | MemoryUsageHUD | Display JVM heap usage | New implementation in this branch; build/runtime unverified |
+| PLAYER | WorldBorderWarning | Notify when approaching world border | New implementation in this branch; build/runtime unverified |

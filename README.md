@@ -10,7 +10,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current implementation state
 - New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 109 module registrations (73 inherited plus 36 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- 117 module registrations (73 inherited plus 44 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
@@ -23,6 +23,8 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 Additional HUD/player telemetry includes health, hunger and inventory alerts; totem count; nearby player/mob counts; portal-coordinate conversion; world-border distance; fall distance; velocity; block-state inspection; container metadata; biome history; spawn distance; and time since damage.
 
 Additional modules include DirectionHUD, MovementModeHUD, VehicleInfoHUD, BlockFaceHUD, ItemCooldownHUD, EntityCountHUD, OffhandInfoHUD and DeathMarker.
+
+Additional diagnostics include FPSGraph, ChunkEntityCount, InventoryItemCounter, ArmorSetHUD, ModListHUD, PerformanceAdvisor, MemoryUsageHUD and WorldBorderWarning.
 
 ## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.

@@ -5,6 +5,14 @@ import java.util.Set;
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
  public static void attach(ModuleManager.Module m){switch(m.name){
+ case "WorldBorderWarning"->{m.addSetting(ModuleSetting.decimal("threshold","Warning Distance","Alert within this distance from the border.",32.0,4.0,128.0));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between warnings.",15,5,120));}
+ case "FPSGraph"->{m.addSetting(ModuleSetting.integer("sampleCount","Sample Count","Number of FPS samples retained.",30,10,120));}
+ case "ChunkEntityCount"->{m.addSetting(ModuleSetting.bool("includeItems","Include Dropped Items","Include item entities in the count.",true));}
+ case "InventoryItemCounter"->{m.addSetting(ModuleSetting.selector("itemId","Item","Item registry ID to count.",ModuleSetting.Kind.ITEM,"minecraft:ender_pearl",List.of("minecraft:ender_pearl","minecraft:totem_of_undying","minecraft:golden_apple","minecraft:experience_bottle","minecraft:diamond","minecraft:netherite_ingot")));m.addSetting(ModuleSetting.bool("includeOffhand","Include Offhand","Count the offhand slot.",true));}
+ case "ArmorSetHUD"->{m.addSetting(ModuleSetting.bool("showPercent","Show Percent","Display remaining durability percentage.",true));}
+ case "ModListHUD"->{m.addSetting(ModuleSetting.bool("showVersion","Show Version","Display the Minecraft version beside the mod count.",true));}
+ case "PerformanceAdvisor"->{m.addSetting(ModuleSetting.integer("fpsThreshold","FPS Threshold","Warn below this FPS.",35,10,120));m.addSetting(ModuleSetting.integer("memoryThreshold","Memory Threshold","Warn above this heap usage percentage.",85,50,99));}
+ case "MemoryUsageHUD"->{m.addSetting(ModuleSetting.bool("showMax","Show Maximum Heap","Display maximum heap alongside used memory.",true));}
  case "DirectionHUD"->{m.addSetting(ModuleSetting.bool("showDegrees","Show Degrees","Display numeric yaw.",true));}
  case "MovementModeHUD"->{m.addSetting(ModuleSetting.bool("showSneak","Show Sneak","Include sneaking state.",true));}
  case "VehicleInfoHUD"->{m.addSetting(ModuleSetting.bool("showSpeed","Show Speed","Display vehicle horizontal speed.",true));}
