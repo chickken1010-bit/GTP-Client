@@ -9,8 +9,8 @@ Base before this checkpoint: `66e8d3eee75e88e5a699eab580665e96a5dd0ed6`
 ## Verified source inventory
 - Module registrations: 149.
 - Unique registration names: 149; no duplicate registration names in the audited source.
-- Typed settings catalog cases: 92 (all 92 case names resolve to unique registered modules).
-- Modules still awaiting a module-specific typed-settings migration: 57.
+- Typed settings catalog cases: 103 (all 103 case names resolve to unique registered modules).
+- Modules still awaiting a module-specific typed-settings migration: 46.
 - Module audit rows: 149.
 - Independent mod ID in `fabric.mod.json`: `baoplusclient`.
 - Legacy Meteor addon source is kept separate from the independent `dev.gtpclient` entrypoint.
@@ -19,7 +19,7 @@ Base before this checkpoint: `66e8d3eee75e88e5a699eab580665e96a5dd0ed6`
 ## Work completed in this batch
 - Repaired the GitHub Actions build workflow's stale assumptions: old `gtpclient` mod ID, old 72-module hard-coded count, old artifact name and outdated install text.
 - Workflow now checks the independent BảoPlusClient ID, expected client/HUD/module/mixin classes, absence of Meteor/legacy addon classes, unique registration names, and equality between the source registry count and the module audit count.
-- Updated README typed-settings coverage to 92; 15 additional module settings definitions were added and connected to live logic for combat, movement, inventory and player controls.
+- Updated README typed-settings coverage to 92; 26 additional module settings definitions have been added across combat, movement, inventory and player controls, with the migrated options connected to live logic.
 - Strengthened GO_ALL instructions so substantial work batches leave a durable checkpoint and handoff does not mean project completion.
 
 ## Immediate next work
