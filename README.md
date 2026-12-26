@@ -1,58 +1,63 @@
 # GTP Client Standalone
 
-Independent Minecraft Java **1.21.1** client-side Fabric mod. This branch does **not** depend on Meteor Client.
+Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend on Meteor Client.
 
 ## Requirements
 - Minecraft Java 1.21.1
 - Fabric Loader 0.16.10 or newer
 - Fabric API for Minecraft 1.21.1
 - Java 21
+- Optional: Mod Menu 11.0.3 (adds a settings-screen entry)
 
-## Controls
+## GUI controls
 - **Right Shift** opens/closes ClickGUI.
-- Left-click a module to toggle it; right-click to inspect its settings.
-- Search by module name or category; mouse wheel scrolls.
-- Settings persist in `config/gtpclient.properties`.
+- **Left-click** a module to toggle it.
+- **Right-click** a module to open its settings.
+- **Escape** returns from settings or closes the GUI.
+- Search filters modules by name/description; mouse wheel scrolls.
+- Zoom: enable the Zoom module, then hold **C**.
+- Module toggles and supported numeric options persist in `config/gtpclient.properties`.
 
-## Curated module catalogue
-The ClickGUI now exposes **32 curated modules**, not the old 58-entry catalogue or the 104-module Meteor addon list.
+## Module catalogue — 72 entries
 
-- **Combat:** AutoTotem, KillAura, TriggerBot, AimAssist.
-- **Player:** AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove.
-- **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed.
-- **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags.
-- **World:** BaseFinder.
-- **Misc:** AutoFish, AutoTool, AutoReconnect.
-- **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark.
+| Category | Modules |
+|---|---|
+| Combat | AutoTotem, KillAura, TriggerBot, AimAssist, AutoClicker, Criticals, Velocity, AutoWeapon, AutoShield |
+| Player | AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove, AutoMend, ChestStealer, AntiBlindness |
+| Movement | AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed, AutoSneak, Jesus, ElytraFly, Flight, NoFall, Reach, Step, SafeWalk, Parkour, Zoom |
+| Render | Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags, PlayerESP, ItemOptimizer, NoRender, DynamicRenderDistance, ItemESP, TargetESP, BlockHighlight |
+| World | BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder, HoleESP, ChunkBorders, Waypoints |
+| Misc | AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG |
+| HUD | FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats |
 
-The smaller catalogue intentionally hides experimental, duplicate, alias and unfinished entries. This is a curated menu, not a claim that every listed module has identical support in single-player and multiplayer.
+The count is **72 registered module entries**, not a claim that each entry is a separate Java class or that every action is accepted by every server.
 
-## Important limitations
-- Some render and world scanning features inspect only chunks/entities already loaded by the client.
-- Speed and other movement changes are client-side; multiplayer servers can correct or reject them.
-- BaseFinder is a loaded-chunk heuristic, not a guarantee of finding every base.
-- This client does not bypass server anti-cheat, anti-xray or server-side permissions.
-
-## Build
-Pushes and pull requests to `standalone-client` run GitHub Actions and upload a `gtp-client-standalone-mc1.21.1` artifact. Install the built JAR in the Fabric instance `mods` folder. Meteor Client is not needed.
-
-
-## Performance and rendering (1.21.1)
-- Optional compatible Fabric performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton. These are separate mods and are not bundled into the GTP JAR; check their individual 1.21.1 Fabric release compatibility.
-- Item Optimizer groups nearby dropped ItemEntity stacks with matching item/component data on the client, suppresses duplicate item models, and displays total item count plus stack count in the HUD. It does not reduce packets received from the server: the client must receive entity/item data to know the true total.
-- NoRender can suppress client particle creation.
-- PlayerESP and StorageESP can render already-known player/block-entity models through walls. They cannot reveal entities or block entities the server has not sent or the client has not loaded.
-- Dynamic Render Distance can reduce the client's configured view distance when FPS falls below the selected target and restore the original value when disabled.
+## Performance and rendering
+- ItemOptimizer groups nearby dropped stacks with matching item/component data, renders a representative model, and displays the combined item count and stack count.
+- Aggregation happens after the client receives entity data. It does **not** reduce packets sent by the server.
+- NoRender can suppress client-side particle creation.
+- DynamicRenderDistance reduces the configured client view distance when FPS falls below the selected target and restores the prior value when disabled.
 - PerformanceHUD reports FPS, Java heap use, view distance and whether Sodium is detected.
-- Settings are saved in config/gtpclient.properties. Right-click module rows for settings; left click toggles.
+- PlayerESP and StorageESP use client-known entities/block entities. They cannot reveal objects the server has not sent or the client has not loaded.
+- ESP, item aggregation and world scanning are client-side visual/analysis features; they do not bypass anti-cheat, anti-xray or server permissions.
 
+## Optional performance mods
+Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton are separate mods and are **not bundled** in the GTP JAR. Install Fabric builds that explicitly support Minecraft 1.21.1. Mod Menu is also optional.
 
-## Additional module coverage
-- Combat additions: AutoWeapon and AutoShield, plus existing AutoTotem, KillAura, TriggerBot, AimAssist, AutoClicker, Criticals and Velocity.
-- Movement additions: SafeWalk, Parkour and hold-key Zoom (C), alongside existing movement modules.
-- Render additions: ItemESP, TargetESP and BlockHighlight.
-- World additions: StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder, HoleESP, ChunkBorders and Waypoints.
-- Utility/HUD additions: AutoGG, DurabilityAlert and SessionStats.
-- Waypoints persist in `config/gtpclient-waypoints.tsv`. Commands: `/gtp waypoint add <name>`, `/gtp waypoint list`, `/gtp waypoint remove <name>`.
-- HoleESP checks only the nearby client-loaded area for 1x1 bedrock/obsidian holes; it is not a server data bypass.
-- Mod Menu integration is optional and uses Mod Menu 11.0.3 for Minecraft 1.21–1.21.1. The mod remains launchable without Mod Menu.
+## World tools
+Waypoints are saved to `config/gtpclient-waypoints.tsv`.
+- `/gtp waypoint add <name>` saves the current position.
+- `/gtp waypoint list` lists saved markers.
+- `/gtp waypoint remove <name>` removes one.
+
+HoleESP scans only a nearby loaded area for 1×1 holes with bedrock/obsidian floor and walls. BaseFinder/StashFinder/QuartzDetector and portal/chunk tracking only inspect client-loaded chunks; results can be incomplete or produce false positives.
+
+## Known limitations and testing
+- Speed, Reach, Flight, NoFall, Step, FastBreak, FastPlace, Timer and other movement/combat interactions remain subject to server authority. Multiplayer servers can correct or reject local changes.
+- AutoWeapon and AutoShield are simple client-side helpers, not a guaranteed PvP automation suite.
+- Some modules share scanner/render code; the menu count should not be read as 72 independent implementations.
+- GitHub Actions verifies Java compilation, JAR metadata/classes, the 72-entry registry and artifact packaging.
+- Runtime testing on a physical Zalith/Android device has **not** been performed by CI. Input behavior, touch/scale and GPU rendering still need device testing.
+
+## Build and install
+Pushes to `standalone-client` run the build workflow and publish a `gtp-client-standalone-mc1.21.1` artifact. Install the JAR into the Fabric instance `mods` folder. Meteor Client is not required.
