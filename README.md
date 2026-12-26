@@ -1,63 +1,34 @@
-# GTP Client Standalone
+# GTP Client Matrix Safe
 
-Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend on Meteor Client.
+A separate, conservative Fabric client build for Minecraft Java 1.21.1.
 
-## Requirements
-- Minecraft Java 1.21.1
-- Fabric Loader 0.16.10 or newer
-- Fabric API for Minecraft 1.21.1
-- Java 21
-- Optional: Mod Menu 11.0.3 (adds a settings-screen entry)
+## Purpose
 
-## GUI controls
-- **Right Shift** opens/closes ClickGUI.
-- **Left-click** a module to toggle it.
-- **Right-click** a module to open its settings.
-- **Escape** returns from settings or closes the GUI.
-- Search filters modules by name/description; mouse wheel scrolls.
-- Zoom: enable the Zoom module, then hold **C**.
-- Module toggles and supported numeric options persist in `config/gtpclient.properties`.
+This branch keeps the original project registry but exposes only a small set of client-side display and performance utilities. Combat automation, movement modifiers, inventory/container automation, server chat automation, through-wall ESP, and world scanners are forcibly disabled and hidden from the ClickGUI.
 
-## Module catalogue — 72 entries
+This is **not** an anti-cheat bypass and does not guarantee acceptance by any particular server. Server rules still decide which client-side visual utilities are allowed.
 
-| Category | Modules |
-|---|---|
-| Combat | AutoTotem, KillAura, TriggerBot, AimAssist, AutoClicker, Criticals, Velocity, AutoWeapon, AutoShield |
-| Player | AutoArmor, AutoEat, AutoRespawn, AutoReplenish, AntiHunger, InventoryMove, AutoMend, ChestStealer, AntiBlindness |
-| Movement | AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed, AutoSneak, Jesus, ElytraFly, Flight, NoFall, Reach, Step, SafeWalk, Parkour, Zoom |
-| Render | Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags, PlayerESP, ItemOptimizer, NoRender, DynamicRenderDistance, ItemESP, TargetESP, BlockHighlight |
-| World | BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder, HoleESP, ChunkBorders, Waypoints |
-| Misc | AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG |
-| HUD | FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats |
+## Build
 
-The count is **72 registered module entries**, not a claim that each entry is a separate Java class or that every action is accepted by every server.
+- Minecraft: Java Edition 1.21.1
+- Fabric Loader: 0.16.10+
+- Fabric API: 0.116.1+1.21.1
+- Java: 21
+- No Meteor Client dependency
+- Separate mod id: `gtpclientmatrix`
+- Separate config: `config/gtpclient-matrix.properties`
 
-## Performance and rendering
-- ItemOptimizer groups nearby dropped stacks with matching item/component data, renders a representative model, and displays the combined item count and stack count.
-- Aggregation happens after the client receives entity data. It does **not** reduce packets sent by the server.
-- NoRender can suppress client-side particle creation.
-- DynamicRenderDistance reduces the configured client view distance when FPS falls below the selected target and restores the prior value when disabled.
-- PerformanceHUD reports FPS, Java heap use, view distance and whether Sodium is detected.
-- PlayerESP and StorageESP use client-known entities/block entities. They cannot reveal objects the server has not sent or the client has not loaded.
-- ESP, item aggregation and world scanning are client-side visual/analysis features; they do not bypass anti-cheat, anti-xray or server permissions.
+## Controls
 
-## Optional performance mods
-Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton are separate mods and are **not bundled** in the GTP JAR. Install Fabric builds that explicitly support Minecraft 1.21.1. Mod Menu is also optional.
+- Right Shift: open/close ClickGUI.
+- In mobile launchers, open chat and run `/gtp gui` to open the ClickGUI without a physical Shift key.
+- Enable Zoom in the GUI, then hold C.
+- Left click toggles a visible module; right click opens its settings.
 
-## World tools
-Waypoints are saved to `config/gtpclient-waypoints.tsv`.
-- `/gtp waypoint add <name>` saves the current position.
-- `/gtp waypoint list` lists saved markers.
-- `/gtp waypoint remove <name>` removes one.
+## Exposed client-only modules
 
-HoleESP scans only a nearby loaded area for 1×1 holes with bedrock/obsidian floor and walls. BaseFinder/StashFinder/QuartzDetector and portal/chunk tracking only inspect client-loaded chunks; results can be incomplete or produce false positives.
+Zoom, ItemOptimizer, NoRender, DynamicRenderDistance, BlockHighlight, ChunkBorders, Waypoints, FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats.
 
-## Known limitations and testing
-- Speed, Reach, Flight, NoFall, Step, FastBreak, FastPlace, Timer and other movement/combat interactions remain subject to server authority. Multiplayer servers can correct or reject local changes.
-- AutoWeapon and AutoShield are simple client-side helpers, not a guaranteed PvP automation suite.
-- Some modules share scanner/render code; the menu count should not be read as 72 independent implementations.
-- GitHub Actions verifies Java compilation, JAR metadata/classes, the 72-entry registry and artifact packaging.
-- Runtime testing on a physical Zalith/Android device has **not** been performed by CI. Input behavior, touch/scale and GPU rendering still need device testing.
+NoRender and ItemOptimizer are visual-only options. They do not remove packets or change server-side entity state. ItemOptimizer aggregates only item entities already received by the client; it does not reduce incoming entity packets.
 
-## Build and install
-Pushes to `standalone-client` run the build workflow and publish a `gtp-client-standalone-mc1.21.1` artifact. Install the JAR into the Fabric instance `mods` folder. Meteor Client is not required.
+See [MATRIX_COMPATIBILITY.md](MATRIX_COMPATIBILITY.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the scope, anti-cheat notes, upstream references, and license handling.
