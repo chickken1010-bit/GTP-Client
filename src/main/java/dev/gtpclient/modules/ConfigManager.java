@@ -7,7 +7,7 @@ public final class ConfigManager {
  private ConfigManager(){}
  private static Path file(){return MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("baoplusclient.properties");}
  public static void load(){
-  try{Path f=file();if(!Files.exists(f)){Path legacy=MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("gtpclient.properties");if(!Files.exists(legacy))return;f=legacy;}Properties p=new Properties();try(var in=Files.newInputStream(f)){p.load(in);}
+  try{Path f=file();if(!Files.exists(f)){Path legacy=MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("gtpclient.properties");if(!Files.exists(legacy)){ProfileManager.loadActive();return;}f=legacy;}Properties p=new Properties();try(var in=Files.newInputStream(f)){p.load(in);}
    for(var m:ModuleManager.all()){m.enabled=Boolean.parseBoolean(p.getProperty("module."+m.name,Boolean.toString(m.enabled)));m.keybindCode=integer(p,"keybind."+m.name,m.keybindCode,0,400);for(var setting:m.settings)setting.deserialize(p.getProperty("setting."+m.name+"."+setting.id(),setting.serialize()));}
    AutoTotem.delayTicks=integer(p,"autototem.delay",20,1,40);
    BaseFinder.radius=integer(p,"basefinder.radius",5,1,12);BaseFinder.minQuartz=integer(p,"basefinder.quartz",18,4,128);BaseFinder.minStorage=integer(p,"basefinder.storage",3,1,20);
@@ -34,6 +34,7 @@ public final class ConfigManager {
    ModuleSettings.espRange=integer(p,"esp.range",64,8,128);
    ModuleSettings.chunkBorderRadius=integer(p,"chunk.radius",1,0,4);
    ModuleSettings.durabilityPercent=integer(p,"durability.percent",20,5,60);
+   ProfileManager.loadActive();
   }catch(Exception ignored){}
  }
  public static void save(){
@@ -42,6 +43,7 @@ public final class ConfigManager {
    p.setProperty("autototem.delay",Integer.toString(AutoTotem.delayTicks));p.setProperty("basefinder.radius",Integer.toString(BaseFinder.radius));p.setProperty("basefinder.quartz",Integer.toString(BaseFinder.minQuartz));p.setProperty("basefinder.storage",Integer.toString(BaseFinder.minStorage));
    p.setProperty("timer.rate",Integer.toString(ModuleManager.timerRate));p.setProperty("autoclicker.delay",Integer.toString(SimpleFeatures.clickDelayTicks));p.setProperty("killaura.range",Integer.toString(SimpleFeatures.auraRange));p.setProperty("killaura.delay",Integer.toString(SimpleFeatures.auraDelay));p.setProperty("autoeat.hunger",Integer.toString(PlayerFeatures.hungerThreshold));
    try(var out=Files.newOutputStream(f)){p.store(out,"BảoPlusClient settings");}
+   ProfileManager.saveActive();
   }catch(Exception ignored){}
  }
  private static boolean bool(Properties p,String key,boolean fallback){return Boolean.parseBoolean(p.getProperty(key,Boolean.toString(fallback)));}

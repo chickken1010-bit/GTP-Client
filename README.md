@@ -28,6 +28,12 @@ Additional modules include DirectionHUD, MovementModeHUD, VehicleInfoHUD, BlockF
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 
+## Profile commands
+- `/bao profile list` — list saved profiles.
+- `/bao profile save <name>` — save current settings as an active profile.
+- `/bao profile load <name>` — switch profiles.
+- `/bao profile export <name>` and `/bao profile import <name>` — exchange JSON files through `config/baoplusclient/exports`.
+
 ## Controls
 - Right Shift opens/closes ClickGUI.
 - Left-click toggles a module; right-click opens its settings.

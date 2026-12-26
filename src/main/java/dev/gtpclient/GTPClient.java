@@ -6,6 +6,7 @@ import dev.gtpclient.modules.HudFeatures;
 import dev.gtpclient.modules.ConfigManager;
 import dev.gtpclient.modules.WaypointManager;
 import dev.gtpclient.modules.DeathMarker;
+import dev.gtpclient.modules.ProfileManager;
 import dev.gtpclient.render.BaseFinderRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -42,6 +43,13 @@ public final class GTPClient implements ClientModInitializer {
      context.getSource().sendFeedback(Text.literal("BảoPlusClient 1.1 | "+ModuleManager.all().size()+" modules | Right Shift opens ClickGUI"));
      return 1;
     })
+    .then(ClientCommandManager.literal("profile")
+     .then(ClientCommandManager.literal("list").executes(context->{context.getSource().sendFeedback(Text.literal("Profiles: "+String.join(", ",ProfileManager.listProfiles())+" | Active: "+ProfileManager.activeProfile()));return 1;}))
+     .then(ClientCommandManager.literal("save").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{String name=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name");boolean ok=ProfileManager.saveAs(name);context.getSource().sendFeedback(Text.literal(ok?"Saved and activated profile "+name:"Invalid profile name."));return ok?1:0;})))
+     .then(ClientCommandManager.literal("load").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{String name=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name");boolean ok=ProfileManager.load(name);context.getSource().sendFeedback(Text.literal(ok?"Loaded profile "+name:"Profile not found or invalid."));return ok?1:0;})))
+     .then(ClientCommandManager.literal("export").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{String name=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name");boolean ok=ProfileManager.exportProfile(name);context.getSource().sendFeedback(Text.literal(ok?"Exported profile "+name+" to config/baoplusclient/exports":"Export failed."));return ok?1:0;})))
+     .then(ClientCommandManager.literal("import").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{String name=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name");boolean ok=ProfileManager.importProfile(name);context.getSource().sendFeedback(Text.literal(ok?"Imported and loaded profile "+name:"Import failed."));return ok?1:0;})))
+    )
     .then(ClientCommandManager.literal("waypoint")
      .then(ClientCommandManager.literal("add").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{
       boolean ok=WaypointManager.addCurrent(MinecraftClient.getInstance(),com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name"));
