@@ -27,7 +27,7 @@ This is **not** an anti-cheat bypass and does not guarantee acceptance by any pa
 
 ## Exposed client-only modules
 
-Zoom, ItemOptimizer, NoRender, DynamicRenderDistance, BlockHighlight, ChunkBorders, Waypoints, FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats.
+Zoom, ItemOptimizer, NoRender, DynamicRenderDistance, BlockHighlight, ChunkBorders, Waypoints, FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats, EffectsHUD, DirectionHUD, FoodHUD and TotemCounter.
 
 NoRender and ItemOptimizer are visual-only options. They do not remove packets or change server-side entity state. ItemOptimizer aggregates only item entities already received by the client; it does not reduce incoming entity packets.
 
