@@ -11,6 +11,10 @@ public final class ModuleSettingsCatalog {
  case "ProjectileRadar"->{m.addSetting(ModuleSetting.integer("range","Range","Projectile scan radius.",32,8,96));}
  case "DroppedItemScanner"->{m.addSetting(ModuleSetting.integer("range","Range","Dropped item scan radius.",24,4,64));}
  case "ProjectileWarning"->{m.addSetting(ModuleSetting.integer("range","Warning Range","Maximum distance for incoming projectile alerts.",16,4,48));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between warnings.",3,1,30));}
+ case "PlayerPoseHUD"->{m.addSetting(ModuleSetting.bool("showVehicle","Show Vehicle","Display current vehicle state.",true));}
+ case "WorldLightHUD"->{m.addSetting(ModuleSetting.bool("showSky","Show Sky Light","Display sky light level.",true));m.addSetting(ModuleSetting.bool("showBlock","Show Block Light","Display block light level.",true));}
+ case "NearbyHostileCountHUD"->{m.addSetting(ModuleSetting.integer("range","Range","Hostile entity count radius.",32,8,96));}
+ case "NearbyPassiveCountHUD"->{m.addSetting(ModuleSetting.integer("range","Range","Passive entity count radius.",32,8,96));}
  case "ChatMentionAlert"->{m.addSetting(ModuleSetting.bool("ignoreOverlay","Ignore Overlay Messages","Ignore actionbar/system overlay messages.",true));}
  case "ChatKeywordAlert"->{m.addSetting(ModuleSetting.text("keyword","Keyword","Incoming chat keyword to watch.", "base",false));m.addSetting(ModuleSetting.bool("matchCase","Match Case","Use case-sensitive matching.",false));}
  case "TargetEquipmentHUD"->{m.addSetting(ModuleSetting.bool("showArmor","Show Armor","Display target armor pieces.",true));m.addSetting(ModuleSetting.bool("showHands","Show Hand Items","Display target main/offhand items.",true));}

@@ -2,8 +2,8 @@
 
 This is an evidence ledger, not a marketing checklist. Registration does not equal completion.
 
-**Current registry size:** 145 modules.  
-**First-party additions in this branch:** 72.  
+**Current registry size:** 149 modules.  
+**First-party additions in this branch:** 76.  
 **Registry policy:** dynamic list; no fixed upper module cap. Add distinct features only—never pad with duplicate behavior or inert toggles.  
 **Build policy:** no Gradle/CI/package build is run unless the user explicitly requests it.
 
@@ -177,3 +177,8 @@ A module is complete only when:
 
 | MISC | ChatMentionAlert | Notify when incoming chat mentions local player | First-party implementation in this branch; build/runtime unverified |
 | MISC | ChatKeywordAlert | Notify when incoming chat contains configured keyword | First-party implementation in this branch; build/runtime unverified |
+
+| HUD | PlayerPoseHUD | Display local movement/stance state | First-party implementation in this branch; build/runtime unverified |
+| HUD | WorldLightHUD | Display sky and block light | First-party implementation in this branch; build/runtime unverified |
+| HUD | NearbyHostileCountHUD | Count hostile entities in range | First-party implementation in this branch; build/runtime unverified |
+| HUD | NearbyPassiveCountHUD | Count passive entities in range | First-party implementation in this branch; build/runtime unverified |

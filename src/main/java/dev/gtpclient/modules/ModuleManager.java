@@ -153,6 +153,10 @@ public final class ModuleManager {
   add("TargetEffectHUD","Display active effects on the crosshair target",Category.HUD,false);
   add("ChatMentionAlert","Notify when incoming chat mentions the local player",Category.MISC,false);
   add("ChatKeywordAlert","Notify when incoming chat contains a configured keyword",Category.MISC,false);
+  add("PlayerPoseHUD","Display the local player movement and stance state",Category.HUD,false);
+  add("WorldLightHUD","Display sky and block light at the player position",Category.HUD,false);
+  add("NearbyHostileCountHUD","Count loaded hostile entities within a radius",Category.HUD,false);
+  add("NearbyPassiveCountHUD","Count loaded passive entities within a radius",Category.HUD,false);
   add("ProjectileRadar","Count nearby loaded projectiles and nearest distance",Category.HUD,false);
   add("DroppedItemScanner","Count nearby dropped item entities and stack totals",Category.HUD,false);
   add("ProjectileWarning","Warn when a nearby projectile is moving toward the player",Category.PLAYER,false);
