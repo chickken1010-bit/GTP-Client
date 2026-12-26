@@ -1,3 +1,5 @@
+> **Historical archive:** This progress log documents the earlier Meteor-addon implementation and its historical build runs. It is not the source of truth for the independent BảoPlusClient branch. Current implementation and verification status: [README](README.md), [module audit](MODULE_AUDIT.md), [GO_ALL state](GO_ALL_STATE.md). The independent client lives under `dev.gtpclient`; legacy addon sources are excluded from its build.
+
 # Tiến độ BaoPlus Addon
 
 ## Nền tảng
