@@ -10,7 +10,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current implementation state
 - New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 132 module registrations (73 inherited plus 59 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- 137 module registrations (73 inherited plus 64 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
@@ -38,7 +38,7 @@ BlockBreakEstimator, ClientTickRateHUD and PlayerProximityAlert extend the block
 
 **ChunkVisitLog** records unique chunk coordinates per dimension and exports a bounded CSV exploration log when disabled.
 
-## Module groups
+ContainerLootSummary, HotbarSummaryHUD, InventorySlotMap, SurfaceHeightHUD and BiomeTemperatureHUD add more inventory and environment telemetry.\n\n## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 

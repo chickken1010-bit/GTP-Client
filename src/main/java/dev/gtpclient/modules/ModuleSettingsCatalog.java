@@ -11,6 +11,11 @@ public final class ModuleSettingsCatalog {
  case "ProjectileRadar"->{m.addSetting(ModuleSetting.integer("range","Range","Projectile scan radius.",32,8,96));}
  case "DroppedItemScanner"->{m.addSetting(ModuleSetting.integer("range","Range","Dropped item scan radius.",24,4,64));}
  case "ProjectileWarning"->{m.addSetting(ModuleSetting.integer("range","Warning Range","Maximum distance for incoming projectile alerts.",16,4,48));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between warnings.",3,1,30));}
+ case "ContainerLootSummary"->{m.addSetting(ModuleSetting.bool("showItemTotal","Show Item Total","Display total item count in current handler.",true));}
+ case "HotbarSummaryHUD"->{m.addSetting(ModuleSetting.bool("showItemName","Show Selected Item","Display the selected hotbar item name.",true));}
+ case "InventorySlotMap"->{m.addSetting(ModuleSetting.bool("showSelected","Highlight Selected Slot","Mark the currently selected hotbar slot.",true));}
+ case "SurfaceHeightHUD"->{m.addSetting(ModuleSetting.bool("showDepth","Show Depth","Display difference from surface height.",true));}
+ case "BiomeTemperatureHUD"->{m.addSetting(ModuleSetting.bool("showBiome","Show Biome Name","Display the current biome ID.",true));}
  case "ChunkVisitLog"->{m.addSetting(ModuleSetting.integer("maxChunks","Maximum Chunks","Maximum unique chunks stored.",2048,128,8192));m.addSetting(ModuleSetting.bool("showCount","Show Count","Display total explored chunks.",true));}
  case "RouteRecorder"->{m.addSetting(ModuleSetting.integer("sampleInterval","Sample Interval","Ticks between route samples.",5,1,40));m.addSetting(ModuleSetting.integer("maxPoints","Maximum Points","Maximum points kept in memory.",1000,100,5000));m.addSetting(ModuleSetting.bool("showDistance","Show Distance","Display cumulative route distance.",true));}
  case "AirAlert"->{m.addSetting(ModuleSetting.integer("airThreshold","Air Threshold","Alert at or below this air value.",80,20,280));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",8,5,120));}

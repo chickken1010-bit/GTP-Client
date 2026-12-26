@@ -140,6 +140,11 @@ public final class ModuleManager {
   add("WeatherAlert","Notify when rain or thunder conditions begin",Category.PLAYER,false);
   add("RouteRecorder","Record a bounded local movement route for later review",Category.WORLD,false);
   add("ChunkVisitLog","Record explored chunk coordinates by dimension",Category.WORLD,false);
+  add("ContainerLootSummary","Summarize items in the current open handler",Category.HUD,false);
+  add("HotbarSummaryHUD","Summarize hotbar occupancy and selected item",Category.HUD,false);
+  add("InventorySlotMap","Display a compact hotbar occupancy map",Category.HUD,false);
+  add("SurfaceHeightHUD","Display terrain surface height and player depth",Category.HUD,false);
+  add("BiomeTemperatureHUD","Display temperature of the current biome",Category.HUD,false);
   add("ProjectileRadar","Count nearby loaded projectiles and nearest distance",Category.HUD,false);
   add("DroppedItemScanner","Count nearby dropped item entities and stack totals",Category.HUD,false);
   add("ProjectileWarning","Warn when a nearby projectile is moving toward the player",Category.PLAYER,false);

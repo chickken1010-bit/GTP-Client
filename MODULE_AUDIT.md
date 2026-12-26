@@ -2,8 +2,8 @@
 
 This is an evidence ledger, not a marketing checklist. Registration does not equal completion.
 
-**Current registry size:** 132 modules.  
-**First-party additions in this branch:** 59.  
+**Current registry size:** 137 modules.  
+**First-party additions in this branch:** 64.  
 **Registry policy:** dynamic list; no fixed upper module cap. Add distinct features only—never pad with duplicate behavior or inert toggles.  
 **Build policy:** no Gradle/CI/package build is run unless the user explicitly requests it.
 
@@ -159,3 +159,9 @@ A module is complete only when:
 - Typed settings, per-module keybinds, numeric sliders, text/selector editing, conditional visibility, nested-setting traversal, JSON profiles, draggable ClickGUI windows and a basic HUD group editor are present.
 - Inherited entries still require individual behavior, cleanup and settings audits. Some first-party modules are source-complete but uncompiled and untested.
 - The Exploit category remains reserved for safe, permission-respecting gameplay utilities; it is not filled with server-bypass features.
+
+| HUD | ContainerLootSummary | Summarize items in open handler | First-party implementation in this branch; build/runtime unverified |
+| HUD | HotbarSummaryHUD | Summarize hotbar occupancy and selected item | First-party implementation in this branch; build/runtime unverified |
+| HUD | InventorySlotMap | Display hotbar occupancy map | First-party implementation in this branch; build/runtime unverified |
+| HUD | SurfaceHeightHUD | Display surface height and player depth | First-party implementation in this branch; build/runtime unverified |
+| HUD | BiomeTemperatureHUD | Display current biome temperature | First-party implementation in this branch; build/runtime unverified |
