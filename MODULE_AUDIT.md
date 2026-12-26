@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 125 modules.  
+**Current registry size:** 128 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -160,3 +160,7 @@ A module may be marked complete only after:
 | PLAYER | WeatherAlert | Notify when rain or thunder begins | New implementation in this branch; build/runtime unverified |
 
 | WORLD | RouteRecorder | Record bounded local movement route and export CSV | New implementation in this branch; build/runtime unverified |
+
+| HUD | ProjectileRadar | Count nearby projectiles and nearest distance | New implementation in this branch; build/runtime unverified |
+| HUD | DroppedItemScanner | Count nearby dropped items | New implementation in this branch; build/runtime unverified |
+| PLAYER | ProjectileWarning | Warn about incoming projectiles | New implementation in this branch; build/runtime unverified |

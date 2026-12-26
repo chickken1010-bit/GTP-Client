@@ -139,6 +139,9 @@ public final class ModuleManager {
   add("HighLatencyAlert","Notify when server latency exceeds a threshold",Category.PLAYER,false);
   add("WeatherAlert","Notify when rain or thunder conditions begin",Category.PLAYER,false);
   add("RouteRecorder","Record a bounded local movement route for later review",Category.WORLD,false);
+  add("ProjectileRadar","Count nearby loaded projectiles and nearest distance",Category.HUD,false);
+  add("DroppedItemScanner","Count nearby dropped item entities and stack totals",Category.HUD,false);
+  add("ProjectileWarning","Warn when a nearby projectile is moving toward the player",Category.PLAYER,false);
   add("WorldBorderWarning","Notify when approaching the world border",Category.PLAYER,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
@@ -150,6 +153,7 @@ public final class ModuleManager {
   ModuleRuntime.register("WorldBorderWarning",PlayerAlerts::worldBorder);
   ModuleRuntime.register("EffectExpiryAlert",EffectExpiryAlert::tick);
   ModuleRuntime.register("RouteRecorder",RouteRecorder::tick);
+  ModuleRuntime.register("ProjectileWarning",EntitySensors::projectileWarning);
   ModuleRuntime.registerLifecycle("RouteRecorder",RouteRecorder::start,RouteRecorder::save);
   ModuleRuntime.register("AirAlert",PlayerAlerts::air);
   ModuleRuntime.register("HighLatencyAlert",PlayerAlerts::latency);

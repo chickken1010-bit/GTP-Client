@@ -5,6 +5,9 @@ import java.util.Set;
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
  public static void attach(ModuleManager.Module m){switch(m.name){
+ case "ProjectileRadar"->{m.addSetting(ModuleSetting.integer("range","Range","Projectile scan radius.",32,8,96));}
+ case "DroppedItemScanner"->{m.addSetting(ModuleSetting.integer("range","Range","Dropped item scan radius.",24,4,64));}
+ case "ProjectileWarning"->{m.addSetting(ModuleSetting.integer("range","Warning Range","Maximum distance for incoming projectile alerts.",16,4,48));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between warnings.",3,1,30));}
  case "RouteRecorder"->{m.addSetting(ModuleSetting.integer("sampleInterval","Sample Interval","Ticks between route samples.",5,1,40));m.addSetting(ModuleSetting.integer("maxPoints","Maximum Points","Maximum points kept in memory.",1000,100,5000));m.addSetting(ModuleSetting.bool("showDistance","Show Distance","Display cumulative route distance.",true));}
  case "AirAlert"->{m.addSetting(ModuleSetting.integer("airThreshold","Air Threshold","Alert at or below this air value.",80,20,280));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",8,5,120));}
  case "HighLatencyAlert"->{m.addSetting(ModuleSetting.integer("latencyThreshold","Latency Threshold","Alert at or above this ping.",250,100,2000));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",15,5,120));}
