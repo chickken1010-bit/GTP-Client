@@ -21,6 +21,7 @@ public final class ModuleRuntime {
         DISABLE.put(moduleName,onDisable==null?()->{}:onDisable);
     }
     public static void transition(ModuleManager.Module module,boolean enabled) {
+        if(module.enabled==enabled)return;
         try {
             module.enabled=enabled;
             Runnable callback=(enabled?ENABLE:DISABLE).get(module.name);

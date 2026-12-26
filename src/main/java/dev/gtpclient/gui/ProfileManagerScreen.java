@@ -24,7 +24,7 @@ public final class ProfileManagerScreen extends Screen{
   addDrawableChild(ButtonWidget.builder(Text.literal("Back"),b->MinecraftClient.getInstance().setScreen(parent)).dimensions(width/2-40,height-38,80,20).build());
  }
  @Override public void render(DrawContext d,int mx,int my,float delta){
-  d.fill(0,0,width,height,0xDD080C14);d.drawCenteredTextWithShadow(textRenderer,"CONFIG MANAGER",width/2,24,0xFFFFFFFF);
+  d.fill(0,0,width,height,0xDD080C14);d.drawCenteredTextWithShadow(textRenderer,Text.literal("CONFIG MANAGER"),width/2,24,0xFFFFFFFF);
   d.drawTextWithShadow(textRenderer,Text.literal("Active: "+ProfileManager.activeProfile()),width/2-120,45,0xFFB9D9FF);
   d.drawTextWithShadow(textRenderer,Text.literal("Saved profiles:"),width/2-120,120,0xFFFFFFFF);
   int y=138;for(String name:ProfileManager.listProfiles()){int color=name.equals(selected)?0xFF76F0A6:0xFFE2E8F0;d.drawTextWithShadow(textRenderer,Text.literal((name.equals(selected)?"> ":"  ")+name),width/2-112,y,color);y+=16;}

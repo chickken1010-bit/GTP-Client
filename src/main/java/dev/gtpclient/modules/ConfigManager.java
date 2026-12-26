@@ -8,7 +8,7 @@ public final class ConfigManager {
  private static Path file(){return MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("baoplusclient.properties");}
  public static void load(){
   try{Path f=file();if(!Files.exists(f)){Path legacy=MinecraftClient.getInstance().runDirectory.toPath().resolve("config").resolve("gtpclient.properties");if(!Files.exists(legacy)){ProfileManager.loadActive();return;}f=legacy;}Properties p=new Properties();try(var in=Files.newInputStream(f)){p.load(in);}
-   for(var m:ModuleManager.all()){m.enabled=Boolean.parseBoolean(p.getProperty("module."+m.name,Boolean.toString(m.enabled)));m.keybindCode=integer(p,"keybind."+m.name,m.keybindCode,0,400);for(var setting:m.settings)setting.deserialize(p.getProperty("setting."+m.name+"."+setting.id(),setting.serialize()));}
+   for(var m:ModuleManager.all()){boolean desired=Boolean.parseBoolean(p.getProperty("module."+m.name,Boolean.toString(m.enabled)));String conflict=desired?ModuleDependencyManager.conflictFor(m.name):null;if(conflict==null)ModuleRuntime.transition(m,desired);else{m.enabled=false;m.lastError=conflict;}m.keybindCode=integer(p,"keybind."+m.name,m.keybindCode,0,400);for(var setting:m.settings)setting.deserialize(p.getProperty("setting."+m.name+"."+setting.id(),setting.serialize()));}
    AutoTotem.delayTicks=integer(p,"autototem.delay",20,1,40);
    BaseFinder.radius=integer(p,"basefinder.radius",5,1,12);BaseFinder.minQuartz=integer(p,"basefinder.quartz",18,4,128);BaseFinder.minStorage=integer(p,"basefinder.storage",3,1,20);
    ModuleManager.timerRate=integer(p,"timer.rate",30,15,60);
