@@ -5,6 +5,10 @@ import java.util.Set;
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
  public static void attach(ModuleManager.Module m){switch(m.name){
+ case "WaypointCompass"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Display waypoint coordinates.",false));m.addSetting(ModuleSetting.bool("currentDimensionOnly","Current Dimension Only","Ignore waypoints in other dimensions.",true));}
+ case "BlockReachHUD"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Display targeted block coordinates.",false));}
+ case "ServerConnectionHUD"->{m.addSetting(ModuleSetting.bool("showPing","Show Ping","Display current player latency.",true));}
+ case "EffectExpiryAlert"->{m.addSetting(ModuleSetting.integer("thresholdSeconds","Expiry Threshold","Notify when an effect has this many seconds or less remaining.",10,2,60));m.addSetting(ModuleSetting.bool("includeAmbient","Include Ambient","Include ambient effects.",false));}
  case "WorldBorderWarning"->{m.addSetting(ModuleSetting.decimal("threshold","Warning Distance","Alert within this distance from the border.",32.0,4.0,128.0));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between warnings.",15,5,120));}
  case "FPSGraph"->{m.addSetting(ModuleSetting.integer("sampleCount","Sample Count","Number of FPS samples retained.",30,10,120));}
  case "ChunkEntityCount"->{m.addSetting(ModuleSetting.bool("includeItems","Include Dropped Items","Include item entities in the count.",true));}

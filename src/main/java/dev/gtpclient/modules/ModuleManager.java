@@ -131,6 +131,10 @@ public final class ModuleManager {
   add("ModListHUD","Display number of loaded Fabric mods",Category.HUD,false);
   add("PerformanceAdvisor","Summarize FPS and memory pressure",Category.HUD,false);
   add("MemoryUsageHUD","Display JVM heap usage",Category.HUD,false);
+  add("WaypointCompass","Point toward the nearest saved waypoint",Category.HUD,false);
+  add("BlockReachHUD","Display distance to the targeted block",Category.HUD,false);
+  add("ServerConnectionHUD","Display current server name and latency",Category.HUD,false);
+  add("EffectExpiryAlert","Notify when active status effects are about to expire",Category.PLAYER,false);
   add("WorldBorderWarning","Notify when approaching the world border",Category.PLAYER,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
@@ -140,6 +144,7 @@ public final class ModuleManager {
   ModuleRuntime.register("FoodAlert",PlayerAlerts::food);
   ModuleRuntime.register("InventoryFullAlert",PlayerAlerts::inventoryFull);
   ModuleRuntime.register("WorldBorderWarning",PlayerAlerts::worldBorder);
+  ModuleRuntime.register("EffectExpiryAlert",EffectExpiryAlert::tick);
   ModuleRuntime.register("DeathMarker",DeathMarker::tick);
   ModuleRuntime.registerLifecycle("BlockRadar",null,BlockRadar::clear);
   ModuleRuntime.registerLifecycle("InventoryLedger",null,InventoryLedger::resetBaseline);

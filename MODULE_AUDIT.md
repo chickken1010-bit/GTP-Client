@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 117 modules.  
+**Current registry size:** 121 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -149,3 +149,8 @@ A module may be marked complete only after:
 | HUD | PerformanceAdvisor | Summarize FPS and memory pressure | New implementation in this branch; build/runtime unverified |
 | HUD | MemoryUsageHUD | Display JVM heap usage | New implementation in this branch; build/runtime unverified |
 | PLAYER | WorldBorderWarning | Notify when approaching world border | New implementation in this branch; build/runtime unverified |
+
+| HUD | WaypointCompass | Point toward nearest saved waypoint | New implementation in this branch; build/runtime unverified |
+| HUD | BlockReachHUD | Display distance to targeted block | New implementation in this branch; build/runtime unverified |
+| HUD | ServerConnectionHUD | Display server name and latency | New implementation in this branch; build/runtime unverified |
+| PLAYER | EffectExpiryAlert | Notify before active effects expire | New implementation in this branch; build/runtime unverified |

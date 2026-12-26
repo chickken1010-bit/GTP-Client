@@ -56,6 +56,9 @@ public final class HudTelemetry {
         if(ModuleManager.on("ModListHUD"))y=SystemTelemetry.modCount(draw,mc,x,y);
         if(ModuleManager.on("PerformanceAdvisor"))y=SystemTelemetry.advisor(draw,mc,x,y);
         if(ModuleManager.on("MemoryUsageHUD"))y=SystemTelemetry.memory(draw,mc,x,y);
+        if(ModuleManager.on("WaypointCompass"))y=waypointCompass(draw,mc,x,y);
+        if(ModuleManager.on("BlockReachHUD"))y=blockReach(draw,mc,x,y);
+        if(ModuleManager.on("ServerConnectionHUD"))y=serverConnection(draw,mc,x,y);
         return y;
     }
 
@@ -234,6 +237,24 @@ public final class HudTelemetry {
         if(mc.player==null)return y;var stack=mc.player.getOffHandStack();if(stack.isEmpty()&&!ModuleManager.settingValue("OffhandInfoHUD","showEmpty",Boolean.class,false))return y;
         String value=stack.isEmpty()?"Offhand: Empty":"Offhand: "+stack.getName().getString()+" x"+stack.getCount();
         d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFD58A);return y+11;
+    }
+
+    private static int waypointCompass(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.world==null)return y;String dim=mc.world.getRegistryKey().getValue().toString();boolean same=ModuleManager.settingValue("WaypointCompass","currentDimensionOnly",Boolean.class,true);WaypointManager.Waypoint best=null;double bestDist=Double.MAX_VALUE;
+        for(var w:WaypointManager.all()){if(same&&!w.dimension().equals(dim))continue;double dist=mc.player.squaredDistanceTo(w.x()+0.5,w.y()+0.5,w.z()+0.5);if(dist<bestDist){bestDist=dist;best=w;}}
+        if(best==null)return y;double dx=best.x()+0.5-mc.player.getX(),dz=best.z()+0.5-mc.player.getZ();double bearing=(Math.toDegrees(Math.atan2(dz,dx))+360)%360;String value="Waypoint: "+best.name()+" | "+String.format(java.util.Locale.ROOT,"%.1fm",Math.sqrt(bestDist))+" | "+Math.round(bearing)+"°";
+        if(ModuleManager.settingValue("WaypointCompass","showCoordinates",Boolean.class,false))value+=" @ "+best.x()+","+best.y()+","+best.z();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB9D9FF);return y+11;
+    }
+    private static int blockReach(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||!(mc.crosshairTarget instanceof BlockHitResult hit))return y;var p=hit.getBlockPos();double distance=Math.sqrt(mc.player.squaredDistanceTo(p.getX()+0.5,p.getY()+0.5,p.getZ()+0.5));String value="Block reach: "+String.format(java.util.Locale.ROOT,"%.2fm",distance);
+        if(ModuleManager.settingValue("BlockReachHUD","showCoordinates",Boolean.class,false))value+=" @ "+p.getX()+","+p.getY()+","+p.getZ();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFE7A0);return y+11;
+    }
+    private static int serverConnection(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.getCurrentServerEntry()==null)return y;String value="Server: "+mc.getCurrentServerEntry().name;
+        if(ModuleManager.settingValue("ServerConnectionHUD","showPing",Boolean.class,true)&&mc.player!=null&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null)value+=" | "+e.getLatency()+" ms";}
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB9D9FF);return y+11;
     }
 
 }
