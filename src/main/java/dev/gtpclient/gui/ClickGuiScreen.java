@@ -23,6 +23,7 @@ public final class ClickGuiScreen extends Screen {
     private TextFieldWidget search;
     private String selected;
     private int settingsScroll;
+    private String draggingSettingId;
     private boolean awaitingKeybind;
     private ModuleManager.Category draggingWindow,resizingWindow;
     private int dragOffsetX,dragOffsetY,resizeStartX,resizeStartY,resizeStartWidth,resizeStartHeight;
@@ -250,7 +251,7 @@ public final class ClickGuiScreen extends Screen {
             if(selectedModule!=null&&!selectedModule.settings.isEmpty()){
                 List<ModuleSetting<?>> visible=selectedModule.settings.stream().filter(ModuleSetting::visible).toList();
                 int index=settingsScroll+line;
-                if(index>=0&&index<visible.size()){visible.get(index).cycle(direction);ConfigManager.save();}
+                if(index>=0&&index<visible.size()){ModuleSetting<?> setting=visible.get(index);if(setting.numeric()&&mouseX>=x+138){setting.setFromRatio((mouseX-(x+138.0))/Math.max(1,w-150));draggingSettingId=setting.id();}else setting.cycle(direction);ConfigManager.save();}
                 return true;
             }
             if("AutoTotem".equals(selected))AutoTotem.delayTicks=clamp(AutoTotem.delayTicks+direction,1,40);
