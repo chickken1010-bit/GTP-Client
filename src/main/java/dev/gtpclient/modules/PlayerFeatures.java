@@ -40,8 +40,9 @@ public final class PlayerFeatures {
   if(ModuleManager.on("AutoMend")&&mendWait==0&&!p.isUsingItem()){
    var enchantments=mc.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
    var mending=enchantments.getEntry(Enchantments.MENDING).orElse(null);
+   int repairThreshold=ModuleManager.settingValue("AutoMend","repairBelowPercent",Integer.class,100);
    boolean needsRepair=false;
-   if(mending!=null)for(ItemStack gear:p.getArmorItems())if(gear.isDamaged()&&EnchantmentHelper.getLevel(mending,gear)>0){needsRepair=true;break;}
+   if(mending!=null)for(ItemStack gear:p.getArmorItems())if(gear.isDamaged()&&gear.getMaxDamage()>0&&(gear.getMaxDamage()-gear.getDamage())*100/gear.getMaxDamage()<=repairThreshold&&EnchantmentHelper.getLevel(mending,gear)>0){needsRepair=true;break;}
    if(needsRepair)for(int i=0;i<9;i++)if(p.getInventory().getStack(i).isOf(net.minecraft.item.Items.EXPERIENCE_BOTTLE)){
     mendOriginalSlot=p.getInventory().selectedSlot;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);mendWait=ModuleManager.settingValue("AutoMend","delayTicks",Integer.class,15);break;
    }
