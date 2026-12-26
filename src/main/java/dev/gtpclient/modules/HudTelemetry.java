@@ -49,6 +49,13 @@ public final class HudTelemetry {
         if(ModuleManager.on("EntityCountHUD"))y=entityCount(draw,mc,x,y);
         if(ModuleManager.on("OffhandInfoHUD"))y=offhand(draw,mc,x,y);
         if(ModuleManager.on("DeathMarker"))y=DeathMarker.render(draw,mc,x,y);
+        if(ModuleManager.on("FPSGraph"))y=SystemTelemetry.fpsGraph(draw,mc,x,y);
+        if(ModuleManager.on("ChunkEntityCount"))y=SystemTelemetry.chunkEntityCount(draw,mc,x,y);
+        if(ModuleManager.on("InventoryItemCounter"))y=SystemTelemetry.itemCounter(draw,mc,x,y);
+        if(ModuleManager.on("ArmorSetHUD"))y=SystemTelemetry.armor(draw,mc,x,y);
+        if(ModuleManager.on("ModListHUD"))y=SystemTelemetry.modCount(draw,mc,x,y);
+        if(ModuleManager.on("PerformanceAdvisor"))y=SystemTelemetry.advisor(draw,mc,x,y);
+        if(ModuleManager.on("MemoryUsageHUD"))y=SystemTelemetry.memory(draw,mc,x,y);
         return y;
     }
 
