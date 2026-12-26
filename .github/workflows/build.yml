@@ -47,12 +47,19 @@ jobs:
           unzip -p "$JAR" fabric.mod.json | grep -q '"id": "baoplusclient"'
           MODULE_COUNT="$(grep -cE '^[[:space:]]*add\("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
           AUDIT_COUNT="$(grep -cE '^\| (COMBAT|MOVEMENT|PLAYER|RENDER|WORLD|EXPLOIT|MISC|AUTOMATION|HUD|UTILITY) \|' MODULE_AUDIT.md)"
-          SETTINGS_COUNT="$(grep -cE 'case "[^"]+"' src/main/java/dev/gtpclient/modules/ModuleSettingsCatalog.java)"
+          SETTINGS_FILE="src/main/java/dev/gtpclient/modules/ModuleSettingsCatalog.java"
+          SETTINGS_COUNT="$(grep -cE 'case "[^"]+"' "$SETTINGS_FILE")"
           test "$MODULE_COUNT" -gt 0
           test "$MODULE_COUNT" -eq "$AUDIT_COUNT"
+          test "$MODULE_COUNT" -eq "$SETTINGS_COUNT"
           DUPLICATES="$(grep -oE 'add\("[^"]+"' src/main/java/dev/gtpclient/modules/ModuleManager.java | sort | uniq -d || true)"
           test -z "$DUPLICATES"
-          echo "Verified independent BảoPlusClient JAR: $MODULE_COUNT unique modules, $SETTINGS_COUNT typed settings definitions."
+          SETTINGS_DUPLICATES="$(grep -oE 'case "[^"]+"' "$SETTINGS_FILE" | sort | uniq -d || true)"
+          test -z "$SETTINGS_DUPLICATES"
+          REGISTERED_NAMES="$(grep -oE 'add\("[^"]+"' src/main/java/dev/gtpclient/modules/ModuleManager.java | sed -E 's/add\("([^"]+)"/\1/' | sort)"
+          SETTINGS_NAMES="$(grep -oE 'case "[^"]+"' "$SETTINGS_FILE" | sed -E 's/case "([^"]+)"/\1/' | sort)"
+          diff -u <(printf '%s\n' "$REGISTERED_NAMES") <(printf '%s\n' "$SETTINGS_NAMES")
+          echo "Verified independent BảoPlusClient JAR: $MODULE_COUNT unique modules, $SETTINGS_COUNT unique typed settings definitions."
       - name: Write install notes
         run: |
           cat > INSTALL.txt <<'EOF'
