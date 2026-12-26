@@ -1,6 +1,6 @@
 package dev.gtpclient;
 import dev.gtpclient.gui.ClickGuiScreen;
-import dev.gtpclient.modules.ModuleManager;
+import dev.gtpclient.modules.ModuleManager;\nimport dev.gtpclient.modules.ModuleKeybindManager;
 import dev.gtpclient.modules.HudFeatures;
 import dev.gtpclient.modules.ConfigManager;
 import dev.gtpclient.modules.WaypointManager;

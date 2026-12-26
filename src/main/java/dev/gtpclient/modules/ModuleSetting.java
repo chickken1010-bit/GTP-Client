@@ -14,7 +14,7 @@ public final class ModuleSetting<T>{
  public static ModuleSetting<Integer> integer(String i,String l,String d,int v,int min,int max){return new ModuleSetting<>(i,l,d,Kind.INTEGER,v,Integer::parseInt,Object::toString,x->x!=null&&x>=min&&x<=max,List.of());}
  public static ModuleSetting<Double> decimal(String i,String l,String d,double v,double min,double max){return new ModuleSetting<>(i,l,d,Kind.DOUBLE,v,Double::parseDouble,Object::toString,x->x!=null&&Double.isFinite(x)&&x>=min&&x<=max,List.of());}
  public static ModuleSetting<String> choice(String i,String l,String d,String v,List<String> o){return new ModuleSetting<>(i,l,d,Kind.ENUM,v,ModuleSetting::dec,ModuleSetting::enc,o::contains,o);}
- public static ModuleSetting<Set<String>> multiSelect(String i,String l,String d,Set<String> v,List<String> o){return new ModuleSetting<>(i,l,d,Kind.MULTI_SELECT,Set.copyOf(v),ModuleSetting::split,ModuleSetting::join,x->x!=null&&o.containsAll(x),o);}
+ public static ModuleSetting<Set<String>> multiSelect(String i,String l,String d,Set<String> v,List<String> o){return new ModuleSetting<>(i,l,d,Kind.MULTI_SELECT,Set.copyOf(v),s->Set.copyOf(ModuleSetting.split(s)),ModuleSetting::join,x->x!=null&&o.containsAll(x),o);}
  public static ModuleSetting<Integer> color(String i,String l,String d,int v){return new ModuleSetting<>(i,l,d,Kind.COLOR,v,Integer::parseUnsignedInt,Integer::toUnsignedString,x->x!=null,List.of());}
  public static ModuleSetting<Integer> keybind(String i,String l,String d,int v){return new ModuleSetting<>(i,l,d,Kind.KEYBIND,v,Integer::parseInt,Object::toString,x->x!=null&&x>=0&&x<=400,List.of());}
  public static ModuleSetting<String> text(String i,String l,String d,String v,boolean multi){return new ModuleSetting<>(i,l,d,multi?Kind.TEXT_AREA:Kind.STRING,v,ModuleSetting::dec,ModuleSetting::enc,x->x!=null&&x.length()<=8192,List.of());}
@@ -22,5 +22,15 @@ public final class ModuleSetting<T>{
  public static ModuleSetting<Position> position(String i,String l,String d,Position v){return new ModuleSetting<>(i,l,d,Kind.POSITION,v,s->{String[]p=s.split(",",-1);if(p.length!=3)throw new IllegalArgumentException();return new Position(Double.parseDouble(p[0]),Double.parseDouble(p[1]),Double.parseDouble(p[2]));},p->p.x()+","+p.y()+","+p.z(),p->p!=null&&Double.isFinite(p.x())&&Double.isFinite(p.y())&&Double.isFinite(p.z()),List.of());}
  public static ModuleSetting<NumericRange> range(String i,String l,String d,NumericRange v,double min,double max){return new ModuleSetting<>(i,l,d,Kind.RANGE,v,s->{String[]p=s.split(",",-1);if(p.length!=2)throw new IllegalArgumentException();return new NumericRange(Double.parseDouble(p[0]),Double.parseDouble(p[1]));},r->r.min()+","+r.max(),r->r!=null&&r.min()>=min&&r.max()<=max,List.of());}
  public static ModuleSetting<List<String>> list(String i,String l,String d,List<String> v){return new ModuleSetting<>(i,l,d,Kind.LIST,List.copyOf(v),ModuleSetting::split,ModuleSetting::join,x->x!=null&&x.size()<=256,List.of());}
+ public String displayValue(){if(value==null)return "";if(value instanceof Set<?> s)return String.join(", ",s.stream().map(Object::toString).toList());if(value instanceof List<?> l)return String.join(", ",l.stream().map(Object::toString).toList());if(kind==Kind.COLOR&&value instanceof Integer c)return String.format("#%08X",c);return value.toString();}
+ @SuppressWarnings("unchecked") public void cycle(int direction){if(direction==0)return;try{switch(kind){
+ case BOOLEAN->set((T)Boolean.valueOf(!((Boolean)value)));
+ case INTEGER->set((T)Integer.valueOf((Integer)value+direction));
+ case DOUBLE->set((T)Double.valueOf((Double)value+direction*0.1));
+ case ENUM,ITEM,BLOCK,ENTITY->{int i=options.indexOf(value);set((T)options.get(Math.floorMod(i+direction,options.size())));}
+ case MULTI_SELECT->{Set<String> next=new LinkedHashSet<>((Set<String>)value);String option=options.get(Math.floorMod(direction>0?next.size():Math.max(0,next.size()-1),options.size()));if(!next.add(option))next.remove(option);set((T)Set.copyOf(next));}
+ case COLOR->set((T)Integer.valueOf(((Integer)value)+(direction*0x00050505)));
+ default->{}
+ }}catch(RuntimeException ignored){}}
  public static ModuleSetting<Void> group(String i,String l,String d){return new ModuleSetting<>(i,l,d,Kind.GROUP,null,s->null,x->"",x->true,List.of());}
 }

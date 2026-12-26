@@ -22,7 +22,7 @@ public final class ClickGuiScreen extends Screen {
 
     private TextFieldWidget search;
     private int scroll;
-    private String selected;
+    private String selected;\n    private int settingsScroll;
     private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
@@ -126,6 +126,19 @@ public final class ClickGuiScreen extends Screen {
             drawWrapped(ctx, module.description, x + 10, y + 78, w - 20, 3);
         }
         int lineY = y + 132;
+        if (module != null && !module.settings.isEmpty()) {
+            List<ModuleSetting<?>> visible = module.settings.stream().filter(ModuleSetting::visible).toList();
+            int maxRows = Math.max(1, (h - 170) / 22);
+            int from = Math.min(settingsScroll, Math.max(0, visible.size() - maxRows));
+            int to = Math.min(visible.size(), from + maxRows);
+            for (int i = from; i < to; i++) {
+                ModuleSetting<?> setting = visible.get(i);
+                settingLine(ctx, x, lineY, setting.label() + ": " + setting.displayValue(), w);
+                lineY += 22;
+            }
+            if (visible.size() > maxRows) settingLine(ctx, x, y + h - 42, "Scroll settings • " + (from + 1) + "-" + to + "/" + visible.size(), w);
+        } else {
+        int lineY = y + 132;
         if ("AutoTotem".equals(selected)) {
             settingLine(ctx, x, lineY, "Delay ticks: " + AutoTotem.delayTicks, w); lineY += 22;
             settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
@@ -196,6 +209,7 @@ public final class ClickGuiScreen extends Screen {
             settingLine(ctx, x, lineY, "No custom values exposed yet.", w); lineY += 20;
             settingLine(ctx, x, lineY, "More module settings will be added per feature.", w);
         }
+        }
         ctx.drawTextWithShadow(textRenderer, Text.literal("Right-click outside / ESC: back"), x + 10, y + h - 17, 0xFF9DAAC0);
     }
 
@@ -243,6 +257,13 @@ public final class ClickGuiScreen extends Screen {
             int line = (int) ((mouseY - (y + 129)) / 22);
             int direction = button == 0 ? 1 : button == 1 ? -1 : 0;
             if (direction == 0) return true;
+            ModuleManager.Module selectedModule = ModuleManager.find(selected);
+            if (selectedModule != null && !selectedModule.settings.isEmpty()) {
+                List<ModuleSetting<?>> visible = selectedModule.settings.stream().filter(ModuleSetting::visible).toList();
+                int index = settingsScroll + line;
+                if (index >= 0 && index < visible.size()) { visible.get(index).cycle(direction); ConfigManager.save(); }
+                return true;
+            }
             if ("AutoTotem".equals(selected)) AutoTotem.delayTicks = clamp(AutoTotem.delayTicks + direction, 1, 40);
             else if ("BaseFinder".equals(selected)) {
                 if (line == 0) BaseFinder.radius = clamp(BaseFinder.radius + direction, 1, 12);
@@ -307,7 +328,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-        if (selected != null) return true;
+        if (selected != null) { ModuleManager.Module m=ModuleManager.find(selected); if(m!=null&&!m.settings.isEmpty()){int count=(int)m.settings.stream().filter(ModuleSetting::visible).count();int maxRows=Math.max(1,(Math.min(270,height-50)-170)/22);settingsScroll=Math.max(0,Math.min(Math.max(0,count-maxRows),settingsScroll-(int)Math.signum(vertical)));} return true; }
         int cols = columns();
         int pw = panelWidth();
         int contentTop = TOP + 66;
