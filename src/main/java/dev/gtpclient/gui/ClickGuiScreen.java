@@ -26,7 +26,7 @@ public final class ClickGuiScreen extends Screen {
     private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
-        super(Text.literal("GTP Client"));
+        super(Text.literal("GTP Matrix Safe"));
     }
 
     @Override
