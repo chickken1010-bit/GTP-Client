@@ -1,7 +1,6 @@
 package dev.gtpclient.mixin;
 
 import dev.gtpclient.modules.ModuleManager;
-import dev.gtpclient.modules.PerformanceSettings;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleManager;
 import net.minecraft.particle.ParticleEffect;
@@ -20,6 +19,6 @@ public abstract class ParticleManagerMixin {
     private <T extends ParticleEffect> void gtp$suppressParticles(T parameters,
             double x, double y, double z, double velocityX, double velocityY, double velocityZ,
             CallbackInfoReturnable<Particle> cir) {
-        if (ModuleManager.on("NoRender") && PerformanceSettings.hideParticles) cir.setReturnValue(null);
+        if (ModuleManager.on("NoRender") && ModuleManager.settingValue("NoRender", "hideParticles", Boolean.class, true)) cir.setReturnValue(null);
     }
 }
