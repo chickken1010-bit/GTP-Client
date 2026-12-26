@@ -135,6 +135,9 @@ public final class ModuleManager {
   add("BlockReachHUD","Display distance to the targeted block",Category.HUD,false);
   add("ServerConnectionHUD","Display current server name and latency",Category.HUD,false);
   add("EffectExpiryAlert","Notify when active status effects are about to expire",Category.PLAYER,false);
+  add("AirAlert","Notify when underwater air supply becomes low",Category.PLAYER,false);
+  add("HighLatencyAlert","Notify when server latency exceeds a threshold",Category.PLAYER,false);
+  add("WeatherAlert","Notify when rain or thunder conditions begin",Category.PLAYER,false);
   add("WorldBorderWarning","Notify when approaching the world border",Category.PLAYER,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
@@ -145,6 +148,9 @@ public final class ModuleManager {
   ModuleRuntime.register("InventoryFullAlert",PlayerAlerts::inventoryFull);
   ModuleRuntime.register("WorldBorderWarning",PlayerAlerts::worldBorder);
   ModuleRuntime.register("EffectExpiryAlert",EffectExpiryAlert::tick);
+  ModuleRuntime.register("AirAlert",PlayerAlerts::air);
+  ModuleRuntime.register("HighLatencyAlert",PlayerAlerts::latency);
+  ModuleRuntime.register("WeatherAlert",PlayerAlerts::weather);
   ModuleRuntime.register("DeathMarker",DeathMarker::tick);
   ModuleRuntime.registerLifecycle("BlockRadar",null,BlockRadar::clear);
   ModuleRuntime.registerLifecycle("InventoryLedger",null,InventoryLedger::resetBaseline);

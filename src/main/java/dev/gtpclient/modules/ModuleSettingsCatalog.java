@@ -5,6 +5,9 @@ import java.util.Set;
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
  public static void attach(ModuleManager.Module m){switch(m.name){
+ case "AirAlert"->{m.addSetting(ModuleSetting.integer("airThreshold","Air Threshold","Alert at or below this air value.",80,20,280));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",8,5,120));}
+ case "HighLatencyAlert"->{m.addSetting(ModuleSetting.integer("latencyThreshold","Latency Threshold","Alert at or above this ping.",250,100,2000));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",15,5,120));}
+ case "WeatherAlert"->{m.addSetting(ModuleSetting.bool("notifyRain","Notify Rain","Notify when rain starts.",true));m.addSetting(ModuleSetting.bool("notifyThunder","Notify Thunder","Notify when thunder starts.",true));}
  case "WaypointCompass"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Display waypoint coordinates.",false));m.addSetting(ModuleSetting.bool("currentDimensionOnly","Current Dimension Only","Ignore waypoints in other dimensions.",true));}
  case "BlockReachHUD"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Display targeted block coordinates.",false));}
  case "ServerConnectionHUD"->{m.addSetting(ModuleSetting.bool("showPing","Show Ping","Display current player latency.",true));}

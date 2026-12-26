@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 121 modules.  
+**Current registry size:** 124 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -154,3 +154,7 @@ A module may be marked complete only after:
 | HUD | BlockReachHUD | Display distance to targeted block | New implementation in this branch; build/runtime unverified |
 | HUD | ServerConnectionHUD | Display server name and latency | New implementation in this branch; build/runtime unverified |
 | PLAYER | EffectExpiryAlert | Notify before active effects expire | New implementation in this branch; build/runtime unverified |
+
+| PLAYER | AirAlert | Notify when underwater air is low | New implementation in this branch; build/runtime unverified |
+| PLAYER | HighLatencyAlert | Notify when latency exceeds threshold | New implementation in this branch; build/runtime unverified |
+| PLAYER | WeatherAlert | Notify when rain or thunder begins | New implementation in this branch; build/runtime unverified |
