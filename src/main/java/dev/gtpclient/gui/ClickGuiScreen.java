@@ -139,6 +139,7 @@ public final class ClickGuiScreen extends Screen {
             for (int i = from; i < to; i++) {
                 ModuleSetting<?> setting = visible.get(i);
                 settingLine(ctx, x, lineY, setting.label() + ": " + setting.displayValue(), w);
+                if(setting.numeric()){int sx=x+138,sw=Math.max(20,w-150),sy=lineY+17;ctx.fill(sx,sy,sx+sw,sy+3,0xFF414B5D);ctx.fill(sx,sy,sx+(int)(sw*setting.progress()),sy+3,GuiTheme.accentColor());}
                 lineY += 22;
             }
             if (visible.size() > maxRows) settingLine(ctx, x, y + h - 42, "Scroll settings • " + (from + 1) + "-" + to + "/" + visible.size(), w);
