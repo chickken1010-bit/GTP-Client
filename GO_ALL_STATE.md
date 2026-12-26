@@ -14,10 +14,13 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Modules awaiting a module-specific typed-settings migration: 0.
 - Module audit rows: 149.
 - Workflow checks the independent mod ID, required classes, absence of Meteor/legacy addon classes, unique module registrations, and parity between source registry and audit rows.
-- Latest successful Gradle build and standalone JAR verification: run [#52013674941](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52013674941), commit `8da3acd42081e14e430d9256b36a5db5c9266b0d`.
-- Build passed `:compileJava`, `:compileTestJava`, `:test`, standalone JAR inspection, source inventory checks and artifact upload.
-- Artifact: `baoplusclient-mc1.21.1`, 211,046 bytes, artifact ID `17937727329`; expires 2027-01-25.
+- Latest successful Gradle build and standalone JAR verification: run [#52014202258](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52014202258), commit `02aa37cbcb1691ad4d31157245108508ef14ed69`.
+- Build passed `:compileJava`, `:compileTestJava`, `:test` (7 tests), standalone JAR inspection, source inventory checks and artifact upload.
+- Artifact: `baoplusclient-mc1.21.1`, 211,405 bytes, artifact ID `17937925982`; expires 2027-01-25.
 - In-game, multiplayer-server and Android/Zalith device tests remain unverified.
+- Added a registry integrity test covering all 149 module registrations, per-module setting-ID uniqueness, and default-value serialization round trips.
+- Canonicalized multi-select setting serialization so Set iteration order cannot destabilize profile round trips.
+- Added a Google-hosted Maven Central mirror fallback after CI hit transient HTTP 429 throttling.
 - The workflow is restored to manual-only triggering after the requested verification run.
 
 ## Work completed
