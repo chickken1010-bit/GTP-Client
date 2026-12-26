@@ -1,5 +1,7 @@
 # Matrix compatibility scope
 
+Build version: **1.1.0**.
+
 ## What this build is
 
 `gtp-matrix-safe` is a separate Fabric 1.21.1 variant. It prioritizes ordinary client UI, local display, and rendering/performance controls. It does not attempt to detect, evade, suppress, or bypass Matrix. It is designed to avoid generating non-vanilla gameplay actions from GTP modules.
