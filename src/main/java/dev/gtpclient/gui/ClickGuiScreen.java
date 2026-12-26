@@ -23,7 +23,9 @@ public final class ClickGuiScreen extends Screen {
     private TextFieldWidget search;
     private int scroll;
     private String selected;
-    private int settingsScroll;\n    private boolean awaitingKeybind;
+    private int settingsScroll;
+    private boolean awaitingKeybind;
+    private boolean awaitingKeybind;
     private final Map<ModuleManager.Category, Integer> categoryScroll = new EnumMap<>(ModuleManager.Category.class);
 
     public ClickGuiScreen() {
@@ -126,6 +128,7 @@ public final class ClickGuiScreen extends Screen {
         if (module != null) {
             drawWrapped(ctx, module.description, x + 10, y + 78, w - 20, 3);
         }
+        ctx.drawTextWithShadow(textRenderer, Text.literal("Module Keybind: " + (module == null || module.keybindCode == 0 ? "None" : module.keybindCode) + (awaitingKeybind ? " — press a key (ESC clears)" : " — click to edit")), x + 10, y + 111, awaitingKeybind ? 0xFFFFD080 : 0xFFB9C4D5);
         int lineY = y + 132;
         if (module != null && !module.settings.isEmpty()) {
             List<ModuleSetting<?>> visible = module.settings.stream().filter(ModuleSetting::visible).toList();
@@ -255,7 +258,13 @@ public final class ClickGuiScreen extends Screen {
                 selected = null;
                 return true;
             }
-            ModuleManager.Module keyModule = ModuleManager.find(selected);\n            if (button == 0 && mouseY >= y + 101 && mouseY < y + 126 && keyModule != null) { awaitingKeybind = true; return true; }\n            if (mouseY < y + 129 || mouseY > y + h - 44) return true;\n            int line = (int) ((mouseY - (y + 129)) / 22);
+            ModuleManager.Module keyModule = ModuleManager.find(selected);
+            if (button == 0 && mouseY >= y + 101 && mouseY < y + 126 && keyModule != null) { awaitingKeybind = true; return true; }
+            if (mouseY < y + 129 || mouseY > y + h - 44) return true;
+            ModuleManager.Module keyModule = ModuleManager.find(selected);
+            if (button == 0 && mouseY >= y + 101 && mouseY < y + 126 && keyModule != null) { awaitingKeybind = true; return true; }
+            if (mouseY < y + 129 || mouseY > y + h - 44) return true;
+            int line = (int) ((mouseY - (y + 129)) / 22);
             int direction = button == 0 ? 1 : button == 1 ? -1 : 0;
             if (direction == 0) return true;
             ModuleManager.Module selectedModule = ModuleManager.find(selected);
@@ -358,6 +367,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        if (awaitingKeybind && selected != null) { ModuleManager.Module m=ModuleManager.find(selected); if(m!=null)m.keybindCode=(key==GLFW.GLFW_KEY_ESCAPE?0:key); awaitingKeybind=false; ConfigManager.save(); return true; }
         if (key == GLFW.GLFW_KEY_ESCAPE) {
             if (selected != null) { selected = null; return true; }
             close();
