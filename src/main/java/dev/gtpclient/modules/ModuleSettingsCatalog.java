@@ -20,6 +20,17 @@ public final class ModuleSettingsCatalog {
  case "Timer"->{m.addSetting(ModuleSetting.decimal("tickRate","Tick Rate","Requested local world tick rate.",30.0,15.0,60.0));}
  case "Reach"->{m.addSetting(ModuleSetting.decimal("entityReach","Entity Reach","Requested entity interaction range.",6.0,3.0,6.0));m.addSetting(ModuleSetting.decimal("blockReach","Block Reach","Requested block interaction range.",6.0,3.0,6.0));}
  case "Step"->{m.addSetting(ModuleSetting.decimal("height","Step Height","Requested step height.",1.0,0.6,2.5));}
+ case "AntiAFK"->{m.addSetting(ModuleSetting.integer("intervalTicks","Turn Interval","Ticks between small idle turns.",80,20,600));m.addSetting(ModuleSetting.decimal("yawDegrees","Yaw Step","Degrees turned at each interval.",2.0,0.5,15.0));}
+ case "AutoJump"->{m.addSetting(ModuleSetting.integer("intervalTicks","Jump Interval","Minimum ticks between automatic jumps.",4,1,40));m.addSetting(ModuleSetting.bool("forwardOnly","Forward Only","Jump only while moving forward.",true));}
+ case "AutoSwim"->{m.addSetting(ModuleSetting.integer("intervalTicks","Swim Interval","Ticks between swim strokes.",8,2,40));}
+ case "AutoWalk"->{m.addSetting(ModuleSetting.bool("whileScreenOpen","While Screen Open","Allow forward input while a GUI is open.",false));}
+ case "AutoSneak"->{m.addSetting(ModuleSetting.bool("onlyWhileMoving","Only While Moving","Sneak only when directional input is active.",false));}
+ case "SafeWalk"->{m.addSetting(ModuleSetting.decimal("edgeDistance","Edge Probe Distance","Distance ahead used for edge detection.",0.55,0.25,1.0));}
+ case "Parkour"->{m.addSetting(ModuleSetting.decimal("edgeDistance","Gap Probe Distance","Distance ahead used to detect a one-block gap.",0.8,0.5,1.4));m.addSetting(ModuleSetting.integer("cooldownTicks","Jump Cooldown","Minimum ticks between parkour jumps.",6,1,20));}
+ case "AutoFish"->{m.addSetting(ModuleSetting.integer("castDelayTicks","Cast Delay","Ticks to wait after casting.",40,10,100));m.addSetting(ModuleSetting.integer("reelDelayTicks","Reel Delay","Ticks to wait after reeling.",30,5,100));m.addSetting(ModuleSetting.decimal("biteVelocity","Bite Velocity","Vertical bobber velocity threshold.",-0.08,-0.5,0.0));}
+ case "ChestStealer"->{m.addSetting(ModuleSetting.integer("delayTicks","Transfer Delay","Ticks between quick-move transfers.",3,1,20));}
+ case "AutoReplenish"->{m.addSetting(ModuleSetting.integer("minimumCount","Minimum Stack Count","Refill hotbar stacks at or below this count.",2,1,8));}
+ case "AutoArmor"->{m.addSetting(ModuleSetting.bool("onlyUpgrade","Only Upgrade","Never replace an equal or better equipped piece.",true));m.addSetting(ModuleSetting.integer("minimumProtection","Minimum Protection","Ignore armor pieces below this protection value.",1,0,20));}
  case "BlockBreakEstimator"->{m.addSetting(ModuleSetting.bool("showHardness","Show Hardness","Display block hardness.",true));m.addSetting(ModuleSetting.bool("showTool","Show Tool Speed","Display current tool mining speed.",true));}
  case "ClientTickRateHUD"->{m.addSetting(ModuleSetting.bool("showAverage","Show Average","Display a rolling average.",true));}
  case "PlayerProximityAlert"->{m.addSetting(ModuleSetting.integer("range","Detection Range","Alert radius in blocks.",32,8,128));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts per player.",15,5,120));}
