@@ -38,7 +38,17 @@ BlockBreakEstimator, ClientTickRateHUD and PlayerProximityAlert extend the block
 
 **ChunkVisitLog** records unique chunk coordinates per dimension and exports a bounded CSV exploration log when disabled.
 
-ContainerLootSummary, HotbarSummaryHUD, InventorySlotMap, SurfaceHeightHUD and BiomeTemperatureHUD add more inventory and environment telemetry.\n\nBlockTargetHistory and EntityTargetHistory maintain bounded local histories of the blocks and entities inspected by the crosshair.\n\nTargetMotionHUD and ServerPlayerCountHUD add target-entity velocity and server tab-list player counts.\n\nTargetEquipmentHUD and TargetEffectHUD inspect the equipment and active effects of the entity under the crosshair.\n\nChatMentionAlert and ChatKeywordAlert provide local incoming-chat notifications for username mentions and custom keywords.\n\nPlayerPoseHUD, WorldLightHUD, NearbyHostileCountHUD and NearbyPassiveCountHUD add player-state, lighting and mob classification telemetry.
+ContainerLootSummary, HotbarSummaryHUD, InventorySlotMap, SurfaceHeightHUD and BiomeTemperatureHUD add more inventory and environment telemetry.
+
+BlockTargetHistory and EntityTargetHistory maintain bounded local histories of the blocks and entities inspected by the crosshair.
+
+TargetMotionHUD and ServerPlayerCountHUD add target-entity velocity and server tab-list player counts.
+
+TargetEquipmentHUD and TargetEffectHUD inspect the equipment and active effects of the entity under the crosshair.
+
+ChatMentionAlert and ChatKeywordAlert provide local incoming-chat notifications for username mentions and custom keywords.
+
+PlayerPoseHUD, WorldLightHUD, NearbyHostileCountHUD and NearbyPassiveCountHUD add player-state, lighting and mob classification telemetry.
 
 ## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
