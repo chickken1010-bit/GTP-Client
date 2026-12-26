@@ -48,10 +48,10 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public void render(DrawContext ctx,int mouseX,int mouseY,float delta) {
-        ctx.fill(0,0,width,height,0x99070A10);
+        ctx.fill(0,0,width,height,GuiTheme.backgroundColor());
         ctx.fill(OUTER,TOP,width-OUTER,TOP+21,0xFF293348);
         ctx.drawTextWithShadow(textRenderer,Text.literal("BAOPLUS CLIENT  •  1.21.1"),OUTER+8,TOP+7,0xFFFFFFFF);
-        ctx.drawTextWithShadow(textRenderer,Text.literal("LMB: TOGGLE   RMB: SETTINGS   DRAG: MOVE   CORNER: RESIZE"),OUTER+155,TOP+7,0xFFD6DEEF);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("LMB: TOGGLE   RMB: SETTINGS   DRAG: MOVE   CORNER: RESIZE"),OUTER+155,TOP+7,0xFFD6DEEF);\n        ctx.drawTextWithShadow(textRenderer,Text.literal("THEME"),width-54,TOP+7,GuiTheme.textColor());
         super.render(ctx,mouseX,mouseY,delta);
         ModuleManager.Category[] categories=ModuleManager.Category.values();
         for(int i=0;i<categories.length;i++){
@@ -71,9 +71,9 @@ public final class ClickGuiScreen extends Screen {
             for(int n=from;n<to;n++){
                 ModuleManager.Module module=list.get(n);
                 boolean active=module.enabled,focused=module.name.equals(selected);
-                int bg=focused?0xFF45536D:active?0xFF214638:0xFF292F3B;
+                int bg=focused?GuiTheme.selectedColor():active?GuiTheme.activeColor():GuiTheme.rowColor();\n                if(GuiTheme.hoverHighlight()&&mouseX>=win.x+3&&mouseX<win.x+win.width-3&&mouseY>=rowY&&mouseY<rowY+ROW-1)bg=GuiTheme.hoverColor();
                 ctx.fill(win.x+3,rowY,win.x+win.width-3,rowY+ROW-1,bg);
-                ctx.drawTextWithShadow(textRenderer,Text.literal(fit(module.name,Math.max(5,(win.width-34)/6))),win.x+7,rowY+5,0xFFF1F4FA);
+                ctx.drawTextWithShadow(textRenderer,Text.literal(fit(module.name,Math.max(5,(win.width-34)/6))),win.x+7,rowY+5,GuiTheme.textColor());
                 ctx.drawTextWithShadow(textRenderer,Text.literal(active?"●":"○"),win.x+win.width-17,rowY+5,active?0xFF76F0A6:0xFF8993A5);
                 rowY+=ROW;
             }
@@ -92,6 +92,13 @@ public final class ClickGuiScreen extends Screen {
         ctx.fill(x - 3, y - 3, x + w + 3, y + h + 3, 0xCC000000);
         ctx.fill(x, y, x + w, y + h, 0xFF171D29);
         ctx.fill(x, y, x + w, y + 25, 0xFF35435B);
+        if ("__theme__".equals(selected)) {
+            ctx.drawTextWithShadow(textRenderer,Text.literal("GUI THEME EDITOR"),x+10,y+39,GuiTheme.textColor());
+            int count=GuiTheme.settingCount(),maxRows=Math.max(1,(h-95)/22),from=Math.min(settingsScroll,Math.max(0,count-maxRows)),to=Math.min(count,from+maxRows),lineY=y+62;
+            for(int i=from;i<to;i++){settingLine(ctx,x,lineY,GuiTheme.label(i)+": "+GuiTheme.value(i),w);lineY+=22;}
+            ctx.drawTextWithShadow(textRenderer,Text.literal("Left/Right click to adjust • ESC to return"),x+10,y+h-17,0xFF9DAAC0);
+            return;
+        }
         ModuleManager.Module module = ModuleManager.find(selected);
         ctx.drawTextWithShadow(textRenderer, Text.literal(selected + " SETTINGS"), x + 9, y + 9, 0xFFFFFFFF);
         ctx.drawTextWithShadow(textRenderer, Text.literal("Enabled: " + (module != null && module.enabled)), x + 10, y + 38, 0xFF9BE8B7);
@@ -223,6 +230,11 @@ public final class ClickGuiScreen extends Screen {
         if(selected!=null){
             int w=Math.min(310,width-28),h=Math.min(270,height-50),x=(width-w)/2,y=(height-h)/2;
             if(mouseX<x||mouseX>x+w||mouseY<y||mouseY>y+h){selected=null;awaitingKeybind=false;return true;}
+            if("__theme__".equals(selected)){
+                int line=(int)((mouseY-(y+59))/22),direction=button==0?1:button==1?-1:0;
+                if(direction!=0&&line>=0){GuiTheme.cycle(settingsScroll+line,direction);return true;}
+                return true;
+            }
             ModuleManager.Module keyModule=ModuleManager.find(selected);
             if(button==0&&mouseY>=y+101&&mouseY<y+126&&keyModule!=null){awaitingKeybind=true;return true;}
             if(mouseY<y+129||mouseY>y+h-44)return true;
@@ -252,7 +264,7 @@ public final class ClickGuiScreen extends Screen {
             else if("DurabilityAlert".equals(selected))ModuleSettings.durabilityPercent=clamp(ModuleSettings.durabilityPercent+direction*5,5,60);
             ConfigManager.save();return true;
         }
-        if(mouseY<TOP+45)return super.mouseClicked(mouseX,mouseY,button);
+        if(mouseY>=TOP&&mouseY<TOP+22&&mouseX>=width-70&&button==0){selected="__theme__";settingsScroll=0;return true;}\n        if(mouseY<TOP+45)return super.mouseClicked(mouseX,mouseY,button);
         ModuleManager.Category[] categories=ModuleManager.Category.values();
         for(int i=categories.length-1;i>=0;i--){
             ModuleManager.Category category=categories[i];
@@ -286,7 +298,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x,double y,double horizontal,double vertical){
-        if(selected!=null){ModuleManager.Module m=ModuleManager.find(selected);if(m!=null&&!m.settings.isEmpty()){int count=(int)m.settings.stream().filter(ModuleSetting::visible).count();int maxRows=Math.max(1,(Math.min(270,height-50)-170)/22);settingsScroll=Math.max(0,Math.min(Math.max(0,count-maxRows),settingsScroll-(int)Math.signum(vertical)));}return true;}
+        if("__theme__".equals(selected)){settingsScroll=Math.max(0,Math.min(GuiTheme.settingCount()-1,settingsScroll-(int)Math.signum(vertical)));return true;}\n        if(selected!=null){ModuleManager.Module m=ModuleManager.find(selected);if(m!=null&&!m.settings.isEmpty()){int count=(int)m.settings.stream().filter(ModuleSetting::visible).count();int maxRows=Math.max(1,(Math.min(270,height-50)-170)/22);settingsScroll=Math.max(0,Math.min(Math.max(0,count-maxRows),settingsScroll-(int)Math.signum(vertical)));}return true;}
         ModuleManager.Category[] categories=ModuleManager.Category.values();
         for(int i=categories.length-1;i>=0;i--){GuiLayoutManager.WindowState win=GuiLayoutManager.window(categories[i],i,width,height);if(x>=win.x&&x<win.x+win.width&&y>=win.y+HEADER&&y<win.y+win.height){int maxRows=Math.max(0,(win.height-HEADER-8)/ROW);int max=Math.max(0,filtered(categories[i]).size()-maxRows);win.scroll=Math.max(0,Math.min(max,win.scroll-(int)Math.signum(vertical)*3));GuiLayoutManager.save();return true;}}
         return super.mouseScrolled(x,y,horizontal,vertical);
