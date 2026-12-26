@@ -19,6 +19,8 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 // This branch builds the independent BảoPlusClient entrypoint only.
@@ -35,6 +37,8 @@ processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") { expand "version": project.version }
 }
+
+tasks.test { useJUnitPlatform() }
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
