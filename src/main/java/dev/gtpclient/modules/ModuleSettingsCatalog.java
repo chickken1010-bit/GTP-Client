@@ -11,7 +11,7 @@ public final class ModuleSettingsCatalog {
  case "AimAssist"->{m.addSetting(ModuleSetting.decimal("range","Aim Range","Target acquisition radius.",5.0,2.0,12.0));m.addSetting(ModuleSetting.decimal("strength","Aim Strength","Yaw correction strength percentage.",12.0,1.0,50.0));}
  case "AutoClicker"->{m.addSetting(ModuleSetting.decimal("range","Attack Range","Maximum target distance.",4.2,2.0,6.0));m.addSetting(ModuleSetting.integer("delayTicks","Click Delay","Minimum ticks between attacks.",2,1,20));}
  case "Speed"->{m.addSetting(ModuleSetting.decimal("boost","Movement Boost","Local ground movement boost.",0.025,0.005,0.08));}
- case "ElytraFly"->{m.addSetting(ModuleSetting.decimal("boost","Glide Boost","Directional glide assistance.",0.35,0.05,1.0));}
+ case "ElytraFly"->{m.addSetting(ModuleSetting.decimal("boost","Glide Boost","Directional glide assistance.",0.035,0.005,0.1));}
  case "Zoom"->{m.addSetting(ModuleSetting.integer("fovDivisor","FOV Divisor","Divide the current FOV by this value.",3,2,8));}
  case "Velocity"->{m.addSetting(ModuleSetting.decimal("horizontalScale","Horizontal Scale","Horizontal knockback multiplier.",0.45,0.0,1.0));}
  case "AutoShield"->{m.addSetting(ModuleSetting.decimal("range","Threat Range","Nearby threat detection radius.",4.0,2.0,10.0));}
