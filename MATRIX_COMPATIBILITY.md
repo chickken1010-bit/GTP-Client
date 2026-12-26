@@ -22,7 +22,7 @@ Matrix 8 documents checks for protocol validity, movement/sprint/ground state, t
 
 ## Modules exposed
 
-Only these 16 of the 72 registered project entries are visible and executable in this branch:
+Only these 20 of the 76 registered project entries are visible and executable in this branch:
 
 - Zoom
 - ItemOptimizer
@@ -40,6 +40,10 @@ Only these 16 of the 72 registered project entries are visible and executable in
 - PerformanceHUD
 - DurabilityAlert
 - SessionStats
+- EffectsHUD
+- DirectionHUD
+- FoodHUD
+- TotemCounter
 
 Every other registered module is both hidden from the ClickGUI and locked off by the central `ModuleManager.on(...)` gate. The safe-mode allowlist is enforced after config load. A saved value from another profile cannot reactivate a hidden module.
 
