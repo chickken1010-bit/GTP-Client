@@ -61,7 +61,8 @@ public final class HudFeatures {
     }
 
     private static int watermark(DrawContext draw, MinecraftClient client, int x, int y) {
-        draw.drawTextWithShadow(client.textRenderer, Text.literal("BảoPlusClient 1.0"), x, y, 0xFFFFFFFF);
+        String label = "BảoPlusClient" + (ModuleManager.settingValue("Watermark", "showVersion", Boolean.class, true) ? " 1.0" : "");
+        draw.drawTextWithShadow(client.textRenderer, Text.literal(label), x, y, 0xFFFFFFFF);
         return y + 11;
     }
 
@@ -80,14 +81,21 @@ public final class HudFeatures {
     }
 
     private static int fps(DrawContext draw, MinecraftClient client, int x, int y) {
-        draw.drawTextWithShadow(client.textRenderer, Text.literal("FPS: " + client.getCurrentFps()), x, y, 0xFFFFFFFF);
+        String value = Integer.toString(client.getCurrentFps());
+        if (ModuleManager.settingValue("FPS", "showLabel", Boolean.class, true)) value = "FPS: " + value;
+        draw.drawTextWithShadow(client.textRenderer, Text.literal(value), x, y, 0xFFFFFFFF);
         return y + 11;
     }
 
     private static int coordinates(DrawContext draw, MinecraftClient client, int x, int y) {
         var pos = client.player.getBlockPos();
-        draw.drawTextWithShadow(client.textRenderer,
-            Text.literal("XYZ: " + pos.getX() + " " + pos.getY() + " " + pos.getZ()), x, y, 0xFFFFFFFF);
+        String value = "XYZ: " + pos.getX()
+            + (ModuleManager.settingValue("Coordinates", "showY", Boolean.class, true) ? " " + pos.getY() : "")
+            + " " + pos.getZ();
+        if (ModuleManager.settingValue("Coordinates", "showDimension", Boolean.class, false) && client.world != null) {
+            value += " [" + client.world.getRegistryKey().getValue() + "]";
+        }
+        draw.drawTextWithShadow(client.textRenderer, Text.literal(value), x, y, 0xFFFFFFFF);
         return y + 11;
     }
 
@@ -95,17 +103,27 @@ public final class HudFeatures {
         if (client.getNetworkHandler() == null) return y;
         var entry = client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());
         if (entry == null) return y;
-        draw.drawTextWithShadow(client.textRenderer, Text.literal("Ping: " + entry.getLatency() + " ms"),
-            x, y, 0xFFFFFFFF);
+        String value = "Ping: " + entry.getLatency()
+            + (ModuleManager.settingValue("Ping", "showUnit", Boolean.class, true) ? " ms" : "");
+        draw.drawTextWithShadow(client.textRenderer, Text.literal(value), x, y, 0xFFFFFFFF);
         return y + 11;
     }
 
     private static int nameTags(DrawContext draw, MinecraftClient client, int x, int y) {
         if (client.world == null) return y;
+        int startY = y;
+        int range = ModuleManager.settingValue("NameTags", "range", Integer.class, 128);
+        int maxPlayers = ModuleManager.settingValue("NameTags", "maxPlayers", Integer.class, 16);
         for (var other : client.world.getPlayers()) {
-            if (other == client.player || other.squaredDistanceTo(client.player) > 128.0 * 128.0) continue;
-            String label = other.getGameProfile().getName() + "  "
-                + String.format(java.util.Locale.ROOT, "%.1fm", Math.sqrt(other.squaredDistanceTo(client.player)));
+            if (other == client.player || other.squaredDistanceTo(client.player) > (double) range * range) continue;
+            if (y - startY >= maxPlayers * 11) break;
+            String label = other.getGameProfile().getName();
+            if (ModuleManager.settingValue("NameTags", "showDistance", Boolean.class, true)) {
+                label += "  " + String.format(java.util.Locale.ROOT, "%.1fm", Math.sqrt(other.squaredDistanceTo(client.player)));
+            }
+            if (ModuleManager.settingValue("NameTags", "showHealth", Boolean.class, false)) {
+                label += "  " + String.format(java.util.Locale.ROOT, "%.1f HP", other.getHealth());
+            }
             draw.drawTextWithShadow(client.textRenderer, Text.literal(label), x, y, 0xFFFFD080);
             y += 11;
         }
@@ -113,29 +131,54 @@ public final class HudFeatures {
     }
 
     private static int armor(DrawContext draw, MinecraftClient client, int x, int y) {
-        draw.drawTextWithShadow(client.textRenderer, Text.literal("Armor: " + client.player.getArmor()),
-            x, y, 0xFFFFFFFF);
+        String value = "Armor: " + client.player.getArmor();
+        if (ModuleManager.settingValue("ArmorHUD", "showDurability", Boolean.class, false)) {
+            for (var stack : client.player.getArmorItems()) {
+                if (!stack.isEmpty() && stack.isDamageable() && stack.getMaxDamage() > 0) {
+                    value += " | " + Math.max(0, (stack.getMaxDamage() - stack.getDamage()) * 100 / stack.getMaxDamage()) + "%";
+                }
+            }
+        }
+        draw.drawTextWithShadow(client.textRenderer, Text.literal(value), x, y, 0xFFFFFFFF);
         return y + 11;
     }
 
     private static int durability(DrawContext draw, MinecraftClient client, int x, int y) {
+        int thresholdPercent = ModuleManager.settingValue("DurabilityAlert", "thresholdPercent", Integer.class, ModuleSettings.durabilityPercent);
+        if (ModuleManager.settingValue("DurabilityAlert", "includeArmor", Boolean.class, true)) {
+            for (var stack : client.player.getArmorItems()) {
+                if (stack.isEmpty() || !stack.isDamageable() || stack.getMaxDamage() <= 0) continue;
+                int remaining = stack.getMaxDamage() - stack.getDamage();
+                if (remaining * 100 / stack.getMaxDamage() <= thresholdPercent) {
+                    draw.drawTextWithShadow(client.textRenderer, Text.literal("Low durability: " + stack.getName().getString() + " (" + remaining + ")"), x, y, 0xFFFF7777);
+                    y += 11;
+                }
+            }
+        }
         for (var stack : client.player.getInventory().main) {
-            if (stack.isEmpty() || !stack.isDamageable()) continue;
+            if (stack.isEmpty() || !stack.isDamageable() || stack.getMaxDamage() <= 0) continue;
             int remaining = stack.getMaxDamage() - stack.getDamage();
-            int threshold = Math.max(5, stack.getMaxDamage() * ModuleSettings.durabilityPercent / 100);
-            if (remaining > threshold) continue;
-            draw.drawTextWithShadow(client.textRenderer,
-                Text.literal("Low durability: " + stack.getName().getString() + " (" + remaining + ")"),
-                x, y, 0xFFFF7777);
+            if (remaining * 100 / stack.getMaxDamage() > thresholdPercent) continue;
+            draw.drawTextWithShadow(client.textRenderer, Text.literal("Low durability: " + stack.getName().getString() + " (" + remaining + ")"), x, y, 0xFFFF7777);
             y += 11;
+        }
+        if (ModuleManager.settingValue("DurabilityAlert", "includeOffhand", Boolean.class, true)) {
+            var stack = client.player.getOffHandStack();
+            if (!stack.isEmpty() && stack.isDamageable() && stack.getMaxDamage() > 0) {
+                int remaining = stack.getMaxDamage() - stack.getDamage();
+                if (remaining * 100 / stack.getMaxDamage() <= thresholdPercent) {
+                    draw.drawTextWithShadow(client.textRenderer, Text.literal("Low durability: " + stack.getName().getString() + " (" + remaining + ")"), x, y, 0xFFFF7777);
+                    y += 11;
+                }
+            }
         }
         return y;
     }
 
     private static int session(DrawContext draw, MinecraftClient client, int x, int y) {
         long seconds = Math.max(0, client.player.age / 20L);
-        String value = "Session: " + (seconds / 3600) + "h " + ((seconds / 60) % 60)
-            + "m " + (seconds % 60) + "s";
+        String value = "Session: " + (seconds / 3600) + "h " + ((seconds / 60) % 60) + "m " + (seconds % 60) + "s";
+        if (ModuleManager.settingValue("SessionStats", "showTicks", Boolean.class, false)) value += " | " + Math.max(0, client.player.age) + " ticks";
         draw.drawTextWithShadow(client.textRenderer, Text.literal(value), x, y, 0xFFB5D8FF);
         return y + 11;
     }
@@ -146,8 +189,10 @@ public final class HudFeatures {
         long max = runtime.maxMemory() / (1024L * 1024L);
         int viewDistance = client.options.getViewDistance().getValue();
         boolean sodium = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("sodium");
-        String value = "Perf: " + client.getCurrentFps() + " FPS | Heap " + used + "/" + max
-            + " MB | VD " + viewDistance + " | Sodium " + (sodium ? "ON" : "OFF");
+        String value = "Perf: " + client.getCurrentFps() + " FPS";
+        if (ModuleManager.settingValue("PerformanceHUD", "showHeap", Boolean.class, true)) value += " | Heap " + used + "/" + max + " MB";
+        if (ModuleManager.settingValue("PerformanceHUD", "showViewDistance", Boolean.class, true)) value += " | VD " + viewDistance;
+        if (ModuleManager.settingValue("PerformanceHUD", "showSodium", Boolean.class, true)) value += " | Sodium " + (sodium ? "ON" : "OFF");
         draw.drawTextWithShadow(client.textRenderer, Text.literal(value), x, y, 0xFF9BE8B7);
         return y + 11;
     }
@@ -157,8 +202,8 @@ public final class HudFeatures {
             + (client.options.leftKey.isPressed() ? "A " : "")
             + (client.options.backKey.isPressed() ? "S " : "")
             + (client.options.rightKey.isPressed() ? "D " : "")
-            + (client.options.jumpKey.isPressed() ? "SPACE " : "")
-            + (client.options.sprintKey.isPressed() ? "SPRINT" : "");
+            + (ModuleManager.settingValue("Keystrokes", "showJump", Boolean.class, true) && client.options.jumpKey.isPressed() ? "SPACE " : "")
+            + (ModuleManager.settingValue("Keystrokes", "showSprint", Boolean.class, true) && client.options.sprintKey.isPressed() ? "SPRINT" : "");
         draw.drawTextWithShadow(client.textRenderer, Text.literal(keys), x, y, 0xFFFFFFFF);
         return y + 11;
     }
