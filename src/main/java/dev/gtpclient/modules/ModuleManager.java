@@ -92,6 +92,8 @@ public final class ModuleManager {
   add("PerformanceHUD","Display FPS, Java heap, view distance and Sodium status",Category.HUD,false);
   add("DurabilityAlert","Show armor and held-item durability warnings",Category.HUD,false);
   add("SessionStats","Show current player session time and play statistics",Category.HUD,false);
+  add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
+  add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.registerLifecycle("BlockRadar",null,BlockRadar::clear);
