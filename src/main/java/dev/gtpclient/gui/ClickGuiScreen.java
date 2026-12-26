@@ -80,12 +80,13 @@ public final class ClickGuiScreen extends Screen {
             int to=Math.min(list.size(),from+maxRows),rowY=listTop;
             for(int n=from;n<to;n++){
                 ModuleManager.Module module=list.get(n);
-                boolean active=module.enabled,focused=module.name.equals(selected);
+                boolean active=module.enabled,blocked=active&&!ModuleManager.on(module.name),focused=module.name.equals(selected);
                 int bg=focused?GuiTheme.selectedColor():active?GuiTheme.activeColor():GuiTheme.rowColor();
                 if(GuiTheme.hoverHighlight()&&mouseX>=win.x+3&&mouseX<win.x+win.width-3&&mouseY>=rowY&&mouseY<rowY+ROW-1)bg=GuiTheme.hoverColor();
                 ctx.fill(win.x+3,rowY,win.x+win.width-3,rowY+ROW-1,bg);
-                ctx.drawTextWithShadow(textRenderer,Text.literal(fit(module.name,Math.max(5,(win.width-34)/6))),win.x+7,rowY+5,GuiTheme.textColor());
-                ctx.drawTextWithShadow(textRenderer,Text.literal(active?"●":"○"),win.x+win.width-17,rowY+5,active?0xFF76F0A6:0xFF8993A5);
+                String rowLabel=module.name+(blocked?" [SAFE]":"");
+                ctx.drawTextWithShadow(textRenderer,Text.literal(fit(rowLabel,Math.max(5,(win.width-34)/6))),win.x+7,rowY+5,blocked?0xFFFFC16F:GuiTheme.textColor());
+                ctx.drawTextWithShadow(textRenderer,Text.literal(active?"●":"○"),win.x+win.width-17,rowY+5,blocked?0xFFFFC16F:active?0xFF76F0A6:0xFF8993A5);
                 rowY+=ROW;
             }
             ctx.fill(win.x+win.width-10,win.y+win.height-10,win.x+win.width-3,win.y+win.height-3,0xFF8794AA);
@@ -124,7 +125,9 @@ public final class ClickGuiScreen extends Screen {
         }
         ModuleManager.Module module = ModuleManager.find(selected);
         ctx.drawTextWithShadow(textRenderer, Text.literal(selected + " SETTINGS"), x + 9, y + 9, 0xFFFFFFFF);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("Enabled: " + (module != null && module.enabled)), x + 10, y + 38, 0xFF9BE8B7);
+        boolean effectivelyEnabled = module != null && ModuleManager.on(module.name);
+        String enabledLabel = "Enabled: " + (module != null && module.enabled) + (module != null && module.enabled && !effectivelyEnabled ? " (blocked by ServerSafe)" : "");
+        ctx.drawTextWithShadow(textRenderer, Text.literal(enabledLabel), x + 10, y + 38, module != null && module.enabled && !effectivelyEnabled ? 0xFFFFC16F : 0xFF9BE8B7);
         ctx.drawTextWithShadow(textRenderer, Text.literal("Module information"), x + 10, y + 61, 0xFFE5EAF3);
         if (module != null && !module.lastError.isEmpty()) ctx.drawTextWithShadow(textRenderer, Text.literal("Error: " + module.lastError), x + 10, y + 100, 0xFFFF9A76);
         if (module != null) {
