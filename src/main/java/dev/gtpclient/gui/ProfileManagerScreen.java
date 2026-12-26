@@ -14,7 +14,7 @@ public final class ProfileManagerScreen extends Screen{
  private final Screen parent;
  private TextFieldWidget nameField;
  private String selected="default",status="Profiles are stored under config/baoplusclient.";
- public ProfileManagerScreen(){super(Text.literal("BảoPlusClient Config Manager"));parent=MinecraftClient.getInstance().currentScreen;}
+ public ProfileManagerScreen(){super(Text.literal("BảoPlusClient Config Manager"));parent=MinecraftClient.getInstance().currentScreen;selected=ProfileManager.activeProfile();}
  @Override protected void init(){
   nameField=new TextFieldWidget(textRenderer,width/2-120,58,240,20,Text.literal("Profile name"));nameField.setMaxLength(32);nameField.setText(ProfileManager.activeProfile());addDrawableChild(nameField);
   addDrawableChild(ButtonWidget.builder(Text.literal("Save As"),b->{String n=nameField.getText();if(ProfileManager.saveAs(n)){selected=n;status="Saved and activated "+n;}else status="Invalid profile name.";}).dimensions(width/2-120,88,56,20).build());
