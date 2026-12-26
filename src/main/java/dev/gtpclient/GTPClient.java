@@ -65,8 +65,8 @@ public final class GTPClient implements ClientModInitializer {
     )
   ));
   BaseFinderRenderer.register();
-  openGui=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.clickgui",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,"category.gtpclient"));
-  zoomKey=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.zoom",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_C,"category.gtpclient"));
+  openGui=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclientmatrix.clickgui",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,"category.gtpclientmatrix"));
+  zoomKey=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclientmatrix.zoom",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_C,"category.gtpclient"));
   ClientTickEvents.END_CLIENT_TICK.register(client->{
    if(ModuleManager.on("AutoReconnect")&&client.currentScreen instanceof DisconnectedScreen){
     if(!reconnectStarted){var server=client.getCurrentServerEntry();if(server!=null){reconnectStarted=true;ConnectScreen.connect(client.currentScreen,client,ServerAddress.parse(server.address),server,false,null);}}
