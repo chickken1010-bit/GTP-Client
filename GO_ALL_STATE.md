@@ -21,7 +21,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Added a registry integrity test covering all 149 module registrations, per-module setting-ID uniqueness, and default-value serialization round trips.
 - Canonicalized multi-select setting serialization so Set iteration order cannot destabilize profile round trips.
 - Added a Google-hosted Maven Central mirror fallback after CI hit transient HTTP 429 throttling.
-- The workflow is restored to manual-only triggering after the requested verification run.
+- The workflow is restored to manual-only triggering and now asserts exact parity between registered modules and unique typed settings cases.
 
 ## Work completed
 - Corrected stale CI identity, artifact naming, install notes and hard-coded module-count checks.
@@ -49,7 +49,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 ## Latest module settings verification
 - All 149 registrations have unique typed settings definitions; no registered module is missing a definition.
 - Runtime wiring covers combat, movement, player automation, render, scanning, HUD, reconnect, and ServerSafe policy controls. Continue auditing actual behavior; catalog presence alone is not proof of runtime effect.
-- The 149-case catalog, PlayerESP self-render control, ServerSafe policy, HUD element editor and ModuleRuntime lifecycle hardening passed CI in run 52013674941.
+- The 149-case catalog, PlayerESP self-render control, ServerSafe policy, HUD element editor, ModuleRuntime lifecycle hardening and detailed settings round-trip tests passed CI in run 52014263104.
 
 ## Latest verified lifecycle update
 - Hardened ModuleRuntime lifecycle registration against duplicate callbacks.
