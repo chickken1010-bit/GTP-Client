@@ -1,6 +1,7 @@
 # GO_ALL_STATE — BảoPlusClient
 
 Updated: 2026-12-27
+Build verification requested by user; branch push trigger temporarily enabled.
 Active branch: `baoplus-client`
 Base before this checkpoint: `66e8d3eee75e88e5a699eab580665e96a5dd0ed6`
 
