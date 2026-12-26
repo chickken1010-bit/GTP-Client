@@ -1,4 +1,4 @@
-# GTP Client Matrix Safe
+# GTP Client Matrix Safe 1.1.0
 
 A separate, conservative Fabric client build for Minecraft Java 1.21.1.
 
