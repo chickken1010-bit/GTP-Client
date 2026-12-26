@@ -5,11 +5,16 @@ import net.minecraft.text.Text;
 public final class HudFeatures {
  private HudFeatures(){}
  public static void register(){
+  HudLayoutManager.load();
   HudRenderCallback.EVENT.register((draw,tick)->{
    MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null)return;
-   int x=8,y=8;
+   HudLayoutManager.GroupState core=HudLayoutManager.group("core");
+   HudLayoutManager.GroupState telemetry=HudLayoutManager.group("telemetry");
+   if(!core.visible&&!telemetry.visible)return;
+   int x=core.x,y=core.y;
+   if(!core.visible)return;
    if(ModuleManager.on("Watermark")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BảoPlusClient 1.0"),x,y,0xFFFFFFFF);y+=11;}
-   y=HudTelemetry.renderEnabled(draw,mc,x,y);
+   if(telemetry.visible)HudTelemetry.renderEnabled(draw,mc,telemetry.x,telemetry.y);
    if(ModuleManager.on("PotionTimer"))y=PotionTimer.render(draw,mc,x,y);
    if(ModuleManager.on("ChunkCoordinates"))y=ChunkCoordinates.render(draw,mc,x,y);
    if(ModuleManager.on("InventoryLedger")&&ModuleManager.settingValue("InventoryLedger","showOnHud",Boolean.class,true)){for(String entry:InventoryLedger.recent()){draw.drawTextWithShadow(mc.textRenderer,Text.literal(entry),x,y,0xFFB9D9FF);y+=11;}}
