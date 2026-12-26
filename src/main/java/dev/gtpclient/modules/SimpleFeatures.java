@@ -57,7 +57,7 @@ public final class SimpleFeatures {
   }else clickWait=0;
   if(ModuleManager.on("AimAssist")){
    LivingEntity aim=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(ModuleManager.settingValue("AimAssist","range",Double.class,(double)ModuleSettings.aimRange)),e->valid(p,e,ModuleManager.settingValue("AimAssist","range",Double.class,(double)ModuleSettings.aimRange))).stream().min((a,b)->Double.compare(p.squaredDistanceTo(a),p.squaredDistanceTo(b))).orElse(null);
-   if(aim!=null){double dx=aim.getX()-p.getX(),dy=aim.getEyeY()-p.getEyeY(),dz=aim.getZ()-p.getZ();double horizontal=Math.sqrt(dx*dx+dz*dz);float yaw=(float)(Math.toDegrees(Math.atan2(dz,dx))-90.0);float pitch=(float)-Math.toDegrees(Math.atan2(dy,horizontal));p.setYaw(p.getYaw()+(yaw-p.getYaw())*(ModuleManager.settingValue("AimAssist","strength",Double.class,(double)ModuleSettings.aimStrength)/100.0f));p.setPitch(p.getPitch()+(pitch-p.getPitch())*0.12f);}
+   if(aim!=null){double dx=aim.getX()-p.getX(),dy=aim.getEyeY()-p.getEyeY(),dz=aim.getZ()-p.getZ();double horizontal=Math.sqrt(dx*dx+dz*dz);float yaw=(float)(Math.toDegrees(Math.atan2(dz,dx))-90.0);float pitch=(float)-Math.toDegrees(Math.atan2(dy,horizontal));p.setYaw(p.getYaw()+(yaw-p.getYaw())*(ModuleManager.settingValue("AimAssist","strength",Double.class,(double)ModuleSettings.aimStrength).floatValue()/100.0f));p.setPitch(p.getPitch()+(pitch-p.getPitch())*0.12f);}
   }
   if(ModuleManager.on("KillAura")){
    if(auraWait>0)auraWait--;else{
