@@ -5,6 +5,7 @@ import dev.gtpclient.modules.ModuleKeybindManager;
 import dev.gtpclient.modules.HudFeatures;
 import dev.gtpclient.modules.ConfigManager;
 import dev.gtpclient.modules.WaypointManager;
+import dev.gtpclient.modules.DeathMarker;
 import dev.gtpclient.render.BaseFinderRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
