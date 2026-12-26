@@ -92,6 +92,15 @@ public final class ModuleManager {
   add("PerformanceHUD","Display FPS, Java heap, view distance and Sodium status",Category.HUD,false);
   add("DurabilityAlert","Show armor and held-item durability warnings",Category.HUD,false);
   add("SessionStats","Show current player session time and play statistics",Category.HUD,false);
+  add("BiomeTracker","Display the current biome and optional player coordinates",Category.HUD,false);
+  add("WorldClock","Display Minecraft day and in-game time",Category.HUD,false);
+  add("LightLevelHUD","Display light level at the targeted block",Category.HUD,false);
+  add("TargetInspector","Inspect the entity under the crosshair",Category.HUD,false);
+  add("InventoryCapacity","Display free inventory slots",Category.HUD,false);
+  add("FoodStats","Display hunger and saturation values",Category.HUD,false);
+  add("WeatherHUD","Display current rain and thunder state",Category.HUD,false);
+  add("PingTrend","Track recent server latency samples",Category.HUD,false);
+  add("ServerSession","Display time elapsed in the current world session",Category.HUD,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);

@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 77 modules.  
+**Current registry size:** 86 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -95,7 +95,7 @@ A module may be marked complete only after:
 
 ## Current honest state
 
-- 77 registrations are present in the source at this commit.
+- 86 registrations are present in the source at this commit.
 - BlockRadar and InventoryLedger are new first-party features that scans only already-loaded client chunks for a user-selected block set, stores bounded results, renders markers and reports match count.
 - AutoSprint is the first migrated module using the typed setting API end-to-end.
 - The other inherited entries have existing code paths, but have not yet all passed an individual audit. Do not describe all 74 as fully complete.
@@ -105,3 +105,13 @@ A module may be marked complete only after:
 
 | HUD | PotionTimer | Display active potion effects and remaining duration | New implementation in this branch; build/runtime unverified |
 | HUD | ChunkCoordinates | Display chunk, region and local block coordinates | New implementation in this branch; build/runtime unverified |
+
+| HUD | BiomeTracker | Display current biome and optional coordinates | New implementation in this branch; build/runtime unverified |
+| HUD | WorldClock | Display world day and in-game time | New implementation in this branch; build/runtime unverified |
+| HUD | LightLevelHUD | Display target block light level | New implementation in this branch; build/runtime unverified |
+| HUD | TargetInspector | Inspect crosshair entity health and distance | New implementation in this branch; build/runtime unverified |
+| HUD | InventoryCapacity | Display free inventory slots | New implementation in this branch; build/runtime unverified |
+| HUD | FoodStats | Display hunger and saturation | New implementation in this branch; build/runtime unverified |
+| HUD | WeatherHUD | Display rain and thunder state | New implementation in this branch; build/runtime unverified |
+| HUD | PingTrend | Track recent latency samples | New implementation in this branch; build/runtime unverified |
+| HUD | ServerSession | Display elapsed time in current world | New implementation in this branch; build/runtime unverified |
