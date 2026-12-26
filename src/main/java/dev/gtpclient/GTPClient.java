@@ -23,7 +23,7 @@ import net.minecraft.client.network.ServerAddress;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 public final class GTPClient implements ClientModInitializer {
- private KeyBinding openGui; private KeyBinding zoomKey; private boolean reconnectStarted=false;
+ private KeyBinding openGui; private KeyBinding zoomKey; private boolean reconnectStarted=false; private DisconnectedScreen lastDisconnectedScreen; private int reconnectAttempts=0; private long lastReconnectAttemptAt=0; private static long lastAutoGgAt=0;
  @Override public void onInitializeClient(){
   ConfigManager.load();
   WaypointManager.load();
@@ -41,10 +41,16 @@ public final class GTPClient implements ClientModInitializer {
      if(!keyword.isBlank()&&(matchCase?body.contains(keyword):body.toLowerCase(java.util.Locale.ROOT).contains(keyword.toLowerCase(java.util.Locale.ROOT))))messageClient.player.sendMessage(Text.literal("[BảoPlusClient] Chat keyword detected: "+keyword),true);
     }
    }
-   if(ModuleManager.on("AutoGG")){
+   if(ModuleManager.on("AutoGG")&&!overlay){
     String line=message.getString().toLowerCase(java.util.Locale.ROOT);
     if(line.contains("won the game")||line.contains("victory")||line.contains("you win")||line.contains("game over")){
-     MinecraftClient mc=MinecraftClient.getInstance();if(mc.player!=null&&mc.getNetworkHandler()!=null)mc.getNetworkHandler().sendChatMessage("gg");
+     MinecraftClient mc=MinecraftClient.getInstance();
+     String outgoing=ModuleManager.settingValue("AutoGG","message",String.class,"gg").trim();
+     long now=System.currentTimeMillis();long cooldown=ModuleManager.settingValue("AutoGG","cooldownSeconds",Integer.class,30)*1000L;
+     boolean multiplayerOnly=ModuleManager.settingValue("AutoGG","onlyMultiplayer",Boolean.class,true);
+     if(mc.player!=null&&mc.getNetworkHandler()!=null&&!outgoing.isBlank()&&(!multiplayerOnly||mc.getCurrentServerEntry()!=null)&&now-lastAutoGgAt>=cooldown){
+      mc.getNetworkHandler().sendChatMessage(outgoing);lastAutoGgAt=now;
+     }
     }
    }
   });
@@ -84,9 +90,17 @@ public final class GTPClient implements ClientModInitializer {
   openGui=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.clickgui",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,"category.gtpclient"));
   zoomKey=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.zoom",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_C,"category.gtpclient"));
   ClientTickEvents.END_CLIENT_TICK.register(client->{
-   if(ModuleManager.on("AutoReconnect")&&client.currentScreen instanceof DisconnectedScreen){
-    if(!reconnectStarted){var server=client.getCurrentServerEntry();if(server!=null){reconnectStarted=true;ConnectScreen.connect(client.currentScreen,client,ServerAddress.parse(server.address),server,false,null);}}
-   }else reconnectStarted=false;
+   if(ModuleManager.on("AutoReconnect")&&client.currentScreen instanceof DisconnectedScreen disconnected){
+    if(disconnected!=lastDisconnectedScreen){lastDisconnectedScreen=disconnected;reconnectStarted=false;}
+    int maxAttempts=ModuleManager.settingValue("AutoReconnect","maxAttempts",Integer.class,5);
+    long delayMs=ModuleManager.settingValue("AutoReconnect","retryDelayTicks",Integer.class,100)*50L;
+    if(!reconnectStarted&&reconnectAttempts<maxAttempts&&System.currentTimeMillis()-lastReconnectAttemptAt>=delayMs){
+     var server=client.getCurrentServerEntry();
+     if(server!=null){reconnectStarted=true;reconnectAttempts++;lastReconnectAttemptAt=System.currentTimeMillis();ConnectScreen.connect(disconnected,client,ServerAddress.parse(server.address),server,false,null);}
+    }
+   }else if(client.player!=null||client.currentScreen instanceof net.minecraft.client.gui.screen.TitleScreen){
+    reconnectStarted=false;lastDisconnectedScreen=null;reconnectAttempts=0;lastReconnectAttemptAt=0;
+   }else if(!(client.currentScreen instanceof ConnectScreen))reconnectStarted=false;
    while(openGui.wasPressed())if(client.currentScreen==null)client.setScreen(new ClickGuiScreen());
    dev.gtpclient.modules.SimpleFeatures.zoomHeld=zoomKey.isPressed();
    ModuleKeybindManager.tick(client);
