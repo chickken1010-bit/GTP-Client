@@ -56,9 +56,9 @@ jobs:
           grep -Fq 'ModuleManager.enforceMatrixProfile();' src/main/java/dev/gtpclient/GTPClient.java
           grep -Fq 'gtpclient-matrix.properties' src/main/java/dev/gtpclient/modules/ConfigManager.java
           MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 72
+          test "$MODULE_COUNT" -eq 76
           SAFE_COUNT="$(sed -n '/MATRIX_SAFE_MODULES = Set.of(/,/);/p' src/main/java/dev/gtpclient/modules/ModuleManager.java | grep -o '"[A-Za-z][A-Za-z0-9]*"' | wc -l)"
-          test "$SAFE_COUNT" -eq 16
+          test "$SAFE_COUNT" -eq 20
           echo "Verified Matrix-safe JAR: $MODULE_COUNT registered entries, $SAFE_COUNT exposed modules."
 
       - name: Write install notes
@@ -67,7 +67,7 @@ jobs:
           GTP Client Matrix Safe for Minecraft 1.21.1
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
           Separate Fabric mod id: gtpclientmatrix. Meteor Client is not required.
-          72 registered entries; only 16 client-side utility modules are exposed.
+          76 registered entries; only 20 client-side utility modules are exposed.
           Right Shift or /gtp gui opens ClickGUI. Enable Zoom and hold C.
           Config: config/gtpclient-matrix.properties
           Gameplay automation, movement modifiers, scanners and ESP modules are locked off.
