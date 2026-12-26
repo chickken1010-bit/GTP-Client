@@ -154,6 +154,7 @@ public final class ModuleSettingsCatalog {
  case "Jesus"->{m.addSetting(ModuleSetting.decimal("surfaceVelocity","Surface Velocity","Minimum upward velocity while at the water surface.",0.08,0.01,0.2));m.addSetting(ModuleSetting.bool("requireSurface","Require Surface","Only apply while not submerged.",true));}
  case "Flight"->{m.addSetting(ModuleSetting.decimal("flySpeed","Fly Speed","Client fly speed while server flight permission is present.",0.05,0.01,0.2));}
  case "NoFall"->{m.addSetting(ModuleSetting.decimal("safeFallDistance","Safe Fall Distance","Local safe-fall distance attribute while enabled.",100.0,4.0,100.0));}
+ case "NoFall"->{m.addSetting(ModuleSetting.decimal("safeFallDistance","Safe Fall Distance","Local safe-fall distance attribute while enabled.",100.0,4.0,100.0));}
  default->{}
  }}
 }
