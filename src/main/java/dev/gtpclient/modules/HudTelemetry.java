@@ -40,7 +40,7 @@ public final class HudTelemetry {
         if(ModuleManager.on("ContainerInfo"))y=container(draw,mc,x,y);
         if(ModuleManager.on("BiomeHistory"))y=biomeHistory(draw,mc,x,y);
         if(ModuleManager.on("SpawnMarker"))y=spawn(draw,mc,x,y);
-        if(ModuleManager.on("TimeSinceDamage"))y=damageTime(draw,mc,x,y);
+        if(ModuleManager.on("TimeSinceDamage"))y=damageTime(draw,mc,x,y);\n        if(ModuleManager.on("DirectionHUD"))y=direction(draw,mc,x,y);\n        if(ModuleManager.on("MovementModeHUD"))y=movementMode(draw,mc,x,y);\n        if(ModuleManager.on("VehicleInfoHUD"))y=vehicle(draw,mc,x,y);\n        if(ModuleManager.on("BlockFaceHUD"))y=blockFace(draw,mc,x,y);\n        if(ModuleManager.on("ItemCooldownHUD"))y=cooldown(draw,mc,x,y);\n        if(ModuleManager.on("EntityCountHUD"))y=entityCount(draw,mc,x,y);\n        if(ModuleManager.on("OffhandInfoHUD"))y=offhand(draw,mc,x,y);\n        if(ModuleManager.on("DeathMarker"))y=DeathMarker.render(draw,mc,x,y);
         return y;
     }
 
@@ -183,6 +183,42 @@ public final class HudTelemetry {
         String value=lastDamageAge<0?"Damage: none recorded":"Since damage: ";
         if(lastDamageAge>=0){int elapsed=Math.max(0,mc.player.age-lastDamageAge);value+=ModuleManager.settingValue("TimeSinceDamage","showTicks",Boolean.class,false)?elapsed+" ticks":(elapsed/20)+"s";}
         d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFB0A0);return y+11;
+    }
+
+    private static int direction(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;float yaw=(mc.player.getYaw()%360+360)%360;String[] dirs={"S","SW","W","NW","N","NE","E","SE"};String value="Direction: "+dirs[Math.floorMod((int)Math.floor((yaw+22.5)/45.0),8)];
+        if(ModuleManager.settingValue("DirectionHUD","showDegrees",Boolean.class,true))value+=" ("+Math.round(yaw)+"°)";
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB9D9FF);return y+11;
+    }
+    private static int movementMode(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;String mode=mc.player.isFallFlying()?"Elytra":mc.player.isSwimming()?"Swimming":mc.player.isClimbing()?"Climbing":mc.player.isOnGround()?"Ground":"Air";
+        mode+=" | "+(mc.player.isSprinting()?"Sprinting":"Walking");if(ModuleManager.settingValue("MovementModeHUD","showSneak",Boolean.class,true)&&mc.player.isSneaking())mode+=" | Sneaking";
+        d.drawTextWithShadow(mc.textRenderer,Text.literal("Movement: "+mode),x,y,0xFFB8E8C4);return y+11;
+    }
+    private static int vehicle(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null||mc.player.getVehicle()==null)return y;var v=mc.player.getVehicle();String value="Vehicle: "+v.getName().getString();
+        if(ModuleManager.settingValue("VehicleInfoHUD","showSpeed",Boolean.class,true)){var vel=v.getVelocity();value+=" | "+String.format(java.util.Locale.ROOT,"%.2f b/s",Math.sqrt(vel.x*vel.x+vel.z*vel.z)*20.0);}
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFD58A);return y+11;
+    }
+    private static int blockFace(DrawContext d,MinecraftClient mc,int x,int y){
+        if(!(mc.crosshairTarget instanceof BlockHitResult hit))return y;String value="Block face: "+hit.getSide().toString();
+        if(ModuleManager.settingValue("BlockFaceHUD","showCoordinates",Boolean.class,false)){var p=hit.getBlockPos();value+=" @ "+p.getX()+", "+p.getY()+", "+p.getZ();}
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFE7A0);return y+11;
+    }
+    private static int cooldown(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;String value="Attack cooldown: "+Math.round(mc.player.getAttackCooldownProgress(0.0f)*100)+"%";
+        if(ModuleManager.settingValue("ItemCooldownHUD","showHeldItem",Boolean.class,true))value+=" | "+mc.player.getMainHandStack().getName().getString();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFB8E8C4);return y+11;
+    }
+    private static int entityCount(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.world==null)return y;int count=0;boolean playersOnly=ModuleManager.settingValue("EntityCountHUD","showPlayersOnly",Boolean.class,false);
+        if(playersOnly)count=mc.world.getPlayers().size();else for(var ignored:mc.world.getEntities())count++;
+        d.drawTextWithShadow(mc.textRenderer,Text.literal((playersOnly?"Players":"Loaded entities")+": "+count),x,y,0xFFB9D9FF);return y+11;
+    }
+    private static int offhand(DrawContext d,MinecraftClient mc,int x,int y){
+        if(mc.player==null)return y;var stack=mc.player.getOffHandStack();if(stack.isEmpty()&&!ModuleManager.settingValue("OffhandInfoHUD","showEmpty",Boolean.class,false))return y;
+        String value=stack.isEmpty()?"Offhand: Empty":"Offhand: "+stack.getName().getString()+" x"+stack.getCount();
+        d.drawTextWithShadow(mc.textRenderer,Text.literal(value),x,y,0xFFFFD58A);return y+11;
     }
 
 }

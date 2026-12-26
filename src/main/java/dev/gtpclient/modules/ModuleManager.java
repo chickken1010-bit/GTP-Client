@@ -116,6 +116,14 @@ public final class ModuleManager {
   add("BiomeHistory","Track the most recently visited biomes",Category.HUD,false);
   add("SpawnMarker","Display distance and coordinates to world spawn",Category.HUD,false);
   add("TimeSinceDamage","Display time since the last damage event",Category.HUD,false);
+  add("DirectionHUD","Display compass direction and heading",Category.HUD,false);
+  add("MovementModeHUD","Display current movement state",Category.HUD,false);
+  add("VehicleInfoHUD","Display information about the ridden vehicle",Category.HUD,false);
+  add("BlockFaceHUD","Display the face of the targeted block",Category.HUD,false);
+  add("ItemCooldownHUD","Display attack cooldown and held item",Category.HUD,false);
+  add("EntityCountHUD","Display total loaded entity count",Category.HUD,false);
+  add("OffhandInfoHUD","Display offhand item and stack count",Category.HUD,false);
+  add("DeathMarker","Record and display the most recent death location",Category.WORLD,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
@@ -123,6 +131,7 @@ public final class ModuleManager {
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
   ModuleRuntime.register("FoodAlert",PlayerAlerts::food);
   ModuleRuntime.register("InventoryFullAlert",PlayerAlerts::inventoryFull);
+  ModuleRuntime.register("DeathMarker",DeathMarker::tick);
   ModuleRuntime.registerLifecycle("BlockRadar",null,BlockRadar::clear);
   ModuleRuntime.registerLifecycle("InventoryLedger",null,InventoryLedger::resetBaseline);
   ModuleDependencyManager.registerConflict("Flight","ElytraFly");

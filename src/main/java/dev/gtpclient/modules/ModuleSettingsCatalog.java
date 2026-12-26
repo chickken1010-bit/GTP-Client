@@ -5,6 +5,14 @@ import java.util.Set;
 public final class ModuleSettingsCatalog {
  private ModuleSettingsCatalog(){}
  public static void attach(ModuleManager.Module m){switch(m.name){
+ case "DirectionHUD"->{m.addSetting(ModuleSetting.bool("showDegrees","Show Degrees","Display numeric yaw.",true));}
+ case "MovementModeHUD"->{m.addSetting(ModuleSetting.bool("showSneak","Show Sneak","Include sneaking state.",true));}
+ case "VehicleInfoHUD"->{m.addSetting(ModuleSetting.bool("showSpeed","Show Speed","Display vehicle horizontal speed.",true));}
+ case "BlockFaceHUD"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Display targeted block coordinates.",false));}
+ case "ItemCooldownHUD"->{m.addSetting(ModuleSetting.bool("showHeldItem","Show Held Item","Display held item name.",true));}
+ case "EntityCountHUD"->{m.addSetting(ModuleSetting.bool("showPlayersOnly","Players Only","Count only player entities.",false));}
+ case "OffhandInfoHUD"->{m.addSetting(ModuleSetting.bool("showEmpty","Show Empty","Show a row when offhand is empty.",false));}
+ case "DeathMarker"->{m.addSetting(ModuleSetting.bool("showCoordinates","Show Coordinates","Display saved death coordinates.",true));m.addSetting(ModuleSetting.bool("showDistance","Show Distance","Display distance when in the same dimension.",true));}
  case "HealthAlert"->{m.addSetting(ModuleSetting.decimal("threshold","Health Threshold","Alert at or below this health.",8.0,1.0,20.0));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",10,5,120));}
  case "FoodAlert"->{m.addSetting(ModuleSetting.integer("threshold","Hunger Threshold","Alert at or below this hunger level.",8,1,20));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",10,5,120));}
  case "InventoryFullAlert"->{m.addSetting(ModuleSetting.integer("freeSlotThreshold","Free Slot Threshold","Alert when free main inventory slots are at or below this number.",2,0,9));m.addSetting(ModuleSetting.integer("cooldownSeconds","Cooldown","Minimum seconds between alerts.",15,5,180));}

@@ -25,6 +25,7 @@ public final class GTPClient implements ClientModInitializer {
  @Override public void onInitializeClient(){
   ConfigManager.load();
   WaypointManager.load();
+  DeathMarker.load();
   ClientReceiveMessageEvents.GAME.register((message,overlay)->{
    if(ModuleManager.on("AutoGG")){
     String line=message.getString().toLowerCase(java.util.Locale.ROOT);

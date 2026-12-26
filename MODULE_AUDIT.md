@@ -2,7 +2,7 @@
 
 This file is an evidence ledger, not a marketing checklist. A registered name is not automatically a completed feature.
 
-**Current registry size:** 101 modules.  
+**Current registry size:** 109 modules.  
 **Target:** continue expanding without a fixed module cap.  
 **Build policy:** no build or packaging is run unless the user explicitly requests it.
 
@@ -95,7 +95,7 @@ A module may be marked complete only after:
 
 ## Current honest state
 
-- 101 registrations are present in the source at this commit.
+- 109 registrations are present in the source at this commit.
 - BlockRadar and InventoryLedger are new first-party features that scans only already-loaded client chunks for a user-selected block set, stores bounded results, renders markers and reports match count.
 - AutoSprint is the first migrated module using the typed setting API end-to-end.
 - The other inherited entries have existing code paths, but have not yet all passed an individual audit. Do not describe all 74 as fully complete.
@@ -131,3 +131,12 @@ A module may be marked complete only after:
 | HUD | BiomeHistory | Track recently visited biomes | New implementation in this branch; build/runtime unverified |
 | HUD | SpawnMarker | Display distance to world spawn | New implementation in this branch; build/runtime unverified |
 | HUD | TimeSinceDamage | Display time since last damage | New implementation in this branch; build/runtime unverified |
+
+| HUD | DirectionHUD | Display compass direction and heading | New implementation in this branch; build/runtime unverified |
+| HUD | MovementModeHUD | Display current movement state | New implementation in this branch; build/runtime unverified |
+| HUD | VehicleInfoHUD | Display information about the ridden vehicle | New implementation in this branch; build/runtime unverified |
+| HUD | BlockFaceHUD | Display the face of the targeted block | New implementation in this branch; build/runtime unverified |
+| HUD | ItemCooldownHUD | Display attack cooldown and held item | New implementation in this branch; build/runtime unverified |
+| HUD | EntityCountHUD | Display total loaded entity count | New implementation in this branch; build/runtime unverified |
+| HUD | OffhandInfoHUD | Display offhand item and stack count | New implementation in this branch; build/runtime unverified |
+| WORLD | DeathMarker | Record and display the most recent death location | New implementation in this branch; build/runtime unverified |
