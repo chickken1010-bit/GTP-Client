@@ -42,7 +42,7 @@ public final class HudLayoutManager {
     private static final List<String> CORE_IDS = List.of(
         "Watermark", "PotionTimer", "ChunkCoordinates", "InventoryLedger", "BlockRadar",
         "FPS", "Coordinates", "Ping", "NameTags", "ArmorHUD", "DurabilityAlert",
-        "SessionStats", "PerformanceHUD", "Keystrokes"
+        "SessionStats", "PerformanceHUD", "Keystrokes", "ItemStackAggregator"
     );
     private static final List<String> TELEMETRY_IDS = List.of(
         "BiomeTracker", "WorldClock", "LightLevelHUD", "TargetInspector", "InventoryCapacity",
