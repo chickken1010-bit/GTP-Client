@@ -227,7 +227,7 @@ public final class ModuleManager {
    if(eligible){if(sprintDelayTicks>=delay)client.player.setSprinting(true);else sprintDelayTicks++;}else{client.player.setSprinting(false);sprintDelayTicks=0;}
   }else sprintDelayTicks=0;
   if(on("AutoRespawn")&&client.player.isDead())client.player.requestRespawn();
-  if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();if(o.getValue()<15.0)o.setValue(15.0);}
+  if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();double brightness=settingValue("Fullbright","brightness",Double.class,15.0);if(Math.abs(o.getValue()-brightness)>0.01)o.setValue(brightness);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
   if(on("NoWeather")){client.world.setRainGradient(0.0f);client.world.setThunderGradient(0.0f);}
   AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
