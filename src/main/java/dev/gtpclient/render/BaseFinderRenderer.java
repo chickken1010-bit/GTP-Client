@@ -1,6 +1,7 @@
 package dev.gtpclient.render;
 import dev.gtpclient.modules.BaseFinder;
 import dev.gtpclient.modules.ModuleManager;
+import dev.gtpclient.modules.ModuleSettings;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
