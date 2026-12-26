@@ -16,7 +16,7 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Workflow checks the independent mod ID, required classes, absence of Meteor/legacy addon classes, unique module registrations, and parity between source registry and audit rows.
 - Latest successful Gradle build and standalone JAR verification: run [#52012031893](https://github.com/chickken1010-bit/GTP-Client/actions/runs/52012031893), commit `2413e1d01cf04bfbd722051cf83a9c0c7cacd370`.
 - Build passed `:compileJava`, `:compileTestJava`, `:test`, standalone JAR inspection, source inventory checks and artifact upload.
-- Artifact: `baoplusclient-mc1.21.1`, 211,054 bytes, artifact ID `17937746778`; expires 2027-01-25.
+- Artifact: `baoplusclient-mc1.21.1`, 211,046 bytes, artifact ID `17937727329`; expires 2027-01-25.
 - In-game, multiplayer-server and Android/Zalith device tests remain unverified.
 - The workflow is restored to manual-only triggering after the requested verification run.
 
