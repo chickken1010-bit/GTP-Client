@@ -9,6 +9,8 @@ group = project.maven_group
 base { archivesName = project.archives_base_name }
 
 repositories {
+    // Google-hosted Maven Central mirror reduces transient Maven Central 429 failures in CI.
+    maven { name = "MavenCentralMirror"; url = "https://maven-central.storage-download.googleapis.com/maven2/" }
     mavenCentral()
     maven { name = "Terraformers"; url = "https://maven.terraformersmc.com/" }
 }
