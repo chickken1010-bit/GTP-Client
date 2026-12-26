@@ -5,4 +5,4 @@ pluginManagement {
         mavenCentral()
     }
 }
-rootProject.name = "gtp-client-standalone"
+rootProject.name = "baoplus-client"

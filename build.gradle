@@ -21,7 +21,7 @@ dependencies {
     modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
-// This branch builds the independent GTP Client entrypoint only.
+// This branch builds the independent BảoPlusClient entrypoint only.
 // The legacy Meteor addon sources remain in the repository but are not compiled here.
 sourceSets {
     main {

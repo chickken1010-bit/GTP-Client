@@ -7,7 +7,7 @@
 - Never pad the registry with empty classes, duplicate behavior, inert toggles or cosmetic-only entries.
 - Do not run Gradle, CI, packaging or release builds unless the user explicitly asks. Source inspection, static consistency checks and documentation are allowed.
 - If a source issue is found, fix it and continue. Isolate optional module failures so one module cannot stop the client.
-- Keep all project changes on the BảoPlusClient branch and preserve the previous Meteor-addon experiment separately.
+- Keep all project changes on the BảoPlusClient branch and keep the legacy Meteor addon source excluded from the independent client build.
 - Record implementation state accurately. Do not claim compile, runtime, device or multiplayer tests unless they actually ran.
 
 ## Product constraints
@@ -26,7 +26,8 @@
 - ModuleDependencyManager: conflict/dependency rules.
 - ModuleKeybindManager: per-module rising-edge keybind dispatch.
 - ConfigManager: per-module enabled state, settings and keybind persistence.
-- GUI: floating category windows, persistent layout, searchable module registry and per-module settings/keybinds. Theme palette/opacity/layout controls are implemented; the HUD editor currently supports two persistent movable/resizable groups, with independent element editing still in progress.\n- HUD, render and world-scanning systems remain separate feature services.
+- GUI: floating category windows, persistent layout, searchable module registry and per-module settings/keybinds. Theme palette/opacity/layout controls are implemented; the HUD editor currently supports two persistent movable/resizable groups, with independent element editing still in progress.
+- HUD, render and world-scanning systems remain separate feature services.
 
 ## Current work order
 1. Finish auditing inherited module behavior and state cleanup.

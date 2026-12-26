@@ -26,11 +26,25 @@ Additional modules include DirectionHUD, MovementModeHUD, VehicleInfoHUD, BlockF
 
 Additional diagnostics include FPSGraph, ChunkEntityCount, InventoryItemCounter, ArmorSetHUD, ModListHUD, PerformanceAdvisor, MemoryUsageHUD and WorldBorderWarning.
 
-Further additions: WaypointCompass, BlockReachHUD, ServerConnectionHUD and EffectExpiryAlert.\n\nPlayer alerts also include AirAlert, HighLatencyAlert and WeatherAlert.\n\n**RouteRecorder** samples the local player's position into a bounded route, tracks distance and saves a CSV route when disabled.\n\nProjectileRadar, DroppedItemScanner and ProjectileWarning add bounded awareness of client-loaded projectiles and dropped items.\n\nBlockBreakEstimator, ClientTickRateHUD and PlayerProximityAlert extend the block and player diagnostics.\n\n**ChunkVisitLog** records unique chunk coordinates per dimension and exports a bounded CSV exploration log when disabled.\n\n## Module groups
+Further additions: WaypointCompass, BlockReachHUD, ServerConnectionHUD and EffectExpiryAlert.
+
+Player alerts also include AirAlert, HighLatencyAlert and WeatherAlert.
+
+**RouteRecorder** samples the local player's position into a bounded route, tracks distance and saves a CSV route when disabled.
+
+ProjectileRadar, DroppedItemScanner and ProjectileWarning add bounded awareness of client-loaded projectiles and dropped items.
+
+BlockBreakEstimator, ClientTickRateHUD and PlayerProximityAlert extend the block and player diagnostics.
+
+**ChunkVisitLog** records unique chunk coordinates per dimension and exports a bounded CSV exploration log when disabled.
+
+## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 
-The ClickGUI now has a **CFG** button that opens a profile manager for save-as, load, import and export. JSON exports are stored in `config/baoplusclient/exports`.\n\n## Profile commands
+The ClickGUI now has a **CFG** button that opens a profile manager for save-as, load, import and export. JSON exports are stored in `config/baoplusclient/exports`.
+
+## Profile commands
 - `/bao profile list` — list saved profiles.
 - `/bao profile save <name>` — save current settings as an active profile.
 - `/bao profile load <name>` — switch profiles.
