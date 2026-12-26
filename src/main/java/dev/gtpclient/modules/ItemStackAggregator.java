@@ -119,10 +119,8 @@ public final class ItemStackAggregator {
         return Collections.unmodifiableList(groups);
     }
 
-    public static void renderHud(DrawContext draw, MinecraftClient client) {
-        if (!ModuleManager.on("ItemOptimizer") || groups.isEmpty()) return;
-        int x = client.getWindow().getScaledWidth() - 128;
-        int y = 12;
+    public static int renderHud(DrawContext draw, MinecraftClient client, int x, int y) {
+        if (!ModuleManager.on("ItemOptimizer") || groups.isEmpty()) return y;
         int shown = 0;
         for (Group group : groups) {
             if (shown++ >= 5) break;
@@ -135,6 +133,11 @@ public final class ItemStackAggregator {
                 x + 20, y + 4, 0xFFFFFFFF);
             y += 23;
         }
+        return y;
+    }
+
+    public static void renderHud(DrawContext draw, MinecraftClient client) {
+        renderHud(draw, client, client.getWindow().getScaledWidth() - 128, 12);
     }
 
     public static void clear() {
