@@ -212,7 +212,7 @@ public final class ModuleManager {
   else if(stepAttribute!=null&&oldStepHeight>=0){stepAttribute.setBaseValue(oldStepHeight);oldStepHeight=-1.0;}
   if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate(settingValue("Timer","tickRate",Double.class,(double)timerRate).floatValue());}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
   if(on("Flight")&&client.player.getAbilities().allowFlying){client.player.getAbilities().flying=true;flightWasEnabled=true;}else if(flightWasEnabled){client.player.getAbilities().flying=false;flightWasEnabled=false;}
-  if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=6)client.player.setSprinting(false);
+  if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=settingValue("AntiHunger","hungerThreshold",Integer.class,6))client.player.setSprinting(false);
   if(on("AutoSprint")){
    String mode=settingValue("AutoSprint","mode",String.class,"SMART");
    boolean onlyForward=settingValue("AutoSprint","onlyForward",Boolean.class,true);
@@ -229,7 +229,7 @@ public final class ModuleManager {
   if(on("AutoRespawn")&&client.player.isDead())client.player.requestRespawn();
   if(on("Fullbright")){SimpleOption<Double> o=client.options.getGamma();if(oldGamma<0)oldGamma=o.getValue();double brightness=settingValue("Fullbright","brightness",Double.class,15.0);if(Math.abs(o.getValue()-brightness)>0.01)o.setValue(brightness);}
   else if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
-  if(on("NoWeather")){client.world.setRainGradient(0.0f);client.world.setThunderGradient(0.0f);}
+  if(on("NoWeather")){if(settingValue("NoWeather","hideRain",Boolean.class,true))client.world.setRainGradient(0.0f);if(settingValue("NoWeather","hideThunder",Boolean.class,true))client.world.setThunderGradient(0.0f);}
   AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
   AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);PlayerFeatures.tick(client);
  }
