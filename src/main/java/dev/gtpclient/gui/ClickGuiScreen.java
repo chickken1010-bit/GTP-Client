@@ -108,8 +108,8 @@ public final class ClickGuiScreen extends Screen {
     }
 
     private int[] settingsBounds() {
-        int w = Math.max(210, Math.min(270, width - 16));
-        int h = Math.max(180, Math.min(320, height - 16));
+        int w = Math.max(160, Math.min(270, width - 16));
+        int h = Math.max(120, Math.min(320, height - 16));
         int x = (width - w) / 2;
         int y = (height - h) / 2;
         ModuleManager.Module module = ModuleManager.find(selected);
