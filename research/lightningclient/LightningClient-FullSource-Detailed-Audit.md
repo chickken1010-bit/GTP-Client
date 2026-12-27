@@ -998,3 +998,143 @@ Every Java source file is listed below. Method names are available in the detail
 - `src/main/java/lightning/utils/minecraft/IdentifierUtils.java` — IdentifierUtils
 - `src/main/java/lightning/utils/minecraft/InventoryUtils.java` — InventoryUtils, Frame
 - `src/main/java/lightning/utils/minecraft/MovementUtils.java` — MovementUtils
+- `src/main/java/lightning/utils/minecraft/NetworkUtils.java` — NetworkUtils, SequencedPacketCreator
+- `src/main/java/lightning/utils/minecraft/PistonHelper.java` — PistonHelper
+- `src/main/java/lightning/utils/minecraft/PositionUtils.java` — PositionUtils
+- `src/main/java/lightning/utils/minecraft/WorldUtils.java` — WorldUtils, PredictedPlacement, DirectionCandidate
+### `lightning.utils.miscellaneous` — 2 files
+- `src/main/java/lightning/utils/miscellaneous/ListUtils.java` — ListUtils
+- `src/main/java/lightning/utils/miscellaneous/RenderPosition.java` — RenderPosition
+### `lightning.utils.mixins` — 6 files
+- `src/main/java/lightning/utils/mixins/HandsRenderState.java` — HandsRenderState
+- `src/main/java/lightning/utils/mixins/IChamsCapture.java` — IChamsCapture
+- `src/main/java/lightning/utils/mixins/IChatHudLine.java` — IChatHudLine
+- `src/main/java/lightning/utils/mixins/IChatHudLineVisible.java` — IChatHudLineVisible
+- `src/main/java/lightning/utils/mixins/ISelfState.java` — ISelfState
+- `src/main/java/lightning/utils/mixins/NoopVertexConsumer.java` — NoopVertexConsumer
+### `lightning.utils.rotations` — 3 files
+- `src/main/java/lightning/utils/rotations/LegacyRotation.java` — LegacyRotation
+- `src/main/java/lightning/utils/rotations/Rotation.java` — Rotation
+- `src/main/java/lightning/utils/rotations/RotationUtils.java` — RotationUtils
+### `lightning.utils.system` — 7 files
+- `src/main/java/lightning/utils/system/Counter.java` — Counter
+- `src/main/java/lightning/utils/system/FileUtils.java` — FileUtils
+- `src/main/java/lightning/utils/system/ImageTransferable.java` — ImageTransferable
+- `src/main/java/lightning/utils/system/MathUtils.java` — MathUtils
+- `src/main/java/lightning/utils/system/ThreadExecutor.java` — ThreadExecutor, OneTimeThread
+- `src/main/java/lightning/utils/system/Timer.java` — Timer
+- `src/main/java/lightning/utils/system/ZeroTimer.java` — ZeroTimer
+### `lightning.utils.text` — 2 files
+- `src/main/java/lightning/utils/text/CustomFormatting.java` — CustomFormatting
+- `src/main/java/lightning/utils/text/FormattingUtils.java` — FormattingUtils
+
+## Non-Java file inventory (complete path list)
+- `build.gradle` — 1,209 bytes; SHA-256 `51bd7a70d01f7e6965dafe4a7b8948468e8200caf8508dc3543cf1667d281b53`
+- `gradle.properties` — 244 bytes; SHA-256 `42ad8c2d28c54b1dfb1a625770a2ba655959dbf549e4f54dcb7a26a94804483d`
+- `settings.gradle` — 239 bytes; SHA-256 `47553ba3d184ca66637ecdaf6745a331025fd4183cf1079e4cb3d8b0c07727b9`
+- `src/main/java/summary.txt` — 363 bytes; SHA-256 `2aadb9dbeff514b10636e0090f6ea5823a80c7daa4d82c8d9eeacd31529dd381`
+- `src/main/resources/assets/lightning/fonts/LightningRound.ttf` — 23,540 bytes; SHA-256 `3461edbd592a420d6f5504c066589f0f9ead3fdfd2ea48fc0c24276017d122d2`
+- `src/main/resources/assets/lightning/fonts/README_font.txt` — 183 bytes; SHA-256 `a6365d3d23cb9be55b2cc1ac37c1a86a9b1191cfd3c5d2b2aecf6c0f11ae45e5`
+- `src/main/resources/assets/lightning/gui/module-descriptions-vi.json` — 30,930 bytes; SHA-256 `76d4f6dc6d17d93be7125126a4b87ea6fec51c4864fea096e1e023bc7c2d9fef`
+- `src/main/resources/assets/lightning/icon.png` — 125,289 bytes; SHA-256 `76895c2d68ea958a6d6829b4be802745279775d5990b8ce1b50f047aad44e42a`
+- `src/main/resources/assets/lightning/post_effect/clickgui_bg.json` — 611 bytes; SHA-256 `8cae48fd08424134282e99b7410ec6302f3bfdeafa34cc45a0496976053707aa`
+- `src/main/resources/assets/lightning/post_effect/glow_blur.json` — 496 bytes; SHA-256 `f3133f4b163981d11553937630e3b0f7f1d62bf5ab1b0f682957d61ec4e51189`
+- `src/main/resources/assets/lightning/post_effect/menu_bg.json` — 509 bytes; SHA-256 `3abc5aee017f23dbf19dd4eec3812116f59af43c04031911c68817ad5eeaa7a3`
+- `src/main/resources/assets/lightning/post_effect/neekeri_ui.json` — 502 bytes; SHA-256 `c5273fd87560bd6246f65bd0f27f2f81cbcab3f4d93b115db877ad0256e15fff`
+- `src/main/resources/assets/lightning/post_effect/outline_bloom.json` — 1,137 bytes; SHA-256 `76c6fa42e28a4b9136d03ae74275d7f58b7149582e287cbe96f37267ad271f87`
+- `src/main/resources/assets/lightning/post_effect/outline_both_100.json` — 2,475 bytes; SHA-256 `db2cb4ea365068af187be4ee3ce251607e510270aa1d6f71778631d3f63d9e4e`
+- `src/main/resources/assets/lightning/post_effect/outline_both_20.json` — 2,475 bytes; SHA-256 `25c275f06758b7282b0c2d80123e31bed083d0b681d95611c179a8d95308e2c7`
+- `src/main/resources/assets/lightning/post_effect/outline_both_40.json` — 2,475 bytes; SHA-256 `215bab4328bafbdd4adf57c6237f27fc7fb48ec53d5628de108c873299144f38`
+- `src/main/resources/assets/lightning/post_effect/outline_both_60.json` — 2,475 bytes; SHA-256 `b8f70c80586a4babe02fe70212df26a6ce5b10936634a2fa0440b1eb31ad4e91`
+- `src/main/resources/assets/lightning/post_effect/outline_both_80.json` — 2,475 bytes; SHA-256 `817e1acf2439be8962cedaccce219b1add5ffa4b2356adbd47b6df849e86950c`
+- `src/main/resources/assets/lightning/post_effect/outline_fill_100.json` — 2,475 bytes; SHA-256 `3e28a727cb33cb06428f807856ad5c8bca13584837a7231f4141c7d24665ef19`
+- `src/main/resources/assets/lightning/post_effect/outline_fill_20.json` — 2,475 bytes; SHA-256 `7fe16dbf0b03552fdc42302f8ec3417ab460c9818833a163e12aba346518bf60`
+- `src/main/resources/assets/lightning/post_effect/outline_fill_40.json` — 2,475 bytes; SHA-256 `503cef8dfec5853bc47312558aebd9d32ea4e8bae177890c0f13c8d459a7b2e8`
+- `src/main/resources/assets/lightning/post_effect/outline_fill_60.json` — 2,475 bytes; SHA-256 `0ba382458621439ddbf76a9274efcaf0a5e4a4ebb3fa776d15d5343f7bef9d4b`
+- `src/main/resources/assets/lightning/post_effect/outline_fill_80.json` — 2,475 bytes; SHA-256 `3e6bd7cc9ef34c49a4492f699df66d047d66320d51fa9b3297ae346d6556b0e3`
+- `src/main/resources/assets/lightning/post_effect/outline_glow.json` — 2,224 bytes; SHA-256 `5e9bbb1da6c4bffe71f59c0d6f66ce105a90af826983332e845f57a1f99d6660`
+- `src/main/resources/assets/lightning/post_effect/outline_outline.json` — 2,475 bytes; SHA-256 `13d8af371e2231d8c69b629048d60ccbad5104b09a6152f9362d5e7490baec89`
+- `src/main/resources/assets/lightning/post_effect/star_glow.json` — 1,399 bytes; SHA-256 `6810d1d4491190e8f99e5712a394cd63f709de5a01ef471e5865b834454e43dc`
+- `src/main/resources/assets/lightning/shaders/core/esp.fsh` — 18,784 bytes; SHA-256 `781c6ec0d797de741551f113f310cccc4d8b5bb0ca73282201e825688b4bfdcd`
+- `src/main/resources/assets/lightning/shaders/core/killeffect_meme.fsh` — 1,099 bytes; SHA-256 `187465386197743856f430465749a1f05a973a53439adcbd2f4a8091a80b4eda`
+- `src/main/resources/assets/lightning/shaders/core/menu_shader.fsh` — 7,103 bytes; SHA-256 `2155a24071c73f2c0e659c0d76c05994cf1b294537a8315cb9e5125af2d9133f`
+- `src/main/resources/assets/lightning/shaders/core/sky.fsh` — 7,020 bytes; SHA-256 `412b64686433e969d533ce74c8da83053de7b62e40c2e5bcf59b7883f4835bd7`
+- `src/main/resources/assets/lightning/shaders/core/text_glow.fsh` — 3,607 bytes; SHA-256 `f54efcbd4b112a768d21d4c11c41562a97cc584c8aab718922f1ec8a25292d42`
+- `src/main/resources/assets/lightning/shaders/program/clickgui_bg.fsh` — 8,659 bytes; SHA-256 `325e976cda46607b31eafba231d12e39112a0f04810383da14839c393b863b83`
+- `src/main/resources/assets/lightning/shaders/program/glow_blur.fsh` — 1,230 bytes; SHA-256 `9ab7268e20e8d4e2d768a054810c6fe3d82695b2b40fca09b00b14026fda8011`
+- `src/main/resources/assets/lightning/shaders/program/menu_bg.fsh` — 7,103 bytes; SHA-256 `2155a24071c73f2c0e659c0d76c05994cf1b294537a8315cb9e5125af2d9133f`
+- `src/main/resources/assets/lightning/shaders/program/neekeri_ui.fsh` — 16,789 bytes; SHA-256 `03592f974ee781de35bc7afa7354230656562757f28627b579fa0e6ad87f5c10`
+- `src/main/resources/assets/lightning/shaders/program/outline.fsh` — 22,260 bytes; SHA-256 `7dcaac4f86c607c4544d3e1aa1af5febe386689b906bba76625bcffc89394a36`
+- `src/main/resources/assets/lightning/shaders/program/outline_bloom.fsh` — 5,727 bytes; SHA-256 `26a52d89021d690505dddce10b699a9fa66ab6006ef29323f1e66fca59c1a116`
+- `src/main/resources/assets/lightning/shaders/program/outline_glow.fsh` — 23,511 bytes; SHA-256 `e75890961b9064798f5627d86635eba7b1b88e7f3c3ec53c50552a91d3fd552b`
+- `src/main/resources/assets/lightning/shaders/program/outline_glow_blur.fsh` — 2,263 bytes; SHA-256 `9c8553c7a9635fb04d03f352028624ce142152f9658cc151c8327ffec65dabf1`
+- `src/main/resources/assets/lightning/shaders/program/sky/screen_blit.vsh` — 155 bytes; SHA-256 `dffef6446849b5b15b1f1e4de48f44911799019be62538b1cc9f0b1a831fbf46`
+- `src/main/resources/assets/lightning/shaders/program/sky/sky_shader.fsh` — 1,977 bytes; SHA-256 `64fa4a8655a4b2d8f91926a85c52b5542dae6d4a6a7da6e91950ab4a6dd967eb`
+- `src/main/resources/assets/lightning/shaders/program/sky/sky_shader.json` — 506 bytes; SHA-256 `a6da34b4db7f461b07caaab0766cbd74e3d5bfcb6a8c01dd8ef44d48fae82e3a`
+- `src/main/resources/assets/lightning/shaders/program/sky/sky_shader.vsh` — 95 bytes; SHA-256 `1b264c059e4b8ff7a37f0f31a69b5eb5f8a5e43e434c0133aa7b8331d6437263`
+- `src/main/resources/assets/lightning/shaders/program/smoke/smoke.fsh` — 1,439 bytes; SHA-256 `7aa9544bc03e5a71fd9f0683c45e9ec7a7f0c572e1c8d397aef48a2efade961d`
+- `src/main/resources/assets/lightning/shaders/program/smoke/smoke.json` — 586 bytes; SHA-256 `46e4e830619488029a9800533a532c4a9e6f402aea3210e6235e4b03bab7b230`
+- `src/main/resources/assets/lightning/shaders/program/smoke/smoke.vsh` — 95 bytes; SHA-256 `1b264c059e4b8ff7a37f0f31a69b5eb5f8a5e43e434c0133aa7b8331d6437263`
+- `src/main/resources/assets/lightning/shaders/program/star_glow.fsh` — 2,463 bytes; SHA-256 `eea3fc6ece3f3ed320f8efbe4ab3b835d3863da6d36b85568c2bcf52bb622556`
+- `src/main/resources/assets/lightning/shaders/program/star_glow_blur.fsh` — 935 bytes; SHA-256 `fa8991e1ed3ab5a6ab3ded81f4306d807e88a7f3e1cc3ac275d2065c7e4683e0`
+- `src/main/resources/assets/lightning/sounds.json` — 102 bytes; SHA-256 `31d188b26325f06906440d242ab9822d354a6184beac2f8f5280b6fe36b60fd9`
+- `src/main/resources/assets/lightning/sounds/vine.ogg` — 28,420 bytes; SHA-256 `bc8291414ee6f03f9209d021849275aa7aefc373726e3e2ff4905f1addc6c2e8`
+- `src/main/resources/assets/lightning/splash.txt` — 936 bytes; SHA-256 `9aea198566494a0fcd9cb641c76802af1ded1a5fe87b8a876dfc359c7072c18a`
+- `src/main/resources/assets/lightning/textures/cape.png` — 526,899 bytes; SHA-256 `3a84bf29271334565f5b0684d760d0e775a661a1de9b0a67a7ed0e4a8349c69a`
+- `src/main/resources/assets/lightning/textures/chorus.png` — 3,861 bytes; SHA-256 `703ee1a79d5e3ef8949d445bdbedbe199652c4b8528b63cdc164516ae8450c69`
+- `src/main/resources/assets/lightning/textures/crystal.png` — 4,750 bytes; SHA-256 `85d04209aaac2ed02d9c129aa2aa479ba10f2076a679a8b189fa6ba559c98d74`
+- `src/main/resources/assets/lightning/textures/custom_image.png` — 70 bytes; SHA-256 `c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f`
+- `src/main/resources/assets/lightning/textures/effect/custom_image.png` — 70 bytes; SHA-256 `c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f`
+- `src/main/resources/assets/lightning/textures/effect/meme_arrow.png` — 40,664 bytes; SHA-256 `e3cd64fab7aaa814d0113476ec6d14cba0276455735552aeef4e53bcc7b1d95d`
+- `src/main/resources/assets/lightning/textures/effect/meme_circle.png` — 84,269 bytes; SHA-256 `985001a8a8cdf335880cebbc40b58f7c44e8469b644ecf1c40415ef42b9f5abe`
+- `src/main/resources/assets/lightning/textures/gear.png` — 21,765 bytes; SHA-256 `fb25161bdc23e56c9d26140b59e5f4edaa778e5dfe08aebad0b5409e90f02e7e`
+- `src/main/resources/assets/lightning/textures/glint.png` — 15,192 bytes; SHA-256 `39d0f2b4bfc47a2821006c73671c9abb6d9d4285dc0f1e90963de8d09e2045ca`
+- `src/main/resources/assets/lightning/textures/gui/logo.png` — 38,309 bytes; SHA-256 `d8cdfada7fb29e4d8846f188680f789f50353fecac9401193577c4ac14683d48`
+- `src/main/resources/assets/lightning/textures/gui/logo_mask.png` — 596 bytes; SHA-256 `0530769857edf36a604f0d233c9bc9639801d08067320163ed0644b12bb4b1e2`
+- `src/main/resources/assets/lightning/textures/gui/logo_menu.png` — 37,796 bytes; SHA-256 `51aa5c21d724e96146f129bdca5891ec0ad34cf72cbcb2690f78eae146206099`
+- `src/main/resources/assets/lightning/textures/gui/moonlight_bg.png` — 1,549,253 bytes; SHA-256 `dc4d62e2e4e3067ceaad552821e10df196e7440733f227f75fb11e24962a6d3e`
+- `src/main/resources/assets/lightning/textures/gui/moonlight_lg.png` — 91 bytes; SHA-256 `9c3fa26ef2eec6bae60e386221fd6121632cc8e224a339365bb7da9030a6945d`
+- `src/main/resources/assets/lightning/textures/gui/nametag_bolt.png` — 47,895 bytes; SHA-256 `320719595f6856bbf75dd82f0099baf6caaa160d4470e92569a577a694b7e634`
+- `src/main/resources/assets/lightning/textures/pearl.png` — 5,678 bytes; SHA-256 `cdf5a43f66df82e20205347ceccc0e5a3bac36795b5396778794a6ea4ebc8b1c`
+- `src/main/resources/fabric.mod.json` — 826 bytes; SHA-256 `c99611fcd5ca4f51aab4731386e0b36cf7ff2a8a832bafb0ef2a0cf12970eb62`
+- `src/main/resources/lightning.accesswidener` — 2,013 bytes; SHA-256 `9e0021af1bfddac586f9576aecbf4a8fb2893d35f4dfb22873e5f825d14a0515`
+- `src/main/resources/lightning.mixins.json` — 4,462 bytes; SHA-256 `ffacfb9b1afa58de530963028c7609cabb422d437f02e013753f3c770c5b4407`
+
+## Architecture map
+- Bootstrap: `lightning.Night`, `lightning.loader`, `lightning.core`.
+- Modules: `lightning.modules`, `lightning.modules.api`, `lightning.modules.impl.*`.
+- Settings: `lightning.settings`, `lightning.settings.impl`.
+- Events: `lightning.events`, `lightning.events.impl`.
+- Commands: `lightning.commands`, `lightning.commands.impl`.
+- GUI/HUD: `lightning.gui*`, `ClickGuiModule`, `HUDEditorModule`, `HUDModule`.
+- Managers: `lightning.managers`.
+- Mixin/accessors: `lightning.mixins`, `lightning.mixins.accessors`.
+- Network: `lightning.pingbypass*` (protocol packets, handlers, server and submodules).
+- Account/auth/RPC: `lightning.accounts`, `lightning.auth`, Discord IPC shaded package.
+- Utilities: Minecraft/world/inventory/rotation/render/graphics/text/color/input/system helpers.
+- Visual assets include PNG textures/icons, GLSL shaders, post-effect JSON, font TTF and OGG audio.
+
+## Next audit queue
+1. Reproduce Gradle build with Java 25 and exact Minecraft 26.2 toolchain; add wrapper and CI if appropriate.
+2. Fix/verify dependency and version metadata inconsistencies and missing license file reference.
+3. Validate every Mixin injection target and accessor.
+4. Audit all registered modules for real runtime effect, bounds, lifecycle/unsubscribe, disable cleanup, world transitions, packet ordering, null safety, and inter-module conflicts.
+5. Audit combat/movement packet behavior and server correction handling.
+6. Audit rendering/shader resource lifecycle, GUI focus/resize/scaling, and GPU cleanup.
+7. Audit PingBypass protocol parsing, threading, reconnect, timeouts, and malformed input.
+8. Review account/auth/RPC secret storage and log redaction.
+9. Verify asset/font/sound provenance and license compatibility.
+10. Add unit/integration tests and perform actual client, single-player, multiplayer, and device testing.
+
+## Verification status
+- Source inventory: completed for all files in supplied ZIP.
+- Static module registry extraction: completed.
+- Build: not run.
+- Game launch: not tested.
+- Multiplayer/server behavior: not tested.
+- GUI visual inspection: not tested.
+- No claims of feature correctness are made from class names/descriptions alone.
+
+## Reproducibility
+- Preserve the original `LightningClient-FullSource.zip` next to this report; this report is a navigation/audit document, not a replacement for the source archive.
+- Full local audit with public/protected method-name inventory: `LightningClient-FullSource-Audit.md`.
