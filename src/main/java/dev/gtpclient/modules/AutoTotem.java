@@ -76,12 +76,7 @@ public final class AutoTotem {
             resetSession();
             return;
         }
-        if (!enabled) {
-            pending = false;
-            pendingTicks = 0;
-            awaitingResync = false;
-            return;
-        }
+        if (!enabled) return;
 
         var player = client.player;
         // Never interact with an external chest/shop/container handler.
