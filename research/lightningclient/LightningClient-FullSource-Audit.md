@@ -1,7 +1,7 @@
 # LightningClient FullSource — static audit checkpoint
 
 Source archive supplied in chat: `LightningClient-FullSource.zip`
-Archive SHA-256: `9f6d2c5f3a... ` (see the companion local report for the exact full digest).
+Archive SHA-256: `389e845ecf3d614b49e536087fda59afa32859c46ea6a779006f566c53ac8ebb`
 This note is a static source inventory, not a build or runtime certification.
 
 ## Inventory
@@ -12,14 +12,14 @@ This note is a static source inventory, not a build or runtime certification.
 - All Java files were read and indexed for package, class declarations, module registration and public/protected method names. All non-Java paths were inventoried.
 
 ## Registered modules by category
-- COMBAT (31): AntiPhase, AutoArmor, AutoBowRelease, AutoCrystal, AutoLog, AutoMace, AutoMine, AutoPot, AutoTotem, AutoTrap, AutoWeb, BedAura, Blocker, CombatPlace, Criticals, FeetTrap, FightLog, HoleFill, KillAura, KillSay, MaceSpoof, Mainhand, ObsidianFarmer, OpponentScaffold, PearlCatcher, PearlChase, PistonCrystal, PistonKick, SelfBow, SelfFill, SelfTrap, SpearKill, Suicide, Surround.
-- CORE (17): Capes, ClickGui, Color, Commands, Font, Friend, HUDEditor, HUD, IRC, IgnoreNaked, Menu, NoMiddleClick, Patch, PingBypass, RPC, Renders, Rotations.
-- MISCELLANEOUS (23): Announcer, AutoEscape, AutoLogin, AutoReconnect, AutoRespawn, BetterChat, EURobotics, ExtraTab, FakePlayer, FastLatency, FightLog, FOVModifier, Handshake, LagNotify, MouseFix, NoPacketKick, NoSoundLag, Notifications, Scaffold, Screenshot, ShulkerInfo, Sounds, Spammer, TableTroll, Welcomer.
-- MOVEMENT (26): AirStuck, Anchor, AntiVoid, ArrowControls, AutoWalk, ElytraBounceDebug, ElytraFly, EntityControl, FakeLag, FastClimb, FastSwim, FastWeb, HighJump, HitboxDesync, HoleSnap, InventoryControl, NoFall, NoJumpDelay, NoSlow, Phase, ReverseStep, Speed, Sprint, Step, TickShift, Velocity.
-- PLAYER (23): AirPlace, AntiHunger, AutoShop, ChestStealer, ChorusControl, FastPlace, InventoryCleaner, InventorySorter, KeyAction, MultiStackXP, MultiTask, NoBreakDelay, NoEntityTrace, NoInteract, NoRotate, NoSpamKeyBind, Reach, Rekit, Replenish, RotationLock, SpeedMine, Swing, ThrowItem, Timer, XCarry.
-- VISUALS (34): Ambience, ArrowTracers, AspectRatio, Atmosphere, BlockHighlight, BreakHighlight, Chams, ChestScan, CrystalPlacementFX, CrystalSplash, CrystalWings, DeathEffects, ESP, Freecam, FreecamV1, FullBright, HoleESP, Icons, LogoutSpot, MotionCamera, NameTags, NoRender, Particles, PhaseESP, PopChams, Shaders, StashFinder, TextESP, Tracers, Trails, Trajectories, ViewClip, ViewModel, VoidESP.
+- COMBAT (31): AntiPhase, AutoArmor, AutoBowRelease, AutoCrystal, AutoLog, AutoMace, AutoMine, AutoPot, AutoTotem, AutoTrap, AutoWeb, BedAura, Blocker, CombatPlace, Criticals, HoleFill, KillAura, KillSay, KingMCTotem, MaceSpoof, ObsidianFarmer, OpponentScaffold, PearlCatcher, PearlChase, PistonCrystal, SelfBow, SelfFill, SelfTrap, SpearKill, Suicide, Surround.
+- CORE (17): Capes, ClickGui, Color, Commands, Font, Friend, HUD, HUDEditor, IgnoreNaked, IRC, Menu, NoMiddleClick, Patch, PingBypass, Renders, Rotations, RPC.
+- MISCELLANEOUS (23): Announcer, AutoEscape, AutoLogin, AutoReconnect, AutoRespawn, BetterChat, ExtraTab, FakePlayer, FastLatency, FightLog, FOVModifier, Handshake, LagNotify, MouseFix, NoPacketKick, NoSoundLag, Notifications, Scaffold, Screenshot, ShulkerInfo, Sounds, Spammer, Welcomer.
+- MOVEMENT (26): AirStuck, Anchor, AntiVoid, ArrowControls, AutoWalk, BounceDebug, ElytraFly, EntityControl, FakeLag, FastClimb, FastSwim, FastWeb, HighJump, HitboxDesync, HoleSnap, InventoryControl, NoFall, NoJumpDelay, NoSlow, Phase, ReverseStep, Speed, Sprint, Step, TickShift, Velocity.
+- PLAYER (23): AirPlace, AntiHunger, AutoShop, ChestStealer, FastPlace, InventoryCleaner, InventorySorter, KeyAction, MultiTask, NoBreakDelay, NoEntityTrace, NoInteract, NoRotate, NoSpamKeyBind, Reach, Rekit, Replenish, RotationLock, SpeedMine, Swing, ThrowItem, Timer, XCarry.
+- VISUALS (34): Ambience, ArrowTracers, AspectRatio, Atmosphere, BlockHighlight, BreakHighlight, Chams, ChestScan, CrystalPlacementFX, CrystalSplash, CrystalWings, DeathEffects, ESP, Freecam, Freeze, FullBright, HoleESP, Icons, LogoutSpot, MotionCamera, NameTags, NoRender, Particles, PhaseESP, PopChams, Shaders, StashFinder, TextESP, Tracers, Trails, Trajectories, ViewClip, ViewModel, VoidESP.
 
-Note: category counts above are based on extracted `@RegisterModule` annotations. The detailed local report includes exact class names and paths; category counts and the module-name lists should be treated as an index, not evidence that all features work.
+These are the exact module names extracted from `@RegisterModule` annotations, not every helper class in the module directories. Counts sum to 154. This is an index, not proof that all features work.
 
 ## Build metadata read from source
 - Gradle root: `lightning-client`; Fabric Loom 1.18.2.
