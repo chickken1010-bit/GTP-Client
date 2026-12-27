@@ -85,7 +85,6 @@ public final class AutoTotem {
 
         var player = client.player;
         // Never interact with an external chest/shop/container handler.
-        TheScreenCheck:
         if (player.currentScreenHandler != player.playerScreenHandler) return;
 
         // Initial inventory sync is required before making an authoritative decision.
