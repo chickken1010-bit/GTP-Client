@@ -78,3 +78,6 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Updated the default palette to a charcoal/amber Meteor-inspired theme while retaining BảoPlus theme persistence.
 - Added `METEOR_GUI_PORT.md` with upstream source revision, Minecraft GUI API compatibility findings, scope boundaries, and remaining work.
 - These GUI edits have not yet been built or visually tested. Do not describe the GUI as a complete 1:1 Meteor port until the compatible upstream widget/window/theme layer is migrated and verified.
+
+- Confirmed a version-matched upstream GUI baseline: Meteor Client `v0.5.8` commit `37c5c5c640ba9c66721e824c62e84bf1223c9cd6` targets Minecraft 1.21.1 / Yarn 1.21.1+build.3. The newer upstream `master` GUI uses incompatible newer Minecraft APIs and will not be copied blindly.
+- Reworked module setting rows into compact typed controls (boolean checkboxes and numeric sliders/value labels). This remains an adapted BảoPlus renderer, not yet the complete upstream widget toolkit.
