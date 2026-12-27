@@ -37,6 +37,7 @@ jobs:
             'dev/gtpclient/integration/GTPModMenu.class' \
             'dev/gtpclient/mixin/ItemEntityRendererMixin.class' \
             'dev/gtpclient/mixin/ParticleManagerMixin.class' \
+            'dev/gtpclient/mixin/ClientPlayNetworkHandlerInventoryMixin.class' \
             'fabric.mod.json' \
             'gtpclient.mixins.json'; do
             grep -Fxq "$entry" jar-contents.txt
