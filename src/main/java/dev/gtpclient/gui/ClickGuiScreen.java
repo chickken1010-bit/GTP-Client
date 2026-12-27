@@ -161,8 +161,7 @@ public final class ClickGuiScreen extends Screen {
             int to = Math.min(visible.size(), from + maxRows);
             for (int i = from; i < to; i++) {
                 ModuleSetting<?> setting = visible.get(i);
-                settingLine(ctx, x, lineY, setting.label() + ": " + setting.displayValue(), w);
-                if(setting.numeric()){int sx=x+138,sw=Math.max(20,w-150),sy=lineY+17;ctx.fill(sx,sy,sx+sw,sy+3,0xFF414B5D);ctx.fill(sx,sy,sx+(int)(sw*setting.progress()),sy+3,GuiTheme.accentColor());}
+                renderSettingRow(ctx, x, lineY, setting, w);
                 lineY += 22;
             }
             if (visible.size() > maxRows) settingLine(ctx, x, y + h - 42, "Scroll settings • " + (from + 1) + "-" + to + "/" + visible.size(), w);
@@ -241,9 +240,31 @@ public final class ClickGuiScreen extends Screen {
         ctx.drawTextWithShadow(textRenderer, Text.literal("Right-click outside / ESC: back"), x + 10, y + h - 17, 0xFF9DAAC0);
     }
 
+    private void renderSettingRow(DrawContext ctx, int x, int y, ModuleSetting<?> setting, int width) {
+        ctx.fill(x + 7, y - 3, x + width - 7, y + 19, 0xFF242424);
+        ctx.drawTextWithShadow(textRenderer, Text.literal(fit(setting.label(), 20)), x + 13, y + 2, 0xFFE2E8F0);
+        if (setting.kind() == ModuleSetting.Kind.BOOLEAN) {
+            boolean enabled = Boolean.TRUE.equals(setting.value());
+            int bx = x + width - 29;
+            ctx.fill(bx, y + 1, bx + 14, y + 13, enabled ? GuiTheme.accentColor() : 0xFF555555);
+            ctx.drawTextWithShadow(textRenderer, Text.literal(enabled ? "✓" : ""), bx + 3, y + 2, 0xFFFFFFFF);
+        } else {
+            String value = setting.displayValue();
+            int maxChars = Math.max(4, (width - 155) / 6);
+            value = fit(value, maxChars);
+            int valueX = x + width - 13 - textRenderer.getWidth(value);
+            ctx.drawTextWithShadow(textRenderer, Text.literal(value), Math.max(x + 142, valueX), y + 2, 0xFFFFC18A);
+        }
+        if (setting.numeric()) {
+            int sx = x + 138, sw = Math.max(20, width - 150), sy = y + 17;
+            ctx.fill(sx, sy, sx + sw, sy + 3, 0xFF414141);
+            ctx.fill(sx, sy, sx + (int) (sw * setting.progress()), sy + 3, GuiTheme.accentColor());
+        }
+    }
+
     private void settingLine(DrawContext ctx, int x, int y, String text, int width) {
-        ctx.fill(x + 7, y - 3, x + width - 7, y + 15, 0xFF252E3D);
-        ctx.drawTextWithShadow(textRenderer, Text.literal(text), x + 13, y + 2, 0xFFE2E8F0);
+        ctx.fill(x + 7, y - 3, x + width - 7, y + 15, 0xFF242424);
+        ctx.drawTextWithShadow(textRenderer, Text.literal(text), x + 13, y + 2, 0xFFE2E8E8);
     }
 
     private void drawWrapped(DrawContext ctx, String text, int x, int y, int maxWidth, int maxLines) {
