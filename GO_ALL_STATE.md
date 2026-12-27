@@ -81,3 +81,4 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 
 - Confirmed a version-matched upstream GUI baseline: Meteor Client `v0.5.8` commit `37c5c5c640ba9c66721e824c62e84bf1223c9cd6` targets Minecraft 1.21.1 / Yarn 1.21.1+build.3. The newer upstream `master` GUI uses incompatible newer Minecraft APIs and will not be copied blindly.
 - Reworked module setting rows into compact typed controls (boolean checkboxes and numeric sliders/value labels). This remains an adapted BảoPlus renderer, not yet the complete upstream widget toolkit.
+- Hardened GUI viewport clamping so resized/moved category windows remain within the visible game area instead of being pushed partly below the screen.
