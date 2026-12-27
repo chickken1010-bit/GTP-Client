@@ -84,3 +84,6 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Hardened GUI viewport clamping so resized/moved category windows remain within the visible game area instead of being pushed partly below the screen.
 - Added `ModuleSettingsScreen`, a dedicated scrollable module-settings window with module enable toggle, keybind capture, typed boolean/numeric controls, and back navigation. Right-clicking a module now opens this screen instead of overlaying settings on the category list.
 - Added `ModuleSettingsScreen.class` to the standalone JAR verification list. The new screen and recent GUI edits remain unbuilt/unverified until the manual workflow is run.
+- Reworked AutoTotem to track server-confirmed offhand state from InventoryS2CPacket and ScreenHandlerSlotUpdateS2CPacket updates, rather than trusting local optimistic slot changes. It now scans main inventory and hotbar, allows only one pending swap, and waits for a fresh server sync after a missing acknowledgement to avoid repeated speculative swaps/Ghost Totem.
+- Added ClientPlayNetworkHandlerInventoryMixin, registered it in gtpclient.mixins.json, and added the mixin class to standalone JAR verification.
+- Added AUTOTOTEM_SYNC.md documenting the synchronization state machine and its deliberate wait-for-resync limitation. This is not anti-cheat evasion; build and in-game validation remain pending.
