@@ -352,7 +352,7 @@ public final class ClickGuiScreen extends Screen {
             if(index<0||index>=list.size())return true;
             ModuleManager.Module module=list.get(index);
             if(button==0){ModuleManager.toggle(module.name);if(module.name.equals("AutoTotem"))AutoTotem.enabled=module.enabled;if(module.name.equals("BaseFinder")){BaseFinder.enabled=module.enabled;if(!module.enabled)BaseFinder.clear();}ConfigManager.save();return true;}
-            if(button==1){selected=module.name;settingsScroll=0;awaitingKeybind=false;return true;}
+            if(button==1){MinecraftClient.getInstance().setScreen(new ModuleSettingsScreen(module.name,this));return true;}
             return true;
         }
         return super.mouseClicked(mouseX,mouseY,button);
