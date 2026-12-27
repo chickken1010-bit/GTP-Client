@@ -71,3 +71,10 @@ Independent entrypoint: `dev.gtpclient.GTPClient`
 - Source test != executed test.
 - Build verified != runtime verified.
 - Never overwrite the archived Meteor-addon branch or merge this independent client into `main` without explicit direction.
+
+## Meteor GUI port — 2026-12-27
+- Began GUI-only Meteor migration on `baoplus-client`; gameplay/module implementations and the archived addon source tree were not changed.
+- Updated the independent ClickGUI to use a translucent backdrop and a compact settings panel positioned beside its owning category window where screen space permits.
+- Updated the default palette to a charcoal/amber Meteor-inspired theme while retaining BảoPlus theme persistence.
+- Added `METEOR_GUI_PORT.md` with upstream source revision, Minecraft GUI API compatibility findings, scope boundaries, and remaining work.
+- These GUI edits have not yet been built or visually tested. Do not describe the GUI as a complete 1:1 Meteor port until the compatible upstream widget/window/theme layer is migrated and verified.
