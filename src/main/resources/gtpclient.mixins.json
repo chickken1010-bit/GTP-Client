@@ -7,7 +7,8 @@
     "ItemEntityRendererMixin",
     "ParticleManagerMixin",
     "EntityRenderDispatcherMixin",
-    "BlockEntityRenderDispatcherMixin"
+    "BlockEntityRenderDispatcherMixin",
+    "ClientPlayNetworkHandlerInventoryMixin"
   ],
   "injectors": {
     "defaultRequire": 1
