@@ -31,6 +31,7 @@ jobs:
           for entry in \
             'dev/gtpclient/GTPClient.class' \
             'dev/gtpclient/gui/ClickGuiScreen.class' \
+            'dev/gtpclient/gui/ModuleSettingsScreen.class' \
             'dev/gtpclient/gui/HudEditorScreen.class' \
             'dev/gtpclient/modules/ModuleManager.class' \
             'dev/gtpclient/integration/GTPModMenu.class' \
