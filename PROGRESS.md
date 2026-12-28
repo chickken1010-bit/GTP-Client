@@ -339,7 +339,7 @@
 
 
 ## Module completion pass — 2026-12-26
-- Added 19 named modules to the standalone catalogue, expanding the registry from 53 to 72 entries.
+- Added 19 named modules to the standalone catalogue, expanding the registry from 53 to 73 entries, including ServerSafe.
 - Ported orphaned renderer/scanner features into the visible menu: StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder and ItemESP.
 - Added SafeWalk, Parkour, Zoom, AutoWeapon, AutoShield, AutoGG, HoleESP, ChunkBorders, Waypoints, TargetESP, BlockHighlight, DurabilityAlert and SessionStats.
 - Added persistent local waypoints and command interface.
