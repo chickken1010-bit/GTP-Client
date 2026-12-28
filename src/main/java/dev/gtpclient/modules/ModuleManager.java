@@ -10,7 +10,7 @@ public final class ModuleManager {
  private static final List<Module> MODULES=new ArrayList<>();
  private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP"); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
-  // Curated, practical catalogue: 32 visible modules instead of the old 58-entry list.
+  // Standalone catalogue: 73 registered module entries.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
   add("KillAura","Attack nearby living entities in range",Category.COMBAT,false);
   add("TriggerBot","Attack the entity under the crosshair",Category.COMBAT,false);
