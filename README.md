@@ -18,7 +18,7 @@ Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend
 - Zoom: enable the Zoom module, then hold **C**.
 - Module toggles and supported numeric options persist in `config/gtpclient.properties`.
 
-## Module catalogue — 72 entries
+## Module catalogue — 73 entries
 
 | Category | Modules |
 |---|---|
@@ -27,10 +27,10 @@ Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend
 | Movement | AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed, AutoSneak, Jesus, ElytraFly, Flight, NoFall, Reach, Step, SafeWalk, Parkour, Zoom |
 | Render | Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags, PlayerESP, ItemOptimizer, NoRender, DynamicRenderDistance, ItemESP, TargetESP, BlockHighlight |
 | World | BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks, BurrowFinder, HoleESP, ChunkBorders, Waypoints |
-| Misc | AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG |
+| Misc | AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG, ServerSafe |
 | HUD | FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats |
 
-The count is **72 registered module entries**, not a claim that each entry is a separate Java class or that every action is accepted by every server.
+The count is **73 registered module entries**, not a claim that each entry is a separate Java class or that every action is accepted by every server.
 
 ## Performance and rendering
 - ItemOptimizer groups nearby dropped stacks with matching item/component data, renders a representative model, and displays the combined item count and stack count.
