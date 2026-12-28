@@ -44,7 +44,7 @@ jobs:
           fi
           unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
           MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 72
+          test "$MODULE_COUNT" -eq 73
           echo "Verified standalone JAR, optional Mod Menu integration and $MODULE_COUNT modules."
       - name: Write install notes
         run: |
