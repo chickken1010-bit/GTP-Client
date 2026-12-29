@@ -48,7 +48,11 @@ jobs:
             echo 'Unexpected Meteor or legacy addon content in standalone JAR'
             exit 1
           fi
-          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
+          unzip -p "$JAR" fabric.mod.json | grep -q '"id": "baoplusclient"'
+          if grep -q '^dev/baoplus/addon/' jar-contents.txt; then
+            echo 'Unexpected legacy Meteor addon classes in standalone JAR'
+            exit 1
+          fi
           MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
           UNIQUE_COUNT="$(grep -oE 'add\("[^"]+"' src/main/java/dev/gtpclient/modules/ModuleManager.java | sort -u | wc -l)"
           test "$MODULE_COUNT" -eq 150
