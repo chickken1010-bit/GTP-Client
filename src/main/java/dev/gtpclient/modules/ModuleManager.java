@@ -52,25 +52,18 @@ public final class ModuleManager {
   add("NoWeather","Hide rain and thunder on the local client",Category.RENDER,false);
   add("StorageESP","Highlight storage blocks in loaded chunks",Category.RENDER,false);
   add("EntityESP","Highlight loaded entities",Category.RENDER,false);
-  add("Tracers","Draw lines to loaded entities",Category.RENDER,false);
   add("NameTags","Show nearby player names and distance in HUD",Category.RENDER,false);
   add("PlayerESP","Render loaded player models through blocks when enabled",Category.RENDER,false);
   add("ItemOptimizer","Group nearby matching dropped stacks and skip duplicate item models",Category.RENDER,false);
   add("NoRender","Suppress local particles and selected visual effects",Category.RENDER,false);
   add("DynamicRenderDistance","Adapt client view distance to maintain a target FPS",Category.RENDER,false);
-  add("ItemESP","Highlight dropped item entities known to the client",Category.RENDER,false);
-  add("TargetESP","Highlight the entity under the crosshair",Category.RENDER,false);
-  add("BlockHighlight","Highlight the block under the crosshair",Category.RENDER,false);
 
   add("BaseFinder","Scan loaded chunks for suspicious quartz builds and storage",Category.WORLD,false);
   add("StashFinder","Flag loaded chunks with unusually dense storage blocks",Category.WORLD,false);
   add("QuartzDetector","Flag loaded chunks with large quartz-build clusters",Category.WORLD,false);
   add("PortalFinder","Mark portal blocks in loaded chunks",Category.WORLD,false);
   add("NewChunks","Mark chunks first observed during this client session",Category.WORLD,false);
-  add("BurrowFinder","Highlight known burrow block positions under nearby players",Category.WORLD,false);
   add("HoleESP","Find bedrock/obsidian 1x1 safe holes near the player",Category.WORLD,false);
-  add("ChunkBorders","Draw the boundaries of nearby loaded chunks",Category.WORLD,false);
-  add("Waypoints","Show saved waypoints in the current dimension",Category.WORLD,false);
   add("BlockRadar","Scan nearby loaded blocks for a configurable target list",Category.WORLD,false);
 
   add("AutoFish","Cast and reel a fishing rod automatically",Category.AUTOMATION,false);
