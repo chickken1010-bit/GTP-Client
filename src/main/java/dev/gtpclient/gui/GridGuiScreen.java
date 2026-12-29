@@ -79,7 +79,7 @@ public final class GridGuiScreen extends Screen {
         renderSidebar(ctx,mx,my);
         renderModuleBrowser(ctx,mx,my);
         if(selected!=null&&!compact())renderDetails(ctx,mx,my,detailX(),TOP,width-detailX()-12,contentBottom()-TOP);
-        if(selected!=null&&compact())renderDetails(ctx,mx,my,14,58,width-28,height-76);
+        if(selected!=null&&compact())renderDetails(ctx,mx,my,14,80,width-28,height-98);
         super.render(ctx,mx,my,delta);
 
         ctx.drawTextWithShadow(textRenderer,Text.literal("RIGHT SHIFT  CLOSE     •     LMB  TOGGLE     •     RMB  SETTINGS"),16,height-11,MUTED);
@@ -222,7 +222,7 @@ public final class GridGuiScreen extends Screen {
             finishValueEditor(true);return true;
         }
         if(selected!=null){
-            int x=compact()?14:detailX(),y=compact()?58:TOP,w=compact()?width-28:width-detailX()-12,h=compact()?height-76:contentBottom()-TOP;
+            int x=compact()?14:detailX(),y=compact()?80:TOP,w=compact()?width-28:width-detailX()-12,h=compact()?height-98:contentBottom()-TOP;
             if(mx>=x&&mx<x+w&&my>=y&&my<y+h){
                 ModuleManager.Module m=ModuleManager.find(selected);if(m==null)return true;
                 int tx=x+w-65;
@@ -281,7 +281,7 @@ public final class GridGuiScreen extends Screen {
         if(valueEditor!=null)return true;
         if(selected!=null){
             ModuleManager.Module m=ModuleManager.find(selected);
-            if(m!=null){int h=compact()?height-76:contentBottom()-TOP;int max=Math.max(0,settings(m).size()-Math.max(1,(h-132)/37));settingScroll=Math.max(0,Math.min(max,settingScroll-(int)Math.signum(vertical)));}
+            if(m!=null){int h=compact()?height-98:contentBottom()-TOP;int max=Math.max(0,settings(m).size()-Math.max(1,(h-132)/37));settingScroll=Math.max(0,Math.min(max,settingScroll-(int)Math.signum(vertical)));}
             return true;
         }
         int rows=Math.max(1,(contentBottom()-(TOP+58)-8)/(ROW+GAP));
