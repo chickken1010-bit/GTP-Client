@@ -50,9 +50,16 @@ public final class GridGuiScreen extends Screen {
         }
         super.render(ctx,mx,my,delta);
         int top=y+HEADER+31, bottom=y+h-18;
+        int gridW=Math.max(150,w-142);
         List<ModuleManager.Module> list=modules();
-        int cols=Math.max(1,Math.min(6,(w-24)/(150+GAP)));
-        int tileW=(w-24-(cols-1)*GAP)/cols;
+        int cols=Math.max(1,Math.min(6,(gridW-24)/(150+GAP)));
+        int tileW=(gridW-24-(cols-1)*GAP)/cols;
+        int portraitX=x+w-116,portraitY=top+12;
+        ctx.fill(portraitX-9,portraitY-18,portraitX+103,portraitY+160,0xFF172333);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("YOUR COMPANION"),portraitX-1,portraitY-10,0xFFB9C9DC);
+        GirlPortraitRenderer.render(ctx,portraitX+4,portraitY+5,5);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("GUI MASCOT"),portraitX+8,portraitY+145,0xFFFFB7D4);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("LUNA  /  v1"),portraitX+17,portraitY+158,0xFF9EADC1);
         int rows=Math.max(1,(bottom-top)/(TILE_H+GAP));
         int maxScroll=Math.max(0,(int)Math.ceil(list.size()/(double)cols)-rows);
         scroll=Math.max(0,Math.min(scroll,maxScroll));
@@ -92,7 +99,7 @@ public final class GridGuiScreen extends Screen {
         if(selected!=null){if(button==0){ModuleManager.toggle(selected);ConfigManager.save();return true;}selected=null;return true;}
         int x=PAD,y=20,w=width-PAD*2;
         if(my>=y+HEADER&&my<y+HEADER+25){String[] tabs={"ALL","COMBAT","MOVEMENT","PLAYER","RENDER","WORLD","EXPLOIT","MISC","AUTOMATION","HUD","UTILITY"};int tx=x+8;for(int i=0;i<tabs.length;i++){int tw=textRenderer.getWidth(tabs[i])+14;if(mx>=tx&&mx<tx+tw){categoryIndex=i-1;scroll=0;return true;}tx+=tw+4;if(tx>x+w-75)break;}}
-        int top=y+HEADER+31,bottom=y+height-40,listW=w-24,cols=Math.max(1,Math.min(6,listW/(150+GAP))),tileW=(listW-(cols-1)*GAP)/cols;
+        int top=y+HEADER+31,bottom=y+height-40,listW=Math.max(150,w-142),cols=Math.max(1,Math.min(6,(listW-24)/(150+GAP))),tileW=(listW-24-(cols-1)*GAP)/cols;
         List<ModuleManager.Module> list=modules();int rows=Math.max(1,(bottom-top)/(TILE_H+GAP));
         for(int i=scroll*cols;i<Math.min(list.size(),(scroll+rows)*cols);i++){int col=i%cols,row=i/cols-scroll,cx=x+12+col*(tileW+GAP),cy=top+row*(TILE_H+GAP);if(mx>=cx&&mx<cx+tileW&&my>=cy&&my<cy+TILE_H){ModuleManager.Module m=list.get(i);if(button==1)selected=m.name;else if(button==0){ModuleManager.toggle(m.name);ConfigManager.save();}return true;}}
         return super.mouseClicked(mx,my,button);
