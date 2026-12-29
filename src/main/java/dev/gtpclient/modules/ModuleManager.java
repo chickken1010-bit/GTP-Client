@@ -178,6 +178,15 @@ public final class ModuleManager {
   add("BarrelClusterFinder","Locate barrels in loaded chunks",Category.WORLD,false);
   add("HopperClusterFinder","Locate hopper networks in loaded chunks",Category.WORLD,false);
   add("FurnaceClusterFinder","Locate furnace, blast furnace and smoker blocks in loaded chunks",Category.WORLD,false);
+  add("BlockESP","Highlight configurable target blocks in loaded chunks",Category.RENDER,false);
+  add("OreESP","Highlight ore blocks in loaded chunks",Category.RENDER,false);
+  add("SpawnerESP","Highlight mob spawners in loaded chunks",Category.RENDER,false);
+  add("PortalESP","Highlight Nether and End portal blocks in loaded chunks",Category.RENDER,false);
+  add("BedrockESP","Highlight bedrock in loaded chunks",Category.RENDER,false);
+  add("ObsidianESP","Highlight obsidian and crying obsidian in loaded chunks",Category.RENDER,false);
+  add("RedstoneESP","Highlight redstone components and ores in loaded chunks",Category.RENDER,false);
+  add("ChestESP","Highlight chest, trapped chest and ender chest blocks in loaded chunks",Category.RENDER,false);
+  add("ShulkerESP","Highlight shulker boxes in loaded chunks",Category.RENDER,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
