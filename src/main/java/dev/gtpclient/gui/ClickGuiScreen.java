@@ -33,7 +33,7 @@ public final class ClickGuiScreen extends Screen {
     @Override
     protected void init() {
         int fieldWidth = Math.max(1, width - mainLeft() - OUTER);
-        search = new TextFieldWidget(textRenderer, mainLeft(), TOP + 34, fieldWidth, 18, Text.literal("Search"));
+        search = new TextFieldWidget(textRenderer, mainLeft(), TOP + 60, fieldWidth, 18, Text.literal("Search"));
         search.setPlaceholder(Text.literal("Search modules..."));
         addDrawableChild(search);
     }
@@ -58,7 +58,7 @@ public final class ClickGuiScreen extends Screen {
 
     private int sidebarWidth() { return width < 420 ? 76 : 112; }
     private int mainLeft() { return OUTER + sidebarWidth() + 10; }
-    private int listTop() { return TOP + 68; }
+    private int listTop() { return TOP + 84; }
     private int listBottom() { return height - 24; }
 
     @Override
@@ -112,6 +112,7 @@ public final class ClickGuiScreen extends Screen {
         int contentTop = listTop();
         int contentBottom = listBottom();
         ctx.fill(mx, TOP + 34, mx + mw, TOP + 56, 0xFF1B2B40);
+        ctx.fill(mx, TOP + 58, mx + mw, TOP + 80, 0xFF1B2B40);
         ctx.fill(mx, TOP + 34, mx + 3, TOP + 56, 0xFF42C7F5);
         String section = activeCategory.name().substring(0, 1)
             + activeCategory.name().substring(1).toLowerCase(Locale.ROOT);
