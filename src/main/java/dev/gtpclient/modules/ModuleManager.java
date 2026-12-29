@@ -207,6 +207,16 @@ public final class ModuleManager {
   add("WorldSeedNotes","Keep a manual note for the current world; does not reveal server seed",Category.UTILITY,false);
   add("BiomeOverlay","Color loaded chunks by sampled biome temperature",Category.RENDER,false);
   add("HeightmapOverlay","Draw sampled surface height for loaded chunks",Category.RENDER,false);
+  add("WaypointDistanceHUD","Display distance and direction to the nearest saved waypoint",Category.HUD,false);
+  add("WaypointBeam","Render a vertical marker at the selected saved waypoint",Category.RENDER,false);
+  add("WaypointArrivalAlert","Notify when approaching a saved waypoint",Category.PLAYER,false);
+  add("WaypointDimensionFilter","Filter waypoint list by dimension",Category.WORLD,false);
+  add("WaypointColorTags","Assign visual color tags to saved waypoints",Category.WORLD,false);
+  add("WaypointRoutePlanner","Create an ordered local route between saved waypoints",Category.WORLD,false);
+  add("WaypointExport","Export saved waypoint coordinates to a local text file",Category.UTILITY,false);
+  add("WaypointImport","Import validated waypoint coordinates from a local text file",Category.UTILITY,false);
+  add("WaypointFolder","Group saved waypoints into named local folders",Category.WORLD,false);
+  add("WaypointSearch","Search saved waypoints by name and dimension",Category.WORLD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
