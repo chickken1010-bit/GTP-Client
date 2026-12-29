@@ -1,3 +1,4 @@
+# Temporary CI verification branch for the latest GTP Client 1.1.0 source.
 name: Build GTP Client Standalone
 
 on:
