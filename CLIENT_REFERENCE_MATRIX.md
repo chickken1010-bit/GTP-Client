@@ -53,3 +53,8 @@ For TrialChamberFinder and VaultFinder, Wurst's `XRayHack.java` explicitly inclu
 ## Batch 2 — block ESP scanners
 
 Added standalone `BlockESP`, `OreESP`, `SpawnerESP`, `PortalESP`, `BedrockESP`, `ObsidianESP`, `RedstoneESP`, `ChestESP` and `ShulkerESP`. They reuse the bounded loaded-chunk scanner/renderer with independent settings and per-module colors. The generic BlockESP has a configurable block-ID whitelist. Per-client source analogues are XRay/StorageESP families: Meteor `render/Xray.java` and `render/StorageESP.java`; Wurst `XRayHack.java` and `ChestEspHack.java`/ShulkerBoxesGroup; LiquidBounce `ModuleXRay.kt` and `ModuleStorageESP.kt`; BleachHack `Xray.java` and `StorageESP.java`; archived ThunderHack `XRay.java` and `StorageEsp.java`. These are documented as related implementation patterns, not one-to-one parity claims.
+
+
+## Batch 3 — entity overlay modules
+
+Added MobESP, HostileESP, PassiveESP, AnimalESP, VillagerESP, ProjectileESP, VehicleESP, BoatESP, MinecartESP and DroppedItemESP. These use the client world entity list only, with per-module range, maximum targets, ARGB color, self-exclusion and alive-state settings. Rendering is isolated in `EntityOverlayRenderer`; it does not request or infer entities outside the client-loaded world. The five-client source audit for these ten rows remains pending until exact counterpart paths are checked.
