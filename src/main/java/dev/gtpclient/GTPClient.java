@@ -58,7 +58,7 @@ public final class GTPClient implements ClientModInitializer {
      .then(ClientCommandManager.literal("set")
       .then(ClientCommandManager.argument("command",com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(context->{
        String value=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"command").trim().replaceFirst("^/","");
-       if(!value.matches("[A-Za-z0-9_ ]{1,64}")){
+       if(!dev.gtpclient.modules.ModuleInputRules.isSafeSellCommand(value)){
         context.getSource().sendFeedback(Text.literal("Invalid command. Use 1-64 letters, numbers, underscores or spaces."));
         return 0;
        }
