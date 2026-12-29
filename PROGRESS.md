@@ -353,4 +353,4 @@
 - [x] Thêm lệnh `/gtp gui` để mở ClickGUI trên thiết bị không có phím Right Shift.
 - [x] Thêm nút chạm +/- cho các tuỳ chỉnh số, đồng bộ vùng bấm với kích thước panel và mở điều chỉnh HoleESP.
 - [x] Lưu đầy đủ các setting performance/world/module đã được load; sửa số module trong INSTALL từ 72 thành 73.
-- [ ] Cần kiểm tra GUI trực tiếp trong Zalith/Android; CI chỉ xác nhận compile, test helper và đóng gói JAR.
+- [ ] Cần kiểm tra GUI trực tiếp trong Zalith/Android; CI xác nhận compile, 5 test helper, kiểm tra JAR và đóng gói artifact.

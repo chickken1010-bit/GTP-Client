@@ -12,7 +12,7 @@ Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend
 ## GUI controls
 - **Right Shift** opens/closes ClickGUI; use **`/gtp gui`** on touch-only devices.
 - **Left-click** a module to toggle it.
-- **Right-click** a module or tap its **`>`** control to open settings.
+- **Right-click** a module or tap its **`>`** control to open settings; use **− / +** to adjust numeric values.
 - **Escape** returns from settings or closes the GUI.
 - Search filters modules by name/description; mouse wheel scrolls.
 - Zoom: enable the Zoom module, then hold **C**.

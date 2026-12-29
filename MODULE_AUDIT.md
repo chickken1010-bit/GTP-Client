@@ -1,8 +1,8 @@
 # GTP Client Standalone — implementation audit
 
-Audit basis: branch `standalone-client`, commit `db6aeb45cc6ab72b50c61d81b948d8b43e70ccc6`.
+Audit basis: branch `standalone-client`, commit `1a43e7a1ff0e8f6b2bdb3bc8e6eb4e3127fdcd78`.
 
-The ClickGUI registers **73 module entries**. This is a menu/registry count; many features are grouped into shared Java classes and render/event handlers. The registry count is not equivalent to 72 separate Java classes or a guarantee that every feature works on every multiplayer server.
+The ClickGUI registers **73 module entries**. This is a menu/registry count; many features are grouped into shared Java classes and render/event handlers. The registry count is not equivalent to 73 separate Java classes or a guarantee that every feature works on every multiplayer server.
 
 ## Implemented behavior found in source
 
@@ -18,7 +18,7 @@ The ClickGUI registers **73 module entries**. This is a menu/registry count; man
 
 Numeric settings are persisted in `config/gtpclient.properties` for AutoTotem delay, BaseFinder radius/thresholds, Timer rate, AutoClicker delay, KillAura range/delay, AutoEat hunger threshold, item grouping range/radius, particle/through-wall flags, dynamic view-distance target/min/max, HoleESP radius, AimAssist range/strength, TriggerBot range, Speed/Elytra boost, Zoom factor, AutoShield threat range, ESP distance, chunk-border radius and durability alert threshold.
 
-The ClickGUI exposes deep controls for these settings by right-clicking the module. Other modules use fixed/default behavior or have no additional numeric control yet.
+The ClickGUI opens settings by right-clicking a module or tapping its `>` control. Configurable numeric rows expose touch-friendly minus/plus targets; boolean options can be toggled by tapping the row. Other modules use fixed/default behavior or have no additional numeric control yet.
 
 ## Data and server-authority limits
 
@@ -32,8 +32,9 @@ The ClickGUI exposes deep controls for these settings by right-clicking the modu
 
 ## Verification status
 
-- GitHub Actions run #416: Java 21 Gradle build succeeded.
-- JAR verification succeeded for standalone entrypoint, ClickGUI, Mod Menu integration, required mixins, Fabric metadata and 73 registry entries.
-- Artifact packaging succeeded.
+- GitHub Actions run #522: Java 21 Gradle `clean test build` succeeded.
+- Five JUnit layout/input tests passed.
+- JAR verification succeeded for the standalone entrypoint, ClickGUI, layout helper, Mod Menu integration, required mixins, Fabric metadata and 73 registry entries.
+- Artifact packaging succeeded; downloaded JAR integrity and required entries were checked.
 - No automated in-game integration tests currently exercise every module.
-- No physical Zalith/Android runtime test has been performed. Renderer compatibility, touchscreen layout, memory pressure and actual FPS must be checked on device.
+- No physical Zalith/Android runtime test has been performed. Renderer compatibility, touchscreen layout, memory pressure and actual FPS must still be checked on device.

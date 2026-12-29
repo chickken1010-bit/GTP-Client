@@ -69,3 +69,14 @@ Continue the user's own standalone client rather than the unrelated Alice premiu
 - Added the missing HoleESP radius adjustment; settings dialog click bounds now use the same dimensions as the rendered overlay on narrow viewports.
 - Final self-review by the implementer (no separate reviewer tool available): checked ClickGUI grid/scroll calculations, category hit-testing, touch +/- geometry, /gtp gui command registration, settings persistence keys and workflow module-count assertions.
 - Live Minecraft GPU/device rendering on Zalith remains unverified because no game session/device is connected to CI.
+
+### 2026-12-30 — GREEN build, artifact verification and handoff
+
+- Final touch-controls commit: `1a43e7a1ff0e8f6b2bdb3bc8e6eb4e3127fdcd78`.
+- GitHub Actions run #522 completed successfully: `gradle clean test build --no-daemon`, JAR verification, 73-module registry check and artifact upload all passed.
+- All five JUnit layout/interaction helper tests completed under the successful `:test` task.
+- Artifact: `gtp-client-standalone-mc1.21.1`; Actions artifact id `18176410691`; run URL: https://github.com/chickken1010-bit/GTP-Client/actions/runs/52594141961.
+- Downloaded the artifact ZIP, extracted the JAR, passed `unzip -t`, and confirmed standalone entrypoint, ClickGUI, tested layout helper, Mod Menu entrypoint, Fabric metadata and mixin config.
+- JAR SHA-256: `bed796374bae37ec1f6e5d03a88fdee2215c83c8863fcfe2f9a0881e7746519c`.
+- Final deliverable and installation/verification notes are in `FINAL_REPORT.md`.
+- No physical Zalith/Android Minecraft runtime test was possible; the report explicitly keeps that as an outstanding manual check.
