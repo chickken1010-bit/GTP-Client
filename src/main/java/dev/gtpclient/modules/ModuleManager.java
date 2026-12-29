@@ -166,6 +166,7 @@ public final class ModuleManager {
   add("WorldBorderWarning","Notify when approaching the world border",Category.PLAYER,false);
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
+  add("RealTimeHUD","Display your local system time and optional date on the HUD",Category.HUD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
