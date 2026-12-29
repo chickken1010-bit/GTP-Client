@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - baoplusclient-150-ui
+      - baoplusclient-clean-meteor-ui
     paths:
       - '**.java'
       - '**.json'
@@ -57,7 +58,7 @@ jobs:
           fi
           MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
           UNIQUE_COUNT="$(grep -oE 'add\("[^"]+"' src/main/java/dev/gtpclient/modules/ModuleManager.java | sort -u | wc -l)"
-          test "$MODULE_COUNT" -eq 200
+          test "$MODULE_COUNT" -eq 179
           test "$UNIQUE_COUNT" -eq "$MODULE_COUNT"
           echo "Verified standalone JAR, optional Mod Menu integration and $MODULE_COUNT unique registered module names."
       - name: Write install notes
@@ -66,7 +67,7 @@ jobs:
           GTP Client Standalone for Minecraft 1.21.1
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
           Meteor Client is not required.
-          200 registered module names; registration does not imply every module has a complete implementation. 20 world-intelligence/block-ESP scanners, 10 entity-overlay modules and 10 loaded-chunk map modules have dedicated runtime code; the 10 navigation additions are registry-only.
+          179 active module names after removing 21 catalogue-only or overlapping entries. Registration is not proof of completion; each module requires runtime, settings, cleanup and tests. 9 block scanners, 10 entity overlays and 10 loaded-chunk map overlays use dedicated bounded feature packs.
           Right Shift opens the module-grid ClickGUI with the original Luna pixel-art companion panel; enable Zoom and hold C.
           Optional compatible performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton.
           Optional Mod Menu 11.0.3 integration.
