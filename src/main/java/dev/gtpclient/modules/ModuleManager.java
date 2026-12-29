@@ -187,6 +187,16 @@ public final class ModuleManager {
   add("RedstoneESP","Highlight redstone components and ores in loaded chunks",Category.RENDER,false);
   add("ChestESP","Highlight chest, trapped chest and ender chest blocks in loaded chunks",Category.RENDER,false);
   add("ShulkerESP","Highlight shulker boxes in loaded chunks",Category.RENDER,false);
+  add("MobESP","Outline loaded mob entities",Category.RENDER,false);
+  add("HostileESP","Outline loaded hostile mobs",Category.RENDER,false);
+  add("PassiveESP","Outline loaded passive animals and villagers",Category.RENDER,false);
+  add("AnimalESP","Outline loaded animal entities",Category.RENDER,false);
+  add("VillagerESP","Outline loaded villagers",Category.RENDER,false);
+  add("ProjectileESP","Outline loaded projectile entities",Category.RENDER,false);
+  add("VehicleESP","Outline loaded boats and minecarts",Category.RENDER,false);
+  add("BoatESP","Outline loaded boats",Category.RENDER,false);
+  add("MinecartESP","Outline loaded minecarts",Category.RENDER,false);
+  add("DroppedItemESP","Outline loaded dropped item entities",Category.RENDER,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
