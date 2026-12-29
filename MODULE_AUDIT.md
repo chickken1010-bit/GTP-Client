@@ -2,7 +2,7 @@
 
 Audit basis: branch `standalone-client`, commit `1a43e7a1ff0e8f6b2bdb3bc8e6eb4e3127fdcd78`.
 
-The ClickGUI registers **82 module entries**. This is a menu/registry count; many features are grouped into shared Java classes and render/event handlers. The registry count is not equivalent to 73 separate Java classes or a guarantee that every feature works on every multiplayer server.
+The ClickGUI registers **82 module entries**. This is a menu/registry count; many features are grouped into shared Java classes and render/event handlers. The registry count is not equivalent to 82 separate Java classes or a guarantee that every feature works on every multiplayer server.
 
 ## Implemented behavior found in source
 
@@ -11,7 +11,7 @@ The ClickGUI registers **82 module entries**. This is a menu/registry count; man
 - **Movement:** AutoSprint, AutoJump, AutoWalk, AutoSwim, AntiAFK, Speed, AutoSneak, Jesus, ElytraFly, Flight (requires server-granted flight), NoFall (local safe-fall attribute), Reach (local interaction attributes), Step (local step-height attribute), SafeWalk, Parkour, Zoom.
 - **Render:** Fullbright, NoWeather, StorageESP, EntityESP, Tracers, NameTags (2D HUD list), PlayerESP (client-known player models through walls), ItemOptimizer (client-side aggregation and duplicate model suppression), NoRender (particle creation suppression), DynamicRenderDistance, ItemESP, TargetESP, BlockHighlight, NoRenderParticles, EntityCullHint.
 - **World:** BaseFinder, StashFinder, QuartzDetector, PortalFinder, NewChunks (first observed in this client session), BurrowFinder, HoleESP, ChunkBorders, Waypoints.
-- **Misc:** AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG, ServerSafe (suppresses selected automation, movement modifiers and through-wall/scanner features).
+- **Misc:** AutoFish, AutoTool, AutoReconnect, FastPlace, FastBreak, Timer, AutoGG, ServerSafe, AutoMine, NukerArea, InventorySorter, AutoFirework, AutoTPA, AutoSellMacro, AntiTrap (ServerSafe suppresses selected automation, movement modifiers and through-wall/scanner features).
 - **HUD:** FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats.
 
 ## Configuration coverage
@@ -46,7 +46,7 @@ The ClickGUI opens settings by right-clicking a module or tapping its `>` contro
 
 - GitHub Actions run #522: Java 21 Gradle `clean test build` succeeded.
 - Five JUnit layout/input tests passed.
-- JAR verification succeeded for the standalone entrypoint, ClickGUI, layout helper, Mod Menu integration, required mixins, Fabric metadata and 73 registry entries.
+- JAR verification succeeded for the standalone entrypoint, ClickGUI, layout helper, Mod Menu integration, required mixins, Fabric metadata and 82 registry entries.
 - Artifact packaging succeeded; downloaded JAR integrity and required entries were checked.
 - No automated in-game integration tests currently exercise every module.
 - No physical Zalith/Android runtime test has been performed. Renderer compatibility, touchscreen layout, memory pressure and actual FPS must still be checked on device.
