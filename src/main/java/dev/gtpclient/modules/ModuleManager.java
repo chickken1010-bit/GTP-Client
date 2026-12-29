@@ -8,7 +8,7 @@ public final class ModuleManager {
  public enum Category { COMBAT, PLAYER, MOVEMENT, RENDER, WORLD, MISC, HUD }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} }
  private static final List<Module> MODULES=new ArrayList<>();
- private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP"); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP","AutoMine","NukerArea","InventorySorter","AutoFirework","AutoTPA","AutoSellMacro","AntiTrap"); private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
   // Standalone catalogue: 73 registered module entries.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
@@ -61,6 +61,8 @@ public final class ModuleManager {
   add("ItemESP","Highlight dropped item entities known to the client",Category.RENDER,false);
   add("TargetESP","Highlight the entity under the crosshair",Category.RENDER,false);
   add("BlockHighlight","Highlight the block under the crosshair",Category.RENDER,false);
+  add("NoRenderParticles","Reduce client particle quality and restore the prior setting when disabled",Category.RENDER,false);
+  add("EntityCullHint","Reduce vanilla entity render distance scaling on the client",Category.RENDER,false);
 
   add("BaseFinder","Scan loaded chunks for suspicious quartz builds and storage",Category.WORLD,false);
   add("StashFinder","Flag loaded chunks with unusually dense storage blocks",Category.WORLD,false);
@@ -80,6 +82,13 @@ public final class ModuleManager {
   add("Timer","Adjust local world tick rate; multiplayer servers may correct it",Category.MISC,false);
   add("AutoGG","Send gg after common victory messages",Category.MISC,false);
   add("ServerSafe","Suppress automation, movement modifiers and through-wall/scanner modules for strict multiplayer servers",Category.MISC,false);
+  add("AutoMine","Continue mining the targeted block while attack is held, with a per-minute limit",Category.MISC,false);
+  add("NukerArea","Mine a small bounded area around the targeted block while attack is held",Category.MISC,false);
+  add("InventorySorter","Sort the main inventory by item ID while the player inventory screen is open",Category.MISC,false);
+  add("AutoFirework","Use a firework rocket when elytra horizontal speed falls below the configured threshold",Category.MISC,false);
+  add("AutoTPA","Accept teleport requests only from names in the configured whitelist",Category.MISC,false);
+  add("AutoSellMacro","Send one configured server sell command when enabled",Category.MISC,false);
+  add("AntiTrap","Detect nearby block/cobweb traps and optionally use an ender pearl",Category.MISC,false);
 
   add("FPS","Display frames per second",Category.HUD,false);
   add("Ping","Display server latency",Category.HUD,false);
@@ -100,6 +109,7 @@ public final class ModuleManager {
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
   WorldFeatures.tick(client);
+  AdvancedFeatures.tick(client);
   if(client.player==null||client.world==null)return;
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
   if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(100.0);}
