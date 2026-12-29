@@ -94,3 +94,7 @@ The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON pro
 ## Module reference and implementation status
 
 See [CLIENT_REFERENCE_MATRIX.md](CLIENT_REFERENCE_MATRIX.md) for the five-client feature benchmark, current standalone implementation status, Minecraft 1.21.1 item compatibility notes, and remaining quality gates.
+
+## 300-module roadmap
+
+See [MODULE_CATALOG_300.md](MODULE_CATALOG_300.md) for the complete 300-entry target list and the five-client review standard. Planned entries are not counted as implemented until they pass the documented code and test gates.
