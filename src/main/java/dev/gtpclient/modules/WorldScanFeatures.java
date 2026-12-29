@@ -23,7 +23,8 @@ public final class WorldScanFeatures {
     private static final String[] MODULES = {
         "OreDensityAnalyzer", "AncientDebrisFinder", "DiamondVeinFinder", "SpawnerFinder",
         "TrialChamberFinder", "VaultFinder", "ChestClusterFinder", "ShulkerClusterFinder",
-        "BarrelClusterFinder", "HopperClusterFinder", "FurnaceClusterFinder"
+        "BarrelClusterFinder", "HopperClusterFinder", "FurnaceClusterFinder", "BlockESP", "OreESP", "SpawnerESP",
+        "PortalESP", "BedrockESP", "ObsidianESP", "RedstoneESP", "ChestESP", "ShulkerESP"
     };
     private static final Map<String, ScanState> STATES = new LinkedHashMap<>();
 
@@ -63,7 +64,7 @@ public final class WorldScanFeatures {
                 state.results.clear();
                 state.cursor = 0;
             }
-            int budget = 256;
+            int budget = 128;
             while (budget-- > 0 && state.cursor < total && state.results.size() < cap) {
                 int index = state.cursor++;
                 int width = radius * 2 + 1;
@@ -94,6 +95,25 @@ public final class WorldScanFeatures {
     }
 
     private static boolean matches(String module, Block block) {
+        if (module.equals("BlockESP")) {
+            Set<?> raw = ModuleManager.settingValue("BlockESP", "targets", Set.class, Set.of());
+            String id = Registries.BLOCK.getId(block).toString();
+            for (Object target : raw) if (target instanceof String value && value.equals(id)) return true;
+            return false;
+        }
+        if (module.equals("OreESP")) {
+            var id = Registries.BLOCK.getId(block);
+            return id.getPath().endsWith("_ore") || block == Blocks.ANCIENT_DEBRIS;
+        }
+        if (module.equals("SpawnerESP")) return block == Blocks.SPAWNER || block == Blocks.TRIAL_SPAWNER;
+        if (module.equals("PortalESP")) return block == Blocks.NETHER_PORTAL || block == Blocks.END_PORTAL || block == Blocks.END_PORTAL_FRAME;
+        if (module.equals("BedrockESP")) return block == Blocks.BEDROCK;
+        if (module.equals("ObsidianESP")) return block == Blocks.OBSIDIAN || block == Blocks.CRYING_OBSIDIAN;
+        if (module.equals("RedstoneESP")) return block == Blocks.REDSTONE_ORE || block == Blocks.DEEPSLATE_REDSTONE_ORE
+            || block == Blocks.REDSTONE_BLOCK || block == Blocks.REDSTONE_WIRE || block == Blocks.REPEATER
+            || block == Blocks.COMPARATOR || block == Blocks.OBSERVER;
+        if (module.equals("ChestESP")) return block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST || block == Blocks.ENDER_CHEST;
+        if (module.equals("ShulkerESP")) return Registries.BLOCK.getId(block).getPath().endsWith("_shulker_box");
         if (module.equals("AncientDebrisFinder")) return block == Blocks.ANCIENT_DEBRIS;
         if (module.equals("DiamondVeinFinder")) return block == Blocks.DIAMOND_ORE || block == Blocks.DEEPSLATE_DIAMOND_ORE;
         if (module.equals("SpawnerFinder")) return block == Blocks.SPAWNER;
