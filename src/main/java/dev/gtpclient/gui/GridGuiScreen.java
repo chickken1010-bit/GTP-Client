@@ -73,10 +73,9 @@ public final class GridGuiScreen extends Screen {
         ctx.fill(10,9,14,39,ACCENT);
         ctx.drawTextWithShadow(textRenderer,Text.literal("BẢOPLUS CLIENT"),22,16,TEXT);
         ctx.drawTextWithShadow(textRenderer,Text.literal("1.21.1  /  FABRIC"),width-119,17,MUTED);
-        super.render(ctx,mx,my,delta);
-
         renderSidebar(ctx,mx,my);
         renderModuleBrowser(ctx,mx,my);
+        super.render(ctx,mx,my,delta);
         if(selected!=null&&!compact())renderDetails(ctx,mx,my,detailX(),TOP,width-detailX()-12,contentBottom()-TOP);
         if(selected!=null&&compact())renderDetails(ctx,mx,my,14,58,width-28,height-76);
 
@@ -228,7 +227,9 @@ public final class GridGuiScreen extends Screen {
         if(selected!=null&&button==0){
             int x=compact()?14:detailX(),y=compact()?58:TOP,w=compact()?width-28:width-detailX()-12,h=compact()?height-76:contentBottom()-TOP;
             int top=y+98,rows=Math.max(1,(h-110)/37),index=settingScroll+(int)((my-top)/37);
-            List<ModuleSetting<?>> list=settings(ModuleManager.find(selected));
+            ModuleManager.Module selectedModule=ModuleManager.find(selected);
+            if(selectedModule==null)return true;
+            List<ModuleSetting<?>> list=settings(selectedModule);
             if(my>=top&&index>=settingScroll&&index<Math.min(list.size(),settingScroll+rows)){
                 ModuleSetting<?> s=list.get(index);
                 if(s.numeric()){s.setFromRatio((mx-(x+15))/(double)Math.max(1,w-30));ConfigManager.save();return true;}
@@ -243,7 +244,8 @@ public final class GridGuiScreen extends Screen {
             if(m!=null){int h=compact()?height-76:contentBottom()-TOP;int max=Math.max(0,settings(m).size()-Math.max(1,(h-110)/37));settingScroll=Math.max(0,Math.min(max,settingScroll-(int)Math.signum(vertical)));}
             return true;
         }
-        moduleScroll=Math.max(0,Math.min(Math.max(0,filtered().size()-1),moduleScroll-(int)Math.signum(vertical)));
+        int rows=Math.max(1,(contentBottom()-(TOP+58)-8)/(ROW+GAP));
+        moduleScroll=Math.max(0,Math.min(Math.max(0,filtered().size()-rows),moduleScroll-(int)Math.signum(vertical)));
         return true;
     }
 
