@@ -167,6 +167,17 @@ public final class ModuleManager {
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
   add("RealTimeHUD","Display your local system time and optional date on the HUD",Category.HUD,false);
+  add("OreDensityAnalyzer","Analyze ore density in loaded chunks",Category.WORLD,false);
+  add("AncientDebrisFinder","Find ancient debris in already-loaded Nether chunks",Category.WORLD,false);
+  add("DiamondVeinFinder","Find diamond ore clusters in loaded chunks",Category.WORLD,false);
+  add("SpawnerFinder","Find spawners in loaded chunks",Category.WORLD,false);
+  add("TrialChamberFinder","Find trial spawners and related trial chamber blocks in loaded chunks",Category.WORLD,false);
+  add("VaultFinder","Find vault blocks in loaded chunks",Category.WORLD,false);
+  add("ChestClusterFinder","Locate chest and trapped-chest blocks in loaded chunks",Category.WORLD,false);
+  add("ShulkerClusterFinder","Locate shulker boxes in loaded chunks",Category.WORLD,false);
+  add("BarrelClusterFinder","Locate barrels in loaded chunks",Category.WORLD,false);
+  add("HopperClusterFinder","Locate hopper networks in loaded chunks",Category.WORLD,false);
+  add("FurnaceClusterFinder","Locate furnace, blast furnace and smoker blocks in loaded chunks",Category.WORLD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
@@ -198,6 +209,7 @@ public final class ModuleManager {
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
   WorldFeatures.tick(client);
+  WorldScanFeatures.tick(client);
   if(!on("InventoryLedger"))InventoryLedger.resetBaseline();
   ModuleRuntime.tick(client);
   if(client.player==null||client.world==null)return;
