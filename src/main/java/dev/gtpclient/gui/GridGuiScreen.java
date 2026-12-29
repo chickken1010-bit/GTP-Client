@@ -26,15 +26,16 @@ public final class GridGuiScreen extends Screen {
     @Override protected void init(){
         int searchWidth=Math.min(190,Math.max(100,width/5));
         search=new TextFieldWidget(textRenderer,width-searchWidth-28,16,searchWidth,18,Text.literal("Search"));
-        search.setPlaceholder(Text.literal("Search modules"));
+        search.setPlaceholder(Text.literal("Search / all: experimental"));
         addDrawableChild(search);
     }
 
     private List<ModuleManager.Module> modules(ModuleManager.Category category){
         String q=search==null?"":search.getText().trim().toLowerCase(Locale.ROOT);
+        boolean showAll=q.startsWith("all:");if(showAll)q=q.substring(4).trim();
         List<ModuleManager.Module> result=new ArrayList<>();
         for(ModuleManager.Module m:ModuleManager.all())
-            if(m.category==category&&(q.isEmpty()||m.name.toLowerCase(Locale.ROOT).contains(q)||m.description.toLowerCase(Locale.ROOT).contains(q)))
+            if(m.category==category&&(showAll||ModuleManager.isCurated(m.name))&&(q.isEmpty()||m.name.toLowerCase(Locale.ROOT).contains(q)||m.description.toLowerCase(Locale.ROOT).contains(q)))
                 result.add(m);
         return result;
     }
@@ -51,6 +52,7 @@ public final class GridGuiScreen extends Screen {
     private int columnsStart(){return LEFT;}
     private int availableWidth(){return width-LEFT-LEFT-portraitWidth()-8;}
     private int visibleColumns(){return Math.max(1,availableWidth()/(COL_W+COL_GAP));}
+    private List<ModuleManager.Category> displayCategories(){List<ModuleManager.Category> out=new ArrayList<>();for(ModuleManager.Category c:ModuleManager.Category.values())if(!modules(c).isEmpty())out.add(c);return out;}
     private int bodyBottom(){return height-BOTTOM;}
 
     @Override public void render(DrawContext ctx,int mx,int my,float delta){
@@ -64,10 +66,11 @@ public final class GridGuiScreen extends Screen {
         ctx.drawTextWithShadow(textRenderer,Text.literal("›"),width-205,20,MUTED);
         super.render(ctx,mx,my,delta);
 
-        ModuleManager.Category[] categories=ModuleManager.Category.values();
+        List<ModuleManager.Category> categories=displayCategories();
         int count=visibleColumns(),colX=columnsStart();
-        for(int slot=0;slot<count&&categoryOffset+slot<categories.length;slot++){
-            ModuleManager.Category category=categories[categoryOffset+slot];
+        categoryOffset=Math.max(0,Math.min(categoryOffset,Math.max(0,categories.size()-count)));
+        for(int slot=0;slot<count&&categoryOffset+slot<categories.size();slot++){
+            ModuleManager.Category category=categories.get(categoryOffset+slot);
             int x=colX+slot*(COL_W+COL_GAP),y=TOP;
             int right=x+COL_W,bottom=bodyBottom();
             ctx.fill(x,y,right,bottom,PANEL);
@@ -162,7 +165,7 @@ public final class GridGuiScreen extends Screen {
     @Override public boolean mouseClicked(double mx,double my,int button){
         if(my>=12&&my<=43&&mx>=width-226&&mx<=width-194){
             if(mx<width-210)categoryOffset=Math.max(0,categoryOffset-1);
-            else categoryOffset=Math.min(Math.max(0,ModuleManager.Category.values().length-visibleColumns()),categoryOffset+1);
+            else categoryOffset=Math.min(Math.max(0,displayCategories().size()-visibleColumns()),categoryOffset+1);
             return true;
         }
         if(my>=12&&my<=43&&search!=null&&mx>=search.getX()&&mx<=search.getX()+search.getWidth())
@@ -186,8 +189,8 @@ public final class GridGuiScreen extends Screen {
         if(my<TOP||my>=bodyBottom())return super.mouseClicked(mx,my,button);
         int slot=(int)((mx-columnsStart())/(double)(COL_W+COL_GAP));
         if(slot<0||slot>=visibleColumns())return super.mouseClicked(mx,my,button);
-        int ci=categoryOffset+slot;if(ci>=ModuleManager.Category.values().length)return true;
-        ModuleManager.Category category=ModuleManager.Category.values()[ci];
+        List<ModuleManager.Category> categories=displayCategories();int ci=categoryOffset+slot;if(ci>=categories.size())return true;
+        ModuleManager.Category category=categories.get(ci);
         int listTop=TOP+22;
         if(my<listTop)return true;
         int row=(int)((my-listTop)/ROW_H)+moduleScroll[category.ordinal()];
@@ -206,14 +209,14 @@ public final class GridGuiScreen extends Screen {
             return true;
         }
         if((horizontal!=0)||((org.lwjgl.glfw.GLFW.glfwGetKey(net.minecraft.client.MinecraftClient.getInstance().getWindow().getHandle(),GLFW.GLFW_KEY_LEFT_SHIFT)==GLFW.GLFW_PRESS||org.lwjgl.glfw.GLFW.glfwGetKey(net.minecraft.client.MinecraftClient.getInstance().getWindow().getHandle(),GLFW.GLFW_KEY_RIGHT_SHIFT)==GLFW.GLFW_PRESS)&&vertical!=0)){
-            categoryOffset=Math.max(0,Math.min(Math.max(0,ModuleManager.Category.values().length-visibleColumns()),categoryOffset-(int)Math.signum(horizontal!=0?horizontal:vertical)));
+            categoryOffset=Math.max(0,Math.min(Math.max(0,displayCategories().size()-visibleColumns()),categoryOffset-(int)Math.signum(horizontal!=0?horizontal:vertical)));
             return true;
         }
         if(my>=TOP&&my<bodyBottom()){
             int slot=(int)((mx-columnsStart())/(double)(COL_W+COL_GAP));
-            int ci=categoryOffset+slot;
-            if(slot>=0&&slot<visibleColumns()&&ci<ModuleManager.Category.values().length){
-                ModuleManager.Category category=ModuleManager.Category.values()[ci];
+            List<ModuleManager.Category> categories=displayCategories();int ci=categoryOffset+slot;
+            if(slot>=0&&slot<visibleColumns()&&ci<categories.size()){
+                ModuleManager.Category category=categories.get(ci);
                 int max=Math.max(0,modules(category).size()-Math.max(1,(bodyBottom()-TOP-26)/ROW_H));
                 moduleScroll[category.ordinal()]=Math.max(0,Math.min(max,moduleScroll[category.ordinal()]-(int)Math.signum(vertical)));
                 return true;
