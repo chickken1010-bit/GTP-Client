@@ -20,6 +20,8 @@ public final class AutoTotem {
             return;
         }
         var player = client.player;
+        delayTicks = ModuleManager.settingValue("AutoTotem", "delayTicks", Integer.class, 1);
+        boolean includeHotbar = ModuleManager.settingValue("AutoTotem", "includeHotbar", Boolean.class, true);
         if (owner != null && owner != player) wait = 0;
         owner = player;
 
@@ -40,7 +42,7 @@ public final class AutoTotem {
         // PlayerScreenHandler: main inventory 9-35, hotbar 36-44.
         // SWAP button 40 is the offhand slot; one vanilla click swaps the totem directly.
         var handler = player.playerScreenHandler;
-        for (int slot = 9; slot <= 44 && slot < handler.slots.size(); slot++) {
+        for (int slot = 9; slot <= (includeHotbar ? 44 : 35) && slot < handler.slots.size(); slot++) {
             if (handler.getSlot(slot).getStack().isOf(Items.TOTEM_OF_UNDYING)) {
                 client.interactionManager.clickSlot(handler.syncId, slot, 40, SlotActionType.SWAP, player);
                 wait = Math.max(0, Math.min(5, delayTicks));
