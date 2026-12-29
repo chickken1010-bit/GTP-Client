@@ -18,17 +18,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /** Implementations for the remaining standalone modules ported from the legacy catalogue. */
 public final class AdvancedFeatures {
-    private static final Pattern TPA_REQUEST = Pattern.compile(
-        "^\\s*([A-Za-z0-9_]{3,16})\\s+(?:has requested to teleport to you|requested to teleport to you|wants to teleport to you)\\b.*$",
-        Pattern.CASE_INSENSITIVE);
-    private static final Pattern SAFE_COMMAND = Pattern.compile("[A-Za-z0-9_ ]{1,64}");
-
     private static BlockPos mineTarget;
     private static int mineTicks, mineCount;
     private static long mineWindow;
@@ -209,7 +201,7 @@ public final class AdvancedFeatures {
         boolean enabled = ModuleManager.on("AutoSellMacro");
         if (enabled && !sellWasEnabled && mc.getNetworkHandler() != null) {
             String command = ModuleSettings.autoSellCommand == null ? "" : ModuleSettings.autoSellCommand.trim().replaceFirst("^/", "");
-            if (SAFE_COMMAND.matcher(command).matches()) mc.getNetworkHandler().sendChatCommand(command);
+            if (ModuleInputRules.isSafeSellCommand(command)) mc.getNetworkHandler().sendChatCommand(command);
         }
         sellWasEnabled = enabled;
     }
@@ -277,14 +269,8 @@ public final class AdvancedFeatures {
 
     public static void handleGameMessage(String message) {
         if (!ModuleManager.on("AutoTPA") || message == null) return;
-        Matcher matcher = TPA_REQUEST.matcher(message.trim());
-        if (!matcher.matches()) return;
-        String requester = matcher.group(1);
-        boolean allowed = false;
-        for (String entry : ModuleSettings.autoTpaWhitelist.split(",")) {
-            if (requester.equalsIgnoreCase(entry.trim())) { allowed = true; break; }
-        }
-        if (!allowed) return;
+        String requester = ModuleInputRules.extractTpaRequester(message);
+        if (!ModuleInputRules.isWhitelistedTpa(requester, ModuleSettings.autoTpaWhitelist)) return;
         long now = System.currentTimeMillis();
         if (now - tpaWindow >= 60_000L) { tpaWindow = now; tpaCommands = 0; }
         if (tpaCommands >= ModuleSettings.autoTpaMaxPerMinute) return;
