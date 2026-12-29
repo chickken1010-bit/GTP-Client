@@ -50,7 +50,7 @@ public final class ConfigManager {
    ModuleSettings.autoSellCommand=p.getProperty("autosell.command","");
    if(ModuleSettings.autoSellCommand.length()>64)ModuleSettings.autoSellCommand=ModuleSettings.autoSellCommand.substring(0,64);
    ModuleSettings.antiTrapThreshold=integer(p,"antitrap.threshold",3,2,4);
-   ModuleSettings.antiTrapAutoPearl=bool(p,"antitrap.autpearl",false);
+   ModuleSettings.antiTrapAutoPearl=bool(p,"antitrap.autopearl",false);
    ModuleSettings.antiTrapCooldown=integer(p,"antitrap.cooldown",40,10,200);
    ModuleSettings.noRenderParticlesMinimal=bool(p,"norenderparticles.minimal",true);
    ModuleSettings.entityCullPercent=integer(p,"entitycull.percent",70,20,100);
