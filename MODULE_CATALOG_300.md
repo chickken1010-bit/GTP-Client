@@ -167,7 +167,7 @@ REGISTERED chỉ xác nhận tên xuất hiện trong `ModuleManager`; không ch
 
 ## B. 150 module bổ sung để đạt mục tiêu 300
 
-Các mục chưa triển khai vẫn là PLANNED. 11 mục đầu tiên của nhóm này đã được chuyển sang CODED sau khi thêm handler quét chunk đã tải, settings và renderer riêng; cần CI/static check và in-game test trước khi đánh dấu BUILT hoặc IN_GAME_TESTED.
+Các mục chưa triển khai vẫn là PLANNED. 20 mục đầu tiên của nhóm này đã được chuyển sang CODED sau khi thêm handler quét chunk đã tải, settings và renderer riêng; cần CI/static check và in-game test trước khi đánh dấu BUILT hoặc IN_GAME_TESTED.
 
 | # | Module | Nhóm | Status | Meteor Client | Wurst | LiquidBounce | BleachHack | ThunderHack Recode |
 |---:|---|---|---|---|---|---|---|---|
@@ -231,15 +231,15 @@ Các mục chưa triển khai vẫn là PLANNED. 11 mục đầu tiên của nh�
 | 208 | `ContainerHistory` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 209 | `ContainerNameTags` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 210 | `ContainerDistanceHUD` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 211 | `BlockESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 212 | `OreESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 213 | `SpawnerESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 214 | `PortalESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 215 | `BedrockESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 216 | `ObsidianESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 217 | `RedstoneESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 218 | `ChestESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 219 | `ShulkerESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 211 | `BlockESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 212 | `OreESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 213 | `SpawnerESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 214 | `PortalESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 215 | `BedrockESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 216 | `ObsidianESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 217 | `RedstoneESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 218 | `ChestESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 219 | `ShulkerESP` | ESP & render | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 220 | `EntityOutlineESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 221 | `MobESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 222 | `HostileESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
