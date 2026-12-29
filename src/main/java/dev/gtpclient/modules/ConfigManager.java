@@ -34,6 +34,26 @@ public final class ConfigManager {
    ModuleSettings.espRange=integer(p,"esp.range",64,8,128);
    ModuleSettings.chunkBorderRadius=integer(p,"chunk.radius",1,0,4);
    ModuleSettings.durabilityPercent=integer(p,"durability.percent",20,5,60);
+   ModuleSettings.autoMineDelay=integer(p,"automine.delay",1,1,10);
+   ModuleSettings.autoMineMaxPerMinute=integer(p,"automine.limit",60,1,300);
+   ModuleSettings.nukerRadius=integer(p,"nuker.radius",1,1,2);
+   ModuleSettings.nukerDelay=integer(p,"nuker.delay",2,1,20);
+   ModuleSettings.nukerMaxPerMinute=integer(p,"nuker.limit",30,1,180);
+   ModuleSettings.inventorySortDelay=integer(p,"inventorysort.delay",2,1,20);
+   ModuleSettings.inventorySortHotbar=bool(p,"inventorysort.hotbar",false);
+   ModuleSettings.autoFireworkMinSpeed=decimal(p,"autofirework.speed",0.7,0.1,2.5);
+   ModuleSettings.autoFireworkCooldown=integer(p,"autofirework.cooldown",40,5,200);
+   ModuleSettings.autoFireworkMaxPerMinute=integer(p,"autofirework.limit",12,1,40);
+   ModuleSettings.autoTpaWhitelist=p.getProperty("autotpa.whitelist","");
+   if(ModuleSettings.autoTpaWhitelist.length()>256)ModuleSettings.autoTpaWhitelist=ModuleSettings.autoTpaWhitelist.substring(0,256);
+   ModuleSettings.autoTpaMaxPerMinute=integer(p,"autotpa.limit",6,1,30);
+   ModuleSettings.autoSellCommand=p.getProperty("autosell.command","");
+   if(ModuleSettings.autoSellCommand.length()>64)ModuleSettings.autoSellCommand=ModuleSettings.autoSellCommand.substring(0,64);
+   ModuleSettings.antiTrapThreshold=integer(p,"antitrap.threshold",3,2,4);
+   ModuleSettings.antiTrapAutoPearl=bool(p,"antitrap.autpearl",false);
+   ModuleSettings.antiTrapCooldown=integer(p,"antitrap.cooldown",40,10,200);
+   ModuleSettings.noRenderParticlesMinimal=bool(p,"norenderparticles.minimal",true);
+   ModuleSettings.entityCullPercent=integer(p,"entitycull.percent",70,20,100);
   }catch(Exception ignored){}
  }
  public static void save(){
@@ -60,9 +80,28 @@ public final class ConfigManager {
    p.setProperty("esp.range",Integer.toString(ModuleSettings.espRange));
    p.setProperty("chunk.radius",Integer.toString(ModuleSettings.chunkBorderRadius));
    p.setProperty("durability.percent",Integer.toString(ModuleSettings.durabilityPercent));
+   p.setProperty("automine.delay",Integer.toString(ModuleSettings.autoMineDelay));
+   p.setProperty("automine.limit",Integer.toString(ModuleSettings.autoMineMaxPerMinute));
+   p.setProperty("nuker.radius",Integer.toString(ModuleSettings.nukerRadius));
+   p.setProperty("nuker.delay",Integer.toString(ModuleSettings.nukerDelay));
+   p.setProperty("nuker.limit",Integer.toString(ModuleSettings.nukerMaxPerMinute));
+   p.setProperty("inventorysort.delay",Integer.toString(ModuleSettings.inventorySortDelay));
+   p.setProperty("inventorysort.hotbar",Boolean.toString(ModuleSettings.inventorySortHotbar));
+   p.setProperty("autofirework.speed",Double.toString(ModuleSettings.autoFireworkMinSpeed));
+   p.setProperty("autofirework.cooldown",Integer.toString(ModuleSettings.autoFireworkCooldown));
+   p.setProperty("autofirework.limit",Integer.toString(ModuleSettings.autoFireworkMaxPerMinute));
+   p.setProperty("autotpa.whitelist",ModuleSettings.autoTpaWhitelist);
+   p.setProperty("autotpa.limit",Integer.toString(ModuleSettings.autoTpaMaxPerMinute));
+   p.setProperty("autosell.command",ModuleSettings.autoSellCommand);
+   p.setProperty("antitrap.threshold",Integer.toString(ModuleSettings.antiTrapThreshold));
+   p.setProperty("antitrap.autpearl",Boolean.toString(ModuleSettings.antiTrapAutoPearl));
+   p.setProperty("antitrap.cooldown",Integer.toString(ModuleSettings.antiTrapCooldown));
+   p.setProperty("norenderparticles.minimal",Boolean.toString(ModuleSettings.noRenderParticlesMinimal));
+   p.setProperty("entitycull.percent",Integer.toString(ModuleSettings.entityCullPercent));
    try(var out=Files.newOutputStream(f)){p.store(out,"GTP Client settings");}
   }catch(Exception ignored){}
  }
+ private static double decimal(Properties p,String key,double fallback,double min,double max){try{return Math.max(min,Math.min(max,Double.parseDouble(p.getProperty(key,Double.toString(fallback)))));}catch(Exception e){return fallback;}}
  private static boolean bool(Properties p,String key,boolean fallback){return Boolean.parseBoolean(p.getProperty(key,Boolean.toString(fallback)));}
  private static int integer(Properties p,String key,int fallback,int min,int max){try{return Math.max(min,Math.min(max,Integer.parseInt(p.getProperty(key,Integer.toString(fallback)))));}catch(Exception e){return fallback;}}
 }
