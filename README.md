@@ -69,7 +69,7 @@ HoleESP scans only a nearby loaded area for 1×1 holes with bedrock/obsidian flo
 ## Known limitations and testing
 - Speed, Reach, Flight, NoFall, Step, FastBreak, FastPlace, Timer and other movement/combat interactions remain subject to server authority. Multiplayer servers can correct or reject local changes.
 - AutoWeapon and AutoShield are simple client-side helpers, not a guaranteed PvP automation suite.
-- Some modules share scanner/render code; the menu count should not be read as 73 independent implementations.
+- Some modules share scanner/render code; the menu count should not be read as 82 independent implementations.
 - GitHub Actions verifies Java compilation, JAR metadata/classes, the 82-entry registry and artifact packaging.
 - Runtime testing on a physical Zalith/Android device has **not** been performed by CI. Input behavior, touch/scale and GPU rendering still need device testing.
 
