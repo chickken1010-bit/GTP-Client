@@ -1,6 +1,6 @@
 # BảoPlusClient — danh mục mục tiêu 300 module (Minecraft 1.21.1)
 
-**Cách đếm:** 150 module đã đăng ký trong standalone `dev.gtpclient` + 150 module bổ sung được đề xuất = 300 mục tiêu. Danh mục này không tự biến mục PLANNED thành code đang chạy.
+**Cách đếm:** 150 module ban đầu + 40 module mới đã được triển khai trong các batch trước + 10 module navigation vừa đăng ký = 200 tên module trong registry. Mục REGISTERED chỉ xác nhận có tên trong registry; không chứng minh có handler runtime. Mục PLANNED vẫn chưa được thêm.
 
 ## Năm client tham chiếu bắt buộc
 
@@ -261,16 +261,16 @@ Các mục chưa triển khai vẫn là PLANNED. 30 mục đầu tiên của nh�
 | 238 | `WorldSeedNotes` | World map & chunks | CODED | N/A — manual local notes, not a client feature found in reviewed source | N/A — manual local notes, not a client feature found in reviewed source | N/A — manual local notes, not a client feature found in reviewed source | N/A — manual local notes, not a client feature found in reviewed source | N/A — manual local notes, not a client feature found in reviewed source |
 | 239 | `BiomeOverlay` | World map & chunks | CODED | N/A — no matching biome overlay module confirmed | N/A — no matching biome overlay module confirmed | N/A — no matching biome overlay module confirmed | N/A — no matching biome overlay module confirmed | N/A — no matching biome overlay module confirmed |
 | 240 | `HeightmapOverlay` | World map & chunks | CODED | N/A — no matching heightmap overlay module confirmed | N/A — no matching heightmap overlay module confirmed | N/A — no matching heightmap overlay module confirmed | N/A — no matching heightmap overlay module confirmed | N/A — no matching heightmap overlay module confirmed |
-| 241 | `PathfinderHUD` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 242 | `RoutePlanner` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 243 | `RouteWaypointSync` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 244 | `WaypointGroups` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 245 | `WaypointShareCode` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 246 | `DeathRoute` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 247 | `LastSeenPlayerMarker` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 248 | `PlayerTrail` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 249 | `ExplorationMap` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 250 | `CoordinateBookmark` | Navigation & waypoints | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 241 | `WaypointDistanceHUD` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 242 | `WaypointBeam` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 243 | `WaypointArrivalAlert` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 244 | `WaypointDimensionFilter` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 245 | `WaypointColorTags` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 246 | `WaypointRoutePlanner` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 247 | `WaypointExport` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 248 | `WaypointImport` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 249 | `WaypointFolder` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 250 | `WaypointSearch` | Navigation & waypoints | REGISTERED — catalogue entry only; runtime/settings pending | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 251 | `AutoCraftQueue` | Crafting & economy | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 252 | `RecipeAssistant` | Crafting & economy | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 253 | `CraftingPlanner` | Crafting & economy | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
