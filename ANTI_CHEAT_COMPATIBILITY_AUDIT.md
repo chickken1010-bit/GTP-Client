@@ -17,13 +17,13 @@ No client can honestly guarantee that it "passes every anti-cheat". Server plugi
 ## Remediation applied
 
 `ModuleManager` now uses a **default-deny allowlist** while `ServerSafe` is enabled:
-- Allowed: HUD-category telemetry, `InventoryLedger`, `ChatMentionAlert`, `ChatKeywordAlert`, and `ServerSafe` itself.
+- Allowed: an explicit allowlist of passive local telemetry HUDs (FPS, coordinates, armor, local inventory/status, performance and similar), plus `InventoryLedger`, `ChatMentionAlert`, `ChatKeywordAlert`, and `ServerSafe` itself. Target equipment/effects, nearby-player/entity radar and other target/entity intelligence HUDs are excluded.
 - Blocked: every other category/module by default, including all combat, movement, player automation, render ESP/X-ray, world scanners, exploit, misc and automation features.
 - Enabling ServerSafe actively disables currently enabled modules outside the allowlist through their lifecycle transition, then saves configuration. They do not silently resume when ServerSafe is later disabled.
 - Attempting to enable a blocked module while ServerSafe is active is rejected with an explanatory message.
-- New modules are blocked automatically unless explicitly reviewed and added to the allowlist.
+- New modules are blocked automatically unless explicitly reviewed and added to the allowlist. HUD category membership alone no longer grants permission.
 
-This is a conservative compatibility mode, not a claim that allowed HUD features are approved by every server.
+This is a conservative compatibility mode, not a claim that allowed HUD features are approved by every server. The allowlist is intentionally narrower than the HUD category.
 
 ## Existing module risk matrix
 
@@ -65,12 +65,15 @@ These are primarily client-side render/scan features, so they may not create obv
 
 - `Flight` now remembers and restores the player's original flying state instead of always forcing flying=false on disable.
 - `NoWeather` now remembers and restores rain/thunder gradients on disable and world change; stale state is also cleared when the player/world context disappears.
+- `Fullbright`, `Timer`, modified player attributes (NoFall/Reach/Step), and weather state are restored or safely cleared on disconnect/world transition; player attributes are tied to the player instance so respawn does not apply stale originals to a new entity.
+- `InventoryMove` and `AutoWalk` now restore the key states they replaced. Cleanup also runs when player/world context disappears.
+- `SafeWalk` now retains the original sneak state and restores it when the edge condition clears or the module is disabled; this avoids conflicting with AutoSneak. Zoom FOV is restored during disconnect cleanup.
 - These are lifecycle/state-correctness fixes, not anti-cheat evasion.
 
 ## Remaining audit/test requirements
 
 - Audit every module's real handler, settings, lifecycle and cleanup; a registered name is not evidence of behavior.
-- Confirm all module disable/world-change/disconnect paths restore modified client state (gamma, tick rate, movement attributes, key states, FOV, selected hotbar slot and any other mutated state).
+- Confirm all module disable/world-change/disconnect paths restore modified client state (gamma, tick rate, movement attributes, key states, FOV, selected hotbar slot and any other mutated state). Selected-slot restoration for AutoWeapon/AutoTool and several other feature-specific state paths still need review.
 - Inventory automation must stop outside the player's own inventory and must not issue repeated clicks against external container handlers.
 - Scanners must stay bounded and inspect only client-loaded chunks; overlays must restore render state and cap per-frame work.
 - Validate settings at read/use sites and ensure null player/world, respawn and dimension changes clear stale state.
@@ -81,5 +84,6 @@ These are primarily client-side render/scan features, so they may not create obv
 - ServerSafe hardening commit: `10e72c3aca2b64c8ca65a4d6661d32505b87ce96`.
 - State restoration commit: `9167f5e0c0c004565a690d9b61c4946b782ab1b9`.
 - Module registrations parsed from source: 200.
-- Automated build/test and in-game runtime validation are pending for this audit commit.
+- CI run #583 built commit `d064ca4a3418a87f8d63589d9a62ecbc3e65ed75` successfully, but subsequent SimpleFeatures/ModuleManager cleanup commits still require a fresh build run.
+- In-game runtime validation is pending.
 - No real anti-cheat server test has been performed.
