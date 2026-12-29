@@ -28,6 +28,12 @@ public final class ClickGuiScreen extends Screen {
     private String editingSettingId,searchBeforeEdit;
     private int searchX,searchY,searchWidth;
     private boolean awaitingKeybind;
+    private float openFade;
+    private ModuleManager.Category pendingTapCategory;
+    private ModuleManager.Module pendingTapModule;
+    private double pendingTapStartY;
+    private int pendingTapStartScroll;
+    private boolean pendingTapMoved;
     private ModuleManager.Category draggingWindow,resizingWindow;
     private int dragOffsetX,dragOffsetY,resizeStartX,resizeStartY,resizeStartWidth,resizeStartHeight;
 
@@ -92,6 +98,11 @@ public final class ClickGuiScreen extends Screen {
         }
         ctx.drawTextWithShadow(textRenderer,Text.literal("Right Shift: close  •  Scroll each window  •  Right click a module for settings"),OUTER+7,height-12,0xFFBFC9D9);
         if(selected!=null)renderSettings(ctx);
+        if(GuiTheme.animations()){
+            openFade=Math.min(1.0f,openFade+Math.max(0.016f,delta)*0.12f);
+            int alpha=Math.round((1.0f-openFade)*160.0f);
+            if(alpha>0)ctx.fill(0,0,width,height,(alpha<<24));
+        }else openFade=1.0f;
     }
 
     private static List<ModuleSetting<?>> visibleSettings(ModuleManager.Module module){
@@ -248,6 +259,13 @@ public final class ClickGuiScreen extends Screen {
         return value.substring(0, Math.max(1, maxChars - 1)) + "…";
     }
 
+    private void toggleModule(ModuleManager.Module module){
+        ModuleManager.toggle(module.name);
+        if(module.name.equals("AutoTotem"))AutoTotem.enabled=module.enabled;
+        if(module.name.equals("BaseFinder")){BaseFinder.enabled=module.enabled;if(!module.enabled)BaseFinder.clear();}
+        ConfigManager.save();
+    }
+
     @Override
     public boolean mouseClicked(double mouseX,double mouseY,int button) {
         if(selected!=null){
@@ -307,7 +325,7 @@ public final class ClickGuiScreen extends Screen {
             List<ModuleManager.Module> list=filtered(category);
             if(index<0||index>=list.size())return true;
             ModuleManager.Module module=list.get(index);
-            if(button==0){ModuleManager.toggle(module.name);if(module.name.equals("AutoTotem"))AutoTotem.enabled=module.enabled;if(module.name.equals("BaseFinder")){BaseFinder.enabled=module.enabled;if(!module.enabled)BaseFinder.clear();}ConfigManager.save();return true;}
+            if(button==0){pendingTapCategory=category;pendingTapModule=module;pendingTapStartY=mouseY;pendingTapStartScroll=win.scroll;pendingTapMoved=false;return true;}
             if(button==1){selected=module.name;settingsScroll=0;awaitingKeybind=false;return true;}
             return true;
         }
@@ -316,6 +334,24 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseDragged(double mouseX,double mouseY,int button,double deltaX,double deltaY){
+        if(button==0&&draggingSettingId!=null&&selected!=null){
+            ModuleManager.Module module=ModuleManager.find(selected);
+            if(module!=null){ModuleSetting<?> setting=module.setting(draggingSettingId);if(setting!=null&&setting.numeric()){
+                int w=Math.min(310,width-28),x=(width-w)/2;
+                setting.setFromRatio((mouseX-(x+138.0))/Math.max(1,w-150));ConfigManager.save();return true;
+            }}
+        }
+        if(button==0&&pendingTapModule!=null){
+            if(Math.abs(mouseY-pendingTapStartY)>=5.0)pendingTapMoved=true;
+            if(pendingTapMoved&&pendingTapCategory!=null){
+                int i=Arrays.asList(ModuleManager.Category.values()).indexOf(pendingTapCategory);
+                GuiLayoutManager.WindowState win=GuiLayoutManager.window(pendingTapCategory,i,width,height);
+                int maxRows=Math.max(0,(win.height-HEADER-8)/ROW);
+                int max=Math.max(0,filtered(pendingTapCategory).size()-maxRows);
+                win.scroll=clamp(pendingTapStartScroll+(int)Math.round((pendingTapStartY-mouseY)/ROW),0,max);
+                return true;
+            }
+        }
         if(button==0&&draggingWindow!=null){int i=Arrays.asList(ModuleManager.Category.values()).indexOf(draggingWindow);GuiLayoutManager.WindowState win=GuiLayoutManager.window(draggingWindow,i,width,height);win.x=(int)mouseX-dragOffsetX;win.y=(int)mouseY-dragOffsetY;GuiLayoutManager.clamp(win,width,height);return true;}
         if(button==0&&resizingWindow!=null){int i=Arrays.asList(ModuleManager.Category.values()).indexOf(resizingWindow);GuiLayoutManager.WindowState win=GuiLayoutManager.window(resizingWindow,i,width,height);win.width=Math.max(118,Math.min(width-12,resizeStartWidth+(int)mouseX-resizeStartX));win.height=Math.max(100,Math.min(height-60,resizeStartHeight+(int)mouseY-resizeStartY));GuiLayoutManager.clamp(win,width,height);return true;}
         return super.mouseDragged(mouseX,mouseY,button,deltaX,deltaY);
@@ -323,6 +359,11 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public boolean mouseReleased(double mouseX,double mouseY,int button){
+        if(button==0&&draggingSettingId!=null){draggingSettingId=null;ConfigManager.save();return true;}
+        if(button==0&&pendingTapModule!=null){
+            if(!pendingTapMoved)toggleModule(pendingTapModule);else GuiLayoutManager.save();
+            pendingTapCategory=null;pendingTapModule=null;pendingTapMoved=false;return true;
+        }
         if(button==0&&(draggingWindow!=null||resizingWindow!=null)){draggingWindow=null;resizingWindow=null;GuiLayoutManager.save();return true;}
         return super.mouseReleased(mouseX,mouseY,button);
     }
