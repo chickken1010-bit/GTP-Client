@@ -32,7 +32,7 @@ public abstract class BlockEntityRenderDispatcherMixin {
             || blockEntity instanceof EnderChestBlockEntity
             || blockEntity instanceof ShulkerBoxBlockEntity)
             && ModuleManager.on("StorageESP")
-            && PerformanceSettings.throughWallStorage;
+            && ModuleManager.settingValue("StorageESP", "throughWalls", Boolean.class, PerformanceSettings.throughWallStorage);
         Deque<Boolean> stack = gtp$stack.get();
         stack.push(storage);
         if (storage) {
