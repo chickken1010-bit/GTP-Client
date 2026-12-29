@@ -162,29 +162,23 @@ public final class ClickGuiScreen extends Screen {
         }
         int lineY = y + 132;
         if ("AutoTotem".equals(selected)) {
-            settingLine(ctx, x, lineY, "Delay ticks: " + AutoTotem.delayTicks, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+            adjustableLine(ctx, x, lineY, "Delay ticks: " + AutoTotem.delayTicks, w);
         } else if ("BaseFinder".equals(selected)) {
-            settingLine(ctx, x, lineY, "Radius: " + BaseFinder.radius + " chunks", w); lineY += 22;
-            settingLine(ctx, x, lineY, "Min quartz: " + BaseFinder.minQuartz, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Min storage: " + BaseFinder.minStorage, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Click a row to adjust", w);
+            adjustableLine(ctx, x, lineY, "Radius: " + BaseFinder.radius + " chunks", w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Min quartz: " + BaseFinder.minQuartz, w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Min storage: " + BaseFinder.minStorage, w);
         } else if ("KillAura".equals(selected)) {
-            settingLine(ctx, x, lineY, "Range: " + SimpleFeatures.auraRange, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Delay: " + SimpleFeatures.auraDelay + " ticks", w); lineY += 22;
-            settingLine(ctx, x, lineY, "Click a row to adjust", w);
+            adjustableLine(ctx, x, lineY, "Range: " + SimpleFeatures.auraRange, w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Delay: " + SimpleFeatures.auraDelay + " ticks", w);
         } else if ("AutoClicker".equals(selected)) {
-            settingLine(ctx, x, lineY, "Delay: " + SimpleFeatures.clickDelayTicks + " ticks", w); lineY += 22;
-            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+            adjustableLine(ctx, x, lineY, "Delay: " + SimpleFeatures.clickDelayTicks + " ticks", w);
         } else if ("Timer".equals(selected)) {
-            settingLine(ctx, x, lineY, "Tick rate: " + ModuleManager.timerRate, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+            adjustableLine(ctx, x, lineY, "Tick rate: " + ModuleManager.timerRate, w);
         } else if ("AutoEat".equals(selected)) {
-            settingLine(ctx, x, lineY, "Hunger threshold: " + PlayerFeatures.hungerThreshold, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+            adjustableLine(ctx, x, lineY, "Hunger threshold: " + PlayerFeatures.hungerThreshold, w);
         } else if ("ItemOptimizer".equals(selected)) {
-            settingLine(ctx, x, lineY, "Scan range: " + PerformanceSettings.itemRange + " blocks", w); lineY += 22;
-            settingLine(ctx, x, lineY, "Group radius: " + PerformanceSettings.itemClusterRadius + " blocks", w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Scan range: " + PerformanceSettings.itemRange + " blocks", w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Group radius: " + PerformanceSettings.itemClusterRadius + " blocks", w); lineY += 22;
             settingLine(ctx, x, lineY, "HUD counts: ON", w); lineY += 22;
             settingLine(ctx, x, lineY, "Client-side aggregation only", w);
         } else if ("NoRender".equals(selected)) {
@@ -197,46 +191,56 @@ public final class ClickGuiScreen extends Screen {
             settingLine(ctx, x, lineY, "Through-wall storage models: " + (PerformanceSettings.throughWallStorage ? "ON" : "OFF"), w); lineY += 22;
             settingLine(ctx, x, lineY, "Tap row to toggle", w);
         } else if ("DynamicRenderDistance".equals(selected)) {
-            settingLine(ctx, x, lineY, "Target FPS: " + PerformanceSettings.targetFps, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Minimum view distance: " + PerformanceSettings.minViewDistance, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Maximum view distance: " + PerformanceSettings.maxViewDistance, w);
+            adjustableLine(ctx, x, lineY, "Target FPS: " + PerformanceSettings.targetFps, w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Minimum view distance: " + PerformanceSettings.minViewDistance, w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Maximum view distance: " + PerformanceSettings.maxViewDistance, w);
         } else if ("HoleESP".equals(selected)) {
-            settingLine(ctx, x, lineY, "Scan radius: " + WorldFeatures.holeRadius + " blocks", w); lineY += 22;
-            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+            adjustableLine(ctx, x, lineY, "Scan radius: " + WorldFeatures.holeRadius + " blocks", w);
         } else if ("Waypoints".equals(selected)) {
             settingLine(ctx, x, lineY, "Saved points: " + WaypointManager.all().size(), w); lineY += 22;
             settingLine(ctx, x, lineY, "/gtp waypoint add <name>", w); lineY += 22;
             settingLine(ctx, x, lineY, "/gtp waypoint list / remove <name>", w);
         } else if ("Zoom".equals(selected)) {
-            settingLine(ctx, x, lineY, "Zoom factor: 1/" + ModuleSettings.zoomDivisor, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Left +1 / Right -1", w);
+            adjustableLine(ctx, x, lineY, "Zoom factor: 1/" + ModuleSettings.zoomDivisor, w);
         } else if ("AimAssist".equals(selected)) {
-            settingLine(ctx, x, lineY, "Target range: " + ModuleSettings.aimRange, w); lineY += 22;
-            settingLine(ctx, x, lineY, "Turn strength: " + ModuleSettings.aimStrength + "%", w);
+            adjustableLine(ctx, x, lineY, "Target range: " + ModuleSettings.aimRange, w); lineY += 22;
+            adjustableLine(ctx, x, lineY, "Turn strength: " + ModuleSettings.aimStrength + "%", w);
         } else if ("TriggerBot".equals(selected)) {
-            settingLine(ctx, x, lineY, "Attack range: " + ModuleSettings.triggerRange, w);
+            adjustableLine(ctx, x, lineY, "Attack range: " + ModuleSettings.triggerRange, w);
         } else if ("Speed".equals(selected)) {
-            settingLine(ctx, x, lineY, "Movement boost: " + ModuleSettings.speedBoost, w);
+            adjustableLine(ctx, x, lineY, "Movement boost: " + ModuleSettings.speedBoost, w);
         } else if ("ElytraFly".equals(selected)) {
-            settingLine(ctx, x, lineY, "Glide boost: " + ModuleSettings.elytraBoost, w);
+            adjustableLine(ctx, x, lineY, "Glide boost: " + ModuleSettings.elytraBoost, w);
         } else if ("AutoShield".equals(selected)) {
-            settingLine(ctx, x, lineY, "Threat range: " + ModuleSettings.autoShieldRange, w);
+            adjustableLine(ctx, x, lineY, "Threat range: " + ModuleSettings.autoShieldRange, w);
         } else if ("EntityESP".equals(selected) || "ItemESP".equals(selected) || "Tracers".equals(selected) || "TargetESP".equals(selected)) {
-            settingLine(ctx, x, lineY, "Render distance: " + ModuleSettings.espRange + " blocks", w);
+            adjustableLine(ctx, x, lineY, "Render distance: " + ModuleSettings.espRange + " blocks", w);
         } else if ("ChunkBorders".equals(selected)) {
-            settingLine(ctx, x, lineY, "Chunk radius: " + ModuleSettings.chunkBorderRadius, w);
+            adjustableLine(ctx, x, lineY, "Chunk radius: " + ModuleSettings.chunkBorderRadius, w);
         } else if ("DurabilityAlert".equals(selected)) {
-            settingLine(ctx, x, lineY, "Warn below: " + ModuleSettings.durabilityPercent + "%", w);
+            adjustableLine(ctx, x, lineY, "Warn below: " + ModuleSettings.durabilityPercent + "%", w);
         } else {
             settingLine(ctx, x, lineY, "No custom values exposed yet.", w); lineY += 20;
             settingLine(ctx, x, lineY, "More module settings will be added per feature.", w);
         }
-        ctx.drawTextWithShadow(textRenderer, Text.literal("Right-click outside / ESC: back"), x + 10, y + h - 17, 0xFF9DAAC0);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("Tap - / + to adjust  •  Tap row to toggle  •  ESC: back"), x + 10, y + h - 17, 0xFF9DAAC0);
     }
 
     private void settingLine(DrawContext ctx, int x, int y, String text, int width) {
         ctx.fill(x + 7, y - 3, x + width - 7, y + 15, 0xFF252E3D);
         ctx.drawTextWithShadow(textRenderer, Text.literal(text), x + 13, y + 2, 0xFFE2E8F0);
+    }
+
+    private void adjustableLine(DrawContext ctx, int x, int y, String text, int width) {
+        ctx.fill(x + 7, y - 3, x + width - 7, y + 15, 0xFF252E3D);
+        String label = fit(text, Math.max(8, (width - 75) / 6));
+        ctx.drawTextWithShadow(textRenderer, Text.literal(label), x + 13, y + 2, 0xFFE2E8F0);
+        int minusX = x + width - 53;
+        int plusX = x + width - 29;
+        ctx.fill(minusX, y - 1, minusX + 20, y + 13, 0xFF3C4A60);
+        ctx.fill(plusX, y - 1, plusX + 20, y + 13, 0xFF1D7957);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("-"), minusX + 7, y + 2, 0xFFFFFFFF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("+"), plusX + 7, y + 2, 0xFFFFFFFF);
     }
 
     private void drawWrapped(DrawContext ctx, String text, int x, int y, int maxWidth, int maxLines) {
@@ -267,8 +271,8 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (selected != null) {
-            int w = Math.min(310, width - 28);
-            int h = Math.min(270, height - 50);
+            int w = Math.max(1, Math.min(310, width - 24));
+            int h = Math.max(1, Math.min(270, height - 40));
             int x = (width - w) / 2;
             int y = (height - h) / 2;
             if (mouseX < x || mouseX > x + w || mouseY < y || mouseY > y + h) {
@@ -277,7 +281,7 @@ public final class ClickGuiScreen extends Screen {
             }
             if (mouseY < y + 129 || mouseY > y + h - 24) return true;
             int line = (int) ((mouseY - (y + 129)) / 22);
-            int direction = button == 0 ? 1 : button == 1 ? -1 : 0;
+            int direction = ClickGuiLayout.settingDirection(button, mouseX, x, w);
             if (direction == 0) return true;
             if ("AutoTotem".equals(selected)) AutoTotem.delayTicks = clamp(AutoTotem.delayTicks + direction, 1, 40);
             else if ("BaseFinder".equals(selected)) {
@@ -310,6 +314,8 @@ public final class ClickGuiScreen extends Screen {
                 PerformanceSettings.throughWallPlayers = !PerformanceSettings.throughWallPlayers;
             } else if ("StorageESP".equals(selected) && line == 0) {
                 PerformanceSettings.throughWallStorage = !PerformanceSettings.throughWallStorage;
+            } else if ("HoleESP".equals(selected) && line == 0) {
+                WorldFeatures.holeRadius = clamp(WorldFeatures.holeRadius + direction, 2, 16);
             } else if ("DynamicRenderDistance".equals(selected)) {
                 if (line == 0) PerformanceSettings.targetFps = clamp(PerformanceSettings.targetFps + direction * 5, 20, 120);
                 else if (line == 1) PerformanceSettings.minViewDistance = clamp(PerformanceSettings.minViewDistance + direction, 2, PerformanceSettings.maxViewDistance);

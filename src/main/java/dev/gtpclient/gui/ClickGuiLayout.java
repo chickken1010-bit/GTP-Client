@@ -26,4 +26,12 @@ final class ClickGuiLayout {
     static int clampScroll(int requestedScroll, int maxScroll) {
         return Math.max(0, Math.min(Math.max(0, maxScroll), requestedScroll));
     }
+
+    /** Left-side taps increase; the on-screen minus target and right-click decrease. */
+    static int settingDirection(int button, double mouseX, int panelLeft, int panelWidth) {
+        if (button == 1) return -1;
+        if (button != 0) return 0;
+        int relativeX = (int) Math.floor(mouseX - panelLeft);
+        return relativeX >= panelWidth - 55 && relativeX < panelWidth - 31 ? -1 : 1;
+    }
 }

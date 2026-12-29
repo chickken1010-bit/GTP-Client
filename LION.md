@@ -61,3 +61,11 @@ Continue the user's own standalone client rather than the unrelated Alice premiu
 - First run #518 failed because the initial dependency edit missed the standalone branch's actual dependency block; corrected by adding JUnit to the standalone dependency set.
 - Run #519 reached `:compileTestJava` and failed on the expected missing `ClickGuiLayout` class referenced by the narrow-screen, panel-width and scroll-bound tests. This is the intended RED result before implementation.
 - Implemented the layout helper, responsive GUI integration and touch entry points in the next commit.
+
+### 2026-12-30 — Touch settings polish and self-review
+
+- Added explicit touch-friendly minus/plus buttons to numeric setting rows. Tapping minus decreases; tapping the row or plus increases. Right-click decrement remains supported.
+- Added a RED→GREEN unit test for touch setting direction.
+- Added the missing HoleESP radius adjustment; settings dialog click bounds now use the same dimensions as the rendered overlay on narrow viewports.
+- Final self-review by the implementer (no separate reviewer tool available): checked ClickGUI grid/scroll calculations, category hit-testing, touch +/- geometry, /gtp gui command registration, settings persistence keys and workflow module-count assertions.
+- Live Minecraft GPU/device rendering on Zalith remains unverified because no game session/device is connected to CI.
