@@ -11,7 +11,7 @@ final class ModuleSafetyPolicyTest {
         var modules = ModuleManager.all();
         Set<String> names = new HashSet<>();
         for (var module : modules) assertTrue(names.add(module.name), "Duplicate module: " + module.name);
-        assertEquals(200, modules.size());
+        assertEquals(179, modules.size());
     }
 
     @Test
@@ -38,6 +38,13 @@ final class ModuleSafetyPolicyTest {
         assertTrue(ModuleManager.settingValue("AimAssist", "playersOnly", Boolean.class, false));
         assertTrue(ModuleManager.settingValue("TriggerBot", "playersOnly", Boolean.class, false));
         assertTrue(ModuleManager.settingValue("AutoClicker", "weaponOnly", Boolean.class, false));
+    }
+
+    @Test
+    void retiredPlaceholderAndDuplicateModulesAreAbsent() {
+        for (String retired : Set.of("WaypointDistanceHUD","WaypointBeam","WaypointArrivalAlert","WaypointDimensionFilter","WaypointColorTags","WaypointRoutePlanner","WaypointExport","WaypointImport","WaypointFolder","WaypointSearch","OreDensityAnalyzer","AncientDebrisFinder","DiamondVeinFinder","SpawnerFinder","TrialChamberFinder","VaultFinder","ChestClusterFinder","ShulkerClusterFinder","BarrelClusterFinder","HopperClusterFinder","FurnaceClusterFinder")) {
+            assertNull(ModuleManager.find(retired), "Retired module still registered: " + retired);
+        }
     }
 
 }
