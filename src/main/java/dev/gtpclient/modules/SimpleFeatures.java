@@ -16,7 +16,7 @@ public final class SimpleFeatures {
  public static int auraRange=4;
  public static int auraDelay=10;
  public static boolean zoomHeld=false;
- private static int auraWait=0,clickWait=0,afkWait=0,parkourWait=0; private static boolean autoWalkWasOn=false,autoWalkOriginalForward=false,safeWalkForced=false,inventoryMoveWasApplied=false; private static boolean[] inventoryMoveOriginal=null;
+ private static int auraWait=0,clickWait=0,afkWait=0,parkourWait=0; private static boolean autoWalkWasOn=false,autoWalkOriginalForward=false,safeWalkForced=false,safeWalkOriginalSneaking=false,inventoryMoveWasApplied=false; private static boolean[] inventoryMoveOriginal=null;
  private static double originalFov=-1.0;
  private SimpleFeatures(){}
  public static void tick(MinecraftClient mc){
@@ -30,8 +30,8 @@ public final class SimpleFeatures {
   clickDelayTicks=ModuleManager.settingValue("AutoClicker","delayTicks",Integer.class,clickDelayTicks);
   if(ModuleManager.on("Zoom")&&zoomHeld){if(originalFov<0)originalFov=mc.options.getFov().getValue();mc.options.getFov().setValue((int)Math.max(25,originalFov/(double)ModuleSettings.zoomDivisor));}
   else if(originalFov>=0){mc.options.getFov().setValue((int)originalFov);originalFov=-1.0;}
-  if(ModuleManager.on("SafeWalk")&&p.isOnGround()&&p.forwardSpeed!=0){var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.55,p.getY()-0.1,p.getZ()+v.z*0.55);safeWalkForced=mc.world.getBlockState(edge).isAir();if(safeWalkForced)p.setSneaking(true);}
-  else if(safeWalkForced){if(!mc.options.sneakKey.isPressed()&&!ModuleManager.on("AutoSneak"))p.setSneaking(false);safeWalkForced=false;}
+  if(ModuleManager.on("SafeWalk")&&p.isOnGround()&&p.forwardSpeed!=0){var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.55,p.getY()-0.1,p.getZ()+v.z*0.55);boolean shouldSneak=mc.world.getBlockState(edge).isAir();if(shouldSneak){if(!safeWalkForced)safeWalkOriginalSneaking=p.isSneaking();safeWalkForced=true;p.setSneaking(true);}else restoreSafeWalk(mc);}
+  else restoreSafeWalk(mc);
   if(ModuleManager.on("Parkour")&&p.isOnGround()&&p.forwardSpeed>0.05f){if(parkourWait>0)parkourWait--;else{var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.8,p.getY()-0.1,p.getZ()+v.z*0.8);if(mc.world.getBlockState(edge).isAir()){p.jump();parkourWait=6;}}}else if(parkourWait>0)parkourWait--;
   if(ModuleManager.on("Jesus")&&p.isTouchingWater()&&!p.isSubmergedInWater()){var waterVelocity=p.getVelocity();if(waterVelocity.y<0.0)p.setVelocity(waterVelocity.x,0.08,waterVelocity.z);}
   if(ModuleManager.on("ElytraFly")&&p.isFallFlying()){var look=p.getRotationVector();var glide=p.getVelocity();p.setVelocity(glide.x*0.99+look.x*(ModuleSettings.elytraBoost/1000.0),glide.y*0.99+look.y*(ModuleSettings.elytraBoost/1400.0),glide.z*0.99+look.z*(ModuleSettings.elytraBoost/1000.0));}
@@ -53,7 +53,7 @@ public final class SimpleFeatures {
   if(ModuleManager.on("AutoSwim")&&p.isTouchingWater()&&p.forwardSpeed!=0&&p.age%8==0)p.jump();
   if(ModuleManager.on("AntiAFK")){if(afkWait>0)afkWait--;else{p.setYaw(p.getYaw()+2.0f);afkWait=80;}}
   if(ModuleManager.on("AutoJump")&&p.isOnGround()&&p.forwardSpeed!=0)p.jump();
-  if(ModuleManager.on("AutoSneak"))p.setSneaking(true);else if(p.isSneaking()&&!mc.options.sneakKey.isPressed())p.setSneaking(false);
+  if(ModuleManager.on("AutoSneak"))p.setSneaking(true);else if(p.isSneaking()&&!mc.options.sneakKey.isPressed()&&!safeWalkForced)p.setSneaking(false);
   if(ModuleManager.on("AntiBlindness")){p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.BLINDNESS);p.removeStatusEffect(net.minecraft.entity.effect.StatusEffects.DARKNESS);}
   if(ModuleManager.on("Criticals")&&mc.crosshairTarget instanceof EntityHitResult critHit&&critHit.getEntity() instanceof LivingEntity critTarget&&valid(p,critTarget,ModuleSettings.triggerRange)&&p.fallDistance>0.0f&&!p.isOnGround()&&!p.isTouchingWater()&&p.getAttackCooldownProgress(0.0f)>=1.0f){p.attack(critTarget);p.swingHand(Hand.MAIN_HAND);}
   if(ModuleManager.on("TriggerBot")&&mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target && valid(p,target,ModuleSettings.triggerRange)){
@@ -75,7 +75,7 @@ public final class SimpleFeatures {
    }
   }else auraWait=0;
  }
- public static void cleanup(MinecraftClient mc){restoreInventoryMove(mc);restoreAutoWalk(mc);if(safeWalkForced&&mc.player!=null&&!mc.options.sneakKey.isPressed()&&!ModuleManager.on("AutoSneak"))mc.player.setSneaking(false);safeWalkForced=false;}
+ public static void cleanup(MinecraftClient mc){restoreInventoryMove(mc);restoreAutoWalk(mc);restoreSafeWalk(mc);if(originalFov>=0){mc.options.getFov().setValue((int)originalFov);originalFov=-1.0;}}\n private static void restoreSafeWalk(MinecraftClient mc){if(!safeWalkForced)return;if(mc.player!=null)mc.player.setSneaking(safeWalkOriginalSneaking||mc.options.sneakKey.isPressed()||ModuleManager.on("AutoSneak"));safeWalkForced=false;safeWalkOriginalSneaking=false;}
  private static void restoreInventoryMove(MinecraftClient mc){if(!inventoryMoveWasApplied||inventoryMoveOriginal==null)return;mc.options.forwardKey.setPressed(inventoryMoveOriginal[0]);mc.options.leftKey.setPressed(inventoryMoveOriginal[1]);mc.options.backKey.setPressed(inventoryMoveOriginal[2]);mc.options.rightKey.setPressed(inventoryMoveOriginal[3]);mc.options.jumpKey.setPressed(inventoryMoveOriginal[4]);mc.options.sneakKey.setPressed(inventoryMoveOriginal[5]);inventoryMoveWasApplied=false;inventoryMoveOriginal=null;}
  private static void restoreAutoWalk(MinecraftClient mc){if(!autoWalkWasOn)return;mc.options.forwardKey.setPressed(autoWalkOriginalForward);autoWalkWasOn=false;}
  private static boolean valid(PlayerEntity p,LivingEntity e,double range){return e!=p&&e.isAlive()&&!e.isRemoved()&&p.squaredDistanceTo(e)<=range*range;}
