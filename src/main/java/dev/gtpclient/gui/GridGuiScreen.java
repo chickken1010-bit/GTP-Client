@@ -20,6 +20,7 @@ public final class GridGuiScreen extends Screen {
     private int categoryOffset;
     private final int[] moduleScroll=new int[ModuleManager.Category.values().length];
     private String selected;
+    private int settingsScroll;
 
     public GridGuiScreen(){super(Text.literal("BảoPlusClient"));}
 
