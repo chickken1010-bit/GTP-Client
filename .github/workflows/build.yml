@@ -23,7 +23,7 @@ jobs:
         with:
           gradle-version: "8.10.2"
       - name: Build standalone client
-        run: gradle clean build --no-daemon
+        run: gradle clean test build --no-daemon
       - name: Verify standalone JAR
         shell: bash
         run: |
