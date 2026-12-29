@@ -202,7 +202,7 @@ public final class GridGuiScreen extends Screen {
     @Override public boolean mouseScrolled(double mx,double my,double horizontal,double vertical){
         if(selected!=null){
             ModuleManager.Module module=ModuleManager.find(selected);
-            if(module!=null){int max=Math.max(0,visibleSettings(module)-Math.max(1,(Math.min(310,height-40)-84)/28));settingsScroll=Math.max(0,Math.min(max,settingsScroll-(int)Math.signum(vertical)));}
+            if(module!=null){int max=Math.max(0,visibleSettings(module).size()-Math.max(1,(Math.min(310,height-40)-84)/28));settingsScroll=Math.max(0,Math.min(max,settingsScroll-(int)Math.signum(vertical)));}
             return true;
         }
         if((horizontal!=0)||((org.lwjgl.glfw.GLFW.glfwGetKey(net.minecraft.client.MinecraftClient.getInstance().getWindow().getHandle(),GLFW.GLFW_KEY_LEFT_SHIFT)==GLFW.GLFW_PRESS||org.lwjgl.glfw.GLFW.glfwGetKey(net.minecraft.client.MinecraftClient.getInstance().getWindow().getHandle(),GLFW.GLFW_KEY_RIGHT_SHIFT)==GLFW.GLFW_PRESS)&&vertical!=0)){
@@ -224,7 +224,7 @@ public final class GridGuiScreen extends Screen {
 
     @Override public boolean keyPressed(int key,int scan,int modifiers){
         if(key==GLFW.GLFW_KEY_ESCAPE){if(selected!=null){selected=null;return true;}close();return true;}
-        if(search!=null&&search.isFocused())return search.keyPressed(key,scan,modifiers)||super.keyPressed(key,scan,modifiers);
+        
         return super.keyPressed(key,scan,modifiers);
     }
     @Override public boolean shouldPause(){return false;}
