@@ -26,7 +26,7 @@ public final class GirlPortraitRenderer {
     };
     private GirlPortraitRenderer(){}
     public static void render(DrawContext ctx,int x,int y,int pixel){
-        int width=16*pixel,height=PIXELS.length*pixel;
+        int width=18*pixel,height=PIXELS.length*pixel;
         ctx.fill(x-7,y-7,x+width+7,y+height+7,0xFF101A29);
         ctx.fill(x-5,y-5,x+width+5,y+height+5,0xFF263B54);
         ctx.fill(x-3,y-3,x+width+3,y+height+3,0xFF172638);
@@ -43,7 +43,7 @@ public final class GirlPortraitRenderer {
                     case 'P'->0xFFFF8EBD;
                     default->0;
                 };
-                if(color!=0)ctx.fill(x+col*pixel,y+row*pixel,x+(col+1)*pixel,y+(row+1)*pixel,color);
+                if(color!=0){int offset=(18-line.length())/2;ctx.fill(x+(col+offset)*pixel,y+row*pixel,x+(col+offset+1)*pixel,y+(row+1)*pixel,color);}
             }
         }
         ctx.drawTextWithShadow(net.minecraft.client.MinecraftClient.getInstance().textRenderer,Text.literal("LUNA"),x+width/2-12,y+height+11,0xFFFFB7D4);
