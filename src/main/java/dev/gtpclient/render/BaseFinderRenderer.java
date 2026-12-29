@@ -43,10 +43,13 @@ public final class BaseFinderRenderer {
   if(target&&MinecraftClient.getInstance().crosshairTarget instanceof EntityHitResult hit&&hit.getEntity()!=MinecraftClient.getInstance().player)WorldRenderer.drawBox(matrices,lines,hit.getEntity().getBoundingBox(),1.0f,0.75f,0.05f,1.0f);
   if(blockHighlight&&MinecraftClient.getInstance().crosshairTarget instanceof BlockHitResult blockHit){var pos=blockHit.getBlockPos();WorldRenderer.drawBox(matrices,lines,pos.getX(),pos.getY(),pos.getZ(),pos.getX()+1.0,pos.getY()+1.0,pos.getZ()+1.0,0.95f,0.95f,0.95f,1.0f);}
   if(entities||items||tracers)for(Entity entity:context.world().getEntities()){
-   if(entity.squaredDistanceTo(camera)>(double)ModuleSettings.espRange*ModuleSettings.espRange||entity==MinecraftClient.getInstance().player)continue;
-   if(tracers){var entry=matrices.peek();lines.vertex(entry,(float)camera.x,(float)camera.y,(float)camera.z).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);lines.vertex(entry,(float)entity.getX(),(float)(entity.getY()+entity.getHeight()*0.5),(float)entity.getZ()).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);}
-   if(entity instanceof ItemEntity){if(items)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox(),0.15f,0.95f,0.8f,1.0f);}
-   else if(entities)WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox(),1.0f,0.3f,0.25f,1.0f);
+   int entityRange=ModuleManager.settingValue(entity instanceof ItemEntity?"ItemESP":"EntityESP","range",Integer.class,ModuleSettings.espRange);
+   int tracerRange=ModuleManager.settingValue("Tracers","range",Integer.class,ModuleSettings.espRange);
+   int maxRange=Math.max(entities||items?entityRange:0,tracers?tracerRange:0);
+   if(entity.squaredDistanceTo(camera)>(double)maxRange*maxRange||entity==MinecraftClient.getInstance().player)continue;
+   if(tracers&&(!ModuleManager.settingValue("Tracers","playersOnly",Boolean.class,false)||entity instanceof net.minecraft.entity.player.PlayerEntity)){var entry=matrices.peek();lines.vertex(entry,(float)camera.x,(float)camera.y,(float)camera.z).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);lines.vertex(entry,(float)entity.getX(),(float)(entity.getY()+entity.getHeight()*0.5),(float)entity.getZ()).color(1.0f,0.15f,0.15f,0.9f).normal(entry,0.0f,1.0f,0.0f);}
+   if(entity instanceof ItemEntity){if(items){int color=ModuleManager.settingValue("ItemESP","color",Integer.class,0xFF22DDAA);WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox(),((color>>16)&255)/255.0f,((color>>8)&255)/255.0f,(color&255)/255.0f,((color>>>24)&255)/255.0f);}}
+   else if(entities){int color=ModuleManager.settingValue("EntityESP","color",Integer.class,0xFFFF6655);WorldRenderer.drawBox(matrices,lines,entity.getBoundingBox(),((color>>16)&255)/255.0f,((color>>8)&255)/255.0f,(color&255)/255.0f,((color>>>24)&255)/255.0f);}
   }
   matrices.pop();
  }
