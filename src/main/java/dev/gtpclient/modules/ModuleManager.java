@@ -238,7 +238,8 @@ public final class ModuleManager {
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
   WorldFeatures.tick(client);
-  WorldScanFeatures.tick(client);\n  ChunkMapFeatures.tick(client);
+  WorldScanFeatures.tick(client);
+  ChunkMapFeatures.tick(client);
   if(!on("InventoryLedger"))InventoryLedger.resetBaseline();
   ModuleRuntime.tick(client);
   if(client.player==null||client.world==null)return;
