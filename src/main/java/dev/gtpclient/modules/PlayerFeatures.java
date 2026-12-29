@@ -29,7 +29,7 @@ public final class PlayerFeatures {
   if(slotAutomation&&automationOriginalSlot<0){automationOriginalSlot=p.getInventory().selectedSlot;automationSlotOwner=p;}
   else if(!slotAutomation&&automationOriginalSlot>=0){if(automationSlotOwner==p)p.getInventory().selectedSlot=automationOriginalSlot;automationSlotOwner=null;automationOriginalSlot=-1;}
   if(shieldWait>0)shieldWait--;
-  if(ModuleManager.on("AutoWeapon")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof EntityHitResult weaponHit&&weaponHit.getEntity() instanceof LivingEntity weaponTarget){
+  if(ModuleManager.on("AutoWeapon")&&originalSlot<0&&mendOriginalSlot<0&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof EntityHitResult weaponHit&&weaponHit.getEntity() instanceof LivingEntity weaponTarget){
    boolean shielded=weaponTarget instanceof net.minecraft.entity.player.PlayerEntity targetPlayer&&targetPlayer.isBlocking();
    int bestSlot=-1;
    for(int slot=0;slot<9;slot++){var item=p.getInventory().getStack(slot).getItem();if(shielded&&item instanceof AxeItem){bestSlot=slot;break;}if(!shielded&&item instanceof SwordItem&&bestSlot<0)bestSlot=slot;}
@@ -41,7 +41,7 @@ public final class PlayerFeatures {
   }else if(shieldStarted&&(!ModuleManager.on("AutoShield")||shieldWait==0)&&p.isUsingItem()&&p.getActiveHand()==Hand.OFF_HAND){p.stopUsingItem();shieldStarted=false;}
   if(foodWait>0)foodWait--;
   if(mendWait>0)mendWait--;
-  if(ModuleManager.on("AutoMend")&&mendWait==0&&!p.isUsingItem()){
+  if(ModuleManager.on("AutoMend")&&mendOriginalSlot<0&&mendWait==0&&!p.isUsingItem()){
    var enchantments=mc.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
    var mending=enchantments.getEntry(Enchantments.MENDING).orElse(null);
    boolean needsRepair=false;
@@ -50,9 +50,9 @@ public final class PlayerFeatures {
     mendOriginalSlot=p.getInventory().selectedSlot;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);mendWait=15;break;
    }
   }
-  if(mendOriginalSlot>=0&&!p.isUsingItem()&&mendWait<10){p.getInventory().selectedSlot=mendOriginalSlot;mendOriginalSlot=-1;}
+  if(mendOriginalSlot>=0&&(!ModuleManager.on("AutoMend")||(!p.isUsingItem()&&mendWait<10))){p.getInventory().selectedSlot=mendOriginalSlot;mendOriginalSlot=-1;}
   if(chestWait>0)chestWait--;
-  if(ModuleManager.on("ChestStealer")&&chestWait==0&&mc.currentScreen instanceof HandledScreen<?> screen){
+  if(ModuleManager.on("ChestStealer")&&chestWait==0&&mc.currentScreen instanceof HandledScreen<?> screen&&p.currentScreenHandler instanceof net.minecraft.screen.GenericContainerScreenHandler){
    String title=screen.getTitle().getString().toLowerCase();
    if(title.contains("chest")||title.contains("barrel")||title.contains("shulker")){
     var handler=p.currentScreenHandler;int containerSlots=Math.max(0,handler.slots.size()-36);
@@ -65,7 +65,7 @@ public final class PlayerFeatures {
    if(p.fishHook==null){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=40;}
    else if(p.fishHook.isTouchingWater()&&p.fishHook.getVelocity().y < -0.08){mc.interactionManager.interactItem(p,Hand.MAIN_HAND);fishWait=30;}
   }
-  if(ModuleManager.on("AutoTool")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof BlockHitResult hit){
+  if(ModuleManager.on("AutoTool")&&originalSlot<0&&mendOriginalSlot<0&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof BlockHitResult hit){
    var state=mc.world.getBlockState(hit.getBlockPos());int bestSlot=p.getInventory().selectedSlot;float best=p.getMainHandStack().getMiningSpeedMultiplier(state);
    for(int i=0;i<9;i++){float speed=p.getInventory().getStack(i).getMiningSpeedMultiplier(state);if(speed>best){best=speed;bestSlot=i;}}
    p.getInventory().selectedSlot=bestSlot;
@@ -85,7 +85,7 @@ public final class PlayerFeatures {
     }
    }
   }
-  if(ModuleManager.on("AutoEat")&&originalSlot>=0&&!p.isUsingItem()&&foodWait<25){p.getInventory().selectedSlot=originalSlot;originalSlot=-1;}
+  if(originalSlot>=0&&(!ModuleManager.on("AutoEat")||(!p.isUsingItem()&&foodWait<25))){p.getInventory().selectedSlot=originalSlot;originalSlot=-1;}
   if(ModuleManager.on("AutoArmor")&&armorWait==0){
    var handler=p.playerScreenHandler;
    EquipmentSlot[] slots={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
