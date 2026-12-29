@@ -131,6 +131,16 @@ public final class ModuleSettingsCatalog {
  case "BoatESP"->{m.addSetting(ModuleSetting.integer("range","Render Range","Maximum distance for entity outlines.",64,8,128));m.addSetting(ModuleSetting.integer("maxTargets","Maximum Targets","Maximum entity boxes drawn per frame.",64,1,256));m.addSetting(ModuleSetting.color("color","Outline Color","ARGB entity outline color.",0xFF55D6A5));m.addSetting(ModuleSetting.bool("excludeSelf","Exclude Self","Never draw the local player.",true));m.addSetting(ModuleSetting.bool("requireAlive","Require Alive","Skip dead living entities.",true));}
  case "MinecartESP"->{m.addSetting(ModuleSetting.integer("range","Render Range","Maximum distance for entity outlines.",64,8,128));m.addSetting(ModuleSetting.integer("maxTargets","Maximum Targets","Maximum entity boxes drawn per frame.",64,1,256));m.addSetting(ModuleSetting.color("color","Outline Color","ARGB entity outline color.",0xFF55D6A5));m.addSetting(ModuleSetting.bool("excludeSelf","Exclude Self","Never draw the local player.",true));m.addSetting(ModuleSetting.bool("requireAlive","Require Alive","Skip dead living entities.",true));}
  case "DroppedItemESP"->{m.addSetting(ModuleSetting.integer("range","Render Range","Maximum distance for entity outlines.",64,8,128));m.addSetting(ModuleSetting.integer("maxTargets","Maximum Targets","Maximum entity boxes drawn per frame.",64,1,256));m.addSetting(ModuleSetting.color("color","Outline Color","ARGB entity outline color.",0xFF55D6A5));m.addSetting(ModuleSetting.bool("excludeSelf","Exclude Self","Never draw the local player.",true));m.addSetting(ModuleSetting.bool("requireAlive","Require Alive","Skip dead living entities.",true));}
+ case "WorldOverlay","ChunkHeatmap","ChunkAgeMap","ChunkEntityHeatmap","ChunkBlockHeatmap","ChunkClaimOverlay","RegionFileOverlay","WorldSeedNotes","BiomeOverlay","HeightmapOverlay"->{
+  m.addSetting(ModuleSetting.integer("radius","Chunk Radius","Loaded chunk radius around the player.",4,1,12));
+  m.addSetting(ModuleSetting.integer("scanInterval","Refresh Interval","Ticks between local chunk samples.",20,5,100));
+  m.addSetting(ModuleSetting.integer("maxChunks","Maximum Chunks","Maximum chunk records retained in memory.",256,16,1024));
+  m.addSetting(ModuleSetting.color("color","Overlay Color","ARGB overlay color.",0xAA55D6A5));
+  m.addSetting(ModuleSetting.decimal("opacity","Opacity","Overlay alpha multiplier.",0.65,0.1,1.0));
+  m.addSetting(ModuleSetting.bool("showLabels","Show HUD Summary","Show a compact loaded-chunk summary on the HUD.",true));
+  if(m.name.equals("ChunkClaimOverlay"))m.addSetting(ModuleSetting.text("claims","Claimed Chunks","Manual chunk coordinates as cx,cz;cx,cz. No server claim data is read.","",false));
+  if(m.name.equals("WorldSeedNotes"))m.addSetting(ModuleSetting.text("notes","World Notes","Manual notes only. The client cannot derive an unknown server seed.","",true));
+ }
  default->{}
  }}
 }
