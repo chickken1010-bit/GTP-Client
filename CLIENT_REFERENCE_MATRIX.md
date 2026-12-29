@@ -32,3 +32,12 @@ Build with exact MC 1.21.1 + Fabric Loader/Yarn versions; verify mixins and rend
 
 ## Verification boundary
 Current source has 150 unique standalone registrations. No Gradle build, JAR packaging or Minecraft runtime test has been run for this update. The 150 proposed entries are a roadmap, not implemented code.
+
+
+## 2026-12-30 implementation batch: loaded-chunk world intelligence
+
+Added dedicated standalone scanners for OreDensityAnalyzer, AncientDebrisFinder, DiamondVeinFinder, SpawnerFinder, TrialChamberFinder, VaultFinder, ChestClusterFinder, ShulkerClusterFinder, BarrelClusterFinder, HopperClusterFinder and FurnaceClusterFinder.
+
+Implementation is independent Java/Fabric code in `WorldScanFeatures` and `WorldScanRenderer`. Each scanner has bounded radius, vertical range, scan interval, result cap and ARGB marker color. Work is budgeted to 256 block checks per active scanner per client tick. Only already-loaded chunks are inspected; no hidden chunk requests are made. Results clear on disable, world changes and invalid player/world context.
+
+Five-client research remains a separate evidence gate: do not mark a client's column as matched or N/A until the exact counterpart or absence has been checked in that client's source. The batch uses public feature lists and repository structures as design references only; no GPL source was copied. Wurst7 official repository: https://github.com/Wurst-Imperium/Wurst7 (GPL-3.0). Meteor, LiquidBounce and ThunderHack Recode also require GPL compliance if source is copied. BleachHack's published feature page is an older 1.2.5 list and its public releases shown on the site are 1.20.4/1.19.4, so it is a historical feature reference rather than a 1.21.1 API source.
