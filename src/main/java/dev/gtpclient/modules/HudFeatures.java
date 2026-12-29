@@ -23,7 +23,20 @@ public final class HudFeatures {
    if(ModuleManager.on("FPS")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("FPS: "+mc.getCurrentFps()),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("Coordinates")){var p=mc.player.getBlockPos();draw.drawTextWithShadow(mc.textRenderer,Text.literal("XYZ: "+p.getX()+" "+p.getY()+" "+p.getZ()),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("Ping")&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Ping: "+e.getLatency()+" ms"),x,y,0xFFFFFFFF);y+=11;}}
-   if(ModuleManager.on("NameTags")){for(var other:mc.world.getPlayers()){if(other==mc.player||other.squaredDistanceTo(mc.player)>128.0*128.0)continue;draw.drawTextWithShadow(mc.textRenderer,Text.literal(other.getGameProfile().getName()+"  "+String.format(java.util.Locale.ROOT,"%.1fm",Math.sqrt(other.squaredDistanceTo(mc.player)))),mc.getWindow().getScaledWidth()-150,y,0xFFFFD080);y+=11;}}
+   if(ModuleManager.on("NameTags")){
+    int range=ModuleManager.settingValue("NameTags","range",Integer.class,64);
+    int maxPlayers=ModuleManager.settingValue("NameTags","maxPlayers",Integer.class,12);
+    boolean showDistance=ModuleManager.settingValue("NameTags","showDistance",Boolean.class,true);
+    boolean showHealth=ModuleManager.settingValue("NameTags","showHealth",Boolean.class,true);
+    int shown=0;
+    for(var other:mc.world.getPlayers()){
+     if(other==mc.player||other.squaredDistanceTo(mc.player)>range*range||shown>=maxPlayers)continue;
+     String label=other.getGameProfile().getName();
+     if(showHealth)label+="  "+String.format(java.util.Locale.ROOT,"%.0f❤",other.getHealth());
+     if(showDistance)label+="  "+String.format(java.util.Locale.ROOT,"%.1fm",Math.sqrt(other.squaredDistanceTo(mc.player)));
+     draw.drawTextWithShadow(mc.textRenderer,Text.literal(label),mc.getWindow().getScaledWidth()-150,y,0xFFFFD080);y+=11;shown++;
+    }
+   }
    if(ModuleManager.on("ArmorHUD")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Armor: "+mc.player.getArmor()),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("DurabilityAlert")){
     for(var stack:mc.player.getInventory().main){if(!stack.isEmpty()&&stack.isDamageable()){int left=stack.getMaxDamage()-stack.getDamage();if(left<=Math.max(5,stack.getMaxDamage()*ModuleSettings.durabilityPercent/100)){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Low durability: "+stack.getName().getString()+" ("+left+")"),x,y,0xFFFF7777);y+=11;}}}
