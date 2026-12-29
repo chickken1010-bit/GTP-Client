@@ -17,13 +17,17 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.registry.RegistryKeys;
 public final class PlayerFeatures {
- private static int originalSlot=-1;
+ private static int originalSlot=-1,automationOriginalSlot=-1; private static net.minecraft.client.network.ClientPlayerEntity automationSlotOwner=null;
  public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0,mendWait=0,mendOriginalSlot=-1,shieldWait=0;
  private static boolean shieldStarted=false;
  private PlayerFeatures(){}
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.interactionManager==null)return;
   var p=mc.player;
+  if(automationSlotOwner!=null&&automationSlotOwner!=p){automationSlotOwner.getInventory().selectedSlot=automationOriginalSlot;automationSlotOwner=null;automationOriginalSlot=-1;}
+  boolean slotAutomation=ModuleManager.on("AutoWeapon")||ModuleManager.on("AutoTool");
+  if(slotAutomation&&automationOriginalSlot<0){automationOriginalSlot=p.getInventory().selectedSlot;automationSlotOwner=p;}
+  else if(!slotAutomation&&automationOriginalSlot>=0){if(automationSlotOwner==p)p.getInventory().selectedSlot=automationOriginalSlot;automationSlotOwner=null;automationOriginalSlot=-1;}
   if(shieldWait>0)shieldWait--;
   if(ModuleManager.on("AutoWeapon")&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof EntityHitResult weaponHit&&weaponHit.getEntity() instanceof LivingEntity weaponTarget){
    boolean shielded=weaponTarget instanceof net.minecraft.entity.player.PlayerEntity targetPlayer&&targetPlayer.isBlocking();
