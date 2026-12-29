@@ -8,7 +8,7 @@ public final class ModuleManager {
  public enum Category { COMBAT, MOVEMENT, PLAYER, RENDER, WORLD, EXPLOIT, MISC, AUTOMATION, HUD, UTILITY }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; public int keybindCode; public String lastError=""; public final List<ModuleSetting<?>> settings=new ArrayList<>(); Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} public void addSetting(ModuleSetting<?> setting){settings.add(setting);} public ModuleSetting<?> setting(String id){return settings.stream().filter(s->s.id().equals(id)).findFirst().orElse(null);} }
  private static final List<Module> MODULES=new ArrayList<>();
- private static final Set<String> SERVER_SAFE_EXCEPTIONS=Set.of("ServerSafe","InventoryLedger","ChatMentionAlert","ChatKeywordAlert"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false,flightOriginalFlying=false; private static float oldTickRate=-1.0f; private static net.minecraft.world.World oldWeatherWorld=null; private static float oldRainGradient=-1.0f,oldThunderGradient=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static final Set<String> SERVER_SAFE_EXCEPTIONS=Set.of("ServerSafe","InventoryLedger","ChatMentionAlert","ChatKeywordAlert"); private static final Set<String> SERVER_SAFE_HUD_ALLOWLIST=Set.of("FPS","Ping","Coordinates","ArmorHUD","Keystrokes","Watermark","PerformanceHUD","DurabilityAlert","SessionStats","BiomeTracker","WorldClock","LightLevelHUD","InventoryCapacity","FoodStats","WeatherHUD","PingTrend","ServerSession","TotemCounter","WorldBorderHUD","FallDistanceHUD","VelocityHUD","BlockStateInspector","ContainerInfo","BiomeHistory","SpawnMarker","TimeSinceDamage","DirectionHUD","MovementModeHUD","VehicleInfoHUD","BlockFaceHUD","ItemCooldownHUD","EntityCountHUD","OffhandInfoHUD","FPSGraph","ChunkEntityCount","InventoryItemCounter","ArmorSetHUD","ModListHUD","PerformanceAdvisor","MemoryUsageHUD","BlockReachHUD","ServerConnectionHUD","ContainerLootSummary","HotbarSummaryHUD","InventorySlotMap","SurfaceHeightHUD","BiomeTemperatureHUD","PlayerPoseHUD","WorldLightHUD","BlockBreakEstimator","ClientTickRateHUD","PotionTimer","ChunkCoordinates","RealTimeHUD"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false,flightOriginalFlying=false; private static float oldTickRate=-1.0f; private static net.minecraft.world.World oldTickWorld=null,oldWeatherWorld=null; private static float oldRainGradient=-1.0f,oldThunderGradient=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0; private static net.minecraft.client.network.ClientPlayerEntity attributeOwner=null;
  static {
   // Independent client catalogue. Add new features here or through isolated feature packs.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
@@ -241,7 +241,7 @@ public final class ModuleManager {
  private static void add(String n,String d,Category c,boolean e){Module module=new Module(n,d,c,e);ModuleSettingsCatalog.attach(module);MODULES.add(module);}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
  public static boolean on(String n){Module m=find(n);if(m==null||!m.enabled)return false;return !onRaw("ServerSafe")||isServerSafeAllowed(m);}
- private static boolean isServerSafeAllowed(Module m){return m.category==Category.HUD||SERVER_SAFE_EXCEPTIONS.contains(m.name);}
+ private static boolean isServerSafeAllowed(Module m){return SERVER_SAFE_HUD_ALLOWLIST.contains(m.name)||SERVER_SAFE_EXCEPTIONS.contains(m.name);}
  public static boolean isServerSafeAllowed(String name){Module m=find(name);return m!=null&&isServerSafeAllowed(m);}
  private static boolean onRaw(String n){Module m=find(n);return m!=null&&m.enabled;}
  public static void toggle(String n){Module m=find(n);if(m==null)return;
@@ -260,11 +260,17 @@ public final class ModuleManager {
   ChunkMapFeatures.tick(client);
   if(!on("InventoryLedger"))InventoryLedger.resetBaseline();
   ModuleRuntime.tick(client);
+  if(attributeOwner!=null&&attributeOwner!=client.player){restorePlayerAttributes(attributeOwner);attributeOwner=null;}
   if(client.player==null||client.world==null){
+   if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
+   if(oldTickWorld!=null&&oldTickRate>=0){oldTickWorld.getTickManager().setTickRate(oldTickRate);}
+   oldTickWorld=null;oldTickRate=-1.0f;
    if(oldWeatherWorld!=null&&oldRainGradient>=0.0f){oldWeatherWorld.setRainGradient(oldRainGradient);oldWeatherWorld.setThunderGradient(oldThunderGradient);}
    oldWeatherWorld=null;oldRainGradient=-1.0f;oldThunderGradient=-1.0f;flightWasEnabled=false;flightOriginalFlying=false;
+   oldSafeFall=-1.0;oldEntityReach=-1.0;oldBlockReach=-1.0;oldStepHeight=-1.0;
    return;
   }
+  if(attributeOwner==null&&(on("NoFall")||on("Reach")||on("Step")))attributeOwner=client.player;
   var safeFall=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
   if(safeFall!=null&&on("NoFall")){if(oldSafeFall<0)oldSafeFall=safeFall.getBaseValue();safeFall.setBaseValue(100.0);}
   else if(safeFall!=null&&oldSafeFall>=0){safeFall.setBaseValue(oldSafeFall);oldSafeFall=-1.0;}
@@ -275,7 +281,7 @@ public final class ModuleManager {
   var stepAttribute=client.player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT);
   if(stepAttribute!=null&&on("Step")){if(oldStepHeight<0)oldStepHeight=stepAttribute.getBaseValue();stepAttribute.setBaseValue(1.0);}
   else if(stepAttribute!=null&&oldStepHeight>=0){stepAttribute.setBaseValue(oldStepHeight);oldStepHeight=-1.0;}
-  if(on("Timer")){if(oldTickRate<0)oldTickRate=client.world.getTickManager().getTickRate();client.world.getTickManager().setTickRate(timerRate);}else if(oldTickRate>=0){client.world.getTickManager().setTickRate(oldTickRate);oldTickRate=-1.0f;}
+  if(on("Timer")){if(oldTickWorld!=client.world){if(oldTickWorld!=null&&oldTickRate>=0)oldTickWorld.getTickManager().setTickRate(oldTickRate);oldTickWorld=client.world;oldTickRate=client.world.getTickManager().getTickRate();}client.world.getTickManager().setTickRate(timerRate);}else if(oldTickWorld!=null&&oldTickRate>=0){oldTickWorld.getTickManager().setTickRate(oldTickRate);oldTickWorld=null;oldTickRate=-1.0f;}
   if(on("Flight")&&client.player.getAbilities().allowFlying){if(!flightWasEnabled){flightOriginalFlying=client.player.getAbilities().flying;flightWasEnabled=true;}client.player.getAbilities().flying=true;}else if(flightWasEnabled){client.player.getAbilities().flying=flightOriginalFlying;flightWasEnabled=false;flightOriginalFlying=false;}
   if(on("AntiHunger")&&client.player.getHungerManager().getFoodLevel()<=6)client.player.setSprinting(false);
   if(on("AutoSprint")){
@@ -300,6 +306,17 @@ public final class ModuleManager {
   }else if(oldWeatherWorld!=null){oldWeatherWorld.setRainGradient(oldRainGradient);oldWeatherWorld.setThunderGradient(oldThunderGradient);oldWeatherWorld=null;oldRainGradient=-1.0f;oldThunderGradient=-1.0f;}
   AutoTotem.enabled=on("AutoTotem");BaseFinder.enabled=on("BaseFinder");
   AutoTotem.tick(client);BaseFinder.tick(client);SimpleFeatures.tick(client);PlayerFeatures.tick(client);
+ }
+ private static void restorePlayerAttributes(net.minecraft.client.network.ClientPlayerEntity player){
+  var safeFall=player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_SAFE_FALL_DISTANCE);
+  if(safeFall!=null&&oldSafeFall>=0)safeFall.setBaseValue(oldSafeFall);
+  var entityReach=player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
+  if(entityReach!=null&&oldEntityReach>=0)entityReach.setBaseValue(oldEntityReach);
+  var blockReach=player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.PLAYER_BLOCK_INTERACTION_RANGE);
+  if(blockReach!=null&&oldBlockReach>=0)blockReach.setBaseValue(oldBlockReach);
+  var step=player.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_STEP_HEIGHT);
+  if(step!=null&&oldStepHeight>=0)step.setBaseValue(oldStepHeight);
+  oldSafeFall=-1.0;oldEntityReach=-1.0;oldBlockReach=-1.0;oldStepHeight=-1.0;
  }
  private ModuleManager(){}
 }
