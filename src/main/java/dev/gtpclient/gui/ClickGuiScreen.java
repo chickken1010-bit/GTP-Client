@@ -228,7 +228,7 @@ public final class ClickGuiScreen extends Screen {
             adjustableLine(ctx, x, lineY, "Max blocks/min: " + ModuleSettings.nukerMaxPerMinute, w);
         } else if ("InventorySorter".equals(selected)) {
             settingLine(ctx, x, lineY, "Include hotbar: " + (ModuleSettings.inventorySortHotbar ? "ON" : "OFF"), w); lineY += 22;
-            settingLine(ctx, x, lineY, "Open player inventory to sort", w);
+            adjustableLine(ctx, x, lineY, "Delay ticks: " + ModuleSettings.inventorySortDelay, w);
         } else if ("AutoFirework".equals(selected)) {
             adjustableLine(ctx, x, lineY, "Min speed x100: " + (int)(ModuleSettings.autoFireworkMinSpeed * 100), w); lineY += 22;
             adjustableLine(ctx, x, lineY, "Cooldown ticks: " + ModuleSettings.autoFireworkCooldown, w); lineY += 22;
@@ -339,8 +339,9 @@ public final class ClickGuiScreen extends Screen {
                 if (line == 0) ModuleSettings.nukerRadius = clamp(ModuleSettings.nukerRadius + direction, 1, 2);
                 else if (line == 1) ModuleSettings.nukerDelay = clamp(ModuleSettings.nukerDelay + direction, 1, 20);
                 else if (line == 2) ModuleSettings.nukerMaxPerMinute = clamp(ModuleSettings.nukerMaxPerMinute + direction * 5, 1, 180);
-            } else if ("InventorySorter".equals(selected) && line == 0) {
-                ModuleSettings.inventorySortHotbar = !ModuleSettings.inventorySortHotbar;
+            } else if ("InventorySorter".equals(selected)) {
+                if (line == 0) ModuleSettings.inventorySortHotbar = !ModuleSettings.inventorySortHotbar;
+                else if (line == 1) ModuleSettings.inventorySortDelay = clamp(ModuleSettings.inventorySortDelay + direction, 1, 20);
             } else if ("AutoFirework".equals(selected)) {
                 if (line == 0) ModuleSettings.autoFireworkMinSpeed = Math.max(0.1, Math.min(2.5, ModuleSettings.autoFireworkMinSpeed + direction * 0.1));
                 else if (line == 1) ModuleSettings.autoFireworkCooldown = clamp(ModuleSettings.autoFireworkCooldown + direction * 5, 5, 200);
