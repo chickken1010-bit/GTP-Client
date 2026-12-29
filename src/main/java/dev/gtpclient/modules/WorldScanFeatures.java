@@ -21,10 +21,8 @@ import java.util.Set;
  */
 public final class WorldScanFeatures {
     private static final String[] MODULES = {
-        "OreDensityAnalyzer", "AncientDebrisFinder", "DiamondVeinFinder", "SpawnerFinder",
-        "TrialChamberFinder", "VaultFinder", "ChestClusterFinder", "ShulkerClusterFinder",
-        "BarrelClusterFinder", "HopperClusterFinder", "FurnaceClusterFinder", "BlockESP", "OreESP", "SpawnerESP",
-        "PortalESP", "BedrockESP", "ObsidianESP", "RedstoneESP", "ChestESP", "ShulkerESP"
+        "BlockESP", "OreESP", "SpawnerESP", "PortalESP", "BedrockESP",
+        "ObsidianESP", "RedstoneESP", "ChestESP", "ShulkerESP"
     };
     private static final Map<String, ScanState> STATES = new LinkedHashMap<>();
 
@@ -114,18 +112,7 @@ public final class WorldScanFeatures {
             || block == Blocks.COMPARATOR || block == Blocks.OBSERVER;
         if (module.equals("ChestESP")) return block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST || block == Blocks.ENDER_CHEST;
         if (module.equals("ShulkerESP")) return Registries.BLOCK.getId(block).getPath().endsWith("_shulker_box");
-        if (module.equals("AncientDebrisFinder")) return block == Blocks.ANCIENT_DEBRIS;
-        if (module.equals("DiamondVeinFinder")) return block == Blocks.DIAMOND_ORE || block == Blocks.DEEPSLATE_DIAMOND_ORE;
-        if (module.equals("SpawnerFinder")) return block == Blocks.SPAWNER;
-        if (module.equals("TrialChamberFinder")) return block == Blocks.TRIAL_SPAWNER || block == Blocks.VAULT;
-        if (module.equals("VaultFinder")) return block == Blocks.VAULT;
-        if (module.equals("ChestClusterFinder")) return block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST;
-        if (module.equals("BarrelClusterFinder")) return block == Blocks.BARREL;
-        if (module.equals("HopperClusterFinder")) return block == Blocks.HOPPER;
-        if (module.equals("FurnaceClusterFinder")) return block == Blocks.FURNACE || block == Blocks.BLAST_FURNACE || block == Blocks.SMOKER;
         var id = Registries.BLOCK.getId(block);
-        if (module.equals("ShulkerClusterFinder")) return id.getPath().endsWith("_shulker_box");
-        if (module.equals("OreDensityAnalyzer")) return id.getPath().endsWith("_ore") || block == Blocks.ANCIENT_DEBRIS;
         return false;
     }
 
