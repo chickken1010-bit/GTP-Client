@@ -167,7 +167,7 @@ REGISTERED chỉ xác nhận tên xuất hiện trong `ModuleManager`; không ch
 
 ## B. 150 module bổ sung để đạt mục tiêu 300
 
-Các mục chưa triển khai vẫn là PLANNED. 20 mục đầu tiên của nhóm này đã được chuyển sang CODED sau khi thêm handler quét chunk đã tải, settings và renderer riêng; cần CI/static check và in-game test trước khi đánh dấu BUILT hoặc IN_GAME_TESTED.
+Các mục chưa triển khai vẫn là PLANNED. 30 mục đầu tiên của nhóm này đã được chuyển sang CODED sau khi thêm handler quét chunk đã tải, settings và renderer riêng; cần CI/static check và in-game test trước khi đánh dấu BUILT hoặc IN_GAME_TESTED.
 
 | # | Module | Nhóm | Status | Meteor Client | Wurst | LiquidBounce | BleachHack | ThunderHack Recode |
 |---:|---|---|---|---|---|---|---|---|
@@ -241,16 +241,16 @@ Các mục chưa triển khai vẫn là PLANNED. 20 mục đầu tiên của nh�
 | 218 | `ChestESP` | ESP & render | CODED | [StorageESP.java](https://github.com/MeteorDevelopment/meteor-client/blob/master/src/main/java/meteordevelopment/meteorclient/systems/modules/render/StorageESP.java) | [ChestEspHack.java](https://github.com/Wurst-Imperium/Wurst7/blob/master/src/main/java/net/wurstclient/hacks/ChestEspHack.java) | [ModuleStorageESP.kt](https://github.com/CCBlueX/LiquidBounce/blob/main/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleStorageESP.kt) | [StorageESP.java](https://github.com/BleachDev/BleachHack/blob/1.19.4/src/main/java/org/bleachhack/module/mods/StorageESP.java) | [StorageEsp.java](https://github.com/Pan4ur/ThunderHack-Recode/blob/main/src/main/java/thunder/hack/features/modules/render/StorageEsp.java) |
 | 219 | `ShulkerESP` | ESP & render | CODED | [StorageESP.java](https://github.com/MeteorDevelopment/meteor-client/blob/master/src/main/java/meteordevelopment/meteorclient/systems/modules/render/StorageESP.java) | [ShulkerBoxesGroup.java](https://github.com/Wurst-Imperium/Wurst7/blob/master/src/main/java/net/wurstclient/hacks/chestesp/groups/ShulkerBoxesGroup.java) | [ModuleStorageESP.kt](https://github.com/CCBlueX/LiquidBounce/blob/main/src/main/kotlin/net/ccbluex/liquidbounce/features/module/modules/render/ModuleStorageESP.kt) | [StorageESP.java](https://github.com/BleachDev/BleachHack/blob/1.19.4/src/main/java/org/bleachhack/module/mods/StorageESP.java) | [StorageEsp.java](https://github.com/Pan4ur/ThunderHack-Recode/blob/main/src/main/java/thunder/hack/features/modules/render/StorageEsp.java) |
 | 220 | `EntityOutlineESP` | ESP & render | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 221 | `MobESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 222 | `HostileESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 223 | `PassiveESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 224 | `AnimalESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 225 | `VillagerESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 226 | `ProjectileESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 227 | `VehicleESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 228 | `BoatESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 229 | `MinecartESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 230 | `DroppedItemESP` | Entity ESP | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 221 | `MobESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 222 | `HostileESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 223 | `PassiveESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 224 | `AnimalESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 225 | `VillagerESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 226 | `ProjectileESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 227 | `VehicleESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 228 | `BoatESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 229 | `MinecartESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 230 | `DroppedItemESP` | Entity ESP | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 231 | `WorldOverlay` | World map & chunks | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 232 | `ChunkHeatmap` | World map & chunks | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 233 | `ChunkAgeMap` | World map & chunks | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
