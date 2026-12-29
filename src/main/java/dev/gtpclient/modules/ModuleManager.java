@@ -197,6 +197,16 @@ public final class ModuleManager {
   add("BoatESP","Outline loaded boats",Category.RENDER,false);
   add("MinecartESP","Outline loaded minecarts",Category.RENDER,false);
   add("DroppedItemESP","Outline loaded dropped item entities",Category.RENDER,false);
+  add("WorldOverlay","Outline currently loaded chunks around the player",Category.RENDER,false);
+  add("ChunkHeatmap","Visualize recently observed loaded chunk activity",Category.RENDER,false);
+  add("ChunkAgeMap","Show how long this client has observed each loaded chunk",Category.RENDER,false);
+  add("ChunkEntityHeatmap","Visualize entity counts in loaded chunks",Category.RENDER,false);
+  add("ChunkBlockHeatmap","Sample surface blocks in loaded chunks for a lightweight density overlay",Category.RENDER,false);
+  add("ChunkClaimOverlay","Mark manually configured claimed chunk coordinates",Category.RENDER,false);
+  add("RegionFileOverlay","Draw local 32-by-32 chunk region boundaries",Category.RENDER,false);
+  add("WorldSeedNotes","Keep a manual note for the current world; does not reveal server seed",Category.UTILITY,false);
+  add("BiomeOverlay","Color loaded chunks by sampled biome temperature",Category.RENDER,false);
+  add("HeightmapOverlay","Draw sampled surface height for loaded chunks",Category.RENDER,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
@@ -228,7 +238,7 @@ public final class ModuleManager {
   PerformanceFeatures.tick(client);
   ItemStackAggregator.tick(client);
   WorldFeatures.tick(client);
-  WorldScanFeatures.tick(client);
+  WorldScanFeatures.tick(client);\n  ChunkMapFeatures.tick(client);
   if(!on("InventoryLedger"))InventoryLedger.resetBaseline();
   ModuleRuntime.tick(client);
   if(client.player==null||client.world==null)return;
