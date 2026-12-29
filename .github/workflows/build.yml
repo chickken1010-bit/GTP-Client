@@ -2,6 +2,16 @@ name: Build GTP Client Standalone
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - baoplusclient-150-ui
+    paths:
+      - '**.java'
+      - '**.json'
+      - '**.gradle'
+      - 'gradle.properties'
+      - 'gradle/**'
+      - '.github/workflows/build.yml'
 
 permissions:
   contents: read
@@ -34,21 +44,24 @@ jobs:
           grep -Fxq 'dev/gtpclient/mixin/ParticleManagerMixin.class' jar-contents.txt
           grep -Fxq 'fabric.mod.json' jar-contents.txt
           grep -Fxq 'gtpclient.mixins.json' jar-contents.txt
-          if grep -qi 'meteor\|baoplus-addon.mixins.json' jar-contents.txt; then
+          if grep -qi 'meteor\\|baoplus-addon.mixins.json' jar-contents.txt; then
             echo 'Unexpected Meteor or legacy addon content in standalone JAR'
             exit 1
           fi
           unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
           MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 72
-          echo "Verified standalone JAR, optional Mod Menu integration and $MODULE_COUNT modules."
+          UNIQUE_COUNT="$(grep -oE 'add\("[^"]+"' src/main/java/dev/gtpclient/modules/ModuleManager.java | sort -u | wc -l)"
+          test "$MODULE_COUNT" -eq 150
+          test "$UNIQUE_COUNT" -eq "$MODULE_COUNT"
+          echo "Verified standalone JAR, optional Mod Menu integration and $MODULE_COUNT unique registered module names."
       - name: Write install notes
         run: |
           cat > INSTALL.txt <<'EOF'
           GTP Client Standalone for Minecraft 1.21.1
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
           Meteor Client is not required.
-          72 module entries. Right Shift opens ClickGUI; enable Zoom and hold C.
+          150 registered module names; registration does not imply every module has a complete implementation.
+          Right Shift opens ClickGUI; enable Zoom and hold C.
           Optional compatible performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton.
           Optional Mod Menu 11.0.3 integration.
           Copy the JAR from build/libs into the instance mods folder.
