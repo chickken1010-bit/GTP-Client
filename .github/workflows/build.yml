@@ -42,7 +42,12 @@ jobs:
           grep -Fxq 'dev/gtpclient/gui/GridGuiScreen.class' jar-contents.txt
           grep -Fxq 'dev/gtpclient/gui/GirlPortraitRenderer.class' jar-contents.txt
           grep -Fxq 'dev/gtpclient/gui/AnimePortraitRenderer.class' jar-contents.txt
-          grep -Fxq 'assets/baoplusclient/textures/gui/luna.jpg.b64' jar-contents.txt
+          grep -Fxq 'assets/baoplusclient/textures/gui/luna.png' jar-contents.txt
+          PORTRAIT_BYTES="$(unzip -p "$JAR" assets/baoplusclient/textures/gui/luna.png | wc -c)"
+          JAR_BYTES="$(stat -c%s "$JAR")"
+          test "$PORTRAIT_BYTES" -gt 1048576
+          test "$JAR_BYTES" -gt 1048576
+          echo "Verified high-resolution anime portrait: $PORTRAIT_BYTES bytes; final JAR: $JAR_BYTES bytes (>1 MiB)."
           grep -Fxq 'dev/gtpclient/integration/GTPModMenu.class' jar-contents.txt
           grep -Fxq 'dev/gtpclient/mixin/ItemEntityRendererMixin.class' jar-contents.txt
           grep -Fxq 'dev/gtpclient/mixin/ParticleManagerMixin.class' jar-contents.txt
@@ -69,7 +74,7 @@ jobs:
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
           Meteor Client is not required.
           200 registered module names; registration does not imply every module has a complete implementation. 20 world-intelligence/block-ESP scanners, 10 entity-overlay modules and 10 loaded-chunk map modules have dedicated runtime code; the 10 navigation additions are registry-only.
-          Right Shift opens the compact translucent multi-column ClickGUI styled after the reference screenshot. The default view exposes a curated core set; search with `all:` to reveal experimental/catalog modules. An offline bundled anime portrait appears in the side rail. Enable Zoom and hold C.
+          Right Shift opens the compact translucent multi-column ClickGUI styled after the reference screenshot. The default view exposes a curated core set; search with `all:` to reveal experimental/catalog modules. An original 1024x1536 anime portrait is generated at build time and bundled offline in the side rail (the image and final JAR are both verified above 1 MiB). Enable Zoom and hold C.
           Optional compatible performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton.
           Optional Mod Menu 11.0.3 integration.
           Copy the JAR from build/libs into the instance mods folder.
