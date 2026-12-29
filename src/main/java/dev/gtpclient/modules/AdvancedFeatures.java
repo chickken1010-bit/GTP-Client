@@ -39,7 +39,7 @@ public final class AdvancedFeatures {
     private static long nukerWindow;
 
     private static boolean sorterWasEnabled;
-    private static int sortLeft = 9, sortRight = 10, sortPass;
+    private static int sortLeft = 9, sortRight = 10, sortPass, sortWait;
     private static boolean sortComplete;
     private static int fireworkTicks, fireworkUses, fireworkRestoreTicks, fireworkRestoreSlot = -1;
     private static long fireworkWindow;
@@ -47,7 +47,7 @@ public final class AdvancedFeatures {
     private static int tpaCommands;
     private static long tpaWindow;
     private static boolean sellWasEnabled;
-    private static int trapTicks, trapBlockedSides;
+    private static int trapTicks, trapBlockedSides, trapRestoreTicks, trapRestoreSlot = -1;
     private static boolean trapped;
     private static ParticlesMode oldParticles;
     private static Double oldEntityDistance;
@@ -139,7 +139,7 @@ public final class AdvancedFeatures {
         boolean enabled = ModuleManager.on("InventorySorter");
         if (!enabled) {
             sorterWasEnabled = false;
-            sortLeft = 9; sortRight = 10; sortPass = 0; sortComplete = false;
+            sortLeft = 9; sortRight = 10; sortPass = 0; sortWait = 0; sortComplete = false;
             return;
         }
         if (!sorterWasEnabled) {
@@ -151,6 +151,7 @@ public final class AdvancedFeatures {
             || mc.player.currentScreenHandler != mc.player.playerScreenHandler
             || !mc.player.playerScreenHandler.getCursorStack().isEmpty()) return;
 
+        if (sortWait > 0) { sortWait--; return; }
         int end = ModuleSettings.inventorySortHotbar ? 45 : 36;
         if (sortRight >= end) {
             sortPass++;
@@ -169,6 +170,7 @@ public final class AdvancedFeatures {
             mc.interactionManager.clickSlot(handler.syncId, sortLeft, 0, SlotActionType.PICKUP, mc.player);
         }
         sortRight++;
+        sortWait = ModuleSettings.inventorySortDelay;
     }
 
     private static void tickAutoFirework(MinecraftClient mc) {
@@ -215,6 +217,10 @@ public final class AdvancedFeatures {
             trapBlockedSides = 0;
             return;
         }
+        if (trapRestoreTicks > 0 && --trapRestoreTicks == 0 && trapRestoreSlot >= 0) {
+            mc.player.getInventory().selectedSlot = trapRestoreSlot;
+            trapRestoreSlot = -1;
+        }
         if (trapTicks > 0) trapTicks--;
         BlockPos pos = mc.player.getBlockPos();
         trapBlockedSides = 0;
@@ -233,8 +239,8 @@ public final class AdvancedFeatures {
                 mc.player.getInventory().selectedSlot = i;
                 mc.interactionManager.interactItem(mc.player, Hand.MAIN_HAND);
                 mc.player.swingHand(Hand.MAIN_HAND);
-                fireworkRestoreSlot = oldSlot;
-                fireworkRestoreTicks = 2;
+                trapRestoreSlot = oldSlot;
+                trapRestoreTicks = 2;
                 trapTicks = ModuleSettings.antiTrapCooldown;
                 break;
             }
