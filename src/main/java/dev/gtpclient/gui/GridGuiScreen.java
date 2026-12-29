@@ -82,8 +82,9 @@ public final class GridGuiScreen extends Screen {
             ModuleManager.Module m=list.get(i);
             int col=i%cols,row=i/cols-scroll,cx=x+7+col*(tileW+GAP),cy=gridTop()+row*(TILE_H+GAP);
             boolean hover=mx>=cx&&mx<cx+tileW&&my>=cy&&my<cy+TILE_H;
-            ctx.fill(cx,cy,cx+tileW,cy+TILE_H,m.enabled?0xFF153D3A:hover?0xFF263D5B:PANEL);
-            ctx.fill(cx,cy,cx+3,cy+TILE_H,m.enabled?0xFF45E0B0:0xFF405A7B);
+            boolean planned=ModuleManager.isRegistryOnly(m.name);
+            ctx.fill(cx,cy,cx+tileW,cy+TILE_H,planned?0xFF252B37:m.enabled?0xFF153D3A:hover?0xFF263D5B:PANEL);
+            ctx.fill(cx,cy,cx+3,cy+TILE_H,planned?0xFF697386:m.enabled?0xFF45E0B0:0xFF405A7B);
             ctx.drawTextWithShadow(textRenderer,Text.literal(fit(m.name,Math.max(8,(tileW-48)/6))),cx+10,cy+8,0xFFF4F7FF);
             ctx.drawTextWithShadow(textRenderer,Text.literal(planned?"SOON":m.enabled?"ON":"OFF"),cx+tileW-(planned?40:29),cy+8,planned?0xFFFFC27A:m.enabled?0xFF6FFFC4:0xFF8497B3);
             ctx.drawTextWithShadow(textRenderer,Text.literal(m.category.name()),cx+10,cy+25,0xFF9DB4D2);
@@ -112,10 +113,11 @@ public final class GridGuiScreen extends Screen {
         ctx.fill(x,y,x+w,y+h,PANEL);
         ctx.fill(x,y,x+w,y+31,0xFF263D62);
         ctx.fill(x,y,x+4,y+31,CYAN);
+        boolean planned=ModuleManager.isRegistryOnly(m.name);
         ctx.drawTextWithShadow(textRenderer,Text.literal(m.name+"  /  SETTINGS"),x+12,y+10,0xFFFFFFFF);
         int bx=x+w-83;
-        ctx.fill(bx,y+6,x+w-8,y+25,m.enabled?0xFF155A4A:0xFF34435B);
-        ctx.drawTextWithShadow(textRenderer,Text.literal(m.enabled?"● ON":"○ OFF"),bx+9,y+13,m.enabled?0xFF75FFD0:0xFFD2DCEC);
+        ctx.fill(bx,y+6,x+w-8,y+25,planned?0xFF5B4933:m.enabled?0xFF155A4A:0xFF34435B);
+        ctx.drawTextWithShadow(textRenderer,Text.literal(planned?"SOON":m.enabled?"● ON":"○ OFF"),bx+9,y+13,planned?0xFFFFC27A:m.enabled?0xFF75FFD0:0xFFD2DCEC);
         ctx.drawTextWithShadow(textRenderer,Text.literal(m.description),x+12,y+43,0xFFB8C8DF);
         List<ModuleSetting<?>> settings=visibleSettings(m);
         int maxRows=Math.max(1,(h-105)/34);
