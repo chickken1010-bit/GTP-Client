@@ -80,3 +80,14 @@ Continue the user's own standalone client rather than the unrelated Alice premiu
 - JAR SHA-256: `bed796374bae37ec1f6e5d03a88fdee2215c83c8863fcfe2f9a0881e7746519c`.
 - Final deliverable and installation/verification notes are in `FINAL_REPORT.md`.
 - No physical Zalith/Android Minecraft runtime test was possible; the report explicitly keeps that as an outstanding manual check.
+
+
+### 2026-12-30 — Remaining module port (1.1.0)
+
+- Compared the standalone 73-entry registry with the legacy module roadmap and identified nine remaining modules not yet present in the standalone client.
+- Added AutoMine, NukerArea, InventorySorter, AutoFirework, AutoTPA, AutoSellMacro, AntiTrap, NoRenderParticles and EntityCullHint. Registry now contains 82 entries.
+- Added bounded mining limits and required the attack key for AutoMine/NukerArea; InventorySorter only operates in the player inventory screen with an empty cursor.
+- AutoTPA requires exact whitelist matches; AutoSellMacro sends one validated configured command on enable; AntiTrap automatic pearl use defaults off.
+- Added persistent settings and ClickGUI controls for the new modules, plus /gtp tpa whitelist <names> and /gtp sell set <command> configuration commands.
+- Bumped mod version to 1.1.0 and changed the CI registry assertion/install notes to 82 modules.
+- Build and JUnit verification for this new commit are pending; physical Zalith/Android runtime remains untested.
