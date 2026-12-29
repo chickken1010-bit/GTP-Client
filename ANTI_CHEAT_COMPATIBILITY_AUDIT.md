@@ -101,3 +101,39 @@ These are primarily client-side render/scan features, so they may not create obv
 - Commit: `0c0f1018fdec2db14bccd83f2db33fc0939c88de`.
 - CI run #616 is queued at the time of this entry; do not call this patch build-verified until the run completes successfully.
 - Free-form STRING/TEXT_AREA settings still need a dedicated text editor; cycling is intentionally a no-op for those kinds.
+
+
+## 2026-12-30 — quality-first GUI and module curation
+
+### User feedback and decision
+- User rated AutoTotem 6/10 and described the rest of the module set as too low quality. Direction changed: stop adding modules; prioritize a smaller dependable core and the GUI reference.
+- The main GUI now defaults to a curated 21-module set instead of exposing all 200 registrations at once. Experimental/untested/catalog entries remain accessible through the search prefix `all:`; this is a presentation filter, not a claim that the curated modules are all fully certified.
+- Curated set: AutoTotem, AutoArmor, AutoEat, AutoRespawn, InventoryMove, AutoSprint, SafeWalk, Zoom, Fullbright, NoWeather, FPS, Ping, Coordinates, ArmorHUD, Keystrokes, Watermark, PerformanceHUD, DurabilityAlert, SessionStats, Waypoints and BlockHighlight.
+
+### GUI redesign
+- Replaced the previous tile-card dashboard with compact translucent category columns, small on/off indicators, dense rows, per-category scrolling, horizontal category scrolling, search and right-click settings.
+- World remains visible behind the GUI through a dark translucent overlay, matching the supplied classic-client screenshot more closely.
+- Added an offline bundled anime portrait in a right-side companion rail. Image is an original generated anime illustration, resized to 96×171 JPEG and bundled as base64 resource; the client does not fetch images from the network.
+- Texture is decoded once into NativeImage and registered as a dynamic Minecraft texture. If decoding fails, a text fallback panel is rendered.
+- Build workflow now checks for AnimePortraitRenderer and the bundled texture resource in the final JAR.
+
+### Changed files
+- `GridGuiScreen.java`: full compact-column layout and curated default list.
+- `ModuleManager.java`: explicit 21-module curated display set; `all:` reveals the full catalogue.
+- `AnimePortraitRenderer.java`: offline image decoding and dynamic texture registration.
+- `src/main/resources/assets/baoplusclient/textures/gui/luna.jpg.b64`: bundled portrait asset.
+- `.github/workflows/build.yml`: verify portrait renderer and image resource are packaged.
+
+### Commits
+- `ffaf068821e5ee0dfa3b342e37f18441307ae830` — bundle compact anime portrait data.
+- `5b6a98bebfa9a92987e5b0c5f9d07e25441eb1ce` — offline portrait texture renderer.
+- `2fb4981238022f1d85ed50dd3ec1cfbba14c05f5` — replace tile cards with classic translucent multi-column GUI.
+- `f3aaa7c349d5fa9db79916f4ebbd71a1f103f0df` — fix settings scroll calculation and key routing.
+- `6d7fea5742b16d053fec82d7b37e7b1d25f76591` — curated 21-module default list; full catalogue remains available with `all:`.
+- `bc3b4e965241533f0f0813997f8063fb7b782ab5` — apply curated filter and only display non-empty category columns.
+- `60ad61ccad820ca7643b5ff49505442896df921a` — CI verifier requires portrait class and bundled image resource.
+
+### Validation status
+- CI run #634 is currently in progress for commit `60ad61ccad820ca7643b5ff49505442896df921a`. Build and artifact status must be recorded after completion.
+- Source/API choices checked against Yarn 1.21.1 documentation: NativeImage.read(InputStream), NativeImageBackedTexture(NativeImage), TextureManager.registerDynamicTexture, and DrawContext.drawTexture.
+- No in-game launch or screenshot comparison has yet been performed. GUI visual fidelity and module quality still need user testing; the 21-module curated list is a starting surface, not a quality certification.
