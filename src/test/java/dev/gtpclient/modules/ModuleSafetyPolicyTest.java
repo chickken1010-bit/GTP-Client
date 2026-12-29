@@ -28,4 +28,16 @@ final class ModuleSafetyPolicyTest {
         assertFalse(ModuleManager.isServerSafeAllowed("WaypointRoutePlanner"));
         assertFalse(ModuleManager.isServerSafeAllowed("NotARealModule"));
     }
+    @Test
+    void combatAndSurvivalModulesExposeUsableSettings() {
+        assertEquals(1, ModuleManager.settingValue("AutoTotem", "delayTicks", Integer.class, -1));
+        assertTrue(ModuleManager.settingValue("AutoTotem", "includeHotbar", Boolean.class, false));
+        assertEquals(4.0, ModuleManager.settingValue("KillAura", "range", Double.class, -1.0));
+        assertTrue(ModuleManager.settingValue("KillAura", "playersOnly", Boolean.class, false));
+        assertEquals(65, ModuleManager.settingValue("KillAura", "rotationStrength", Integer.class, -1));
+        assertTrue(ModuleManager.settingValue("AimAssist", "playersOnly", Boolean.class, false));
+        assertTrue(ModuleManager.settingValue("TriggerBot", "playersOnly", Boolean.class, false));
+        assertTrue(ModuleManager.settingValue("AutoClicker", "weaponOnly", Boolean.class, false));
+    }
+
 }
