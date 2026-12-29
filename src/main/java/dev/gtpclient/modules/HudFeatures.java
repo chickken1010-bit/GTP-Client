@@ -9,6 +9,7 @@ public final class HudFeatures {
    MinecraftClient mc=MinecraftClient.getInstance();if(mc.player==null)return;
    int x=8,y=8;
    if(ModuleManager.on("Watermark")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("GTP Client 1.0"),x,y,0xFFFFFFFF);y+=11;}
+   if(ModuleManager.on("AntiTrap")&&AdvancedFeatures.isTrapped()){draw.drawTextWithShadow(mc.textRenderer,Text.literal("TRAP WARNING: "+AdvancedFeatures.blockedSides()+" sides blocked"),x,y,0xFFFF7777);y+=11;}
    if(ModuleManager.on("FPS")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("FPS: "+mc.getCurrentFps()),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("Coordinates")){var p=mc.player.getBlockPos();draw.drawTextWithShadow(mc.textRenderer,Text.literal("XYZ: "+p.getX()+" "+p.getY()+" "+p.getZ()),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("Ping")&&mc.getNetworkHandler()!=null){var e=mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());if(e!=null){draw.drawTextWithShadow(mc.textRenderer,Text.literal("Ping: "+e.getLatency()+" ms"),x,y,0xFFFFFFFF);y+=11;}}
