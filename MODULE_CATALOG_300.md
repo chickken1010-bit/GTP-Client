@@ -167,7 +167,7 @@ REGISTERED chỉ xác nhận tên xuất hiện trong `ModuleManager`; không ch
 
 ## B. 150 module bổ sung để đạt mục tiêu 300
 
-Các mục này đang là PLANNED, chưa được tính là module đã hoạt động.
+Các mục chưa triển khai vẫn là PLANNED. 11 mục đầu tiên của nhóm này đã được chuyển sang CODED sau khi thêm handler quét chunk đã tải, settings và renderer riêng; cần CI/static check và in-game test trước khi đánh dấu BUILT hoặc IN_GAME_TESTED.
 
 | # | Module | Nhóm | Status | Meteor Client | Wurst | LiquidBounce | BleachHack | ThunderHack Recode |
 |---:|---|---|---|---|---|---|---|---|
@@ -211,21 +211,21 @@ Các mục này đang là PLANNED, chưa được tính là module đã hoạt �
 | 188 | `AutoPotion` | Player & inventory | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 189 | `PotionRefill` | Player & inventory | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 190 | `CombatItemReminder` | Player & inventory | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 191 | `OreDensityAnalyzer` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 192 | `AncientDebrisFinder` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 193 | `DiamondVeinFinder` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 194 | `SpawnerFinder` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 195 | `TrialChamberFinder` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 196 | `VaultFinder` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 191 | `OreDensityAnalyzer` | World scan & terrain | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 192 | `AncientDebrisFinder` | World scan & terrain | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 193 | `DiamondVeinFinder` | World scan & terrain | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 194 | `SpawnerFinder` | World scan & terrain | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 195 | `TrialChamberFinder` | World scan & terrain | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 196 | `VaultFinder` | World scan & terrain | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 197 | `StructureHintScanner` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 198 | `CaveEntranceFinder` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 199 | `SurfaceAnomalyScanner` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 200 | `TerrainAnomalyMap` | World scan & terrain | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 201 | `ChestClusterFinder` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 202 | `ShulkerClusterFinder` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 203 | `BarrelClusterFinder` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 204 | `HopperClusterFinder` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 205 | `FurnaceClusterFinder` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 201 | `ChestClusterFinder` | Storage analysis | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 202 | `ShulkerClusterFinder` | Storage analysis | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 203 | `BarrelClusterFinder` | Storage analysis | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 204 | `HopperClusterFinder` | Storage analysis | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 205 | `FurnaceClusterFinder` | Storage analysis | CODED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 206 | `StorageRoutePlanner` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 207 | `LootContainerTracker` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 208 | `ContainerHistory` | Storage analysis | PLANNED | PENDING | PENDING | PENDING | PENDING | PENDING |
