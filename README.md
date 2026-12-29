@@ -78,8 +78,8 @@ The default ClickGUI is an original Meteor-inspired workspace: a vertical catego
 5. Build and tests are required for release candidates; in-game validation remains a separate gate.
 
 ## Current limitations
-- The default ClickGUI now has category navigation, search, a module browser and an editable settings panel. Numeric settings use draggable sliders; other typed settings can be cycled.
-- The new ClickGUI supports module search, category navigation, keybind editing, runtime error display, numeric sliders and setting cycling. Free-form text/list editors and per-setting layout customization remain pending.
+- The default ClickGUI has category navigation, search, a module browser and an editable settings panel. Numeric settings use draggable sliders; booleans/enums/multi-select settings can be cycled; text, lists, positions, ranges and colors use a text editor.
+- The new ClickGUI supports module search, category navigation, keybind editing, runtime error display, numeric sliders, setting cycling and text editing for string/list/position/range/color values. Specialized selector widgets and per-setting layout customization remain pending.
 - The HUD editor currently moves/resizes/hides two composite groups (Core and Telemetry). Independent per-element placement, styling and add/remove remain in progress.
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
 - 73 module entries currently have typed settings catalog definitions; the remaining inherited entries still need module-specific setting migration. Some source-only settings are not yet connected to runtime behavior.
