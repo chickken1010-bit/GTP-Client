@@ -11,7 +11,7 @@ final class ModuleSafetyPolicyTest {
         var modules = ModuleManager.all();
         Set<String> names = new HashSet<>();
         for (var module : modules) assertTrue(names.add(module.name), "Duplicate module: " + module.name);
-        assertEquals(179, modules.size());
+        assertEquals(172, modules.size());
     }
 
     @Test
@@ -42,7 +42,7 @@ final class ModuleSafetyPolicyTest {
 
     @Test
     void retiredPlaceholderAndDuplicateModulesAreAbsent() {
-        for (String retired : Set.of("WaypointDistanceHUD","WaypointBeam","WaypointArrivalAlert","WaypointDimensionFilter","WaypointColorTags","WaypointRoutePlanner","WaypointExport","WaypointImport","WaypointFolder","WaypointSearch","OreDensityAnalyzer","AncientDebrisFinder","DiamondVeinFinder","SpawnerFinder","TrialChamberFinder","VaultFinder","ChestClusterFinder","ShulkerClusterFinder","BarrelClusterFinder","HopperClusterFinder","FurnaceClusterFinder")) {
+        for (String retired : Set.of("WaypointDistanceHUD","WaypointBeam","WaypointArrivalAlert","WaypointDimensionFilter","WaypointColorTags","WaypointRoutePlanner","WaypointExport","WaypointImport","WaypointFolder","WaypointSearch","OreDensityAnalyzer","AncientDebrisFinder","DiamondVeinFinder","SpawnerFinder","TrialChamberFinder","VaultFinder","ChestClusterFinder","ShulkerClusterFinder","BarrelClusterFinder","HopperClusterFinder","FurnaceClusterFinder","Tracers","ItemESP","TargetESP","BlockHighlight","BurrowFinder","ChunkBorders","Waypoints")) {
             assertNull(ModuleManager.find(retired), "Retired module still registered: " + retired);
         }
     }
