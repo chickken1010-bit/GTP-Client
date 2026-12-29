@@ -90,4 +90,5 @@ Continue the user's own standalone client rather than the unrelated Alice premiu
 - AutoTPA requires exact whitelist matches; AutoSellMacro sends one validated configured command on enable; AntiTrap automatic pearl use defaults off.
 - Added persistent settings and ClickGUI controls for the new modules, plus /gtp tpa whitelist <names> and /gtp sell set <command> configuration commands.
 - Bumped mod version to 1.1.0 and changed the CI registry assertion/install notes to 82 modules.
-- Build and JUnit verification for this new commit are pending; physical Zalith/Android runtime remains untested.
+- GitHub Actions run #592 passed: Gradle build, JUnit tests, standalone JAR checks and artifact upload all succeeded. The artifact contains all 82 modules; JAR size 89,976 bytes and SHA-256 aedea6ee3f103e3bf0a1fd1d63558d850901be1e3fdc6059a833b36efc5f68b0.
+- Follow-up build #600 was started for the final version-label-only source edits. The verified #592 artifact contains the complete module behavior and validation tests. Physical Zalith/Android runtime remains untested.
