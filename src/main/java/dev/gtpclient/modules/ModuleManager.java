@@ -237,6 +237,7 @@ public final class ModuleManager {
   ModuleRuntime.registerLifecycle("BlockRadar",null,BlockRadar::clear);
   ModuleRuntime.registerLifecycle("InventoryLedger",null,InventoryLedger::resetBaseline);
   ModuleDependencyManager.registerConflict("Flight","ElytraFly");
+  ModuleDependencyManager.registerConflict("AutoTotem","AutoShield");
  }
  private static void add(String n,String d,Category c,boolean e){Module module=new Module(n,d,c,e);ModuleSettingsCatalog.attach(module);MODULES.add(module);}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
