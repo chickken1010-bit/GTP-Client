@@ -25,10 +25,12 @@ public abstract class EntityRenderDispatcherMixin {
     @Inject(method = "render(Lnet/minecraft/entity/Entity;DDDFFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V", at = @At("HEAD"))
     private void gtp$beginThroughWallRender(Entity entity, double x, double y, double z, float yaw, float tickDelta,
                                              MatrixStack matrices, VertexConsumerProvider consumers, int light, CallbackInfo ci) {
-        boolean through = entity instanceof PlayerEntity
-            && entity != MinecraftClient.getInstance().player
-            && ModuleManager.on("PlayerESP")
-            && PerformanceSettings.throughWallPlayers;
+        boolean otherPlayer = entity instanceof PlayerEntity && entity != MinecraftClient.getInstance().player;
+        boolean throughPlayer = otherPlayer && ModuleManager.on("PlayerESP")
+            && ModuleManager.settingValue("PlayerESP", "throughWalls", Boolean.class, PerformanceSettings.throughWallPlayers);
+        boolean throughEntity = !(entity instanceof PlayerEntity) && ModuleManager.on("EntityESP")
+            && ModuleManager.settingValue("EntityESP", "throughWalls", Boolean.class, false);
+        boolean through = throughPlayer || throughEntity;
         Deque<Boolean> stack = gtp$stack.get();
         stack.push(through);
         if (through) {
