@@ -8,7 +8,7 @@ public final class ModuleManager {
  public enum Category { COMBAT, MOVEMENT, PLAYER, RENDER, WORLD, EXPLOIT, MISC, AUTOMATION, HUD, UTILITY }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; public int keybindCode; public String lastError=""; public final List<ModuleSetting<?>> settings=new ArrayList<>(); Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} public void addSetting(ModuleSetting<?> setting){settings.add(setting);} public ModuleSetting<?> setting(String id){return settings.stream().filter(s->s.id().equals(id)).findFirst().orElse(null);} }
  private static final List<Module> MODULES=new ArrayList<>();
- private static final Set<String> SERVER_SAFE_BLOCKED=Set.of("KillAura","TriggerBot","AimAssist","AutoClicker","Criticals","Velocity","AutoWeapon","AutoShield","Speed","Jesus","ElytraFly","Flight","NoFall","Reach","Step","Parkour","AntiAFK","AutoFish","FastPlace","FastBreak","Timer","ChestStealer","AutoMend","AutoReplenish","AutoArmor","AutoTotem","PlayerESP","StorageESP","EntityESP","Tracers","ItemESP","TargetESP","BaseFinder","StashFinder","QuartzDetector","PortalFinder","NewChunks","BurrowFinder","HoleESP","BlockRadar"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
+ private static final Set<String> SERVER_SAFE_EXCEPTIONS=Set.of("ServerSafe","InventoryLedger","ChatMentionAlert","ChatKeywordAlert"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false; private static float oldTickRate=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0;
  static {
   // Independent client catalogue. Add new features here or through isolated feature packs.
   add("AutoTotem","Equip offhand totem with configurable delay",Category.COMBAT,false);
@@ -240,9 +240,17 @@ public final class ModuleManager {
  }
  private static void add(String n,String d,Category c,boolean e){Module module=new Module(n,d,c,e);ModuleSettingsCatalog.attach(module);MODULES.add(module);}
  public static List<Module> all(){return MODULES;} public static Module find(String n){return MODULES.stream().filter(m->m.name.equals(n)).findFirst().orElse(null);}
- public static boolean on(String n){Module m=find(n);if(m==null||!m.enabled)return false;return !(onRaw("ServerSafe")&&SERVER_SAFE_BLOCKED.contains(n));}
+ public static boolean on(String n){Module m=find(n);if(m==null||!m.enabled)return false;return !onRaw("ServerSafe")||isServerSafeAllowed(m);}
+ private static boolean isServerSafeAllowed(Module m){return m.category==Category.HUD||SERVER_SAFE_EXCEPTIONS.contains(m.name);}
+ public static boolean isServerSafeAllowed(String name){Module m=find(name);return m!=null&&isServerSafeAllowed(m);}
  private static boolean onRaw(String n){Module m=find(n);return m!=null&&m.enabled;}
- public static void toggle(String n){Module m=find(n);if(m==null)return;if(!m.enabled){String conflict=ModuleDependencyManager.conflictFor(n);if(conflict!=null){m.lastError=conflict;MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+conflict),false);return;}}ModuleRuntime.transition(m,!m.enabled);ConfigManager.save();}
+ public static void toggle(String n){Module m=find(n);if(m==null)return;
+  if(!m.enabled&&onRaw("ServerSafe")&&!isServerSafeAllowed(m)){m.lastError="Blocked by ServerSafe: this module is not in the passive HUD/local-utility allowlist.";MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+m.lastError),false);return;}
+  if(!m.enabled){String conflict=ModuleDependencyManager.conflictFor(n);if(conflict!=null){m.lastError=conflict;MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+conflict),false);return;}}
+  ModuleRuntime.transition(m,!m.enabled);
+  if(m.name.equals("ServerSafe")&&m.enabled){for(Module active:MODULES)if(active.enabled&&!isServerSafeAllowed(active))ModuleRuntime.transition(active,false);}
+  ConfigManager.save();
+ }
  public static <T> T settingValue(String module,String id,Class<T> type,T fallback){Module m=find(module);if(m==null)return fallback;ModuleSetting<?> raw=m.setting(id);if(raw==null)return fallback;Object value=raw.value();return type.isInstance(value)?type.cast(value):fallback;}
  public static void tick(MinecraftClient client){
   PerformanceFeatures.tick(client);
