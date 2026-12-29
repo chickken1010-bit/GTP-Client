@@ -10,7 +10,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current implementation state
 - New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 200 registered module names (190 previous entries plus 10 navigation entries). The 10 navigation entries are catalogue registrations only; they do not yet claim runtime behavior. Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- 179 active module names after pruning 21 registry-only or overlapping entries. Registration is not a completion claim: each active module still requires a runtime, meaningful settings, cleanup and tests.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
@@ -56,7 +56,7 @@ PlayerPoseHUD, WorldLightHUD, NearbyHostileCountHUD and NearbyPassiveCountHUD ad
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
 
-The default ClickGUI is now a dense module-card grid inspired by the supplied sketch: a full-width title bar, category strip, search field and multi-column module tiles. Left-click toggles; right-click opens module details. The former floating-window GUI remains in source but is no longer the default.
+The default ClickGUI is an original Meteor-inspired workspace: a vertical category rail, searchable module browser and dedicated live-settings panel. It is responsive, uses an independent BảoPlusClient visual identity and has no Meteor runtime or code dependency. Left-click toggles; right-click opens settings.
 
 ## Profile commands
 - `/bao profile list` — list saved profiles.
@@ -75,15 +75,15 @@ The default ClickGUI is now a dense module-card grid inspired by the supplied sk
 2. Client-side rendering and analysis may only use data known to the client.
 3. Movement/combat interactions remain subject to server authority and server rules.
 4. Feature packs should register independently; growing the catalogue must not require rewriting the registry.
-5. Do not run a build unless the user explicitly asks. Source review and documentation can proceed without producing a JAR.
+5. Build and tests are required for release candidates; in-game validation remains a separate gate.
 
 ## Current limitations
-- The new default ClickGUI uses a responsive multi-column module grid, category filters, search, enabled-state accents and a details panel. Per-setting editing and persistent grid layout are still pending in this new view.
+- The default ClickGUI now has category navigation, search, a module browser and an editable settings panel. Numeric settings use draggable sliders; other typed settings can be cycled.
 - The GUI theme editor supports palette, text color, panel/background opacity, window spacing/scale, shadows, hover highlight, borders and a toggleable entrance fade. The ClickGUI supports drag-to-scroll gestures on module lists and drag-adjustable numeric sliders, alongside window move/resize. Font replacement and rounded corners are not implemented yet.
 - The HUD editor currently moves/resizes/hides two composite groups (Core and Telemetry). Independent per-element placement, styling and add/remove remain in progress.
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
 - 73 module entries currently have typed settings catalog definitions; the remaining inherited entries still need module-specific setting migration. Some source-only settings are not yet connected to runtime behavior.
-- The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations. The latest 10 navigation additions are registered only, with no dedicated runtime handlers yet.
+- The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations. The 21 removed entries were registry-only navigation stubs or overlapping world scanners; they are not included in the active module list.
 - No Gradle build, JAR packaging or in-game test has been run for this work, by instruction.
 
 ## Research references
