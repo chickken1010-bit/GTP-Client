@@ -44,3 +44,176 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 21
     options.encoding = "UTF-8"
 }
+
+
+import java.awt.BasicStroke
+import java.awt.Color
+import java.awt.GradientPaint
+import java.awt.LinearGradientPaint
+import java.awt.RadialGradientPaint
+import java.awt.RenderingHints
+import java.awt.geom.Ellipse2D
+import java.awt.geom.Path2D
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+import java.util.Random
+
+// Generate an original high-resolution anime companion illustration at build time.
+// Keeping the artwork as a generated resource avoids network access at game runtime.
+def portraitResources = layout.buildDirectory.dir("generated/resources/animePortrait")
+sourceSets.main.resources.srcDir(portraitResources)
+
+tasks.register("generateAnimePortrait") {
+    outputs.file(portraitResources.map { it.file("assets/baoplusclient/textures/gui/luna.png") })
+    doLast {
+        int w = 1024, h = 1536
+        def image = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB)
+        def g = image.createGraphics()
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+        g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+        g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE)
+        g.paint = new RadialGradientPaint(510f, 560f, 1120f,
+                [0f, 0.55f, 1f] as float[],
+                [new Color(104, 93, 177), new Color(35, 42, 86), new Color(12, 17, 39)] as Color[])
+        g.fillRect(0, 0, w, h)
+        def path = { double... p ->
+            def q = new Path2D.Double()
+            q.moveTo(p[0], p[1])
+            for (int i=2; i<p.length; i+=2) q.lineTo(p[i],p[i+1])
+            q.closePath()
+            q
+        }
+        def curve = { Closure c ->
+            def q = new Path2D.Double()
+            c.call(q)
+            q
+        }
+        def fill = { Shape s, Paint paint -> g.paint=paint; g.fill(s) }
+        def line = { Shape s, Color color, float width ->
+            g.paint=color; g.stroke=new BasicStroke(width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND); g.draw(s)
+        }
+        // Stars, soft bokeh and petals.
+        def random = new Random(73129L)
+        for (int i=0; i<180; i++) {
+            int x=random.nextInt(w), y=random.nextInt(h), r=1+random.nextInt(5)
+            g.color = new Color(190, 198, 255, 35+random.nextInt(100))
+            g.fill(new Ellipse2D.Double(x-r,y-r,r*2,r*2))
+        }
+        for (int i=0; i<28; i++) {
+            double x=30+random.nextInt(964), y=70+random.nextInt(1400)
+            g.paint=new GradientPaint((float)x,(float)y,new Color(255,190,225,150),(float)(x+45),(float)(y+65),new Color(160,160,255,15))
+            g.fill(new Ellipse2D.Double(x,y,22,58))
+        }
+
+        // Hair mass behind the shoulders.
+        def backHair=curve { q ->
+            q.moveTo(205,720); q.curveTo(115,500,95,205,310,105)
+            q.curveTo(420,30,690,35,810,160); q.curveTo(970,300,940,560,865,790)
+            q.curveTo(930,970,920,1190,810,1340); q.lineTo(215,1340)
+            q.curveTo(105,1160,95,920,205,720); q.closePath()
+        }
+        fill(backHair,new GradientPaint(180,100,new Color(31,26,72),850,1300,new Color(10,15,43)))
+        line(backHair,new Color(9,10,30),18f)
+        // Long side locks.
+        fill(curve { q -> q.moveTo(245,280); q.curveTo(110,450,150,900,80,1280); q.curveTo(210,1210,315,940,330,650); q.closePath() },
+             new GradientPaint(130,300,new Color(68,67,132),290,1100,new Color(15,22,63)))
+        fill(curve { q -> q.moveTo(770,220); q.curveTo(920,430,820,930,960,1260); q.curveTo(810,1230,730,960,720,650); q.closePath() },
+             new GradientPaint(760,200,new Color(86,78,154),900,1200,new Color(13,18,52)))
+        // Neck and clothing.
+        fill(new Ellipse2D.Double(430,830,190,260),new GradientPaint(430,850,new Color(255,218,215),610,1080,new Color(210,143,161)))
+        def shoulders=curve { q ->
+            q.moveTo(505,1010); q.curveTo(340,1000,180,1080,90,1330)
+            q.lineTo(65,1536); q.lineTo(960,1536); q.lineTo(930,1320)
+            q.curveTo(850,1090,690,1000,545,1010); q.closePath()
+        }
+        fill(shoulders,new GradientPaint(140,1040,new Color(48,68,125),850,1500,new Color(16,28,66)))
+        line(shoulders,new Color(10,14,38),20f)
+        // Collar and ribbon.
+        fill(path(355,1080,510,1180,665,1080,610,1300,510,1350,410,1300),new Color(235,239,255))
+        line(path(355,1080,510,1180,665,1080,610,1300,510,1350,410,1300),new Color(36,43,91),9f)
+        fill(path(510,1170,425,1250,475,1350,510,1320,545,1350,595,1250),new Color(203,122,207))
+        line(path(510,1170,425,1250,475,1350,510,1320,545,1350,595,1250),new Color(70,43,112),8f)
+        // Face shape.
+        def face=curve { q ->
+            q.moveTo(300,420); q.curveTo(315,245,700,230,735,430)
+            q.curveTo(760,700,650,930,520,960); q.curveTo(385,940,280,710,300,420); q.closePath()
+        }
+        fill(face,new GradientPaint(300,400,new Color(255,232,225),700,930,new Color(238,177,187)))
+        line(face,new Color(68,40,70),13f)
+        // Ears.
+        fill(new Ellipse2D.Double(260,580,80,135),new Color(244,187,193))
+        fill(new Ellipse2D.Double(690,580,80,135),new Color(244,187,193))
+        // Eyes: large anime-style eyes with layered iris, pupil and highlights.
+        for (int side=0; side<2; side++) {
+            double cx=405+side*210, cy=630
+            def eye=curve { q ->
+                q.moveTo(cx-82,cy); q.quadTo(cx,cy-78,cx+82,cy)
+                q.quadTo(cx,cy+73,cx-82,cy); q.closePath()
+            }
+            fill(eye, new Color(255,250,255))
+            line(eye,new Color(53,35,70),10f)
+            fill(new Ellipse2D.Double(cx-42,cy-48,84,100),new GradientPaint((float)cx,(float)cy-48,new Color(120,202,255),(float)cx,(float)cy+60,new Color(56,76,176)))
+            fill(new Ellipse2D.Double(cx-22,cy-12,44,68),new Color(21,28,67))
+            fill(new Ellipse2D.Double(cx-26,cy-35,25,25),new Color(255,255,255,245))
+            fill(new Ellipse2D.Double(cx+13,cy+17,13,13),new Color(210,242,255,230))
+            def lashes=curve { q -> q.moveTo(cx-85,cy-4); q.quadTo(cx-20,cy-95,cx+72,cy-12) }
+            line(lashes,new Color(38,25,59),16f)
+            for (int k=0;k<4;k++) line(curve { q -> q.moveTo(cx-52+k*25,cy-48-k*4); q.lineTo(cx-62+k*25,cy-72-k*4) },new Color(39,28,60),5f)
+            line(curve { q -> q.moveTo(cx-54,cy-115); q.quadTo(cx,cy-145,cx+58,cy-112) },new Color(69,44,83),9f)
+        }
+        // Nose, mouth and blush.
+        line(curve { q -> q.moveTo(515,690); q.quadTo(500,740,520,746) },new Color(194,116,145),5f)
+        line(curve { q -> q.moveTo(475,805); q.quadTo(520,840,565,805) },new Color(155,63,103),7f)
+        g.color=new Color(245,117,158,65)
+        g.fill(new Ellipse2D.Double(330,740,120,45)); g.fill(new Ellipse2D.Double(585,740,120,45))
+        // Forehead fringe and crown.
+        def fringe=curve { q ->
+            q.moveTo(245,510); q.curveTo(195,250,325,80,530,100)
+            q.curveTo(760,80,850,270,780,520)
+            q.curveTo(700,430,670,330,635,275)
+            q.curveTo(600,390,560,430,530,455)
+            q.curveTo(525,340,500,285,470,250)
+            q.curveTo(440,400,370,470,310,500); q.closePath()
+        }
+        fill(fringe,new GradientPaint(260,130,new Color(47,43,101),760,500,new Color(12,20,57)))
+        line(fringe,new Color(8,12,35),17f)
+        // Hair shine strands.
+        for (int i=0;i<9;i++) {
+            int x=300+i*55
+            line(curve { q -> q.moveTo(x,170); q.curveTo(x-50,300,x+20,400,x-25,485) },
+                 new Color(153,174,255,95),5f)
+        }
+        line(curve { q -> q.moveTo(205,400); q.curveTo(130,680,220,980,170,1170) },new Color(130,146,237,130),9f)
+        line(curve { q -> q.moveTo(820,360); q.curveTo(900,650,810,930,890,1130) },new Color(145,153,255,120),9f)
+        // Hair clips and small flower.
+        for (int i=0;i<3;i++) {
+            g.color=new Color(255,192,225)
+            g.fill(new Ellipse2D.Double(700+i*18,420+i*4,14,34))
+        }
+        for (int i=0;i<5;i++) {
+            double a=i*Math.PI*2/5
+            g.color=new Color(255,219,239,220)
+            g.fill(new Ellipse2D.Double(780+Math.cos(a)*24,320+Math.sin(a)*24,24,24))
+        }
+        g.color=new Color(255,224,156); g.fill(new Ellipse2D.Double(793,333,20,20))
+        // Fine ornamental border.
+        g.color=new Color(215,198,255,115); g.stroke=new BasicStroke(3f)
+        g.drawRoundRect(28,28,w-56,h-56,42,42)
+        g.dispose()
+
+        // Fine print-like grain prevents flat gradients and preserves rich tonal detail.
+        for (int y=0; y<h; y++) for (int x=0; x<w; x++) {
+            int rgb=image.getRGB(x,y), n=random.nextInt(9)-4
+            int r=Math.max(0,Math.min(255,((rgb>>16)&255)+n))
+            int gr=Math.max(0,Math.min(255,((rgb>>8)&255)+n))
+            int b=Math.max(0,Math.min(255,(rgb&255)+n))
+            image.setRGB(x,y,(r<<16)|(gr<<8)|b)
+        }
+        File out = portraitResources.get().file("assets/baoplusclient/textures/gui/luna.png").get().asFile
+        out.parentFile.mkdirs()
+        ImageIO.write(image, "png", out)
+        if (out.length() < 1048576L) throw new GradleException("Generated anime portrait must be a real >1 MiB image asset; got ${out.length()} bytes")
+        logger.lifecycle("Generated offline anime portrait: ${out.length()} bytes (${w}x${h})")
+    }
+}
+processResources.dependsOn(tasks.named("generateAnimePortrait"))
