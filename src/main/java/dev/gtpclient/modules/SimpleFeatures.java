@@ -75,7 +75,8 @@ public final class SimpleFeatures {
    }
   }else auraWait=0;
  }
- public static void cleanup(MinecraftClient mc){restoreInventoryMove(mc);restoreAutoWalk(mc);restoreSafeWalk(mc);if(originalFov>=0){mc.options.getFov().setValue((int)originalFov);originalFov=-1.0;}}\n private static void restoreSafeWalk(MinecraftClient mc){if(!safeWalkForced)return;if(mc.player!=null)mc.player.setSneaking(safeWalkOriginalSneaking||mc.options.sneakKey.isPressed()||ModuleManager.on("AutoSneak"));safeWalkForced=false;safeWalkOriginalSneaking=false;}
+ public static void cleanup(MinecraftClient mc){restoreInventoryMove(mc);restoreAutoWalk(mc);restoreSafeWalk(mc);if(originalFov>=0){mc.options.getFov().setValue((int)originalFov);originalFov=-1.0;}}
+ private static void restoreSafeWalk(MinecraftClient mc){if(!safeWalkForced)return;if(mc.player!=null)mc.player.setSneaking(safeWalkOriginalSneaking||mc.options.sneakKey.isPressed()||ModuleManager.on("AutoSneak"));safeWalkForced=false;safeWalkOriginalSneaking=false;}
  private static void restoreInventoryMove(MinecraftClient mc){if(!inventoryMoveWasApplied||inventoryMoveOriginal==null)return;mc.options.forwardKey.setPressed(inventoryMoveOriginal[0]);mc.options.leftKey.setPressed(inventoryMoveOriginal[1]);mc.options.backKey.setPressed(inventoryMoveOriginal[2]);mc.options.rightKey.setPressed(inventoryMoveOriginal[3]);mc.options.jumpKey.setPressed(inventoryMoveOriginal[4]);mc.options.sneakKey.setPressed(inventoryMoveOriginal[5]);inventoryMoveWasApplied=false;inventoryMoveOriginal=null;}
  private static void restoreAutoWalk(MinecraftClient mc){if(!autoWalkWasOn)return;mc.options.forwardKey.setPressed(autoWalkOriginalForward);autoWalkWasOn=false;}
  private static boolean valid(PlayerEntity p,LivingEntity e,double range){return e!=p&&e.isAlive()&&!e.isRemoved()&&p.squaredDistanceTo(e)<=range*range;}
