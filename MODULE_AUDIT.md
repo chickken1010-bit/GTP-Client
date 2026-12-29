@@ -154,7 +154,7 @@ A module is complete only when:
 
 ## Current honest state
 
-- 132 module registrations are present. This is a registry count, not a claim that every inherited feature has passed a new audit.
+- 172 unique module registrations are present. This is a registry count, not a claim that every inherited feature has passed a new audit.
 - First-party feature work includes BlockRadar (loaded-chunk scan), InventoryLedger (local inventory deltas), RouteRecorder (bounded movement CSV), ChunkVisitLog (explored chunk CSV), HUD telemetry, alerts and diagnostics.
 - Typed settings, per-module keybinds, numeric sliders, text/selector editing, conditional visibility, nested-setting traversal, JSON profiles, draggable ClickGUI windows and a basic HUD group editor are present.
 - Inherited entries still require individual behavior, cleanup and settings audits. Some first-party modules are source-complete but uncompiled and untested.
@@ -182,3 +182,4 @@ A module is complete only when:
 | HUD | WorldLightHUD | Display sky and block light | First-party implementation in this branch; build/runtime unverified |
 | HUD | NearbyHostileCountHUD | Count hostile entities in range | First-party implementation in this branch; build/runtime unverified |
 | HUD | NearbyPassiveCountHUD | Count passive entities in range | First-party implementation in this branch; build/runtime unverified |
+\n\n## Verified correction — 2026-12-30\n- Registry count: 172 unique names, confirmed by parsing `ModuleManager` and the `ModuleSafetyPolicyTest` assertion. Earlier 132/149 counts in this file were stale and are superseded.\n- The module source directory contains 36 Java files, many of which are shared feature services rather than one class per module. Do not describe the registry as 172 independent implementations.\n- GitHub Actions run #652 for commit `026c5c8` passed the Gradle build, tests, standalone JAR verification and artifact upload.\n- Live Minecraft behavior, GUI appearance, PvP performance, Totem timing and Android/Zalith compatibility remain NOT TESTED.\n
