@@ -11,7 +11,7 @@ import java.util.Set;
 /** Bounded scanner for common 1x1 bedrock/obsidian safe holes near the player. */
 public final class WorldFeatures {
     private static final Set<BlockPos> HOLES = new LinkedHashSet<>();
-    public static int holeRadius = 8;
+    public static int holeRadius = 8; private static int maxResults = 256;
     private static int lastScan = Integer.MIN_VALUE;
     private static net.minecraft.world.World lastWorld;
 
@@ -28,7 +28,10 @@ public final class WorldFeatures {
             lastWorld = mc.world;
             lastScan = Integer.MIN_VALUE;
         }
-        if (mc.player.age - lastScan < 10) return;
+        int scanInterval = ModuleManager.settingValue("HoleESP", "scanInterval", Integer.class, 10);
+        holeRadius = ModuleManager.settingValue("HoleESP", "radius", Integer.class, holeRadius);
+        maxResults = ModuleManager.settingValue("HoleESP", "maxResults", Integer.class, maxResults);
+        if (mc.player.age - lastScan < Math.max(2, scanInterval)) return;
         lastScan = mc.player.age;
         HOLES.clear();
         BlockPos center = mc.player.getBlockPos();
@@ -38,7 +41,7 @@ public final class WorldFeatures {
         for (int x = center.getX() - radius; x <= center.getX() + radius; x++) {
             for (int z = center.getZ() - radius; z <= center.getZ() + radius; z++) {
                 for (int y = minY; y <= maxY; y++) {
-                    if (HOLES.size() >= 256) return;
+                    if (HOLES.size() >= Math.max(16, Math.min(512, maxResults))) return;
                     BlockPos feet = new BlockPos(x, y, z);
                     if (!mc.world.getBlockState(feet).isAir() || !mc.world.getBlockState(feet.up()).isAir()) continue;
                     if (!isSafe(mc.world.getBlockState(feet.down()).getBlock())) continue;
