@@ -2,11 +2,11 @@ package dev.gtpclient.integration;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
-import dev.gtpclient.gui.ClickGuiScreen;
+import dev.gtpclient.gui.GridGuiScreen;
 
 public final class GTPModMenu implements ModMenuApi {
     @Override
     public ConfigScreenFactory<?> getModConfigScreenFactory() {
-        return parent -> new ClickGuiScreen();
+        return parent -> new GridGuiScreen();
     }
 }
