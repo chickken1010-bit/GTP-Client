@@ -67,7 +67,7 @@ jobs:
           GTP Client Standalone for Minecraft 1.21.1
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
           Meteor Client is not required.
-          172 active module names after removing 21 catalogue-only or overlapping entries. Registration is not proof of completion; each module requires runtime, settings, cleanup and tests. 9 block scanners, 10 entity overlays and 10 loaded-chunk map overlays use dedicated bounded feature packs.
+          172 active module names after removing 28 catalogue-only, duplicate or unwired entries. Registration is not proof of completion; each module requires runtime, settings, cleanup and tests. 9 block scanners, 10 entity overlays and 10 loaded-chunk map overlays use dedicated bounded feature packs.
           Right Shift opens the module-grid ClickGUI with the original Luna pixel-art companion panel; enable Zoom and hold C.
           Optional compatible performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton.
           Optional Mod Menu 11.0.3 integration.
