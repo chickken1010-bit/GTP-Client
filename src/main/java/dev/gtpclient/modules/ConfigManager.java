@@ -94,7 +94,7 @@ public final class ConfigManager {
    p.setProperty("autotpa.limit",Integer.toString(ModuleSettings.autoTpaMaxPerMinute));
    p.setProperty("autosell.command",ModuleSettings.autoSellCommand);
    p.setProperty("antitrap.threshold",Integer.toString(ModuleSettings.antiTrapThreshold));
-   p.setProperty("antitrap.autpearl",Boolean.toString(ModuleSettings.antiTrapAutoPearl));
+   p.setProperty("antitrap.autopearl",Boolean.toString(ModuleSettings.antiTrapAutoPearl));
    p.setProperty("antitrap.cooldown",Integer.toString(ModuleSettings.antiTrapCooldown));
    p.setProperty("norenderparticles.minimal",Boolean.toString(ModuleSettings.noRenderParticlesMinimal));
    p.setProperty("entitycull.percent",Integer.toString(ModuleSettings.entityCullPercent));
