@@ -1,0 +1,118 @@
+package dev.gtpclient.modules;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.registry.Registries;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Bounded, client-side world intelligence scanners.
+ * Only inspects chunks already loaded by the client; it never requests hidden chunks.
+ */
+public final class WorldScanFeatures {
+    private static final String[] MODULES = {
+        "OreDensityAnalyzer", "AncientDebrisFinder", "DiamondVeinFinder", "SpawnerFinder",
+        "TrialChamberFinder", "VaultFinder", "ChestClusterFinder", "ShulkerClusterFinder",
+        "BarrelClusterFinder", "HopperClusterFinder", "FurnaceClusterFinder"
+    };
+    private static final Map<String, ScanState> STATES = new LinkedHashMap<>();
+
+    private static final class ScanState {
+        World world;
+        int centerX, centerY, centerZ, radius, vertical, cursor, lastCompletedAge;
+        final Set<BlockPos> results = new LinkedHashSet<>();
+    }
+
+    private WorldScanFeatures() {}
+
+    public static void tick(MinecraftClient mc) {
+        if (mc.player == null || mc.world == null) {
+            clearAll();
+            return;
+        }
+        for (String module : MODULES) {
+            if (!ModuleManager.on(module)) {
+                ScanState old = STATES.remove(module);
+                if (old != null) old.results.clear();
+                continue;
+            }
+            ScanState state = STATES.computeIfAbsent(module, ignored -> new ScanState());
+            int radius = ModuleManager.settingValue(module, "radius", Integer.class, 24);
+            int vertical = ModuleManager.settingValue(module, "verticalRange", Integer.class, 32);
+            int interval = ModuleManager.settingValue(module, "scanInterval", Integer.class, 10);
+            int cap = ModuleManager.settingValue(module, "maxResults", Integer.class, 128);
+            if (state.world != mc.world || Math.abs(state.centerX - mc.player.getBlockX()) > Math.max(4, radius / 2)
+                || Math.abs(state.centerZ - mc.player.getBlockZ()) > Math.max(4, radius / 2)
+                || Math.abs(state.centerY - mc.player.getBlockY()) > Math.max(4, vertical / 2)
+                || state.radius != radius || state.vertical != vertical) {
+                reset(state, mc, radius, vertical);
+            }
+            int total = (radius * 2 + 1) * (radius * 2 + 1) * (vertical * 2 + 1);
+            if (state.cursor >= total) {
+                if (mc.player.age - state.lastCompletedAge < interval) continue;
+                state.results.clear();
+                state.cursor = 0;
+            }
+            int budget = 256;
+            while (budget-- > 0 && state.cursor < total && state.results.size() < cap) {
+                int index = state.cursor++;
+                int width = radius * 2 + 1;
+                int height = vertical * 2 + 1;
+                int x = state.centerX - radius + index / (width * height);
+                int z = state.centerZ - radius + (index / height) % width;
+                int y = state.centerY - vertical + index % height;
+                if (y < mc.world.getBottomY() || y >= mc.world.getTopY()) continue;
+                if (!mc.world.getChunkManager().isChunkLoaded(x >> 4, z >> 4)) continue;
+                Block block = mc.world.getBlockState(new BlockPos(x, y, z)).getBlock();
+                if (matches(module, block)) state.results.add(new BlockPos(x, y, z).toImmutable());
+            }
+            if (state.cursor >= total) state.lastCompletedAge = mc.player.age;
+        }
+    }
+
+    private static void reset(ScanState state, MinecraftClient mc, int radius, int vertical) {
+        state.world = mc.world;
+        state.centerX = mc.player.getBlockX();
+        state.centerY = mc.player.getBlockY();
+        state.centerZ = mc.player.getBlockZ();
+        state.radius = radius;
+        state.vertical = vertical;
+        state.cursor = 0;
+        state.lastCompletedAge = Integer.MIN_VALUE / 2;
+        state.results.clear();
+    }
+
+    private static boolean matches(String module, Block block) {
+        if (module.equals("AncientDebrisFinder")) return block == Blocks.ANCIENT_DEBRIS;
+        if (module.equals("DiamondVeinFinder")) return block == Blocks.DIAMOND_ORE || block == Blocks.DEEPSLATE_DIAMOND_ORE;
+        if (module.equals("SpawnerFinder")) return block == Blocks.SPAWNER;
+        if (module.equals("TrialChamberFinder")) return block == Blocks.TRIAL_SPAWNER || block == Blocks.VAULT;
+        if (module.equals("VaultFinder")) return block == Blocks.VAULT;
+        if (module.equals("ChestClusterFinder")) return block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST;
+        if (module.equals("BarrelClusterFinder")) return block == Blocks.BARREL;
+        if (module.equals("HopperClusterFinder")) return block == Blocks.HOPPER;
+        if (module.equals("FurnaceClusterFinder")) return block == Blocks.FURNACE || block == Blocks.BLAST_FURNACE || block == Blocks.SMOKER;
+        var id = Registries.BLOCK.getId(block);
+        if (module.equals("ShulkerClusterFinder")) return id.getPath().endsWith("_shulker_box");
+        if (module.equals("OreDensityAnalyzer")) return id.getPath().endsWith("_ore") || block == Blocks.ANCIENT_DEBRIS;
+        return false;
+    }
+
+    public static Set<BlockPos> results(String module) {
+        ScanState state = STATES.get(module);
+        return state == null ? Set.of() : Collections.unmodifiableSet(state.results);
+    }
+
+    public static void clearAll() {
+        for (ScanState state : STATES.values()) state.results.clear();
+        STATES.clear();
+    }
+}
