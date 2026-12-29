@@ -88,7 +88,7 @@ public final class GridGuiScreen extends Screen {
         drawWrapped(ctx,m.description,x+10,y+62,w-20,4);
         int yy=y+120;
         for(ModuleSetting<?> s:m.settings){if(yy>y+h-28)break;if(s.visible()){ctx.fill(x+8,yy-3,x+w-8,yy+16,0xFF253448);ctx.drawTextWithShadow(textRenderer,Text.literal(s.label()+": "+s.displayValue()),x+14,yy+2,0xFFE2EAF4);yy+=21;}}
-        ctx.drawTextWithShadow(textRenderer,Text.literal("LMB: toggle  •  ESC/RMB: back"),x+10,y+h-15,0xFF9EADC1);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("LMB/RMB: change setting  •  Header: toggle  •  ESC: back"),x+10,y+h-15,0xFF9EADC1);
     }
     private void drawWrapped(DrawContext ctx,String value,int x,int y,int max,int maxLines){
         StringBuilder line=new StringBuilder();int row=0;
@@ -96,7 +96,26 @@ public final class GridGuiScreen extends Screen {
         if(!line.isEmpty()&&row<maxLines)ctx.drawTextWithShadow(textRenderer,Text.literal(line.toString()),x,y+row*11,0xFFCBD6E4);
     }
     @Override public boolean mouseClicked(double mx,double my,int button){
-        if(selected!=null){if(button==0){ModuleManager.toggle(selected);ConfigManager.save();return true;}selected=null;return true;}
+        if(selected!=null){
+            ModuleManager.Module detail=ModuleManager.find(selected);
+            if(detail!=null){
+                int panelW=Math.min(360,width-36),panelH=Math.min(260,height-60),panelX=(width-panelW)/2,panelY=(height-panelH)/2;
+                int rowY=panelY+120;
+                for(ModuleSetting<?> setting:detail.settings){
+                    if(!setting.visible())continue;
+                    if(rowY>panelY+panelH-28)break;
+                    if(mx>=panelX+8&&mx<panelX+panelW-8&&my>=rowY-3&&my<rowY+16){
+                        if(button==0)setting.cycle(1);
+                        else if(button==1)setting.cycle(-1);
+                        ConfigManager.save();
+                        return true;
+                    }
+                    rowY+=21;
+                }
+                if(button==0&&mx>=panelX&&mx<=panelX+panelW&&my>=panelY&&my<panelY+28){ModuleManager.toggle(selected);ConfigManager.save();return true;}
+            }
+            selected=null;return true;
+        }
         int x=PAD,y=20,w=width-PAD*2;
         if(my>=y+HEADER&&my<y+HEADER+25){String[] tabs={"ALL","COMBAT","MOVEMENT","PLAYER","RENDER","WORLD","EXPLOIT","MISC","AUTOMATION","HUD","UTILITY"};int tx=x+8;for(int i=0;i<tabs.length;i++){int tw=textRenderer.getWidth(tabs[i])+14;if(mx>=tx&&mx<tx+tw){categoryIndex=i-1;scroll=0;return true;}tx+=tw+4;if(tx>x+w-75)break;}}
         int top=y+HEADER+31,bottom=y+height-40,listW=Math.max(150,w-142),cols=Math.max(1,Math.min(6,(listW-24)/(150+GAP))),tileW=(listW-24-(cols-1)*GAP)/cols;
