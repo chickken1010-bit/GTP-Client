@@ -85,7 +85,7 @@ public final class GridGuiScreen extends Screen {
             ctx.fill(cx,cy,cx+tileW,cy+TILE_H,m.enabled?0xFF153D3A:hover?0xFF263D5B:PANEL);
             ctx.fill(cx,cy,cx+3,cy+TILE_H,m.enabled?0xFF45E0B0:0xFF405A7B);
             ctx.drawTextWithShadow(textRenderer,Text.literal(fit(m.name,Math.max(8,(tileW-48)/6))),cx+10,cy+8,0xFFF4F7FF);
-            ctx.drawTextWithShadow(textRenderer,Text.literal(m.enabled?"ON":"OFF"),cx+tileW-29,cy+8,m.enabled?0xFF6FFFC4:0xFF8497B3);
+            ctx.drawTextWithShadow(textRenderer,Text.literal(planned?"SOON":m.enabled?"ON":"OFF"),cx+tileW-(planned?40:29),cy+8,planned?0xFFFFC27A:m.enabled?0xFF6FFFC4:0xFF8497B3);
             ctx.drawTextWithShadow(textRenderer,Text.literal(m.category.name()),cx+10,cy+25,0xFF9DB4D2);
             if(!m.settings.isEmpty())ctx.fill(cx+tileW-7,cy+25,cx+tileW-4,cy+28,PURPLE);
         }
