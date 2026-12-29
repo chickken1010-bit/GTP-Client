@@ -44,7 +44,7 @@ jobs:
           fi
           unzip -p "$JAR" fabric.mod.json | grep -q '"id": "gtpclient"'
           MODULE_COUNT="$(grep -c 'add("' src/main/java/dev/gtpclient/modules/ModuleManager.java)"
-          test "$MODULE_COUNT" -eq 73
+          test "$MODULE_COUNT" -eq 82
           echo "Verified standalone JAR, optional Mod Menu integration and $MODULE_COUNT modules."
       - name: Write install notes
         run: |
@@ -52,7 +52,7 @@ jobs:
           GTP Client Standalone for Minecraft 1.21.1
           Requirements: Minecraft Java 1.21.1, Fabric Loader 0.16.10+, Fabric API and Java 21.
           Meteor Client is not required.
-          73 module entries. Right Shift opens ClickGUI; enable Zoom and hold C.
+          82 module entries. Right Shift opens ClickGUI; enable Zoom and hold C.
           Optional compatible performance mods: Sodium, Lithium, FerriteCore, ImmediatelyFast, EntityCulling and Krypton.
           Optional Mod Menu 11.0.3 integration.
           Copy the JAR from build/libs into the instance mods folder.
