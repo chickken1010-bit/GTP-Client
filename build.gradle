@@ -155,7 +155,7 @@ tasks.register("generateAnimePortrait") {
             }
             fill(eye, new Color(255,250,255))
             line(eye,new Color(53,35,70),10f)
-            fill(new Ellipse2D.Double(cx-42,cy-48,84,100),new GradientPaint((float)cx,(float)cy-48,new Color(120,202,255),(float)cx,(float)cy+60,new Color(56,76,176)))
+            fill(new Ellipse2D.Double(cx-42,cy-48,84,100),new GradientPaint((float)cx,(float)(cy-48),new Color(120,202,255),(float)cx,(float)(cy+60),new Color(56,76,176)))
             fill(new Ellipse2D.Double(cx-22,cy-12,44,68),new Color(21,28,67))
             fill(new Ellipse2D.Double(cx-26,cy-35,25,25),new Color(255,255,255,245))
             fill(new Ellipse2D.Double(cx+13,cy+17,13,13),new Color(210,242,255,230))
