@@ -1,0 +1,50 @@
+# LION — GTP Client Standalone
+
+Project: personal Minecraft Java client for Minecraft 1.21.1  
+Repository: https://github.com/chickken1010-bit/GTP-Client  
+Working branch: `standalone-client`  
+Baseline commit: `52ac3dd5c9e08f325a7267ff540cf56e4857338d`  
+Baseline CI: Actions run #514 — success  
+Platform: Fabric client mod, Java 21; no Meteor dependency.
+
+## Mission
+
+Continue the user's own standalone client rather than the unrelated Alice premium-addon port. Prioritize a polished, responsive ClickGUI that remains usable on Android/Zalith-sized viewports, reliable module controls, settings persistence, clear mobile entry points, and honest build/runtime verification.
+
+## Baseline audit
+
+- Existing catalogue registers 73 module entries in `ModuleManager`.
+- Existing ClickGUI has a multi-column category grid, search, click-to-toggle, right-click settings, and wheel scrolling.
+- Narrow screens are forced to at least two columns; the current screen has no command-based GUI entry point, making the Right Shift binding awkward on a phone.
+- The settings view exposes controls for selected modules, but several displayed settings are not actually adjustable from the view.
+- `ConfigManager.load()` reads several performance/world fields that `save()` does not currently write, so those values do not persist reliably.
+- Build workflow verifies the standalone jar and module registry; its generated `INSTALL.txt` says 72 modules while the registry check and README say 73.
+- Latest successful baseline build is run #514 (2026-12-28); this proves compilation/package checks only, not in-game GUI rendering or Android runtime behavior.
+- No LION file existed on this branch before this task.
+
+## Implementation plan
+
+1. Add automated tests for responsive GUI layout helpers and scroll bounds; wire Gradle/GitHub Actions to execute tests.
+2. Improve ClickGUI layout for narrow/touch viewports and desktop, clarify active state, and make settings interactions match what the UI displays.
+3. Add `/gtp gui` so mobile users can open the interface without a keyboard shortcut.
+4. Make all settings loaded by ConfigManager persist when saved.
+5. Correct module-count metadata, update README/audit notes, and append per-commit progress here.
+6. Verify the final GitHub Actions build, unit tests, JAR metadata and artifact upload. Report physical-device testing separately; do not claim it was performed without an actual game session.
+
+## Constraints
+
+- Keep Minecraft target at 1.21.1, Fabric and Java 21.
+- Keep the standalone client independent of Meteor.
+- Do not bundle optional performance mods.
+- Do not claim server-side bypasses or behavior the client cannot enforce.
+- Each completed code change must have a corresponding GitHub commit and a note here.
+- No JAR or runtime claim without fresh evidence from the matching workflow/device test.
+
+## Work log
+
+### 2026-12-30 — Task opened
+
+- Confirmed the existing `standalone-client` branch is the correct personal client project.
+- Confirmed baseline commit `52ac3dd` and successful Actions run #514.
+- Audited current GUI, entrypoint, module registry, config persistence, and build workflow.
+- No source changes made yet.
