@@ -54,3 +54,10 @@ Continue the user's own standalone client rather than the unrelated Alice premiu
 - Added JUnit 5 test execution to Gradle and GitHub Actions.
 - First test workflow run #518 correctly stopped at test compilation, but exposed that the initial dependency insertion had matched the wrong branch-specific dependency block: JUnit itself was not on the test classpath. This was a build-configuration defect, not a GUI test result.
 - Added the JUnit Jupiter dependency to the actual standalone branch dependency block. The next CI run will now exercise the intended missing-layout-helper RED case before implementation.
+
+### 2026-12-30 — Responsive GUI tests (RED)
+
+- Added JUnit 5 and configured GitHub Actions to run `gradle clean test build --no-daemon`.
+- First run #518 failed because the initial dependency edit missed the standalone branch's actual dependency block; corrected by adding JUnit to the standalone dependency set.
+- Run #519 reached `:compileTestJava` and failed on the expected missing `ClickGuiLayout` class referenced by the narrow-screen, panel-width and scroll-bound tests. This is the intended RED result before implementation.
+- Implemented the layout helper, responsive GUI integration and touch entry points in the next commit.

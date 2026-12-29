@@ -346,3 +346,10 @@
 - Added optional Mod Menu 11.0.3 config-screen entrypoint; it remains an optional integration, not a mandatory runtime dependency.
 - All behavior remains client-side and limited to data/blocks/entities already loaded or supplied to the client; no server anti-cheat or anti-xray bypass is claimed.
 - CI builds and validates the standalone jar; physical-device runtime verification is still required on Zalith.
+
+## Chu kỳ 53 — Responsive ClickGUI / touch controls
+- [x] Bổ sung test layout cho màn hình hẹp, chiều rộng panel và giới hạn scroll; GitHub Actions chạy JUnit trước build.
+- [x] ClickGUI chuyển sang 1 cột trên viewport hẹp, nhiều cột hơn trên desktop; thêm trạng thái ON/OFF, số module đang bật theo category và điều hướng settings bằng nút chạm.
+- [x] Thêm lệnh `/gtp gui` để mở ClickGUI trên thiết bị không có phím Right Shift.
+- [x] Lưu đầy đủ các setting performance/world/module đã được load; sửa số module trong INSTALL từ 72 thành 73.
+- [ ] Cần kiểm tra GUI trực tiếp trong Zalith/Android; CI chỉ xác nhận compile, test helper và đóng gói JAR.

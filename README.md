@@ -10,9 +10,9 @@ Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend
 - Optional: Mod Menu 11.0.3 (adds a settings-screen entry)
 
 ## GUI controls
-- **Right Shift** opens/closes ClickGUI.
+- **Right Shift** opens/closes ClickGUI; use **`/gtp gui`** on touch-only devices.
 - **Left-click** a module to toggle it.
-- **Right-click** a module to open its settings.
+- **Right-click** a module or tap its **`>`** control to open settings.
 - **Escape** returns from settings or closes the GUI.
 - Search filters modules by name/description; mouse wheel scrolls.
 - Zoom: enable the Zoom module, then hold **C**.
@@ -55,7 +55,7 @@ HoleESP scans only a nearby loaded area for 1×1 holes with bedrock/obsidian flo
 ## Known limitations and testing
 - Speed, Reach, Flight, NoFall, Step, FastBreak, FastPlace, Timer and other movement/combat interactions remain subject to server authority. Multiplayer servers can correct or reject local changes.
 - AutoWeapon and AutoShield are simple client-side helpers, not a guaranteed PvP automation suite.
-- Some modules share scanner/render code; the menu count should not be read as 72 independent implementations.
+- Some modules share scanner/render code; the menu count should not be read as 73 independent implementations.
 - GitHub Actions verifies Java compilation, JAR metadata/classes, the 72-entry registry and artifact packaging.
 - Runtime testing on a physical Zalith/Android device has **not** been performed by CI. Input behavior, touch/scale and GPU rendering still need device testing.
 

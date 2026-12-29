@@ -39,6 +39,10 @@ public final class GTPClient implements ClientModInitializer {
      context.getSource().sendFeedback(Text.literal("GTP Client 1.1 | "+ModuleManager.all().size()+" modules | Right Shift opens ClickGUI"));
      return 1;
     })
+    .then(ClientCommandManager.literal("gui").executes(context -> {
+     MinecraftClient.getInstance().setScreen(new ClickGuiScreen());
+     return 1;
+    }))
     .then(ClientCommandManager.literal("waypoint")
      .then(ClientCommandManager.literal("add").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{
       boolean ok=WaypointManager.addCurrent(MinecraftClient.getInstance(),com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name"));

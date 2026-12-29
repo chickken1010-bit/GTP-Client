@@ -41,6 +41,25 @@ public final class ConfigManager {
    for(var m:ModuleManager.all())p.setProperty("module."+m.name,Boolean.toString(m.enabled));
    p.setProperty("autototem.delay",Integer.toString(AutoTotem.delayTicks));p.setProperty("basefinder.radius",Integer.toString(BaseFinder.radius));p.setProperty("basefinder.quartz",Integer.toString(BaseFinder.minQuartz));p.setProperty("basefinder.storage",Integer.toString(BaseFinder.minStorage));
    p.setProperty("timer.rate",Integer.toString(ModuleManager.timerRate));p.setProperty("autoclicker.delay",Integer.toString(SimpleFeatures.clickDelayTicks));p.setProperty("killaura.range",Integer.toString(SimpleFeatures.auraRange));p.setProperty("killaura.delay",Integer.toString(SimpleFeatures.auraDelay));p.setProperty("autoeat.hunger",Integer.toString(PlayerFeatures.hungerThreshold));
+   p.setProperty("performance.hideParticles",Boolean.toString(PerformanceSettings.hideParticles));
+   p.setProperty("performance.throughWallPlayers",Boolean.toString(PerformanceSettings.throughWallPlayers));
+   p.setProperty("performance.throughWallStorage",Boolean.toString(PerformanceSettings.throughWallStorage));
+   p.setProperty("performance.itemRange",Integer.toString(PerformanceSettings.itemRange));
+   p.setProperty("performance.itemClusterRadius",Integer.toString(PerformanceSettings.itemClusterRadius));
+   p.setProperty("performance.targetFps",Integer.toString(PerformanceSettings.targetFps));
+   p.setProperty("performance.minViewDistance",Integer.toString(PerformanceSettings.minViewDistance));
+   p.setProperty("performance.maxViewDistance",Integer.toString(PerformanceSettings.maxViewDistance));
+   p.setProperty("world.holeRadius",Integer.toString(WorldFeatures.holeRadius));
+   p.setProperty("aim.range",Integer.toString(ModuleSettings.aimRange));
+   p.setProperty("aim.strength",Integer.toString(ModuleSettings.aimStrength));
+   p.setProperty("trigger.range",Integer.toString(ModuleSettings.triggerRange));
+   p.setProperty("speed.boost",Integer.toString(ModuleSettings.speedBoost));
+   p.setProperty("elytra.boost",Integer.toString(ModuleSettings.elytraBoost));
+   p.setProperty("zoom.divisor",Integer.toString(ModuleSettings.zoomDivisor));
+   p.setProperty("shield.range",Integer.toString(ModuleSettings.autoShieldRange));
+   p.setProperty("esp.range",Integer.toString(ModuleSettings.espRange));
+   p.setProperty("chunk.radius",Integer.toString(ModuleSettings.chunkBorderRadius));
+   p.setProperty("durability.percent",Integer.toString(ModuleSettings.durabilityPercent));
    try(var out=Files.newOutputStream(f)){p.store(out,"GTP Client settings");}
   }catch(Exception ignored){}
  }

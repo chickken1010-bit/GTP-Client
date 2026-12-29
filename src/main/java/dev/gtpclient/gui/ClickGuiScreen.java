@@ -17,8 +17,8 @@ public final class ClickGuiScreen extends Screen {
     private static final int OUTER = 12;
     private static final int TOP = 18;
     private static final int HEADER = 22;
-    private static final int ROW = 17;
-    private static final int GAP = 5;
+    private static final int ROW = 21;
+    private static final int GAP = 7;
 
     private TextFieldWidget search;
     private int scroll;
@@ -31,7 +31,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     protected void init() {
-        int fieldWidth = Math.min(260, Math.max(130, width / 3));
+        int fieldWidth = Math.max(1, Math.min(260, width - OUTER * 2));
         search = new TextFieldWidget(textRenderer, OUTER, TOP + 25, fieldWidth, 18, Text.literal("Search"));
         search.setPlaceholder(Text.literal("Search modules..."));
         addDrawableChild(search);
@@ -46,30 +46,36 @@ public final class ClickGuiScreen extends Screen {
     }
 
     private int columns() {
-        return Math.max(2, Math.min(7, (width - OUTER * 2 + GAP) / 118));
+        return ClickGuiLayout.columns(width);
     }
 
     private int categoriesCount() { return ModuleManager.Category.values().length; }
 
     private int panelWidth() {
-        return (width - OUTER * 2 - GAP * (columns() - 1)) / columns();
+        return ClickGuiLayout.panelWidth(width, columns());
     }
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
-        ctx.fill(0, 0, width, height, 0x99070A10);
-        ctx.fill(OUTER, TOP, width - OUTER, height - OUTER, 0xFF151923);
-        ctx.fill(OUTER, TOP, width - OUTER, TOP + 21, 0xFF293348);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("GTP CLIENT  •  1.21.1"), OUTER + 8, TOP + 7, 0xFFFFFFFF);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("LMB: TOGGLE     RMB: SETTINGS"), OUTER + 150, TOP + 7, 0xFFD6DEEF);
+        ctx.fill(0, 0, width, height, 0xC9080D15);
+        ctx.fill(OUTER, TOP, width - OUTER, height - OUTER, 0xFF101722);
+        ctx.fill(OUTER, TOP, width - OUTER, TOP + 23, 0xFF202D3F);
+        ctx.fill(OUTER, TOP, width - OUTER, TOP + 2, 0xFF55C4FF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("GTP CLIENT"), OUTER + 8, TOP + 7, 0xFF70D3FF);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("MINECRAFT 1.21.1"), OUTER + 105, TOP + 7, 0xFFD5DFEE);
+        long enabledTotal = ModuleManager.all().stream().filter(module -> module.enabled).count();
+        String totalText = enabledTotal + " / " + ModuleManager.all().size() + " ACTIVE";
+        ctx.drawTextWithShadow(textRenderer, Text.literal(totalText),
+            width - OUTER - textRenderer.getWidth(totalText) - 8, TOP + 7, 0xFF9FE7C2);
         super.render(ctx, mouseX, mouseY, delta);
 
         int cols = columns();
         int pw = panelWidth();
-        int contentTop = TOP + 66;
+        int contentTop = TOP + 55;
         int contentBottom = height - 34;
         int groupCount = (categoriesCount() + cols - 1) / cols;
-        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
+        int availableHeight = Math.max(1, contentBottom - contentTop - GAP * (groupCount - 1));
+        int panelHeight = Math.max(84, availableHeight / Math.max(1, groupCount));
         ModuleManager.Category[] categories = ModuleManager.Category.values();
 
         for (int i = 0; i < categories.length; i++) {
@@ -79,40 +85,69 @@ public final class ClickGuiScreen extends Screen {
             int y = contentTop + rowGroup * (panelHeight + GAP) - scroll;
             if (y > contentBottom || y + panelHeight < contentTop) continue;
 
-            ctx.fill(x, y, x + pw, y + panelHeight, 0xFF202633);
-            ctx.fill(x, y, x + pw, y + HEADER, 0xFF344158);
-            ctx.drawTextWithShadow(textRenderer, Text.literal(categories[i].name()), x + 6, y + 7, 0xFFFFFFFF);
+            ctx.fill(x - 1, y - 1, x + pw + 1, y + panelHeight + 1, 0xFF35445A);
+            ctx.fill(x, y, x + pw, y + panelHeight, 0xFF172130);
+            ctx.fill(x, y, x + pw, y + HEADER, 0xFF26364B);
+            ctx.fill(x, y, x + pw, y + 2, 0xFF45A9DE);
 
-            int panelListTop = y + HEADER + 4;
-            int panelListBottom = y + panelHeight - 4;
-            int itemY = panelListTop - categoryScroll.getOrDefault(categories[i], 0);
-            for (ModuleManager.Module module : filtered(categories[i])) {
-                if (itemY + ROW > panelListBottom || itemY < panelListTop || itemY + ROW > contentBottom || itemY < contentTop) {
+            List<ModuleManager.Module> modules = filtered(categories[i]);
+            long activeInCategory = modules.stream().filter(module -> module.enabled).count();
+            String categoryName = categories[i].name().substring(0, 1)
+                + categories[i].name().substring(1).toLowerCase(Locale.ROOT);
+            String count = activeInCategory + "/" + modules.size();
+            ctx.drawTextWithShadow(textRenderer, Text.literal(categoryName), x + 7, y + 7, 0xFFF2F6FD);
+            ctx.drawTextWithShadow(textRenderer, Text.literal(count),
+                x + pw - textRenderer.getWidth(count) - 7, y + 7, 0xFF9FB0C7);
+
+            int listTop = y + HEADER + 4;
+            int listBottom = y + panelHeight - 4;
+            int availableRowsHeight = Math.max(1, listBottom - listTop);
+            int maxCategoryScroll = Math.max(0, modules.size() * ROW - availableRowsHeight);
+            int categoryOffset = ClickGuiLayout.clampScroll(
+                categoryScroll.getOrDefault(categories[i], 0), maxCategoryScroll);
+            categoryScroll.put(categories[i], categoryOffset);
+            int itemY = listTop - categoryOffset;
+
+            for (ModuleManager.Module module : modules) {
+                if (itemY + ROW > listBottom || itemY < listTop
+                    || itemY + ROW > contentBottom || itemY < contentTop) {
                     itemY += ROW;
                     continue;
                 }
                 boolean active = module.enabled;
                 boolean focused = module.name.equals(selected);
-                int bg = focused ? 0xFF45536D : active ? 0xFF214638 : 0xFF292F3B;
-                ctx.fill(x + 3, itemY, x + pw - 3, itemY + ROW - 1, bg);
-                String label = fit(module.name, Math.max(5, (pw - 34) / 6));
-                ctx.drawTextWithShadow(textRenderer, Text.literal(label), x + 7, itemY + 5, 0xFFF1F4FA);
-                ctx.drawTextWithShadow(textRenderer, Text.literal(active ? "●" : "○"), x + pw - 17, itemY + 5,
-                    active ? 0xFF76F0A6 : 0xFF8993A5);
+                int bg = focused ? 0xFF354A67 : active ? 0xFF183B32 : 0xFF222D3C;
+                ctx.fill(x + 3, itemY, x + pw - 3, itemY + ROW - 2, bg);
+                if (active) ctx.fill(x + 3, itemY, x + 6, itemY + ROW - 2, 0xFF4EE0A0);
+
+                String label = fit(module.name, Math.max(4, (pw - 62) / 6));
+                ctx.drawTextWithShadow(textRenderer, Text.literal(label),
+                    x + 9, itemY + 6, 0xFFF2F6FC);
+
+                int settingsX = x + pw - 48;
+                ctx.fill(settingsX, itemY + 3, settingsX + 13, itemY + ROW - 4, 0xFF35445A);
+                ctx.drawTextWithShadow(textRenderer, Text.literal(">"), settingsX + 4, itemY + 6, 0xFFB8CDE4);
+
+                int toggleX = x + pw - 31;
+                ctx.fill(toggleX, itemY + 3, x + pw - 6, itemY + ROW - 4,
+                    active ? 0xFF1D7957 : 0xFF354052);
+                ctx.drawTextWithShadow(textRenderer, Text.literal(active ? "ON" : "OFF"),
+                    toggleX + 4, itemY + 6, active ? 0xFFFFFFFF : 0xFFB8C2D2);
                 itemY += ROW;
             }
         }
 
-        ctx.drawTextWithShadow(textRenderer,
-            Text.literal("Right Shift: close  •  Left click: toggle  •  Right click: settings  •  Wheel: scroll"),
-            OUTER + 7, height - 20, 0xFFBFC9D9);
+        String footer = fit("Right Shift or /gtp gui: open  •  Tap >: settings  •  Tap ON/OFF: toggle  •  Scroll: browse",
+            Math.max(12, (width - 40) / 6));
+        ctx.drawTextWithShadow(textRenderer, Text.literal(footer),
+            OUTER + 7, height - 20, 0xFFB8C7D9);
 
         if (selected != null) renderSettings(ctx);
     }
 
     private void renderSettings(DrawContext ctx) {
-        int w = Math.min(310, width - 28);
-        int h = Math.min(270, height - 50);
+        int w = Math.max(1, Math.min(310, width - 24));
+        int h = Math.max(1, Math.min(270, height - 40));
         int x = (width - w) / 2;
         int y = (height - h) / 2;
         ctx.fill(x - 3, y - 3, x + w + 3, y + h + 3, 0xCC000000);
@@ -160,7 +195,7 @@ public final class ClickGuiScreen extends Screen {
             settingLine(ctx, x, lineY, "Click row to toggle", w);
         } else if ("StorageESP".equals(selected)) {
             settingLine(ctx, x, lineY, "Through-wall storage models: " + (PerformanceSettings.throughWallStorage ? "ON" : "OFF"), w); lineY += 22;
-            settingLine(ctx, x, lineY, "Requires StorageESP enabled", w);
+            settingLine(ctx, x, lineY, "Tap row to toggle", w);
         } else if ("DynamicRenderDistance".equals(selected)) {
             settingLine(ctx, x, lineY, "Target FPS: " + PerformanceSettings.targetFps, w); lineY += 22;
             settingLine(ctx, x, lineY, "Minimum view distance: " + PerformanceSettings.minViewDistance, w); lineY += 22;
@@ -240,6 +275,7 @@ public final class ClickGuiScreen extends Screen {
                 selected = null;
                 return true;
             }
+            if (mouseY < y + 129 || mouseY > y + h - 24) return true;
             int line = (int) ((mouseY - (y + 129)) / 22);
             int direction = button == 0 ? 1 : button == 1 ? -1 : 0;
             if (direction == 0) return true;
@@ -265,28 +301,47 @@ public final class ClickGuiScreen extends Screen {
             else if ("EntityESP".equals(selected) || "ItemESP".equals(selected) || "Tracers".equals(selected) || "TargetESP".equals(selected)) ModuleSettings.espRange = clamp(ModuleSettings.espRange + direction * 8, 8, 128);
             else if ("ChunkBorders".equals(selected)) ModuleSettings.chunkBorderRadius = clamp(ModuleSettings.chunkBorderRadius + direction, 0, 4);
             else if ("DurabilityAlert".equals(selected)) ModuleSettings.durabilityPercent = clamp(ModuleSettings.durabilityPercent + direction * 5, 5, 60);
+            else if ("ItemOptimizer".equals(selected)) {
+                if (line == 0) PerformanceSettings.itemRange = clamp(PerformanceSettings.itemRange + direction, 4, 48);
+                else if (line == 1) PerformanceSettings.itemClusterRadius = clamp(PerformanceSettings.itemClusterRadius + direction, 1, 12);
+            } else if ("NoRender".equals(selected) && line == 0) {
+                PerformanceSettings.hideParticles = !PerformanceSettings.hideParticles;
+            } else if ("PlayerESP".equals(selected) && line == 0) {
+                PerformanceSettings.throughWallPlayers = !PerformanceSettings.throughWallPlayers;
+            } else if ("StorageESP".equals(selected) && line == 0) {
+                PerformanceSettings.throughWallStorage = !PerformanceSettings.throughWallStorage;
+            } else if ("DynamicRenderDistance".equals(selected)) {
+                if (line == 0) PerformanceSettings.targetFps = clamp(PerformanceSettings.targetFps + direction * 5, 20, 120);
+                else if (line == 1) PerformanceSettings.minViewDistance = clamp(PerformanceSettings.minViewDistance + direction, 2, PerformanceSettings.maxViewDistance);
+                else if (line == 2) PerformanceSettings.maxViewDistance = clamp(PerformanceSettings.maxViewDistance + direction, PerformanceSettings.minViewDistance, 32);
+            }
             ConfigManager.save();
             return true;
         }
 
-        if (mouseY < TOP + 66 || mouseY > height - 34) return super.mouseClicked(mouseX, mouseY, button);
+        if (mouseY < TOP + 55 || mouseY > height - 34) return super.mouseClicked(mouseX, mouseY, button);
         int cols = columns();
         int pw = panelWidth();
-        int contentTop = TOP + 66;
+        int contentTop = TOP + 55;
         int contentBottom = height - 34;
         int groupCount = (categoriesCount() + cols - 1) / cols;
-        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
+        int panelHeight = Math.max(84, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
         ModuleManager.Category[] categories = ModuleManager.Category.values();
         for (int i = 0; i < categories.length; i++) {
             int col = i % cols;
             int rowGroup = i / cols;
             int x = OUTER + col * (pw + GAP);
             int y = contentTop + rowGroup * (panelHeight + GAP) - scroll;
-            if (mouseX < x || mouseX >= x + pw || mouseY < y + HEADER + 4) continue;
-            int index = (int) ((mouseY - (y + HEADER + 4) + categoryScroll.getOrDefault(categories[i], 0)) / ROW);
+            int listTop = y + HEADER + 4;
+            if (mouseX < x || mouseX >= x + pw || mouseY < listTop || mouseY >= y + panelHeight - 4) continue;
+            int index = (int) ((mouseY - listTop + categoryScroll.getOrDefault(categories[i], 0)) / ROW);
             List<ModuleManager.Module> list = filtered(categories[i]);
             if (index < 0 || index >= list.size()) continue;
             ModuleManager.Module module = list.get(index);
+            if (button == 0 && mouseX >= x + pw - 48 && mouseX < x + pw - 34) {
+                selected = module.name;
+                return true;
+            }
             if (button == 0) {
                 ModuleManager.toggle(module.name);
                 if (module.name.equals("AutoTotem")) AutoTotem.enabled = module.enabled;
@@ -310,10 +365,10 @@ public final class ClickGuiScreen extends Screen {
         if (selected != null) return true;
         int cols = columns();
         int pw = panelWidth();
-        int contentTop = TOP + 66;
+        int contentTop = TOP + 55;
         int contentBottom = height - 34;
         int groupCount = (categoriesCount() + cols - 1) / cols;
-        int panelHeight = Math.max(110, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
+        int panelHeight = Math.max(84, (contentBottom - contentTop - GAP * (groupCount - 1)) / groupCount);
         ModuleManager.Category[] categories = ModuleManager.Category.values();
         for (int i = 0; i < categories.length; i++) {
             int col = i % cols;
@@ -330,7 +385,7 @@ public final class ClickGuiScreen extends Screen {
         }
         int rows = (categories.length + cols - 1) / cols;
         int max = Math.max(0, rows * (panelHeight + GAP) - (contentBottom - contentTop + GAP));
-        scroll = Math.max(0, Math.min(max, scroll - (int) (vertical * ROW * 3)));
+        scroll = ClickGuiLayout.clampScroll(scroll - (int) (vertical * ROW * 3), max);
         return true;
     }
 
