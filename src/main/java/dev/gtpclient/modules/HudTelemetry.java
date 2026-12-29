@@ -61,6 +61,7 @@ public final class HudTelemetry {
         if(ModuleManager.on("ServerConnectionHUD"))y=serverConnection(draw,mc,x,y);
         if(ModuleManager.on("BlockBreakEstimator"))y=blockBreak(draw,mc,x,y);
         if(ModuleManager.on("ClientTickRateHUD"))y=tickRate(draw,mc,x,y);
+        y=WorldScanFeatures.renderHud(draw,mc,x,y);
         return y;
     }
 
