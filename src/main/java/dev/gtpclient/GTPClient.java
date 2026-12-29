@@ -81,6 +81,7 @@ public final class GTPClient implements ClientModInitializer {
     )
   ));
   BaseFinderRenderer.register();
+  dev.gtpclient.render.WorldScanRenderer.register();
   openGui=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.clickgui",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_RIGHT_SHIFT,"category.gtpclient"));
   zoomKey=KeyBindingHelper.registerKeyBinding(new KeyBinding("key.gtpclient.zoom",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_C,"category.gtpclient"));
   ClientTickEvents.END_CLIENT_TICK.register(client->{
