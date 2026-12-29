@@ -402,6 +402,9 @@ public final class ClickGuiScreen extends Screen {
         }
 
         int mx = mainLeft();
+        if (mouseX >= mx && mouseY >= TOP + 58 && mouseY <= TOP + 80) {
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
         if (mouseX < mx || mouseY < listTop() || mouseY > listBottom()) {
             if (mouseY < TOP + 60) return super.mouseClicked(mouseX, mouseY, button);
             return true;
@@ -411,7 +414,8 @@ public final class ClickGuiScreen extends Screen {
         int index = (int) ((mouseY - listTop() + scroll) / rowHeight);
         if (index < 0 || index >= modules.size()) return true;
         ModuleManager.Module module = modules.get(index);
-        if (button == 1 || (button == 0 && mouseX >= width - OUTER - 58)) {
+        if (button == 1 || (button == 0 && mouseX >= mx + Math.max(1, width - mx - OUTER - 5) - 49
+            && mouseX < mx + Math.max(1, width - mx - OUTER - 5) - 31)) {
             selected = module.name;
             return true;
         }
