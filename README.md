@@ -18,7 +18,7 @@ Independent Minecraft Java **1.21.1** client-side Fabric mod. It does not depend
 - Zoom: enable the Zoom module, then hold **C**.
 - Module toggles and supported numeric options persist in `config/gtpclient.properties`.
 
-## Module catalogue — 73 entries
+## Module catalogue — 82 entries
 
 | Category | Modules |
 |---|---|
