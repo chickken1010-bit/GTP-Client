@@ -17,7 +17,8 @@ public final class HudFeatures {
    if(!core.visible)return;
    if(ModuleManager.on("Watermark")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BảoPlusClient 1.0"),x,y,0xFFFFFFFF);y+=11;}
    if(ModuleManager.on("PotionTimer"))y=PotionTimer.render(draw,mc,x,y);
-   if(ModuleManager.on("ChunkCoordinates"))y=ChunkCoordinates.render(draw,mc,x,y);\n   y=ChunkMapFeatures.renderHud(draw,mc,x,y);
+   if(ModuleManager.on("ChunkCoordinates"))y=ChunkCoordinates.render(draw,mc,x,y);
+   y=ChunkMapFeatures.renderHud(draw,mc,x,y);
    if(ModuleManager.on("InventoryLedger")&&ModuleManager.settingValue("InventoryLedger","showOnHud",Boolean.class,true)){for(String entry:InventoryLedger.recent()){draw.drawTextWithShadow(mc.textRenderer,Text.literal(entry),x,y,0xFFB9D9FF);y+=11;}}
    if(ModuleManager.on("BlockRadar")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("BlockRadar: "+BlockRadar.matches().size()+" matches"),x,y,0xFF55D6A5);y+=11;}
    if(ModuleManager.on("FPS")){draw.drawTextWithShadow(mc.textRenderer,Text.literal("FPS: "+mc.getCurrentFps()),x,y,0xFFFFFFFF);y+=11;}
