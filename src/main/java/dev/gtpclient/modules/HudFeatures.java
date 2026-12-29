@@ -35,6 +35,14 @@ public final class HudFeatures {
     boolean sodium=net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("sodium");
     draw.drawTextWithShadow(mc.textRenderer,Text.literal("Perf: "+mc.getCurrentFps()+" FPS | Heap "+used+"/"+max+" MB | VD "+view+" | Sodium "+(sodium?"ON":"OFF")),x,y,0xFF9BE8B7);y+=11;
    }
+   if(ModuleManager.on("RealTimeHUD")){
+    boolean use24=ModuleManager.settingValue("RealTimeHUD","use24Hour",Boolean.class,true);
+    boolean showDate=ModuleManager.settingValue("RealTimeHUD","showDate",Boolean.class,false);
+    java.time.LocalDateTime now=java.time.LocalDateTime.now();
+    String pattern=use24?"HH:mm:ss":"hh:mm:ss a";
+    draw.drawTextWithShadow(mc.textRenderer,Text.literal("Local time: "+now.format(java.time.format.DateTimeFormatter.ofPattern(pattern))),x,y,0xFFB7DFFF);y+=11;
+    if(showDate){draw.drawTextWithShadow(mc.textRenderer,Text.literal(now.format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd"))),x,y,0xFFB7DFFF);y+=11;}
+   }
    ItemStackAggregator.renderHud(draw,mc);
    if(ModuleManager.on("Keystrokes")){String keys=(mc.options.forwardKey.isPressed()?"W ":"")+(mc.options.leftKey.isPressed()?"A ":"")+(mc.options.backKey.isPressed()?"S ":"")+(mc.options.rightKey.isPressed()?"D ":"")+(mc.options.jumpKey.isPressed()?"SPACE ":"")+(mc.options.sprintKey.isPressed()?"SPRINT":"");draw.drawTextWithShadow(mc.textRenderer,Text.literal(keys),8,mc.getWindow().getScaledHeight()-18,0xFFFFFFFF);}
   });
