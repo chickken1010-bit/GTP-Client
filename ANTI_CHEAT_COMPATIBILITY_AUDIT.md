@@ -92,3 +92,12 @@ These are primarily client-side render/scan features, so they may not create obv
 - `ModuleSafetyPolicyTest` adds regression checks for 200 unique registry names and the ServerSafe default-deny allowlist.
 - In-game runtime validation is pending.
 - No real anti-cheat server test has been performed.
+
+
+## 2026-12-30 — ClickGUI settings interaction audit
+
+- Finding: module detail cards rendered typed settings but provided no input path, so the displayed settings were read-only despite the underlying `ModuleSetting.cycle` API.
+- Fix: left-click a setting row to advance its typed value; right-click to reverse it. The detail panel header toggles the selected module; ESC returns to the grid. Each edit persists through `ConfigManager.save()`.
+- Commit: `0c0f1018fdec2db14bccd83f2db33fc0939c88de`.
+- CI run #616 is queued at the time of this entry; do not call this patch build-verified until the run completes successfully.
+- Free-form STRING/TEXT_AREA settings still need a dedicated text editor; cycling is intentionally a no-op for those kinds.
