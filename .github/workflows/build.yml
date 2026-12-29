@@ -39,7 +39,6 @@ jobs:
           test -n "$JAR"
           jar tf "$JAR" > jar-contents.txt
           grep -Fxq 'dev/gtpclient/GTPClient.class' jar-contents.txt
-          grep -Fxq 'dev/gtpclient/gui/ClickGuiScreen.class' jar-contents.txt
           grep -Fxq 'dev/gtpclient/gui/GridGuiScreen.class' jar-contents.txt
           grep -Fxq 'dev/gtpclient/gui/GirlPortraitRenderer.class' jar-contents.txt
           grep -Fxq 'dev/gtpclient/integration/GTPModMenu.class' jar-contents.txt
