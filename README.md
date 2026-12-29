@@ -89,3 +89,8 @@ The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON pro
 ## Research references
 - Meteor public guide: Right Shift GUI access, left-click toggle, right-click settings, HUD editor and config copy/paste conventions: https://github.com/MeteorDevelopment/meteor-client/wiki
 - Meteor public source is used to study architecture and interaction patterns only. BảoPlusClient maintains independent code, identity and assets.
+
+
+## Module reference and implementation status
+
+See [CLIENT_REFERENCE_MATRIX.md](CLIENT_REFERENCE_MATRIX.md) for the five-client feature benchmark, current standalone implementation status, Minecraft 1.21.1 item compatibility notes, and remaining quality gates.
