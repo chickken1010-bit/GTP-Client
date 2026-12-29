@@ -1,6 +1,7 @@
 package dev.gtpclient.gui;
 
 import dev.gtpclient.modules.*;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.TextFieldWidget;
