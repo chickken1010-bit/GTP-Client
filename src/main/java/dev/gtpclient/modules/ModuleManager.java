@@ -262,6 +262,8 @@ public final class ModuleManager {
   ModuleRuntime.tick(client);
   if(attributeOwner!=null&&attributeOwner!=client.player){restorePlayerAttributes(attributeOwner);attributeOwner=null;}
   if(client.player==null||client.world==null){
+   SimpleFeatures.cleanup(client);
+   if(flightWasEnabled&&client.player!=null)client.player.getAbilities().flying=flightOriginalFlying;
    if(oldGamma>=0){client.options.getGamma().setValue(oldGamma);oldGamma=-1;}
    if(oldTickWorld!=null&&oldTickRate>=0){oldTickWorld.getTickManager().setTickRate(oldTickRate);}
    oldTickWorld=null;oldTickRate=-1.0f;
