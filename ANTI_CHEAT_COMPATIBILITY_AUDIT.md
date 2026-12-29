@@ -67,13 +67,15 @@ These are primarily client-side render/scan features, so they may not create obv
 - `NoWeather` now remembers and restores rain/thunder gradients on disable and world change; stale state is also cleared when the player/world context disappears.
 - `Fullbright`, `Timer`, modified player attributes (NoFall/Reach/Step), and weather state are restored or safely cleared on disconnect/world transition; player attributes are tied to the player instance so respawn does not apply stale originals to a new entity.
 - `InventoryMove` and `AutoWalk` now restore the key states they replaced. Cleanup also runs when player/world context disappears.
+- `AutoEat`, `AutoMend`, `AutoWeapon` and `AutoTool` now coordinate hotbar selection so they do not overwrite each other's temporary slot changes. Original hotbar state is restored when automation stops, and saved player references are cleaned up on disconnect/world loss.
+- `ChestStealer` now requires a vanilla `GenericContainerScreenHandler` in addition to a matching handled screen title, avoiding accidental quick-move clicks in unrelated custom screens.
 - `SafeWalk` now retains the original sneak state and restores it when the edge condition clears or the module is disabled; this avoids conflicting with AutoSneak. Zoom FOV is restored during disconnect cleanup.
 - These are lifecycle/state-correctness fixes, not anti-cheat evasion.
 
 ## Remaining audit/test requirements
 
 - Audit every module's real handler, settings, lifecycle and cleanup; a registered name is not evidence of behavior.
-- Confirm all module disable/world-change/disconnect paths restore modified client state (gamma, tick rate, movement attributes, key states, FOV, selected hotbar slot and any other mutated state). Selected-slot restoration for AutoWeapon/AutoTool and several other feature-specific state paths still need review.
+- Confirm all module disable/world-change/disconnect paths restore modified client state (gamma, tick rate, movement attributes, key states, FOV, selected hotbar slot and any other mutated state). The primary hotbar slot paths for AutoEat/AutoMend/AutoWeapon/AutoTool now have explicit restoration, but simultaneous state interactions still require in-game testing.
 - Inventory automation must stop outside the player's own inventory and must not issue repeated clicks against external container handlers.
 - Scanners must stay bounded and inspect only client-loaded chunks; overlays must restore render state and cap per-frame work.
 - Validate settings at read/use sites and ensure null player/world, respawn and dimension changes clear stale state.
@@ -84,6 +86,9 @@ These are primarily client-side render/scan features, so they may not create obv
 - ServerSafe hardening commit: `10e72c3aca2b64c8ca65a4d6661d32505b87ce96`.
 - State restoration commit: `9167f5e0c0c004565a690d9b61c4946b782ab1b9`.
 - Module registrations parsed from source: 200.
-- CI run #583 built commit `d064ca4a3418a87f8d63589d9a62ecbc3e65ed75` successfully, but subsequent SimpleFeatures/ModuleManager cleanup commits still require a fresh build run.
+- CI run #610 succeeded for commit `168abf46f9a991fff9aa57736774648d684c5f4b` (source cleanup through inventory slot restoration and GUI mascot integration).
+- CI run #611 succeeded for commit `ae22fdafac71dbb971cdc357552d5d93e64a59d9` (portrait canvas centering).
+- CI runs #612 and #613 were triggered for the regression test and JAR-verification workflow changes; their final results must be checked before declaring the latest branch green.
+- `ModuleSafetyPolicyTest` adds regression checks for 200 unique registry names and the ServerSafe default-deny allowlist.
 - In-game runtime validation is pending.
 - No real anti-cheat server test has been performed.
