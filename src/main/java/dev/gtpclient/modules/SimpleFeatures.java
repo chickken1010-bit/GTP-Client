@@ -22,6 +22,12 @@ public final class SimpleFeatures {
  public static void tick(MinecraftClient mc){
   if(mc.player==null||mc.world==null)return;
   var p=mc.player;
+  ModuleSettings.aimRange=ModuleManager.settingValue("AimAssist","range",Integer.class,ModuleSettings.aimRange);
+  ModuleSettings.aimStrength=ModuleManager.settingValue("AimAssist","strength",Integer.class,ModuleSettings.aimStrength);
+  auraRange=(int)Math.round(ModuleManager.settingValue("KillAura","range",Double.class,(double)auraRange));
+  auraDelay=ModuleManager.settingValue("KillAura","delayTicks",Integer.class,auraDelay);
+  ModuleSettings.triggerRange=(int)Math.round(ModuleManager.settingValue("TriggerBot","range",Double.class,(double)ModuleSettings.triggerRange));
+  clickDelayTicks=ModuleManager.settingValue("AutoClicker","delayTicks",Integer.class,clickDelayTicks);
   if(ModuleManager.on("Zoom")&&zoomHeld){if(originalFov<0)originalFov=mc.options.getFov().getValue();mc.options.getFov().setValue((int)Math.max(25,originalFov/(double)ModuleSettings.zoomDivisor));}
   else if(originalFov>=0){mc.options.getFov().setValue((int)originalFov);originalFov=-1.0;}
   if(ModuleManager.on("SafeWalk")&&p.isOnGround()&&p.forwardSpeed!=0){var v=p.getRotationVector();var edge=net.minecraft.util.math.BlockPos.ofFloored(p.getX()+v.x*0.55,p.getY()-0.1,p.getZ()+v.z*0.55);safeWalkForced=mc.world.getBlockState(edge).isAir();if(safeWalkForced)p.setSneaking(true);}
@@ -30,7 +36,7 @@ public final class SimpleFeatures {
   if(ModuleManager.on("Jesus")&&p.isTouchingWater()&&!p.isSubmergedInWater()){var waterVelocity=p.getVelocity();if(waterVelocity.y<0.0)p.setVelocity(waterVelocity.x,0.08,waterVelocity.z);}
   if(ModuleManager.on("ElytraFly")&&p.isFallFlying()){var look=p.getRotationVector();var glide=p.getVelocity();p.setVelocity(glide.x*0.99+look.x*(ModuleSettings.elytraBoost/1000.0),glide.y*0.99+look.y*(ModuleSettings.elytraBoost/1400.0),glide.z*0.99+look.z*(ModuleSettings.elytraBoost/1000.0));}
   if(ModuleManager.on("Speed")&&p.forwardSpeed!=0&&p.isOnGround()){var look=p.getRotationVector();p.addVelocity(look.x*(ModuleSettings.speedBoost/1000.0),0.0,look.z*(ModuleSettings.speedBoost/1000.0));}
-  if(ModuleManager.on("Velocity")&&p.hurtTime>0){var v=p.getVelocity();p.setVelocity(v.x*0.45,v.y,v.z*0.45);}
+  if(ModuleManager.on("Velocity")&&p.hurtTime>0){var v=p.getVelocity();int horizontal=ModuleManager.settingValue("Velocity","horizontal",Integer.class,45),vertical=ModuleManager.settingValue("Velocity","vertical",Integer.class,100);p.setVelocity(v.x*(horizontal/100.0),v.y*(vertical/100.0),v.z*(horizontal/100.0));}
   if(mc.currentScreen!=null&&ModuleManager.on("InventoryMove")){
    long window=mc.getWindow().getHandle();
    mc.options.forwardKey.setPressed(InputUtil.isKeyPressed(window,GLFW.GLFW_KEY_W));
