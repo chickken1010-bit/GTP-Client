@@ -1,6 +1,6 @@
 # BảoPlusClient — danh mục mục tiêu 300 module (Minecraft 1.21.1)
 
-**Cách đếm:** 150 module ban đầu + 40 module mới đã được triển khai trong các batch trước + 10 module navigation vừa đăng ký = 200 tên module trong registry. Mục REGISTERED chỉ xác nhận có tên trong registry; không chứng minh có handler runtime. Mục PLANNED vẫn chưa được thêm.
+**Cách đếm hiện tại:** 179 module đang hoạt động trong registry. 21 mục trùng lặp hoặc chỉ đăng ký tên đã được loại khỏi client và đánh dấu RETIRED bên dưới. REGISTERED chỉ xác nhận có tên trong registry; không chứng minh có handler runtime. Mục PLANNED vẫn chưa được thêm.
 
 ## Năm client tham chiếu bắt buộc
 
