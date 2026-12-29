@@ -8,8 +8,6 @@ public final class ModuleManager {
  public enum Category { COMBAT, MOVEMENT, PLAYER, RENDER, WORLD, EXPLOIT, MISC, AUTOMATION, HUD, UTILITY }
  public static final class Module { public final String name,description; public final Category category; public boolean enabled; public int keybindCode; public String lastError=""; public final List<ModuleSetting<?>> settings=new ArrayList<>(); Module(String n,String d,Category c,boolean e){name=n;description=d;category=c;enabled=e;} public void addSetting(ModuleSetting<?> setting){settings.add(setting);} public ModuleSetting<?> setting(String id){return settings.stream().filter(s->s.id().equals(id)).findFirst().orElse(null);} }
  private static final List<Module> MODULES=new ArrayList<>();
- private static final Set<String> REGISTRY_ONLY_MODULES=Set.of("WaypointDistanceHUD","WaypointBeam","WaypointArrivalAlert","WaypointDimensionFilter","WaypointColorTags","WaypointRoutePlanner","WaypointExport","WaypointImport","WaypointFolder","WaypointSearch");
- public static boolean isRegistryOnly(String name){return REGISTRY_ONLY_MODULES.contains(name);}
  private static final Set<String> SERVER_SAFE_EXCEPTIONS=Set.of("ServerSafe","InventoryLedger","ChatMentionAlert","ChatKeywordAlert"); private static final Set<String> SERVER_SAFE_HUD_ALLOWLIST=Set.of("FPS","Ping","Coordinates","ArmorHUD","Keystrokes","Watermark","PerformanceHUD","DurabilityAlert","SessionStats","BiomeTracker","WorldClock","LightLevelHUD","InventoryCapacity","FoodStats","WeatherHUD","PingTrend","ServerSession","TotemCounter","WorldBorderHUD","FallDistanceHUD","VelocityHUD","BlockStateInspector","ContainerInfo","BiomeHistory","SpawnMarker","TimeSinceDamage","DirectionHUD","MovementModeHUD","VehicleInfoHUD","BlockFaceHUD","ItemCooldownHUD","EntityCountHUD","OffhandInfoHUD","FPSGraph","ChunkEntityCount","InventoryItemCounter","ArmorSetHUD","ModListHUD","PerformanceAdvisor","MemoryUsageHUD","BlockReachHUD","ServerConnectionHUD","ContainerLootSummary","HotbarSummaryHUD","InventorySlotMap","SurfaceHeightHUD","BiomeTemperatureHUD","PlayerPoseHUD","WorldLightHUD","BlockBreakEstimator","ClientTickRateHUD","PotionTimer","ChunkCoordinates","RealTimeHUD"); private static int sprintDelayTicks=0; private static double oldGamma=-1; private static boolean flightWasEnabled=false,flightOriginalFlying=false; private static float oldTickRate=-1.0f; private static net.minecraft.world.World oldTickWorld=null,oldWeatherWorld=null; private static float oldRainGradient=-1.0f,oldThunderGradient=-1.0f; public static int timerRate=30; private static double oldStepHeight=-1.0,oldEntityReach=-1.0,oldBlockReach=-1.0,oldSafeFall=-1.0; private static net.minecraft.client.network.ClientPlayerEntity attributeOwner=null;
  static {
   // Independent client catalogue. Add new features here or through isolated feature packs.
@@ -169,17 +167,6 @@ public final class ModuleManager {
   add("PotionTimer","Display active potion effects and remaining duration",Category.HUD,false);
   add("ChunkCoordinates","Display chunk, region and local block coordinates",Category.HUD,false);
   add("RealTimeHUD","Display your local system time and optional date on the HUD",Category.HUD,false);
-  add("OreDensityAnalyzer","Analyze ore density in loaded chunks",Category.WORLD,false);
-  add("AncientDebrisFinder","Find ancient debris in already-loaded Nether chunks",Category.WORLD,false);
-  add("DiamondVeinFinder","Find diamond ore clusters in loaded chunks",Category.WORLD,false);
-  add("SpawnerFinder","Find spawners in loaded chunks",Category.WORLD,false);
-  add("TrialChamberFinder","Find trial spawners and related trial chamber blocks in loaded chunks",Category.WORLD,false);
-  add("VaultFinder","Find vault blocks in loaded chunks",Category.WORLD,false);
-  add("ChestClusterFinder","Locate chest and trapped-chest blocks in loaded chunks",Category.WORLD,false);
-  add("ShulkerClusterFinder","Locate shulker boxes in loaded chunks",Category.WORLD,false);
-  add("BarrelClusterFinder","Locate barrels in loaded chunks",Category.WORLD,false);
-  add("HopperClusterFinder","Locate hopper networks in loaded chunks",Category.WORLD,false);
-  add("FurnaceClusterFinder","Locate furnace, blast furnace and smoker blocks in loaded chunks",Category.WORLD,false);
   add("BlockESP","Highlight configurable target blocks in loaded chunks",Category.RENDER,false);
   add("OreESP","Highlight ore blocks in loaded chunks",Category.RENDER,false);
   add("SpawnerESP","Highlight mob spawners in loaded chunks",Category.RENDER,false);
@@ -209,16 +196,6 @@ public final class ModuleManager {
   add("WorldSeedNotes","Keep a manual note for the current world; does not reveal server seed",Category.UTILITY,false);
   add("BiomeOverlay","Color loaded chunks by sampled biome temperature",Category.RENDER,false);
   add("HeightmapOverlay","Draw sampled surface height for loaded chunks",Category.RENDER,false);
-  add("WaypointDistanceHUD","Display distance and direction to the nearest saved waypoint",Category.HUD,false);
-  add("WaypointBeam","Render a vertical marker at the selected saved waypoint",Category.RENDER,false);
-  add("WaypointArrivalAlert","Notify when approaching a saved waypoint",Category.PLAYER,false);
-  add("WaypointDimensionFilter","Filter waypoint list by dimension",Category.WORLD,false);
-  add("WaypointColorTags","Assign visual color tags to saved waypoints",Category.WORLD,false);
-  add("WaypointRoutePlanner","Create an ordered local route between saved waypoints",Category.WORLD,false);
-  add("WaypointExport","Export saved waypoint coordinates to a local text file",Category.UTILITY,false);
-  add("WaypointImport","Import validated waypoint coordinates from a local text file",Category.UTILITY,false);
-  add("WaypointFolder","Group saved waypoints into named local folders",Category.WORLD,false);
-  add("WaypointSearch","Search saved waypoints by name and dimension",Category.WORLD,false);
   ModuleRuntime.register("BlockRadar",BlockRadar::tick);
   ModuleRuntime.register("InventoryLedger",InventoryLedger::tick);
   ModuleRuntime.register("HealthAlert",PlayerAlerts::health);
@@ -247,8 +224,7 @@ public final class ModuleManager {
  private static boolean isServerSafeAllowed(Module m){return SERVER_SAFE_HUD_ALLOWLIST.contains(m.name)||SERVER_SAFE_EXCEPTIONS.contains(m.name);}
  public static boolean isServerSafeAllowed(String name){Module m=find(name);return m!=null&&isServerSafeAllowed(m);}
  private static boolean onRaw(String n){Module m=find(n);return m!=null&&m.enabled;}
- public static void toggle(String n){Module m=find(n);if(m==null)return;if(!m.enabled&&isRegistryOnly(n)){m.lastError="Not implemented yet: this entry is catalog-only.";MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+m.name+" is not implemented yet."),false);return;}
-  if(!m.enabled&&onRaw("ServerSafe")&&!isServerSafeAllowed(m)){m.lastError="Blocked by ServerSafe: this module is not in the passive HUD/local-utility allowlist.";MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+m.lastError),false);return;}
+ public static void toggle(String n){Module m=find(n);if(m==null)return;if(!m.enabled&&onRaw("ServerSafe")&&!isServerSafeAllowed(m)){m.lastError="Blocked by ServerSafe: this module is not in the passive HUD/local-utility allowlist.";MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+m.lastError),false);return;}
   if(!m.enabled){String conflict=ModuleDependencyManager.conflictFor(n);if(conflict!=null){m.lastError=conflict;MinecraftClient client=MinecraftClient.getInstance();if(client.player!=null)client.player.sendMessage(net.minecraft.text.Text.literal("[BảoPlusClient] "+conflict),false);return;}}
   ModuleRuntime.transition(m,!m.enabled);
   if(m.name.equals("ServerSafe")&&m.enabled){for(Module active:MODULES)if(active.enabled&&!isServerSafeAllowed(active))ModuleRuntime.transition(active,false);}
