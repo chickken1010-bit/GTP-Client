@@ -48,3 +48,9 @@ Continue the user's own standalone client rather than the unrelated Alice premiu
 - Confirmed baseline commit `52ac3dd` and successful Actions run #514.
 - Audited current GUI, entrypoint, module registry, config persistence, and build workflow.
 - No source changes made yet.
+
+### 2026-12-30 — Test harness correction
+
+- Added JUnit 5 test execution to Gradle and GitHub Actions.
+- First test workflow run #518 correctly stopped at test compilation, but exposed that the initial dependency insertion had matched the wrong branch-specific dependency block: JUnit itself was not on the test classpath. This was a build-configuration defect, not a GUI test result.
+- Added the JUnit Jupiter dependency to the actual standalone branch dependency block. The next CI run will now exercise the intended missing-layout-helper RED case before implementation.
