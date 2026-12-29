@@ -26,6 +26,8 @@ public final class GridGuiScreen extends Screen {
     private boolean draggingSlider;
     private String draggingSetting;
     private boolean awaitingKeybind;
+    private TextFieldWidget valueEditor;
+    private ModuleSetting<?> editingSetting;
 
     public GridGuiScreen(){super(Text.literal("BảoPlusClient"));}
 
@@ -76,9 +78,9 @@ public final class GridGuiScreen extends Screen {
         ctx.drawTextWithShadow(textRenderer,Text.literal("1.21.1  /  FABRIC"),width-119,17,MUTED);
         renderSidebar(ctx,mx,my);
         renderModuleBrowser(ctx,mx,my);
-        super.render(ctx,mx,my,delta);
         if(selected!=null&&!compact())renderDetails(ctx,mx,my,detailX(),TOP,width-detailX()-12,contentBottom()-TOP);
         if(selected!=null&&compact())renderDetails(ctx,mx,my,14,58,width-28,height-76);
+        super.render(ctx,mx,my,delta);
 
         ctx.drawTextWithShadow(textRenderer,Text.literal("RIGHT SHIFT  CLOSE     •     LMB  TOGGLE     •     RMB  SETTINGS"),16,height-11,MUTED);
     }
@@ -170,7 +172,10 @@ public final class GridGuiScreen extends Screen {
             }
         }
         if(list.isEmpty())ctx.drawTextWithShadow(textRenderer,Text.literal("No custom settings for this module."),x+14,top+9,MUTED);
-        ctx.drawTextWithShadow(textRenderer,Text.literal("Click setting to cycle • drag bar to adjust"),x+12,y+h-12,MUTED);
+        if(valueEditor!=null&&editingSetting!=null){
+            ctx.fill(x+7,y+h-48,x+w-7,y+h-7,0xFF0C1422);
+            ctx.drawTextWithShadow(textRenderer,Text.literal("EDIT "+editingSetting.label()+"  •  ENTER SAVE  /  ESC CANCEL"),x+12,y+h-43,0xFFFFD080);
+        }else ctx.drawTextWithShadow(textRenderer,Text.literal("Click setting to cycle • drag bar to adjust"),x+12,y+h-12,MUTED);
     }
 
     private void drawWrapped(DrawContext ctx,String value,int x,int y,int maxWidth,int maxLines){
@@ -187,7 +192,35 @@ public final class GridGuiScreen extends Screen {
         }
     }
 
+    private boolean needsTextEditor(ModuleSetting<?> setting){
+        return switch(setting.kind()){
+            case STRING,TEXT_AREA,LIST,POSITION,RANGE,COLOR -> true;
+            default -> false;
+        };
+    }
+    private void startValueEditor(ModuleSetting<?> setting,int x,int y,int w,int h){
+        editingSetting=setting;
+        valueEditor=new TextFieldWidget(textRenderer,x+12,y+h-34,Math.max(80,w-24),18,Text.literal("Edit "+setting.label()));
+        valueEditor.setMaxLength(8192);
+        valueEditor.setText(setting.displayValue());
+        clearChildren();
+        addDrawableChild(search);
+        addDrawableChild(valueEditor);
+        valueEditor.setFocused(true);
+    }
+    private void finishValueEditor(boolean commit){
+        if(commit&&editingSetting!=null&&valueEditor!=null){editingSetting.acceptInput(valueEditor.getText());ConfigManager.save();}
+        clearChildren();
+        addDrawableChild(search);
+        valueEditor=null;editingSetting=null;
+    }
+
     @Override public boolean mouseClicked(double mx,double my,int button){
+        if(valueEditor!=null){
+            int ex=valueEditor.getX(),ey=valueEditor.getY();
+            if(mx>=ex&&mx<ex+valueEditor.getWidth()&&my>=ey&&my<ey+valueEditor.getHeight())return super.mouseClicked(mx,my,button);
+            finishValueEditor(true);return true;
+        }
         if(selected!=null){
             int x=compact()?14:detailX(),y=compact()?58:TOP,w=compact()?width-28:width-detailX()-12,h=compact()?height-76:contentBottom()-TOP;
             if(mx>=x&&mx<x+w&&my>=y&&my<y+h){
@@ -200,6 +233,7 @@ public final class GridGuiScreen extends Screen {
                 int index=settingScroll+(int)((my-top)/37);
                 if(my>=top&&index>=settingScroll&&index<Math.min(list.size(),settingScroll+rows)){
                     ModuleSetting<?> s=list.get(index);
+                    if(needsTextEditor(s)){startValueEditor(s,x,y,w,h);return true;}
                     if(s.numeric()){double ratio=(mx-(x+15))/(double)Math.max(1,w-30);s.setFromRatio(ratio);}
                     else s.cycle(button==1?-1:1);
                     ConfigManager.save();return true;
@@ -228,6 +262,7 @@ public final class GridGuiScreen extends Screen {
     }
 
     @Override public boolean mouseDragged(double mx,double my,int button,double dx,double dy){
+        if(valueEditor!=null)return super.mouseDragged(mx,my,button,dx,dy);
         if(selected!=null&&button==0){
             int x=compact()?14:detailX(),y=compact()?58:TOP,w=compact()?width-28:width-detailX()-12,h=compact()?height-76:contentBottom()-TOP;
             int top=y+120,rows=Math.max(1,(h-132)/37),index=settingScroll+(int)((my-top)/37);
@@ -243,6 +278,7 @@ public final class GridGuiScreen extends Screen {
     }
 
     @Override public boolean mouseScrolled(double mx,double my,double horizontal,double vertical){
+        if(valueEditor!=null)return true;
         if(selected!=null){
             ModuleManager.Module m=ModuleManager.find(selected);
             if(m!=null){int h=compact()?height-76:contentBottom()-TOP;int max=Math.max(0,settings(m).size()-Math.max(1,(h-132)/37));settingScroll=Math.max(0,Math.min(max,settingScroll-(int)Math.signum(vertical)));}
@@ -254,6 +290,11 @@ public final class GridGuiScreen extends Screen {
     }
 
     @Override public boolean keyPressed(int key,int scan,int modifiers){
+        if(valueEditor!=null){
+            if(key==GLFW.GLFW_KEY_ENTER||key==GLFW.GLFW_KEY_KP_ENTER){finishValueEditor(true);return true;}
+            if(key==GLFW.GLFW_KEY_ESCAPE){finishValueEditor(false);return true;}
+            return super.keyPressed(key,scan,modifiers);
+        }
         if(awaitingKeybind&&selected!=null){ModuleManager.Module m=ModuleManager.find(selected);if(m!=null){m.keybindCode=key==GLFW.GLFW_KEY_ESCAPE?0:key;ConfigManager.save();}awaitingKeybind=false;return true;}
         if(key==GLFW.GLFW_KEY_ESCAPE||key==GLFW.GLFW_KEY_RIGHT_SHIFT){
             if(selected!=null){selected=null;awaitingKeybind=false;return true;}
