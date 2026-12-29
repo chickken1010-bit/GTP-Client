@@ -3,6 +3,8 @@ package dev.gtpclient.modules;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.DrawContext;
+import net.minecraft.text.Text;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -74,6 +76,7 @@ public final class WorldScanFeatures {
                 Block block = mc.world.getBlockState(new BlockPos(x, y, z)).getBlock();
                 if (matches(module, block)) state.results.add(new BlockPos(x, y, z).toImmutable());
             }
+            if (state.results.size() >= cap) state.cursor = total;
             if (state.cursor >= total) state.lastCompletedAge = mc.player.age;
         }
     }
@@ -104,6 +107,22 @@ public final class WorldScanFeatures {
         if (module.equals("ShulkerClusterFinder")) return id.getPath().endsWith("_shulker_box");
         if (module.equals("OreDensityAnalyzer")) return id.getPath().endsWith("_ore") || block == Blocks.ANCIENT_DEBRIS;
         return false;
+    }
+
+
+    public static int renderHud(DrawContext draw, MinecraftClient mc, int x, int y) {
+        for (String module : MODULES) {
+            if (!ModuleManager.on(module)) continue;
+            ScanState state = STATES.get(module);
+            int count = state == null ? 0 : state.results.size();
+            String label = module + ": " + count + " markers";
+            if (state != null && state.cursor < (state.radius * 2 + 1) * (state.radius * 2 + 1) * (state.vertical * 2 + 1)) {
+                label += " | scanning";
+            }
+            draw.drawTextWithShadow(mc.textRenderer, Text.literal(label), x, y, 0xFFB9D9FF);
+            y += 11;
+        }
+        return y;
     }
 
     public static Set<BlockPos> results(String module) {
