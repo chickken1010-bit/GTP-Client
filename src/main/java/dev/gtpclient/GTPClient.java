@@ -1,5 +1,4 @@
 package dev.gtpclient;
-import dev.gtpclient.gui.ClickGuiScreen;
 import dev.gtpclient.modules.ModuleManager;
 import dev.gtpclient.modules.ModuleKeybindManager;
 import dev.gtpclient.modules.HudFeatures;
