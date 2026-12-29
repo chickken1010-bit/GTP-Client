@@ -96,7 +96,7 @@ public final class HudTelemetry {
         if(mc.player==null)return y;
         long free=mc.player.getInventory().main.stream().filter(net.minecraft.item.ItemStack::isEmpty).count();
         if(ModuleManager.settingValue("InventoryCapacity","includeArmor",Boolean.class,false)){
-            free+=mc.player.getArmorItems().stream().filter(net.minecraft.item.ItemStack::isEmpty).count();
+            for(var armorStack:mc.player.getArmorItems())if(armorStack.isEmpty())free++;
             if(mc.player.getOffHandStack().isEmpty())free++;
         }
         d.drawTextWithShadow(mc.textRenderer,Text.literal("Free slots: "+free),x,y,0xFFB8E8C4);return y+11;
