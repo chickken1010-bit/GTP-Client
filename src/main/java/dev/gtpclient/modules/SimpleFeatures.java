@@ -81,7 +81,7 @@ public final class SimpleFeatures {
   }
   if(ModuleManager.on("KillAura")){
    if(auraWait>0)auraWait--;else{
-    LivingEntity target=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(auraRange),e->valid(p,e,auraRange)&&(!auraPlayersOnly||e instanceof PlayerEntity)&&(!auraLineOfSight||p.canSee(e))&&yawDifference(p,e)<=auraFov/2.0f)
+    LivingEntity target=mc.world.getEntitiesByClass(LivingEntity.class,p.getBoundingBox().expand(auraRange),e->valid(p,e,auraRange)&&(!auraPlayersOnly||e instanceof PlayerEntity)&&(!auraLineOfSight||p.canSee(e))&&yawDifference(p,e)<=auraFov/2.0f).stream()
       .filter(e->!(e instanceof PlayerEntity pl&&(pl.isCreative()||pl.isSpectator())))
       .min((a,b)->Double.compare(targetScore(p,a),targetScore(p,b))).orElse(null);
     if(target!=null){
