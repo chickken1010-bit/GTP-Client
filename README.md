@@ -10,7 +10,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current implementation state
 - New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 149 module registrations (73 inherited plus 76 first-party additions). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
+- 150 module registrations (149 existing plus RealTimeHUD). Registration is not a completion claim: every module still requires a runtime, settings, cleanup and test audit.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
@@ -50,6 +50,8 @@ ChatMentionAlert and ChatKeywordAlert provide local incoming-chat notifications 
 
 PlayerPoseHUD, WorldLightHUD, NearbyHostileCountHUD and NearbyPassiveCountHUD add player-state, lighting and mob classification telemetry.
 
+**RealTimeHUD** displays the device local clock, with configurable 24-hour/12-hour format and optional date.
+
 ## Module groups
 - Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility are registered categories. Exploit is intentionally empty until a safe, genuinely implemented module is ready.
 - World tools include BlockRadar, a new bounded scanner for client-known block states; it does not reveal unloaded chunks or server-hidden blocks.
@@ -77,7 +79,7 @@ The ClickGUI has **CFG**, **HUD** and **THEME** controls: CFG opens the JSON pro
 
 ## Current limitations
 - The independent ClickGUI now has floating category windows, drag/resize, per-window scrolling, search, module settings, numeric sliders, text/selector editing, keybind capture and a persistent layout.
-- The GUI theme editor supports palette, text color, panel/background opacity, window spacing/scale, shadows, hover highlight and borders. Font replacement, rounded corners and animation controls are not implemented yet.
+- The GUI theme editor supports palette, text color, panel/background opacity, window spacing/scale, shadows, hover highlight, borders and a toggleable entrance fade. The ClickGUI supports drag-to-scroll gestures on module lists and drag-adjustable numeric sliders, alongside window move/resize. Font replacement and rounded corners are not implemented yet.
 - The HUD editor currently moves/resizes/hides two composite groups (Core and Telemetry). Independent per-element placement, styling and add/remove remain in progress.
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
 - 73 module entries currently have typed settings catalog definitions; the remaining inherited entries still need module-specific setting migration. Some source-only settings are not yet connected to runtime behavior.
