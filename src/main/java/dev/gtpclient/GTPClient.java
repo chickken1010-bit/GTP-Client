@@ -24,6 +24,7 @@ public final class GTPClient implements ClientModInitializer {
  @Override public void onInitializeClient(){
   ConfigManager.load();
   WaypointManager.load();
+  ClientReceiveMessageEvents.GAME.register((message,overlay)->AdvancedFeatures.handleGameMessage(message.getString()));
   ClientReceiveMessageEvents.GAME.register((message,overlay)->{
    if(ModuleManager.on("AutoGG")){
     String line=message.getString().toLowerCase(java.util.Locale.ROOT);
@@ -43,6 +44,27 @@ public final class GTPClient implements ClientModInitializer {
      MinecraftClient.getInstance().setScreen(new ClickGuiScreen());
      return 1;
     }))
+    .then(ClientCommandManager.literal("tpa")
+     .then(ClientCommandManager.literal("whitelist")
+      .then(ClientCommandManager.argument("names",com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(context->{
+       ModuleSettings.autoTpaWhitelist=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"names").trim();
+       ConfigManager.save();
+       context.getSource().sendFeedback(Text.literal("AutoTPA whitelist saved. Empty value disables auto-accept."));
+       return 1;
+      }))))
+    .then(ClientCommandManager.literal("sell")
+     .then(ClientCommandManager.literal("set")
+      .then(ClientCommandManager.argument("command",com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(context->{
+       String value=com.mojang.brigadier.arguments.StringArgumentType.getString(context,"command").trim().replaceFirst("^/","");
+       if(!value.matches("[A-Za-z0-9_ ]{1,64}")){
+        context.getSource().sendFeedback(Text.literal("Invalid command. Use 1-64 letters, numbers, underscores or spaces."));
+        return 0;
+       }
+       ModuleSettings.autoSellCommand=value;
+       ConfigManager.save();
+       context.getSource().sendFeedback(Text.literal("AutoSellMacro command saved. Enable the module to send it once."));
+       return 1;
+      }))))
     .then(ClientCommandManager.literal("waypoint")
      .then(ClientCommandManager.literal("add").then(ClientCommandManager.argument("name",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(context->{
       boolean ok=WaypointManager.addCurrent(MinecraftClient.getInstance(),com.mojang.brigadier.arguments.StringArgumentType.getString(context,"name"));
