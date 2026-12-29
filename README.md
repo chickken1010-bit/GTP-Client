@@ -84,7 +84,7 @@ The default ClickGUI is an original Meteor-inspired workspace: a vertical catego
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
 - 73 module entries currently have typed settings catalog definitions; the remaining inherited entries still need module-specific setting migration. Some source-only settings are not yet connected to runtime behavior.
 - The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations. The 28 removed entries were registry-only navigation stubs, overlapping scanners or modules with no connected runtime handler; they are not included in the active module list.
-- No Gradle build, JAR packaging or in-game test has been run for this work, by instruction.
+- CI verification: GitHub Actions run #652 for commit `026c5c8` completed successfully; Gradle build, tests, standalone JAR verification and artifact upload all passed. This does not replace Minecraft in-game or Android/Zalith testing.
 
 ## Research references
 - Meteor public guide: Right Shift GUI access, left-click toggle, right-click settings, HUD editor and config copy/paste conventions: https://github.com/MeteorDevelopment/meteor-client/wiki
@@ -98,3 +98,4 @@ See [CLIENT_REFERENCE_MATRIX.md](CLIENT_REFERENCE_MATRIX.md) for the five-client
 ## 300-module roadmap
 
 See [MODULE_CATALOG_300.md](MODULE_CATALOG_300.md) for the complete 300-entry target list and the five-client review standard. Planned entries are not counted as implemented until they pass the documented code and test gates.
+\n\n## Verified quality snapshot — 2026-12-30\n- The standalone registry contains 172 unique names (verified from `ModuleManager` and the registry safety test). This is not 172 independently implemented Java classes: behavior is grouped into shared feature services and must be audited by feature.\n- Latest verified CI before this snapshot: run #652, commit `026c5c8`; build, tests, JAR checks and artifact upload passed.\n- A settings correctness issue was fixed: invalid boolean text/config values are rejected instead of silently being interpreted as `false`; invalid persisted values fall back to the declared default. A regression test covers it.\n- No claim is made that the GUI, combat or totem behavior has been tested inside a live Minecraft client.\n
