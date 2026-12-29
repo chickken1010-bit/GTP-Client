@@ -39,7 +39,7 @@ public final class GTPClient implements ClientModInitializer {
   ClientCommandRegistrationCallback.EVENT.register((dispatcher,registryAccess)->dispatcher.register(
    ClientCommandManager.literal("gtp")
     .executes(context->{
-     context.getSource().sendFeedback(Text.literal("GTP Client 1.1 | "+ModuleManager.all().size()+" modules | Right Shift opens ClickGUI"));
+     context.getSource().sendFeedback(Text.literal("GTP Client 1.1.0 | "+ModuleManager.all().size()+" modules | Right Shift opens ClickGUI"));
      return 1;
     })
     .then(ClientCommandManager.literal("gui").executes(context -> {
