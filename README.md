@@ -10,7 +10,7 @@ BảoPlusClient is an independent Minecraft Java 1.21.1 Fabric client. Meteor Cl
 
 ## Current implementation state
 - New original modules: **BlockRadar** scans only already-loaded chunks for a configurable block set, draws bounded markers, and shows a match count. It has radius, vertical range, refresh interval, result cap, target-block multi-select and color settings.
-- 179 active module names after pruning 21 registry-only or overlapping entries. Registration is not a completion claim: each active module still requires a runtime, meaningful settings, cleanup and tests.
+- 172 active module names after pruning 28 registry-only, duplicate or unwired entries. Registration is not a completion claim: each active module still requires a runtime, meaningful settings, cleanup and tests.
 - 10 extensible categories: Combat, Movement, Player, Render, World, Exploit, Misc, Automation, HUD and Utility. Empty categories remain available for real feature additions.
 - Typed setting API: boolean, integer, double, enum, multi-select, ARGB color, keybind, text, item/block/entity selector, position, numeric range, list, nested group and conditional visibility.
 - Per-module keybind storage and rising-edge dispatch.
@@ -83,7 +83,7 @@ The default ClickGUI is an original Meteor-inspired workspace: a vertical catego
 - The HUD editor currently moves/resizes/hides two composite groups (Core and Telemetry). Independent per-element placement, styling and add/remove remain in progress.
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
 - 73 module entries currently have typed settings catalog definitions; the remaining inherited entries still need module-specific setting migration. Some source-only settings are not yet connected to runtime behavior.
-- The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations. The 21 removed entries were registry-only navigation stubs or overlapping world scanners; they are not included in the active module list.
+- The inherited module catalogue needs a module-by-module behavior audit; shared implementation helpers mean count is not a claim of independent implementations. The 28 removed entries were registry-only navigation stubs, overlapping scanners or modules with no connected runtime handler; they are not included in the active module list.
 - No Gradle build, JAR packaging or in-game test has been run for this work, by instruction.
 
 ## Research references
