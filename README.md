@@ -79,7 +79,7 @@ The default ClickGUI is an original Meteor-inspired workspace: a vertical catego
 
 ## Current limitations
 - The default ClickGUI now has category navigation, search, a module browser and an editable settings panel. Numeric settings use draggable sliders; other typed settings can be cycled.
-- The GUI theme editor supports palette, text color, panel/background opacity, window spacing/scale, shadows, hover highlight, borders and a toggleable entrance fade. The ClickGUI supports drag-to-scroll gestures on module lists and drag-adjustable numeric sliders, alongside window move/resize. Font replacement and rounded corners are not implemented yet.
+- The new ClickGUI supports module search, category navigation, keybind editing, runtime error display, numeric sliders and setting cycling. Free-form text/list editors and per-setting layout customization remain pending.
 - The HUD editor currently moves/resizes/hides two composite groups (Core and Telemetry). Independent per-element placement, styling and add/remove remain in progress.
 - JSON profile save/load, import/export and an in-client profile manager are implemented. Import reads from `config/baoplusclient/exports`.
 - 73 module entries currently have typed settings catalog definitions; the remaining inherited entries still need module-specific setting migration. Some source-only settings are not yet connected to runtime behavior.
