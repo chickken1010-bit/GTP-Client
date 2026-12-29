@@ -52,6 +52,9 @@ import java.awt.GradientPaint
 import java.awt.LinearGradientPaint
 import java.awt.RadialGradientPaint
 import java.awt.RenderingHints
+import java.awt.Shape
+import java.awt.Paint
+import java.io.File
 import java.awt.geom.Ellipse2D
 import java.awt.geom.Path2D
 import java.awt.image.BufferedImage
@@ -209,7 +212,7 @@ tasks.register("generateAnimePortrait") {
             int b=Math.max(0,Math.min(255,(rgb&255)+n))
             image.setRGB(x,y,(r<<16)|(gr<<8)|b)
         }
-        File out = portraitResources.get().file("assets/baoplusclient/textures/gui/luna.png").get().asFile
+        File out = portraitResources.get().file("assets/baoplusclient/textures/gui/luna.png").asFile
         out.parentFile.mkdirs()
         ImageIO.write(image, "png", out)
         if (out.length() < 1048576L) throw new GradleException("Generated anime portrait must be a real >1 MiB image asset; got ${out.length()} bytes")
