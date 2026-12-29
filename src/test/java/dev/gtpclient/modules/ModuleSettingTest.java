@@ -6,6 +6,18 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ModuleSettingTest {
+    @Test void booleanInputRejectsInvalidValuesWithoutChangingState() {
+        ModuleSetting<Boolean> setting=ModuleSetting.bool("enabled","Enabled","test",true);
+        setting.acceptInput("not-a-boolean");
+        assertTrue(setting.value());
+        setting.acceptInput("false");
+        assertFalse(setting.value());
+        setting.deserialize("not-a-boolean");
+        assertTrue(setting.value());
+        setting.deserialize("true");
+        assertTrue(setting.value());
+    }
+
     @Test void integerSliderClampsAndSerializes() {
         ModuleSetting<Integer> s=ModuleSetting.integer("range","Range","test",25,0,100);
         s.setFromRatio(0.75);
