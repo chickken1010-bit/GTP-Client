@@ -122,7 +122,7 @@ public final class ChunkMapFeatures {
     }
 
     public static int renderHud(net.minecraft.client.gui.DrawContext draw, MinecraftClient mc, int x, int y) {
-        if (ModuleManager.on("WorldSeedNotes")) {
+        if (ModuleManager.on("WorldSeedNotes") && ModuleManager.settingValue("WorldSeedNotes", "showLabels", Boolean.class, true)) {
             String note = ModuleManager.settingValue("WorldSeedNotes", "notes", String.class, "");
             if (!note.isBlank()) {
                 draw.drawTextWithShadow(mc.textRenderer, net.minecraft.text.Text.literal("World notes: " + note.replace('\n', ' ')), x, y, 0xFFFFD080);
@@ -130,7 +130,7 @@ public final class ChunkMapFeatures {
             }
         }
         for (String module : MODULES) {
-            if (!ModuleManager.on(module) || module.equals("WorldSeedNotes")) continue;
+            if (!ModuleManager.on(module) || module.equals("WorldSeedNotes")\n                || !ModuleManager.settingValue(module, "showLabels", Boolean.class, true)) continue;
             int count = visibleChunks(mc, module).size();
             draw.drawTextWithShadow(mc.textRenderer, net.minecraft.text.Text.literal(module + ": " + count + " loaded chunks"), x, y, 0xFFB9D9FF);
             y += 11;
