@@ -153,11 +153,13 @@ public final class AdvancedFeatures {
 
         if (sortWait > 0) { sortWait--; return; }
         int end = ModuleSettings.inventorySortHotbar ? 45 : 36;
-        if (sortRight >= end) {
+        int passEnd = end - sortPass;
+        if (sortRight >= passEnd) {
             sortPass++;
             sortLeft = 9;
             sortRight = 10;
             if (sortPass >= end - 10) { sortComplete = true; return; }
+            return;
         }
         var handler = mc.player.playerScreenHandler;
         var a = handler.getSlot(sortLeft).getStack();
@@ -169,6 +171,7 @@ public final class AdvancedFeatures {
             mc.interactionManager.clickSlot(handler.syncId, sortRight, 0, SlotActionType.PICKUP, mc.player);
             mc.interactionManager.clickSlot(handler.syncId, sortLeft, 0, SlotActionType.PICKUP, mc.player);
         }
+        sortLeft++;
         sortRight++;
         sortWait = ModuleSettings.inventorySortDelay;
     }
