@@ -25,6 +25,7 @@ public final class GridGuiScreen extends Screen {
     private int moduleScroll, settingScroll;
     private boolean draggingSlider;
     private String draggingSetting;
+    private boolean awaitingKeybind;
 
     public GridGuiScreen(){super(Text.literal("BảoPlusClient"));}
 
@@ -145,11 +146,13 @@ public final class GridGuiScreen extends Screen {
         int toggleW=55,tx=x+w-toggleW-10;
         ctx.fill(tx,y+7,tx+toggleW,y+25,m.enabled?0xFF174A3D:0xFF28364D);
         ctx.drawTextWithShadow(textRenderer,Text.literal(m.enabled?"ON":"OFF"),tx+18,y+15,m.enabled?GREEN:MUTED);
-        drawWrapped(ctx,m.description,x+12,y+36,w-24,3);
-        ctx.fill(x+10,y+69,x+w-10,y+70,LINE);
-        ctx.drawTextWithShadow(textRenderer,Text.literal("SETTINGS"),x+12,y+79,MUTED);
+        drawWrapped(ctx,m.description,x+12,y+36,w-24,2);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("KEYBIND: "+(m.keybindCode==0?"NONE":m.keybindCode)+(awaitingKeybind?"  •  PRESS A KEY":"  •  CLICK TO CHANGE")),x+12,y+58,awaitingKeybind?0xFFFFD080:CYAN);
+        if(!m.lastError.isEmpty())ctx.drawTextWithShadow(textRenderer,Text.literal("STATUS: "+fit(m.lastError,Math.max(12,(w-24)/6))),x+12,y+76,0xFFFF987C);
+        ctx.fill(x+10,y+91,x+w-10,y+92,LINE);
+        ctx.drawTextWithShadow(textRenderer,Text.literal("SETTINGS"),x+12,y+101,MUTED);
         List<ModuleSetting<?>> list=settings(m);
-        int top=y+98,available=h-110,rows=Math.max(1,available/37);
+        int top=y+120,available=h-132,rows=Math.max(1,available/37);
         int maxScroll=Math.max(0,list.size()-rows);
         settingScroll=Math.max(0,Math.min(settingScroll,maxScroll));
         int end=Math.min(list.size(),settingScroll+rows);
@@ -192,7 +195,8 @@ public final class GridGuiScreen extends Screen {
                 int tx=x+w-65;
                 if(my>=y+5&&my<y+28&&mx>=tx){ModuleManager.toggle(m.name);ConfigManager.save();return true;}
                 List<ModuleSetting<?>> list=settings(m);
-                int top=y+98,rows=Math.max(1,(h-110)/37);
+                if(my>=y+51&&my<y+68){awaitingKeybind=true;return true;}
+                int top=y+120,rows=Math.max(1,(h-132)/37);
                 int index=settingScroll+(int)((my-top)/37);
                 if(my>=top&&index>=settingScroll&&index<Math.min(list.size(),settingScroll+rows)){
                     ModuleSetting<?> s=list.get(index);
@@ -226,7 +230,7 @@ public final class GridGuiScreen extends Screen {
     @Override public boolean mouseDragged(double mx,double my,int button,double dx,double dy){
         if(selected!=null&&button==0){
             int x=compact()?14:detailX(),y=compact()?58:TOP,w=compact()?width-28:width-detailX()-12,h=compact()?height-76:contentBottom()-TOP;
-            int top=y+98,rows=Math.max(1,(h-110)/37),index=settingScroll+(int)((my-top)/37);
+            int top=y+120,rows=Math.max(1,(h-132)/37),index=settingScroll+(int)((my-top)/37);
             ModuleManager.Module selectedModule=ModuleManager.find(selected);
             if(selectedModule==null)return true;
             List<ModuleSetting<?>> list=settings(selectedModule);
@@ -241,7 +245,7 @@ public final class GridGuiScreen extends Screen {
     @Override public boolean mouseScrolled(double mx,double my,double horizontal,double vertical){
         if(selected!=null){
             ModuleManager.Module m=ModuleManager.find(selected);
-            if(m!=null){int h=compact()?height-76:contentBottom()-TOP;int max=Math.max(0,settings(m).size()-Math.max(1,(h-110)/37));settingScroll=Math.max(0,Math.min(max,settingScroll-(int)Math.signum(vertical)));}
+            if(m!=null){int h=compact()?height-76:contentBottom()-TOP;int max=Math.max(0,settings(m).size()-Math.max(1,(h-132)/37));settingScroll=Math.max(0,Math.min(max,settingScroll-(int)Math.signum(vertical)));}
             return true;
         }
         int rows=Math.max(1,(contentBottom()-(TOP+58)-8)/(ROW+GAP));
@@ -250,8 +254,9 @@ public final class GridGuiScreen extends Screen {
     }
 
     @Override public boolean keyPressed(int key,int scan,int modifiers){
+        if(awaitingKeybind&&selected!=null){ModuleManager.Module m=ModuleManager.find(selected);if(m!=null){m.keybindCode=key==GLFW.GLFW_KEY_ESCAPE?0:key;ConfigManager.save();}awaitingKeybind=false;return true;}
         if(key==GLFW.GLFW_KEY_ESCAPE||key==GLFW.GLFW_KEY_RIGHT_SHIFT){
-            if(selected!=null){selected=null;return true;}
+            if(selected!=null){selected=null;awaitingKeybind=false;return true;}
             close();return true;
         }
         return super.keyPressed(key,scan,modifiers);
