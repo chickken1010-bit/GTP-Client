@@ -1,6 +1,6 @@
 # BảoPlusClient — danh mục mục tiêu 300 module (Minecraft 1.21.1)
 
-**Cách đếm hiện tại:** 179 module đang hoạt động trong registry. 21 mục trùng lặp hoặc chỉ đăng ký tên đã được loại khỏi client và đánh dấu RETIRED bên dưới. REGISTERED chỉ xác nhận có tên trong registry; không chứng minh có handler runtime. Mục PLANNED vẫn chưa được thêm.
+**Cách đếm hiện tại:** 172 module đang hoạt động trong registry. 21 mục trùng lặp hoặc chỉ đăng ký tên đã được loại khỏi client và đánh dấu RETIRED bên dưới. REGISTERED chỉ xác nhận có tên trong registry; không chứng minh có handler runtime. Mục PLANNED vẫn chưa được thêm.
 
 ## Năm client tham chiếu bắt buộc
 
@@ -52,24 +52,24 @@ REGISTERED chỉ xác nhận tên xuất hiện trong `ModuleManager`; không ch
 | 36 | `NoWeather` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 37 | `StorageESP` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 38 | `EntityESP` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 39 | `Tracers` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 39 | `Tracers` | RETIRED — no connected runtime handler | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 40 | `NameTags` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 41 | `PlayerESP` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 42 | `ItemOptimizer` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 43 | `NoRender` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 44 | `DynamicRenderDistance` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 45 | `ItemESP` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 46 | `TargetESP` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 47 | `BlockHighlight` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 45 | `ItemESP` | RETIRED — no connected runtime handler | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 46 | `TargetESP` | RETIRED — no connected runtime handler | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 47 | `BlockHighlight` | RETIRED — no connected runtime handler | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 48 | `BaseFinder` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 49 | `StashFinder` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 50 | `QuartzDetector` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 51 | `PortalFinder` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 52 | `NewChunks` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 53 | `BurrowFinder` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 53 | `BurrowFinder` | RETIRED — no connected runtime handler | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 54 | `HoleESP` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 55 | `ChunkBorders` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
-| 56 | `Waypoints` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 55 | `ChunkBorders` | RETIRED — no connected runtime handler | PENDING | PENDING | PENDING | PENDING | PENDING |
+| 56 | `Waypoints` | RETIRED — no connected runtime handler | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 57 | `BlockRadar` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 58 | `AutoFish` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
 | 59 | `AutoTool` | REGISTERED | PENDING | PENDING | PENDING | PENDING | PENDING |
