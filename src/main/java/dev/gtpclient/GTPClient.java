@@ -90,7 +90,7 @@ public final class GTPClient implements ClientModInitializer {
    if(ModuleManager.on("AutoReconnect")&&client.currentScreen instanceof DisconnectedScreen){
     if(!reconnectStarted){var server=client.getCurrentServerEntry();if(server!=null){reconnectStarted=true;ConnectScreen.connect(client.currentScreen,client,ServerAddress.parse(server.address),server,false,null);}}
    }else reconnectStarted=false;
-   while(openGui.wasPressed())if(client.currentScreen==null)client.setScreen(new ClickGuiScreen());
+   while(openGui.wasPressed())if(client.currentScreen==null)client.setScreen(new dev.gtpclient.gui.GridGuiScreen());
    dev.gtpclient.modules.SimpleFeatures.zoomHeld=zoomKey.isPressed();
    ModuleKeybindManager.tick(client);
    ModuleManager.tick(client);});
