@@ -17,16 +17,23 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.registry.RegistryKeys;
 public final class PlayerFeatures {
- private static int originalSlot=-1,automationOriginalSlot=-1; private static net.minecraft.client.network.ClientPlayerEntity automationSlotOwner=null;
+ private static int originalSlot=-1,automationOriginalSlot=-1; private static net.minecraft.client.network.ClientPlayerEntity automationSlotOwner=null,foodSlotOwner=null,mendSlotOwner=null;
  public static int hungerThreshold=16; private static int foodWait=0,armorWait=0,fishWait=0,chestWait=0,mendWait=0,mendOriginalSlot=-1,shieldWait=0;
  private static boolean shieldStarted=false;
  private PlayerFeatures(){}
+ public static void cleanup(){
+  if(automationSlotOwner!=null&&automationOriginalSlot>=0)automationSlotOwner.getInventory().selectedSlot=automationOriginalSlot;
+  if(foodSlotOwner!=null&&originalSlot>=0)foodSlotOwner.getInventory().selectedSlot=originalSlot;
+  if(mendSlotOwner!=null&&mendOriginalSlot>=0)mendSlotOwner.getInventory().selectedSlot=mendOriginalSlot;
+  automationSlotOwner=null;foodSlotOwner=null;mendSlotOwner=null;automationOriginalSlot=-1;originalSlot=-1;mendOriginalSlot=-1;
+  shieldStarted=false;shieldWait=0;foodWait=0;mendWait=0;chestWait=0;fishWait=0;armorWait=0;
+ }
  public static void tick(MinecraftClient mc){
-  if(mc.player==null||mc.interactionManager==null)return;
+  if(mc.player==null||mc.interactionManager==null){cleanup();return;}
   var p=mc.player;
   if(automationSlotOwner!=null&&automationSlotOwner!=p){automationSlotOwner.getInventory().selectedSlot=automationOriginalSlot;automationSlotOwner=null;automationOriginalSlot=-1;}
   boolean slotAutomation=ModuleManager.on("AutoWeapon")||ModuleManager.on("AutoTool");
-  if(slotAutomation&&automationOriginalSlot<0){automationOriginalSlot=p.getInventory().selectedSlot;automationSlotOwner=p;}
+  if(slotAutomation&&originalSlot<0&&mendOriginalSlot<0&&automationOriginalSlot<0){automationOriginalSlot=p.getInventory().selectedSlot;automationSlotOwner=p;}
   else if(!slotAutomation&&automationOriginalSlot>=0){if(automationSlotOwner==p)p.getInventory().selectedSlot=automationOriginalSlot;automationSlotOwner=null;automationOriginalSlot=-1;}
   if(shieldWait>0)shieldWait--;
   if(ModuleManager.on("AutoWeapon")&&originalSlot<0&&mendOriginalSlot<0&&mc.options.attackKey.isPressed()&&mc.crosshairTarget instanceof EntityHitResult weaponHit&&weaponHit.getEntity() instanceof LivingEntity weaponTarget){
@@ -41,16 +48,16 @@ public final class PlayerFeatures {
   }else if(shieldStarted&&(!ModuleManager.on("AutoShield")||shieldWait==0)&&p.isUsingItem()&&p.getActiveHand()==Hand.OFF_HAND){p.stopUsingItem();shieldStarted=false;}
   if(foodWait>0)foodWait--;
   if(mendWait>0)mendWait--;
-  if(ModuleManager.on("AutoMend")&&mendOriginalSlot<0&&mendWait==0&&!p.isUsingItem()){
+  if(ModuleManager.on("AutoMend")&&originalSlot<0&&automationOriginalSlot<0&&mendOriginalSlot<0&&mendWait==0&&!p.isUsingItem()){
    var enchantments=mc.world.getRegistryManager().get(RegistryKeys.ENCHANTMENT);
    var mending=enchantments.getEntry(Enchantments.MENDING).orElse(null);
    boolean needsRepair=false;
    if(mending!=null)for(ItemStack gear:p.getArmorItems())if(gear.isDamaged()&&EnchantmentHelper.getLevel(mending,gear)>0){needsRepair=true;break;}
    if(needsRepair)for(int i=0;i<9;i++)if(p.getInventory().getStack(i).isOf(net.minecraft.item.Items.EXPERIENCE_BOTTLE)){
-    mendOriginalSlot=p.getInventory().selectedSlot;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);mendWait=15;break;
+    mendOriginalSlot=p.getInventory().selectedSlot;mendSlotOwner=p;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);mendWait=15;break;
    }
   }
-  if(mendOriginalSlot>=0&&(!ModuleManager.on("AutoMend")||(!p.isUsingItem()&&mendWait<10))){p.getInventory().selectedSlot=mendOriginalSlot;mendOriginalSlot=-1;}
+  if(mendOriginalSlot>=0&&(!ModuleManager.on("AutoMend")||(!p.isUsingItem()&&mendWait<10))){if(mendSlotOwner==p)p.getInventory().selectedSlot=mendOriginalSlot;mendOriginalSlot=-1;mendSlotOwner=null;}
   if(chestWait>0)chestWait--;
   if(ModuleManager.on("ChestStealer")&&chestWait==0&&mc.currentScreen instanceof HandledScreen<?> screen&&p.currentScreenHandler instanceof net.minecraft.screen.GenericContainerScreenHandler){
    String title=screen.getTitle().getString().toLowerCase();
@@ -76,16 +83,16 @@ public final class PlayerFeatures {
     for(int inv=9;inv<36&&inv<handler.slots.size();inv++){ItemStack candidate=handler.getSlot(inv).getStack();if(!candidate.isEmpty()&&ItemStack.areItemsEqual(stack,candidate)){mc.interactionManager.clickSlot(handler.syncId,inv,hot,SlotActionType.SWAP,p);break;}}
    }
   }
-  if(ModuleManager.on("AutoEat")&&foodWait==0&&p.getHungerManager().getFoodLevel()<=hungerThreshold&&!p.isUsingItem()){
+  if(ModuleManager.on("AutoEat")&&automationOriginalSlot<0&&mendOriginalSlot<0&&foodWait==0&&p.getHungerManager().getFoodLevel()<=hungerThreshold&&!p.isUsingItem()){
    int selected=p.getInventory().selectedSlot;
    for(int i=0;i<9;i++){
     var stack=p.getInventory().getStack(i);
     if(!stack.isEmpty()&&stack.get(DataComponentTypes.FOOD)!=null){
-     originalSlot=selected;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);foodWait=30;break;
+     originalSlot=selected;foodSlotOwner=p;p.getInventory().selectedSlot=i;mc.interactionManager.interactItem(p,Hand.MAIN_HAND);foodWait=30;break;
     }
    }
   }
-  if(originalSlot>=0&&(!ModuleManager.on("AutoEat")||(!p.isUsingItem()&&foodWait<25))){p.getInventory().selectedSlot=originalSlot;originalSlot=-1;}
+  if(originalSlot>=0&&(!ModuleManager.on("AutoEat")||(!p.isUsingItem()&&foodWait<25))){if(foodSlotOwner==p)p.getInventory().selectedSlot=originalSlot;originalSlot=-1;foodSlotOwner=null;}
   if(ModuleManager.on("AutoArmor")&&armorWait==0){
    var handler=p.playerScreenHandler;
    EquipmentSlot[] slots={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
