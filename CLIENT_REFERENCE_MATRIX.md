@@ -12,8 +12,8 @@ This document defines the benchmark method for the 300-module target. It does no
 Every module in [MODULE_CATALOG_300.md](MODULE_CATALOG_300.md) is assigned all five review lenses. During implementation, record the exact counterpart and source path in each client, or mark N/A when no equivalent exists. Do not invent parity. Write independent BảoPlus code against Fabric/Yarn 1.21.1; review licenses before reusing any source.
 
 ## Target count
-- 150 module names currently registered in standalone `dev.gtpclient`.
-- 150 additional module proposals in the 300-entry backlog.
+- 172 unique module names currently registered in standalone `dev.gtpclient` (verified against `ModuleManager`).
+- 128 additional module proposals remain in the 300-entry backlog.
 - Registration alone does not prove a working handler or in-game behavior.
 - Every module must have meaningful settings, runtime behavior, cleanup, bounded performance and tests before being marked complete.
 
@@ -31,7 +31,7 @@ Crystal placement/break sequencing, respawn anchor workflow, bow/crossbow trajec
 Build with exact MC 1.21.1 + Fabric Loader/Yarn versions; verify mixins and render-state restoration; test in single-player then a private server; confirm settings persist and affect behavior; benchmark scanners; test cleanup and null/world-change cases. No anti-cheat bypass claims without repeatable permitted-server tests.
 
 ## Verification boundary
-Current source has 150 unique standalone registrations. No Gradle build, JAR packaging or Minecraft runtime test has been run for this update. The 150 proposed entries are a roadmap, not implemented code.
+Current source has 172 unique standalone registrations. CI run #652 (commit `026c5c8`) passed Gradle build, tests, standalone JAR verification and artifact upload. No live Minecraft runtime test has been run for this update. The remaining 128 entries in the 300-entry roadmap are proposals, not implemented code.
 
 
 ## 2026-12-30 implementation batch: loaded-chunk world intelligence
@@ -58,3 +58,4 @@ Added standalone `BlockESP`, `OreESP`, `SpawnerESP`, `PortalESP`, `BedrockESP`, 
 ## Batch 3 — entity overlay modules
 
 Added MobESP, HostileESP, PassiveESP, AnimalESP, VillagerESP, ProjectileESP, VehicleESP, BoatESP, MinecartESP and DroppedItemESP. These use the client world entity list only, with per-module range, maximum targets, ARGB color, self-exclusion and alive-state settings. Rendering is isolated in `EntityOverlayRenderer`; it does not request or infer entities outside the client-loaded world. The five-client source audit for these ten rows remains pending until exact counterpart paths are checked.
+\n\n## Verification correction — 2026-12-30\nThe exact registry count is 172 unique names. The earlier 150-count and 150-proposal wording in this document was stale and is superseded by this section. Registration remains distinct from a completed feature; grouped services and inherited logic still require per-feature audit. CI run #652 passed, but no live client/Android test is claimed.\n
